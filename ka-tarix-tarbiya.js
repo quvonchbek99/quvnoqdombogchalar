@@ -10,7 +10,7 @@
     ['tarbiya-11.html', '🌱', '11-sinf', 'Tarbiya']
   ];
   var BOSHQA = [
-    ['tarbiya-1.html', '1-sinf tarbiya'], ['tarbiya-3.html', '3-sinf tarbiya'],
+    ['tarbiya-1.html', '1-sinf tarbiya'], ['tarbiya-2.html', '2-sinf tarbiya'], ['tarbiya-3.html', '3-sinf tarbiya'],
     ['tarbiya-5.html', '5-sinf tarbiya'], ['tarbiya-6.html', '6-sinf tarbiya'],
     ['tarbiya-7.html', '7-sinf tarbiya'], ['tarbiya-8.html', '8-sinf tarbiya'],
     ['umida-huquq.html', '⚖️ 8-sinf huquq']

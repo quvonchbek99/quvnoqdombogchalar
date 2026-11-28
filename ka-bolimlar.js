@@ -185,6 +185,7 @@
     {"k": "uztarixl", "nom": "🏛️ 11-sinf O‘zbekiston tarixi", "guruh": "🏛️ 11-sinf O‘zbekiston tarixi", "p": "utl", "g": "UZT11", "f": ["ozbekiston-tarixi-11-1.js"], "sahifa": "ozbekiston-tarixi-11.html"},
     {"k": "tadbirkorlikl", "nom": "💼 11-sinf Tadbirkorlik", "guruh": "💼 11-sinf Tadbirkorlik", "p": "tdl", "g": "TAD11", "f": ["tadbirkorlik-11-1.js"], "sahifa": "tadbirkorlik-11.html"},
     {"k": "tarbiyaa", "nom": "🤝 1-sinf tarbiya", "guruh": "🤝 1-sinf Tarbiya", "p": "tra", "g": "T1", "f": ["tarbiya-1-1.js"], "sahifa": "tarbiya-1.html"},
+    {"k": "tarbiyab", "nom": "🤝 2-sinf tarbiya", "guruh": "🤝 2-sinf Tarbiya", "p": "trb", "g": "T2", "f": ["tarbiya-2-1.js"], "sahifa": "tarbiya-2.html"},
     {"k": "tarbiyac", "nom": "🤝 3-sinf tarbiya", "guruh": "🤝 3-sinf Tarbiya", "p": "trc", "g": "T3", "f": ["tarbiya-3-1.js"], "sahifa": "tarbiya-3.html"},
     {"k": "tarbiyae", "nom": "🤝 5-sinf tarbiya", "guruh": "🤝 5-sinf Tarbiya", "p": "tre", "g": "T5", "f": ["tarbiya-5-1.js"], "sahifa": "tarbiya-5.html"},
     {"k": "tarbiyaf", "nom": "🤝 6-sinf tarbiya", "guruh": "🤝 6-sinf Tarbiya", "p": "trf", "g": "T6", "f": ["tarbiya-6-1.js"], "sahifa": "tarbiya-6.html"},
