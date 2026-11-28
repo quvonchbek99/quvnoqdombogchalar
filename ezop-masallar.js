@@ -1797,5 +1797,17 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "O'tinchi haqiqiy yo'lni yashirib, noto'g'ri yo'l ko'rsatgani uchun ovchi maqsadiga yetolmadi. Noto'g'ri ma'lumot natijani ham noto'g'ri qiladi."
+  },
+  {
+    id: "ez-220", mavzu: "mantiq", sarlavha: "It va quyon",
+    matn: "Ochko'z it bir quyonni ko'rib qoldi va uni tutish uchun ketidan quvib ketdi. Quyon itdan tezroq yugurardi, lekin yo'lda ikki yo'l ayriliga yetib keldi. U bir yo'lga burilib, teshik tomon qochdi, it esa quyon qaysi tomonga ketganini ko'rmagan edi. It tasodifan boshqa yo'lni tanlab, uzoqqa ketib qoldi va quyon shu tufayli qutulib qoldi.",
+    savol: "Quyon nima uchun itdan qutulib qoldi?",
+    variantlar: [
+      "Chunki quyon itdan ham tezroq yugurgan edi",
+      "Chunki it quyonni ko'rishdan oldin charchab qolgan edi",
+      "Chunki it quyon qaysi yo'ldan ketganini bilmay, noto'g'ri yo'lni tanlagan edi"
+    ],
+    javob: 2,
+    izoh: "It quyonning yo'nalishini ko'rmagani uchun taxminan yo'l tanladi va adashdi. Ma'lumot yetishmasa, eng tez yurgan ham g'alaba qozonmasligi mumkin."
   }
 ];
