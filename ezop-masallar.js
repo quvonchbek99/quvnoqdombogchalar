@@ -1821,5 +1821,17 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "Burgut ko'zga tashlangan narsaga shoshilib, uning ortidagi xavfni o'ylamadi. Tezkorlik foyda keltirishi mumkin, lekin vaziyatni tekshirmay harakat qilish o'zi xavf bo'lishi mumkin."
+  },
+  {
+    id: "ez-222", mavzu: "ochko'zlik", sarlavha: "Oltin tuxum qo'yadigan g'oz",
+    matn: "Bir dehqonning uyida oltin tuxum qo'yadigan g'oz bor edi. Har kuni g'oz bitta oltin tuxum berar, dehqon esa tezroq boy bo'lish uchun g'ozning ichida qancha oltin borligini bilmoqchi bo'ldi. U g'ozni so'yib ko'rdi, ammo ichida oddiy g'oz ichaklaridan boshqa hech narsa topilmadi. Endi g'oz oltin tuxum bermay qoldi va dehqon uning kundalik boyligidan ham ayrildi.",
+    savol: "Dehqon nima uchun kundalik boyligidan ham ayrildi?",
+    variantlar: [
+      "Chunki g'oz kasal bo'lib, o'lib qolgan edi",
+      "Chunki u g'ozni tezroq boy bo'lish uchun so'yib, uning doimiy oltin tuxumlaridan ham mahrum bo'ldi",
+      "Chunki g'oz oltin tuxumlarni boshqa ferma egasiga sotib yuborgan edi"
+    ],
+    javob: 1,
+    izoh: "Dehqon kelajakdagi doimiy foydani bir zumda olish istagida hammasini yo'qotdi. Ochko'zlik ko'pincha bor narsani ham yo'qotishga olib keladi."
   }
 ];
