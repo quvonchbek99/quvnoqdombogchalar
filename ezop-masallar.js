@@ -1833,5 +1833,17 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "Dehqon kelajakdagi doimiy foydani bir zumda olish istagida hammasini yo'qotdi. Ochko'zlik ko'pincha bor narsani ham yo'qotishga olib keladi."
+  },
+  {
+    id: "ez-223", mavzu: "ehtiyotkorlik", sarlavha: "Boyqush va bolalari",
+    matn: "Boyqush ikki bolasiga tunda uchishni o'rgatmoqchi bo'ldi. U dalaning ochiq joyida yashirin tuzoq borligini va uni hech kim ko'rmasligini aytib ogohlantirdi. Katta bola onasining so'zini tinglab, har bir qadamni avval tekshirib uchdi. Kichik bola esa gapni quloqqa olmay, shoshilib pastga tushdi va tuzoqqa ilinib qoldi.",
+    savol: "Nega katta bola xavfdan qutulib qoldi?",
+    variantlar: [
+      "Chunki u ota-onasidan ko'ra kuchliroq edi",
+      "Chunki u ogohlantirishni tinglab, ehtiyotkorlik bilan harakat qildi",
+      "Chunki tuzoq faqat kichik bolaga qo'yilgan edi"
+    ],
+    javob: 1,
+    izoh: "Tajribali kishining ogohlantirishiga quloq solish va har qadamni tekshirish xavfdan saqlaydi. Shoshilmasdan o'ylab harakat qilish ko'p xatolarning oldini oladi."
   }
 ];
