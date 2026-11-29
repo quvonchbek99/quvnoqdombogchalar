@@ -1857,5 +1857,17 @@ window.EZOP_MASALLAR = [
     ],
     javob: 2,
     izoh: "Xo'roz kuch bilan emas, aql bilan o'zini himoya qildi. Bo'ri xavfni tekshirmay qochdi: ba'zan tajovuzkor ham gap bilan orqaga qaytadi."
+  },
+  {
+    id: "ez-225", mavzu: "hamkorlik", sarlavha: "Ayiq, bo'ri va tulki",
+    matn: "Ayiq bilan bo'ri bir odam tashlab ketgan go'shtni talashib qolishdi. Ular bir-birini yengolmay, kuchlarini sarflab, uzoq vaqt urushdi. Shu payt tulki kelib, go'shtni sekin olib ketdi.",
+    savol: "Tulki go'shtni nima uchun oson olib keta oldi?",
+    variantlar: [
+      "Chunki u ayiq va bo'ridan kuchliroq edi",
+      "Chunki ayiq va bo'ri urushib, charchab qolgan edi",
+      "Chunki ular go'shtni tulkiga o'zlari berishgan edi"
+    ],
+    javob: 1,
+    izoh: "Ichki nizo kuchni yeydi. Ayiq va bo'ri bir-biri bilan janjallashib, o'zlariga zarar yetkazdi va tulki uchun yo'l ochib berdi."
   }
 ];
