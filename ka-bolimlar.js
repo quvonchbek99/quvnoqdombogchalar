@@ -3914,6 +3914,35 @@
       ["frlm14","11-sinf Fransuz tili · Unité 9 Auto-évaluation, c’est quoi ? — O‘zini baholash",8],
       ["frlm15","11-sinf Fransuz tili · Unité 10 Mes projets d’avenir et mon orientation professionnelle",8]
     ],
+    "fransuzk": [
+      ["frkm1","10-sinf Fransuz tili · Unité I (1) Un métier de demain — J’aime mon métier",8],
+      ["frkm2","10-sinf Fransuz tili · Unité I (2) Mon rêve — Orzumdagi kasb",8],
+      ["frkm3","10-sinf Fransuz tili · Unité II Gestion de temps — Vaqtni boshqarish",8],
+      ["frkm4","10-sinf Fransuz tili · Unité III Nous sommes les apprenants autonomes — Mustaqil o‘rganuvchilar",8],
+      ["frkm5","10-sinf Fransuz tili · Unité IV Remplir des formulaires — Blanka to‘ldirish",8],
+      ["frkm6","10-sinf Fransuz tili · Unité V De l’intelligence vers l’avenir — Aql va kelajak",8],
+      ["frkm7","10-sinf Fransuz tili · Unité VI Le travail en groupe — Guruhda ishlash",8],
+      ["frkm8","10-sinf Fransuz tili · Unité VII Portfolio — Yutuqlar to‘plami",8],
+      ["frkm9","10-sinf Fransuz tili · Unité VIII L’identification de vos compétences — Qobiliyatni aniqlash",8],
+      ["frkm10","10-sinf Fransuz tili · Unité IX L’Univers des jeunes — Yoshlar olami",8],
+      ["frkm11","10-sinf Fransuz tili · Unité X Clés pour la réussite de la vie — Hayotda muvaffaqiyat kalitlari",8]
+    ],
+    "nemisl": [
+      ["nelm1","11-sinf Nemis tili · Lektion 1 Teilhabe am gesellschaftlichen Leben — Jamiyat hayoti",8],
+      ["nelm2","11-sinf Nemis tili · Lektion 2 (1) Natur, Wetter und Müll — Tabiat va chiqindi",8],
+      ["nelm3","11-sinf Nemis tili · Lektion 2 (2) Klimawandel und erneuerbare Energien",8],
+      ["nelm4","11-sinf Nemis tili · Lektion 3 (1) Gesund leben: Ernährung — Sog‘lom ovqatlanish",8],
+      ["nelm5","11-sinf Nemis tili · Lektion 3 (2) Sport, Hygiene und Gesundheitswesen",8],
+      ["nelm6","11-sinf Nemis tili · Lektion 4 (1) Tourismus in der Welt. Reiseland Deutschland",8],
+      ["nelm7","11-sinf Nemis tili · Lektion 4 (2) Taschkent, Samarkand, Buchara, Chiwa",8],
+      ["nelm8","11-sinf Nemis tili · Lektion 5 (1) Arbeit, Arbeitsklima und Bewerbung",8],
+      ["nelm9","11-sinf Nemis tili · Lektion 5 (2) Unternehmen, Einkommen und Ausbildung",8],
+      ["nelm10","11-sinf Nemis tili · Lektion 6 Dienstleistungen im Alltag — Kundalik xizmatlar",8],
+      ["nelm11","11-sinf Nemis tili · Lektion 7 Lesen: Genres und Lyrik — Mutolaa",8],
+      ["nelm12","11-sinf Nemis tili · Lektion 8 Was ist Plagiat? — Ko‘chirmachilik",8],
+      ["nelm13","11-sinf Nemis tili · Lektion 9 Selbsteinschätzung und Evaluation — O‘z-o‘zini baholash",8],
+      ["nelm14","11-sinf Nemis tili · Lektion 10 Mein Lieblingsberuf und Zukunftspläne — Kelajak kasbim",8]
+    ],
     "tarbiyaa": [
       ["tram1","1-sinf tarbiya · 1-mavzu Men yashaydigan O‘zbekiston",8],
       ["tram2","1-sinf tarbiya · 2-mavzu Men kimman?",8],
