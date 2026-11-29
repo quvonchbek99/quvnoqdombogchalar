@@ -217,6 +217,8 @@
     {"k": "rustilik", "nom": "🇷🇺 10-sinf Rus tili", "guruh": "🇷🇺 10-sinf Rus tili", "p": "ruk", "g": "RUS10", "f": ["rus-tili-10-1.js"], "sahifa": "rus-tili-10.html"},
     {"k": "rustilil", "nom": "🇷🇺 11-sinf Rus tili", "guruh": "🇷🇺 11-sinf Rus tili", "p": "rul", "g": "RUS11", "f": ["rus-tili-11-1.js"], "sahifa": "rus-tili-11.html"},
     {"k": "fransuzl", "nom": "🇫🇷 11-sinf Fransuz tili", "guruh": "🇫🇷 11-sinf Fransuz tili", "p": "frl", "g": "FRA11", "f": ["fransuz-tili-11-1.js"], "sahifa": "fransuz-tili-11.html"},
+    {"k": "fransuzk", "nom": "🇫🇷 10-sinf Fransuz tili", "guruh": "🇫🇷 10-sinf Fransuz tili", "p": "frk", "g": "FRA10", "f": ["fransuz-tili-10-1.js"], "sahifa": "fransuz-tili-10.html"},
+    {"k": "nemisl", "nom": "🇩🇪 11-sinf Nemis tili", "guruh": "🇩🇪 11-sinf Nemis tili", "p": "nel", "g": "NEM11", "f": ["nemis-tili-11-1.js"], "sahifa": "nemis-tili-11.html"},
     {"k": "tarbiyaa", "nom": "🤝 1-sinf tarbiya", "guruh": "🤝 1-sinf Tarbiya", "p": "tra", "g": "T1", "f": ["tarbiya-1-1.js"], "sahifa": "tarbiya-1.html"},
     {"k": "tarbiyab", "nom": "🤝 2-sinf tarbiya", "guruh": "🤝 2-sinf Tarbiya", "p": "trb", "g": "T2", "f": ["tarbiya-2-1.js"], "sahifa": "tarbiya-2.html"},
     {"k": "tarbiyac", "nom": "🤝 3-sinf tarbiya", "guruh": "🤝 3-sinf Tarbiya", "p": "trc", "g": "T3", "f": ["tarbiya-3-1.js"], "sahifa": "tarbiya-3.html"},
