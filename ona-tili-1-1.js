@@ -340,7 +340,7 @@ OT1.push(
  {t:"tf",q:"Bo‘g‘in ko‘chirishda bitta unli harf satrda qoldirilmaydi.",a:true,e:"Darslik qoidasi."},
  {t:"tf",q:"«Sh» birikmasini ikkiga bo‘lib ko‘chirish mumkin.",a:false,e:"U bitta tovush, ajratilmaydi."}]},
 
-{id:"m21",n:"27-mavzu",t:"So‘z va uning ma’nosi",b:5,
+{id:"m21",img:["g-m21"],n:"27-mavzu",t:"So‘z va uning ma’nosi",b:5,
  map:{c:"So‘z",br:[
   {t:"Narsa nomi",e:"📦",k:["kim?","nima?","ona"],x:"So‘z shaxs va narsaning nomini bildiradi."},
   {t:"Belgi",e:"🎨",k:["qanday?","oppoq","shirin"],x:"So‘z narsaning belgisini bildiradi."},
@@ -357,7 +357,7 @@ OT1.push(
  {t:"tf",q:"So‘z faqat narsa nomini bildiradi.",a:false,e:"Belgi, harakat, sanoqni ham bildiradi."},
  {t:"tf",q:"«Uchadi» so‘zi harakatni bildiradi.",a:true,e:"Nima qiladi? — uchadi."}]},
 
-{id:"m22",n:"28–29-mavzu",t:"Gap va uning tuzilishi",b:5,
+{id:"m22",img:["g-m22"],n:"28–29-mavzu",t:"Gap va uning tuzilishi",b:5,
  map:{c:"Gap",br:[
   {t:"Tugal fikr",e:"💡",k:["fikr","mazmun","tugallangan"],x:"Gap tugallangan fikrni bildiradi."},
   {t:"So‘zlar",e:"🔤",k:["bog‘lanish","tartib","tuzish"],x:"Gap so‘zlardan tuziladi."},
@@ -374,7 +374,7 @@ OT1.push(
  {t:"tf",q:"«Mening do‘stim» so‘zlari tugallangan gap.",a:false,e:"Fikr tugallanmagan."},
  {t:"tf",q:"Gap so‘zlardan tuziladi.",a:true,e:"Shunday."}]},
 
-{id:"m23",n:"30–31-mavzu",t:"Tinish belgilari",b:5,
+{id:"m23",img:["g-m23"],n:"30–31-mavzu",t:"Tinish belgilari",b:5,
  map:{c:"Tinish belgilari",br:[
   {t:"Nuqta",e:"⏺️",k:["xabar","darak","Tong otdi."],x:"Xabar bildirgan gap oxiriga nuqta qo‘yiladi."},
   {t:"So‘roq",e:"❓",k:["savol","qachon?","kim?"],x:"So‘roq gap oxiriga so‘roq belgisi qo‘yiladi."},
@@ -391,7 +391,7 @@ OT1.push(
  {t:"tf",q:"So‘roq gap oxiriga nuqta qo‘yiladi.",a:false,e:"So‘roq belgisi qo‘yiladi."},
  {t:"tf",q:"Nuqta, so‘roq va undov — tinish belgilari.",a:true,e:"Ular tinish belgilari."}]},
 
-{id:"m24",n:"32-mavzu",t:"Matn tuzish",b:5,
+{id:"m24",img:["g-m24"],n:"32-mavzu",t:"Matn tuzish",b:5,
  map:{c:"Matn tuzamiz",br:[
   {t:"Matn turlari",e:"📚",k:["ertak","hikoya","she’r"],x:"Ertak, topishmoq, maqol, hikoya va she’r — matn."},
   {t:"Tartib",e:"🔢",k:["avval","keyin","oxirida"],x:"Gaplar ketma-ketligi to‘g‘ri bo‘lishi kerak."},
