@@ -170,7 +170,7 @@ OT1.push(
  {t:"tf",q:"O‘ktam va Erkin urishib yuradigan bolalar.",a:false,e:"Ular inoq do‘stlar."},
  {t:"tf",q:"«E» unli tovush.",a:true,e:"E — unli."}]},
 
-{id:"m11",n:"13-mavzu",t:"Undosh tovushlar",b:3,
+{id:"m11",img:["g-m11"],n:"13-mavzu",t:"Undosh tovushlar",b:3,
  map:{c:"Undoshlar",br:[
   {t:"24 undosh",e:"🔢",k:["yigirma to‘rt","tovush","o‘zbek tili"],x:"O‘zbek tilida 24 ta undosh tovush bor."},
   {t:"23 harf",e:"🔡",k:["yigirma uch","b, d, f","yozuv"],x:"24 ta undosh tovush 23 ta harf bilan ifodalanadi."},
@@ -187,7 +187,7 @@ OT1.push(
  {t:"tf",q:"«A» undosh tovush.",a:false,e:"A — unli."},
  {t:"tf",q:"Undosh tovushlar ovoz va shovqindan hosil bo‘ladi.",a:true,e:"Darslik qoidasi."}]},
 
-{id:"m12",n:"14-mavzu",t:"X va H tovushlari",b:3,
+{id:"m12",img:["g-m12"],n:"14-mavzu",t:"X va H tovushlari",b:3,
  map:{c:"X va H",br:[
   {t:"X harfi",e:"🍑",k:["xurmo","xonadon","xursand"],x:"Xurmo, xonadon, xizmat — x bilan yoziladi."},
   {t:"H harfi",e:"🏙️",k:["havo","shahar","hayot"],x:"Havo, shahar, hayot — h bilan yoziladi."},
@@ -204,7 +204,7 @@ OT1.push(
  {t:"tf",q:"X va H bir xil talaffuz qilinadi.",a:false,e:"Talaffuzida farq bor."},
  {t:"tf",q:"«Axloq» so‘zi x bilan yoziladi.",a:true,e:"Axloq."}]},
 
-{id:"m13",n:"15-mavzu",t:"J harfi va tovushi",b:3,
+{id:"m13",img:["g-m13"],n:"15-mavzu",t:"J harfi va tovushi",b:3,
  map:{c:"J harfi",br:[
   {t:"Ikki talaffuz",e:"👄",k:["jasur","jurnal","farq"],x:"J harfi ikki xil talaffuz qilinadi, lekin bir xil yoziladi."},
   {t:"Jasur guruhi",e:"🌊",k:["jilg‘a","juma","jigar"],x:"Jasur, jilg‘a, juma so‘zlarida bir xil aytiladi."},
@@ -221,7 +221,7 @@ OT1.push(
  {t:"tf",q:"J harfi ikki xil talaffuz qilinadi.",a:true,e:"Masalan: juma va jurnal."},
  {t:"tf",q:"J ning ikki talaffuzi uchun ikki xil harf yoziladi.",a:false,e:"Yozuvda bitta J harfi."}]},
 
-{id:"m14",n:"16-mavzu",t:"Q va G‘ tovushlari",b:3,
+{id:"m14",img:["g-m14"],n:"16-mavzu",t:"Q va G‘ tovushlari",b:3,
  map:{c:"Q va G‘",br:[
   {t:"Q harfi",e:"🦢",k:["qaldirg‘och","qarg‘a","qishloq"],x:"Qaldirg‘och, qarg‘a — q bilan boshlanadi."},
   {t:"G‘ harfi",e:"🌹",k:["g‘oz","bog‘","tog‘"],x:"Bog‘, tog‘ so‘zlari g‘ bilan tugaydi."},
@@ -238,7 +238,7 @@ OT1.push(
  {t:"tf",q:"«Bog‘» so‘zi q harfi bilan yoziladi.",a:false,e:"Bog‘ — g‘ bilan."},
  {t:"tf",q:"«Q» va «G‘» undosh tovushlardir.",a:true,e:"Ular undoshlar."}]},
 
-{id:"m15",n:"17-mavzu",t:"ng, sh, ch birikmalari",b:3,
+{id:"m15",img:["g-m15"],n:"17-mavzu",t:"ng, sh, ch birikmalari",b:3,
  map:{c:"Harf birikmalari",br:[
   {t:"sh",e:"🕯️",k:["sham","tosh","sharbat"],x:"sh — s va h harflari birikmasi, bitta tovush."},
   {t:"ch",e:"🫖",k:["choy","choynak","chumchuq"],x:"c harfi alohida qo‘llanmaydi, h bilan ch birikmasini hosil qiladi."},
@@ -255,7 +255,7 @@ OT1.push(
  {t:"tf",q:"O‘zbek alifbosida 3 ta harf birikmasi bor.",a:true,e:"ng, sh, ch."},
  {t:"tf",q:"«Senga» so‘zida n va g bitta harf birikmasi hisoblanadi.",a:false,e:"Sen-ga: ular alohida tovushlar."}]},
 
-{id:"m16",n:"18-mavzu",t:"Tutuq belgisi",b:3,
+{id:"m16",img:["g-m16"],n:"18-mavzu",t:"Tutuq belgisi",b:3,
  map:{c:"Tutuq belgisi",br:[
   {t:"Unlidan keyin",e:"🎵",k:["ma’no","e’lon","ne’mat"],x:"Unlidan keyin kelsa, unli cho‘ziqroq aytiladi."},
   {t:"Undoshdan keyin",e:"✂️",k:["san’at","qal’a","in’om"],x:"Undoshdan keyin kelsa, unli undoshdan ajratib aytiladi."},
@@ -272,7 +272,7 @@ OT1.push(
  {t:"tf",q:"Tutuq belgisi so‘z ma’nosiga ta’sir qilishi mumkin.",a:true,e:"Sur’at — surat."},
  {t:"tf",q:"Unlidan keyingi tutuq belgisi unlini qisqartiradi.",a:false,e:"Unli cho‘ziqroq aytiladi."}]},
 
-{id:"m17",n:"19–20-mavzu",t:"Aytilishi va yozilishi farqli undoshlar",b:3,
+{id:"m17",img:["g-m17"],n:"19–20-mavzu",t:"Aytilishi va yozilishi farqli undoshlar",b:3,
  map:{c:"Eshit va yoz",br:[
   {t:"b va p",e:"📚",k:["kitob","maktab","rubob"],x:"«Kitop» eshitiladi, «kitob» yoziladi."},
   {t:"d va t",e:"👶",k:["farzand","baland","Mahmud"],x:"«Farzant» eshitiladi, «farzand» yoziladi."},
@@ -289,7 +289,7 @@ OT1.push(
  {t:"tf",q:"So‘z qanday eshitilsa, doim shunday yoziladi.",a:false,e:"Ba’zi undoshlar boshqacha eshitiladi."},
  {t:"tf",q:"«Barg» so‘zi oxirida g harfi yoziladi.",a:true,e:"Bargi."}]},
 
-{id:"m18",n:"22-mavzu",t:"Bo‘g‘in nima?",b:4,
+{id:"m18",img:["g-m18"],n:"22-mavzu",t:"Bo‘g‘in nima?",b:4,
  map:{c:"Bo‘g‘in",br:[
   {t:"So‘z qismi",e:"✂️",k:["mak-tab","o-na","qism"],x:"So‘zlar bo‘g‘inlarga ajratiladi."},
   {t:"Unli soni",e:"🔢",k:["unli","bo‘g‘in","teng"],x:"So‘zda nechta unli bo‘lsa, shuncha bo‘g‘in bor."},
@@ -306,7 +306,7 @@ OT1.push(
  {t:"tf",q:"Undosh tovushlar o‘zi yakka bo‘g‘in hosil qiladi.",a:false,e:"Faqat unlilar bo‘g‘in hosil qiladi."},
  {t:"tf",q:"«O-na» so‘zi ikki bo‘g‘inli.",a:true,e:"Ikkita unli: o, a."}]},
 
-{id:"m19",n:"23-mavzu",t:"So‘zni bo‘g‘inga ajratish",b:4,
+{id:"m19",img:["g-m19"],n:"23-mavzu",t:"So‘zni bo‘g‘inga ajratish",b:4,
  map:{c:"Bo‘g‘inlaymiz",br:[
   {t:"Ikki bo‘g‘in",e:"2️⃣",k:["ov-qat","sinf-dosh","pi-choq"],x:"Ov-qat, sinf-dosh — ikki bo‘g‘inli."},
   {t:"Uch bo‘g‘in",e:"3️⃣",k:["ko-i-not","meh-ri-bon","pi-yo-la"],x:"Meh-ri-bon — uch bo‘g‘inli."},
@@ -323,7 +323,7 @@ OT1.push(
  {t:"tf",q:"«Koinot» so‘zida uchta bo‘g‘in bor.",a:true,e:"ko-i-not."},
  {t:"tf",q:"Bo‘g‘inlar sonini undoshlarni sanab topamiz.",a:false,e:"Unlilarni sanaymiz."}]},
 
-{id:"m20",n:"24–25-mavzu",t:"Bo‘g‘in ko‘chirish",b:4,
+{id:"m20",img:["g-m20"],n:"24–25-mavzu",t:"Bo‘g‘in ko‘chirish",b:4,
  map:{c:"Ko‘chirish",br:[
   {t:"Chiziqcha",e:"➖",k:["satr","bo‘g‘in","ko‘chirish"],x:"Satrga sig‘magan so‘z bo‘g‘inlab, chiziqcha bilan ko‘chiriladi."},
   {t:"Bitta unli",e:"🚫",k:["yolg‘iz qolmaydi","o-na emas","qoida"],x:"Bitta unli harf satrda yolg‘iz qoldirilmaydi."},
