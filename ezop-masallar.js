@@ -1901,5 +1901,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u ikkinchi otga yordam berishdan bosh tortgan edi va ikkinchi ot yiqilib qolgan edi", "Chunki savdogar uni eng kuchli ot deb hisobladi", "Chunki yo'l juda tekis va qisqa edi"],
     javob: 0,
     izoh: "Yordam berishdan bosh tortgan kishi, vaqt kelib o'zi ham yolg'iz qolishi mumkin. Og'irlik jamoada bo'lishilganda yengil bo'ladi."
+  },
+  {
+    id: "ez-230", mavzu: "ahloq", sarlavha: "Quyon va tulki",
+    matn: "Tulki quyonni tutmoqchi bo'lib, unga yaqinlashdi va mehr bilan dedi: \"Men sening eng yaxshi do'stingman, ertaga birga bog'ga boramiz.\" Quyon esa bu gapga darhol ishonmadi. U o'tgan oy tulki ham bir necha qushni xuddi shunday va'da bilan aldab, tutib olganini eshitgan edi. Shuning uchun quyon jilmaygancha orqaga chekindi va uzoqlashib ketdi.",
+    savol: "Quyon nima uchun tulkining va'dasiga ishonmadi?",
+    variantlar: ["Chunki tulki ilgari shunday va'da bilan boshqalarni aldagan edi", "Chunki quyon bog'ga borishni xohlamasdi", "Chunki tulki juda kichik va zaif edi"],
+    javob: 0,
+    izoh: "Kishi o'tmishda boshqalarni aldagan bo'lsa, uning yangi va'dalariga ehtiyot bo'lish kerak. Ishonch oldingi xatti-harakatlarga qarab quriladi."
   }
 ];
