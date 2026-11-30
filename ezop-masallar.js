@@ -1877,5 +1877,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki it o'z vazifasini bajarmadi", "Chunki it olmalarni yeb qo'ydi", "Chunki it o'g'rini topib, quvib yubordi"],
     javob: 0,
     izoh: "Qo'riqchining vazifasi xavfni vaqtida sezish va bog'ni himoya qilishdir. Uxlab qolgan it bu mas'uliyatni bajarmagan, shu sababli dehqon norozi bo'ldi."
+  },
+  {
+    id: "ez-227", mavzu: "hamkorlik", sarlavha: "Qayiq va eshkak",
+    matn: "Ikki do'st qayiqda daryo bo'ylab suzmoqchi bo'lib, eshkaklarni bo'lishib olishdi. Biri qayiqni o'ng tomonga, ikkinchisi chap tomonga tortdi, shu sabab qayiq bir joyda aylanib qoldi. Ular bir-birini ayblab, vaqtni behuda o'tkazishdi. Keyin ular bir tomonga qarab, birgalikda eshkak eshishga kelishib olishdi va qayiq tez oldinga siljidi.",
+    savol: "Qayiq nima uchun tez oldinga siljidi?",
+    variantlar: ["Chunki daryo oqimi kuchayib ketdi", "Chunki ikki do'st birgalikda bir tomonga eshkak eshdi", "Chunki qayiq yengil bo'lib qoldi"],
+    javob: 1,
+    izoh: "Kuchlar bir yo'nalishga yo'naltirilganda natija tez chiqadi. Har kim o'z tomoniga tortganda qayiq aylanib qolgan edi, birgalikda harakat esa uni oldinga olib bordi."
   }
 ];
