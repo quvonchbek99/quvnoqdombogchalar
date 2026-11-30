@@ -1909,5 +1909,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki tulki ilgari shunday va'da bilan boshqalarni aldagan edi", "Chunki quyon bog'ga borishni xohlamasdi", "Chunki tulki juda kichik va zaif edi"],
     javob: 0,
     izoh: "Kishi o'tmishda boshqalarni aldagan bo'lsa, uning yangi va'dalariga ehtiyot bo'lish kerak. Ishonch oldingi xatti-harakatlarga qarab quriladi."
+  },
+  {
+    id: "ez-231", mavzu: "mehnat", sarlavha: "Chol va daraxt",
+    matn: "Qari chol bog'da yangi ko'chat ekayotgan edi. Yonidan o'tayotgan yigit hayron bo'lib so'radi: \"Bu daraxt meva berguncha yillar o'tadi, sen esa umringning oxiriga yaqinlashding-ku, nega ekyapsan?\" Chol boshini ko'tarib javob berdi: \"Mening bobolarim ekkan daraxtlarning mevasini men yedim. Men ham shuni kelajak avlodlar uchun qilyapman.\" Yigit o'ylanib qoldi va o'sha kuni o'z hovlisiga ham ko'chat ekdi.",
+    savol: "Chol nima uchun daraxt ekdi?",
+    variantlar: ["Kelajakdagi avlodlar ham undan foyda olishi uchun", "Shu kunning o'zida meva yeb, dam olish uchun", "Yigitni xafa qilish va ishidan to'xtatish uchun"],
+    javob: 0,
+    izoh: "Chol o'z foydasini emas, keyingi avlodlar foydasini o'yladi. Yaxshi ish ko'pincha uzoq kelajak uchun qilinadi."
   }
 ];
