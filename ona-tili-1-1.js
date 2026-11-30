@@ -1,6 +1,6 @@
 window.OT1 = window.OT1 || [];
 OT1.push(
-{id:"m1",n:"1-mavzu",t:"Ona tili nima?",b:1,
+{id:"m1",img:["g-m1"],n:"1-mavzu",t:"Ona tili nima?",b:1,
  map:{c:"Ona tilim",br:[
   {t:"O‘zbek tili",e:"🇺🇿",k:["ona tilim","xalq","mehr"],x:"O‘zbek tili — mening ona tilim, o‘zbek xalqining tili."},
   {t:"Davlat tili",e:"🏛️",k:["O‘zbekiston","davlat","hurmat"],x:"O‘zbek tili O‘zbekiston Respublikasining davlat tilidir."},
@@ -17,7 +17,7 @@ OT1.push(
  {t:"tf",q:"Dunyodagi hamma xalq bitta tilda gapiradi.",a:false,e:"Dunyoda tillar ko‘p."},
  {t:"tf",q:"Ona tilimizni hurmat qilishimiz kerak.",a:true,e:"Ona tili — bizning boyligimiz."}]},
 
-{id:"m2",n:"2-mavzu",t:"Matn va gap",b:1,
+{id:"m2",img:["g-m2"],n:"2-mavzu",t:"Matn va gap",b:1,
  map:{c:"Matn va gap",br:[
   {t:"So‘z",e:"🔤",k:["nom","ma’no","gap"],x:"So‘zlardan gap tuziladi."},
   {t:"Gap",e:"💬",k:["so‘zlar","tugal fikr","bog‘lanish"],x:"Har bir gap tugallangan fikrni bildiradi."},
@@ -34,7 +34,7 @@ OT1.push(
  {t:"tf",q:"Bitta matnda faqat bitta harf bo‘ladi.",a:false,e:"Matn gaplardan iborat."},
  {t:"tf",q:"Gapdagi so‘zlar ma’no jihatidan bir-biriga bog‘lanadi.",a:true,e:"Bog‘lanmagan so‘zlar gap bo‘lmaydi."}]},
 
-{id:"m3",n:"3-mavzu",t:"Til va nutq",b:1,
+{id:"m3",img:["g-m3"],n:"3-mavzu",t:"Til va nutq",b:1,
  map:{c:"Nutq",br:[
   {t:"Inson nutqi",e:"🗣️",k:["inson","so‘z","fikr"],x:"Faqat inson nutqqa ega. Nutqda asosiy vazifani so‘zlar bajaradi."},
   {t:"So‘zlash",e:"💬",k:["og‘iz","aytish","suhbat"],x:"So‘zlash — og‘zaki nutq."},
@@ -51,7 +51,7 @@ OT1.push(
  {t:"tf",q:"It vovullashi ham insonnikidek nutq hisoblanadi.",a:false,e:"Faqat inson so‘zlardan foydalanadi."},
  {t:"tf",q:"Insonning nutqi birinchi aytgan so‘zidan boshlanadi.",a:true,e:"Darslikda shunday deyilgan."}]},
 
-{id:"m4",n:"4-mavzu",t:"Tovush",b:1,
+{id:"m4",img:["g-m4"],n:"4-mavzu",t:"Tovush",b:1,
  map:{c:"Tovush",br:[
   {t:"Eshitamiz",e:"👂",k:["quloq","ovoz","so‘z"],x:"Tovushlarni talaffuz qilamiz va eshitamiz."},
   {t:"30 tovush",e:"3️⃣",k:["o‘zbek tili","o‘ttizta","talaffuz"],x:"O‘zbek tilida 30 ta tovush bor."},
@@ -68,7 +68,7 @@ OT1.push(
  {t:"tf",q:"Bitta tovushni o‘zgartirsak, so‘z ma’nosi o‘zgarishi mumkin.",a:true,e:"Masalan: bola — lola."},
  {t:"tf",q:"Tovushni faqat ko‘z bilan ko‘ramiz.",a:false,e:"Tovushni eshitamiz."}]},
 
-{id:"m5",n:"5-mavzu",t:"Harf",b:1,
+{id:"m5",img:["g-m5"],n:"5-mavzu",t:"Harf",b:1,
  map:{c:"Harf",br:[
   {t:"Yozamiz",e:"✍️",k:["qalam","daftar","belgi"],x:"Harflarni yozamiz."},
   {t:"Ko‘ramiz",e:"👀",k:["ko‘z","shakl","o‘qish"],x:"Harflarni ko‘ramiz va o‘qiymiz."},
@@ -85,7 +85,7 @@ OT1.push(
  {t:"tf",q:"Harf bilan tovush aynan bir narsa: harfni eshitamiz.",a:false,e:"Tovushni eshitamiz, harfni ko‘ramiz va yozamiz."},
  {t:"tf",q:"Bitta harf qo‘shib yangi so‘z yasash mumkin.",a:true,e:"Masalan: ayiq — qayiq."}]},
 
-{id:"m6",n:"6-mavzu",t:"O‘zbek alifbosi",b:1,
+{id:"m6",img:["g-m6"],n:"6-mavzu",t:"O‘zbek alifbosi",b:1,
  map:{c:"Alifbo",br:[
   {t:"Tartib",e:"🔢",k:["ketma-ketlik","harflar","o‘rin"],x:"Alifbo — harflarning ma’lum tartibda joylashishi."},
   {t:"29 harf",e:"🔠",k:["a","b","d"],x:"O‘zbek alifbosida 29 ta harf bor."},
@@ -102,7 +102,7 @@ OT1.push(
  {t:"tf",q:"Alifboda harflar istalgan tartibda turadi.",a:false,e:"Alifboda har harfning o‘rni bor."},
  {t:"tf",q:"O‘zbek alifbosida 29 ta harf bor.",a:true,e:"29 ta harf."}]},
 
-{id:"m7",n:"8-mavzu",t:"Unli tovushlar",b:2,
+{id:"m7",img:["g-m7"],n:"8-mavzu",t:"Unli tovushlar",b:2,
  map:{c:"Unlilar",br:[
   {t:"Olti unli",e:"6️⃣",k:["a, o, i","e, u, o‘","oltita"],x:"Unli tovushlar: a, o, i, e, u, o‘."},
   {t:"Erkin havo",e:"🌬️",k:["og‘iz","to‘siqsiz","ovoz"],x:"Unlini aytganda havo og‘izdan erkin, to‘siqsiz chiqadi."},
@@ -119,7 +119,7 @@ OT1.push(
  {t:"tf",q:"«B» unli tovushdir.",a:false,e:"B — undosh."},
  {t:"tf",q:"«O‘» unli tovushdir.",a:true,e:"O‘ — oltita unlidan biri."}]},
 
-{id:"m8",n:"9-mavzu",t:"A va O unlilari",b:2,
+{id:"m8",img:["g-m8"],n:"9-mavzu",t:"A va O unlilari",b:2,
  map:{c:"A va O",br:[
   {t:"A unlisi",e:"🅰️",k:["anor","aka","ayiq"],x:"A — unli tovush."},
   {t:"O unlisi",e:"⭕",k:["ona","olma","osh"],x:"O — unli tovush."},
@@ -136,7 +136,7 @@ OT1.push(
  {t:"tf",q:"«A» va «O» undosh tovushlardir.",a:false,e:"Ular unli tovushlar."},
  {t:"tf",q:"Kishi ismi bosh harf bilan yoziladi.",a:true,e:"Masalan: Anvar, Nodira."}]},
 
-{id:"m9",n:"10-mavzu",t:"I va U unlilari",b:2,
+{id:"m9",img:["g-m9"],n:"10-mavzu",t:"I va U unlilari",b:2,
  map:{c:"I va U",br:[
   {t:"I unlisi",e:"🕯️",k:["ilon","ish","inson"],x:"I — unli tovush."},
   {t:"U unlisi",e:"☂️",k:["uzum","uy","uka"],x:"U — unli tovush."},
@@ -153,7 +153,7 @@ OT1.push(
  {t:"tf",q:"«Qadr» so‘zida d va r orasiga i harfi yoziladi.",a:false,e:"Yozilmaydi: qadr."},
  {t:"tf",q:"«I» va «U» unli tovushlardir.",a:true,e:"Ular unlilar."}]},
 
-{id:"m10",n:"11-mavzu",t:"O‘ va E unlilari",b:2,
+{id:"m10",img:["g-m10"],n:"11-mavzu",t:"O‘ va E unlilari",b:2,
  map:{c:"O‘ va E",br:[
   {t:"O‘ unlisi",e:"🦆",k:["o‘rdak","o‘rik","o‘roq"],x:"O‘ — unli tovush."},
   {t:"E unlisi",e:"🚪",k:["eshik","elak","echki"],x:"E — unli tovush."},
