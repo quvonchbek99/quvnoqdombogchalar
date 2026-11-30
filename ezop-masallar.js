@@ -1885,5 +1885,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki daryo oqimi kuchayib ketdi", "Chunki ikki do'st birgalikda bir tomonga eshkak eshdi", "Chunki qayiq yengil bo'lib qoldi"],
     javob: 1,
     izoh: "Kuchlar bir yo'nalishga yo'naltirilganda natija tez chiqadi. Har kim o'z tomoniga tortganda qayiq aylanib qolgan edi, birgalikda harakat esa uni oldinga olib bordi."
+  },
+  {
+    id: "ez-228", mavzu: "ehtiyotkorlik", sarlavha: "Ochko'z baliq",
+    matn: "Daryoda bir yosh baliq suzib yurardi. Bir kuni u suv yuzasida to'q rangli, yumshoq bir yem ko'rib qoldi. Yem ostida ingichka ip va uchida o'tkir ilmoq yashirinib turardi. Baliq yemni tekshirmasdan shoshilib yutdi va ilmoqqa ilinib qoldi.",
+    savol: "Baliq nima uchun qarmoqqa ilindi?",
+    variantlar: ["Chunki u yemni ko'rib, shoshilib yutdi", "Chunki daryo suvi juda sayoz edi", "Chunki baliq qarmoqni oldindan tanigan edi"],
+    javob: 0,
+    izoh: "Shoshqaloqlik va ehtiyotsizlik xavfli. Yemni ehtiyotkorlik bilan tekshirmagan baliq ilmoqqa ilindi."
   }
 ];
