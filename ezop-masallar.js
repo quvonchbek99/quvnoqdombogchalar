@@ -1893,5 +1893,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u yemni ko'rib, shoshilib yutdi", "Chunki daryo suvi juda sayoz edi", "Chunki baliq qarmoqni oldindan tanigan edi"],
     javob: 0,
     izoh: "Shoshqaloqlik va ehtiyotsizlik xavfli. Yemni ehtiyotkorlik bilan tekshirmagan baliq ilmoqqa ilindi."
+  },
+  {
+    id: "ez-229", mavzu: "hamkorlik", sarlavha: "Ikki ot va yuk",
+    matn: "Ikki ot savdogarning yukini shaharga olib borardi. Birinchi ot yengil yuk ko'tarardi va ikkinchi otga yordam berishdan bosh tortdi. Yo'lning yarmida ikkinchi ot og'ir yukdan toliqib yiqildi. Savdogar barcha yukni birinchi otning ustiga ortdi va u ham oxir-oqibat yo'lda qoldi.",
+    savol: "Nima uchun oxirida barcha yuk birinchi otning ustiga ortildi?",
+    variantlar: ["Chunki u ikkinchi otga yordam berishdan bosh tortgan edi va ikkinchi ot yiqilib qolgan edi", "Chunki savdogar uni eng kuchli ot deb hisobladi", "Chunki yo'l juda tekis va qisqa edi"],
+    javob: 0,
+    izoh: "Yordam berishdan bosh tortgan kishi, vaqt kelib o'zi ham yolg'iz qolishi mumkin. Og'irlik jamoada bo'lishilganda yengil bo'ladi."
   }
 ];
