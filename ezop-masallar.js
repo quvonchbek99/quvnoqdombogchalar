@@ -1917,5 +1917,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Kelajakdagi avlodlar ham undan foyda olishi uchun", "Shu kunning o'zida meva yeb, dam olish uchun", "Yigitni xafa qilish va ishidan to'xtatish uchun"],
     javob: 0,
     izoh: "Chol o'z foydasini emas, keyingi avlodlar foydasini o'yladi. Yaxshi ish ko'pincha uzoq kelajak uchun qilinadi."
+  },
+  {
+    id: "ez-232", mavzu: "mehnat", sarlavha: "Omad va sayohatchi",
+    matn: "Yo'l bo'yidagi soya daraxt tagida bir sayohatchi charchab uxlab qolgan edi. Shu payt uning yonidan Omad o'tib borardi va uni uyg'otib, yaqin atrofda tilla to'la sandiq ko'milganini aytdi. Sayohatchi ko'zini ham ochmay: \"Hali bir oz dam olay, keyin o'zim topaman\", dedi va uxlashda davom etdi. Omad jim qolib, o'z yo'lida davom etdi.",
+    savol: "Sayohatchi nega tilla sandiqni topa olmadi?",
+    variantlar: ["Chunki u izlashni boshlamay, dam olishni davom ettirdi", "Chunki tilla sandiq yo'q edi", "Chunki Omad uni ataylab aldagan edi"],
+    javob: 0,
+    izoh: "Xazinani faqat harakat qilib izlaganlar topishi mumkin. Dam olib kutish esa boylikka olib kelmaydi."
   }
 ];
