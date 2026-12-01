@@ -235,7 +235,7 @@
     {"k": "sherlok", "nom": "🔍 Sherlok ishlari", "guruh": "🔍 Sherlok ishlari — detektiv mantiq", "p": "shlk", "g": "SHERLOCK_ISHLAR", "f": ["sherlock-ishlar.js"], "sahifa": "sherlock.html", "fmt": "sherlok", "uzun": 1},
     {"k": "ezop", "nom": "🦊 Ezop masallari", "guruh": "🦊 Ezop masallari — mantiqiy savollar", "p": "ezp", "g": "EZOP_MASALLAR", "f": ["ezop-masallar.js"], "sahifa": "ezop-oyin.html", "fmt": "ezop", "uzun": 1},
     {"k": "iq", "nom": "🧠 IQ va mantiq", "guruh": "🧠 IQ va mantiq — IQ markazi, Army Alpha (1917), Dyudeni jumboqlari", "p": "iq", "g": "IQ_DATA", "f": ["iq-savollar.js"], "sahifa": "iq.html"},
-    {"k": "gipertarix", "nom": "🔥 Gipertarix", "guruh": "🔥 Gipertarix — attestatsiya namunalari (6, 7-sinf) va 9-sinf atamalari", "p": "gp", "g": "GPT_DATA", "f": ["gipertarix-1.js", "gipertarix-2.js", "gipertarix-3.js", "gipertarix-4.js"], "uzun": 1, "sahifa": "gipertarix.html"}
+    {"k": "gipertarix", "nom": "🔥 Gipertarix", "guruh": "🔥 Gipertarix — attestatsiya namunalari (6, 7-sinf) va 9-sinf atamalari", "p": "gp", "g": "GPT_DATA", "f": ["gipertarix-1.js", "gipertarix-2.js", "gipertarix-3.js", "gipertarix-4.js", "gipertarix-5.js"], "uzun": 1, "sahifa": "gipertarix.html"}
   ]/*MANIFEST-END*/;
 
   // AVTOMATIK — tools/bolimlar.js yozadi (qo'lda tahrirlamang): {k: [[mavzuId, nom, savollarSoni], …]}
@@ -4365,7 +4365,12 @@
       ["gpa6","Gipertarix · 📝 6-sinf Qadimgi dunyo tarixi — attestatsiya namunasi",35],
       ["gpa7j","Gipertarix · 📝 7-sinf Jahon tarixi — attestatsiya namunasi",35],
       ["gpa7u","Gipertarix · 📝 7-sinf O‘zbekiston tarixi — attestatsiya namunasi",35],
-      ["gpat9","Gipertarix · 📚 Kerakli atamalar (9-sinf)",111]
+      ["gpat9","Gipertarix · 📚 Kerakli atamalar (9-sinf)",111],
+      ["gpv4","Gipertarix · 🧩 TMS 4-variant — Tarix namunaviy test (25 ta savol)",25],
+      ["gpv6","Gipertarix · 🧩 TMS 6-variant — Tarix namunaviy test (25 ta savol)",25],
+      ["gpv7","Gipertarix · 🧩 TMS 7-variant — Tarix namunaviy test (22 ta savol)",22],
+      ["gpms1","Gipertarix · 🧩 Milliy sertifikat namunaviy test (1) (24 ta savol)",24],
+      ["gpms3","Gipertarix · 🧩 Milliy sertifikat namunaviy test (3) (21 ta savol)",21]
     ]
   }/*INDEX-END*/;
 

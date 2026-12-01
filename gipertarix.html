@@ -53,6 +53,7 @@ input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);bor
 <script src="gipertarix-2.js"></script>
 <script src="gipertarix-3.js"></script>
 <script src="gipertarix-4.js"></script>
+<script src="gipertarix-5.js"></script>
 <script>
 (function(){
 "use strict";
@@ -61,14 +62,14 @@ function $(s){return document.querySelector(s)}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
 function byId(id){for(var i=0;i<D.length;i++)if(D[i].id===id)return D[i]}
-var TABS=[["yil","📅 Yillar bo‘yicha"],["att","📝 Attestatsiya"],["atama","📚 Atamalar"],["sinf","🎓 Sinflar"]];
+var TABS=[["yil","📅 Yillar bo‘yicha"],["att","📝 Attestatsiya"],["var","🧩 Variantlar"],["atama","📚 Atamalar"],["sinf","🎓 Sinflar"]];
 var tab="yil";
 function drawTabs(){var t=$("#tabs");t.innerHTML="";TABS.forEach(function(x){var b=el("button","tab"+(x[0]===tab?" on":""),x[1]);b.onclick=function(){tab=x[0];drawTabs();render()};t.appendChild(b)})}
-function render(){var v=$("#view");v.innerHTML="";({yil:yil,att:att,atama:atama,sinf:sinf})[tab](v);window.scrollTo(0,0)}
+function render(){var v=$("#view");v.innerHTML="";({yil:yil,att:att,"var":vari,atama:atama,sinf:sinf})[tab](v);window.scrollTo(0,0)}
 
 /* ---- Yillar bo'yicha ---- */
 function yil(v){
-  var ex=D.filter(function(s){return s.b>=3});
+  var ex=D.filter(function(s){return s.b>=3&&s.b<=5});
   var years=[];ex.forEach(function(s){if(years.indexOf(s.n)<0)years.push(s.n)});
   var Y=years[years.length-1];
   var bar=el("div","chips"),box=el("div");v.appendChild(bar);v.appendChild(box);
@@ -117,6 +118,16 @@ function quiz(s){
         sc.textContent=ok+" / "+N+(done===N?"  — yakun: "+Math.round(ok*100/N)+"%":"  (javob berilgan: "+done+")")};
       b.dataset.ok=o.ok?"1":"0";c.appendChild(b)});
     v.appendChild(c)})}
+
+/* ---- Variantlar (TMS va Milliy sertifikat) ---- */
+function vari(v){
+  v.appendChild(el("p","mut","TMS va Milliy sertifikat namunaviy variantlari. Diagramma, jadval va rasmli savollar bu yerga kiritilmagan; to‘g‘ri javoblar manba PDF dagi belgilar asosida."));
+  var g=el("div","grid");
+  D.filter(function(s){return s.b===6}).forEach(function(s){
+    var c=el("div","card");c.appendChild(el("h3",null,s.t));
+    var r=el("div","links");var b=el("button","btn sm go","▶ Boshlash");b.onclick=function(){tab="var";quiz(s)};r.appendChild(b);
+    r.appendChild(el("a","btn sm","⚡ Viktorina")).href="viktorina.html?mavzu=gp"+s.id;c.appendChild(r);g.appendChild(c)});
+  v.appendChild(g)}
 
 /* ---- Atamalar ---- */
 function atama(v){
