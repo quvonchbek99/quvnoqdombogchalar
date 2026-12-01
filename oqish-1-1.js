@@ -68,7 +68,7 @@ OQ1.push(
  {t:"tf",q:"14-yanvar askarlar bayrami hisoblanadi.",a:true,e:"Vatan himoyachilari kuni."},
  {t:"tf",q:"Matnga ko‘ra, yigit-qizlarning yurtga aloqasi yo‘q.",a:false,e:"Ular yurt tayanchi."}]},
 
-{id:"m5",n:"5-dars",t:"Yurt qalqonlari",b:1,
+{id:"m5",img:["../xarita-img/oqish-1-m5"],n:"5-dars",t:"Yurt qalqonlari",b:1,
  map:{c:"Biz askarmiz",br:[
   {t:"Yosh askar",e:"🪖",k:["mard","maydon","jasur"],x:"«Bizlar yosh askar, mard-u maydonmiz»."},
   {t:"Qalqon",e:"🛡️",k:["himoyachi","ko‘ks","qo‘riqchi"],x:"Ona Vatanga ko‘ksimiz qalqon."},
