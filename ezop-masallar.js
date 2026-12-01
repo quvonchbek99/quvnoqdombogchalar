@@ -1933,5 +1933,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki egiluvchan bo'lib, qarshilik bilan kurashmasdan yo'l topdi", "Chunki tosh daryodan qo'rqib, yo'lidan chekindi", "Chunki tosh daryoni o'zi xohlagandek oqishga ruxsat berdi"],
     javob: 0,
     izoh: "Daryo to'siqqa qarshi bosh urmadi, balki egilib o'z yo'lini topdi. Egiluvchanlik ko'pincha qattiqlikdan kuchliroq bo'ladi."
+  },
+  {
+    id: "ez-234", mavzu: "mantiq", sarlavha: "Lochin va tovuq",
+    matn: "Lochin baland osmondan tovuqqa hujum qilmoqchi bo'ldi. Tovuq esa qo'rqib qolmay, bolalarini qanotlari ostiga yashirdi-da, qo'ra yonidagi qalin tikanzor ichiga sakrab kirdi. Lochin qanotlarini yig'ib, tikanlar orasiga kirishga urindi, ammo qanotlari ilinib, zo'rg'a orqaga qaytdi. Tovuq esa xotirjam tikanlar ichidan uni kuzatib turdi.",
+    savol: "Tovuq nima uchun lochindan qutulib qoldi?",
+    variantlar: ["Chunki u lochin kira olmaydigan qalin tikanzorga yashirindi", "Chunki lochin tovuqni yeyishdan voz kechdi", "Chunki tovuq lochinni osmonga uchirib yubordi"],
+    javob: 0,
+    izoh: "Tovuq ochiq joyda qolmasdan, dushman yeta olmaydigan joyni tanladi. Xavfdan qochishda kuch emas, to'g'ri joy tanlash muhim."
   }
 ];
