@@ -1941,5 +1941,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u lochin kira olmaydigan qalin tikanzorga yashirindi", "Chunki lochin tovuqni yeyishdan voz kechdi", "Chunki tovuq lochinni osmonga uchirib yubordi"],
     javob: 0,
     izoh: "Tovuq ochiq joyda qolmasdan, dushman yeta olmaydigan joyni tanladi. Xavfdan qochishda kuch emas, to'g'ri joy tanlash muhim."
+  },
+  {
+    id: "ez-235", mavzu: "ahloq", sarlavha: "Qo'chqor va bo'ri",
+    matn: "Bo'ri daryo bo'yida qo'chqorni ko'rib, uni yeyish uchun bahona izladi. \"Sen suvni loyqalab ichding\", dedi u. Qo'chqor suv oqimi pastda ekanini, bo'ri esa yuqorida turganini tushuntirdi. Bo'ri baribir: \"Bo'lmasa o'tgan yili sen meni haqorat qilgansan\", deb qo'chqorni yedi.",
+    savol: "Bo'ri qo'chqorni nima uchun yedi?",
+    variantlar: ["Chunki qo'chqor suvni haqiqatan loyqalagan edi", "Chunki bo'ri yeyish niyatida edi va dalil uni to'xtatmadi", "Chunki qo'chqor bo'riga yomonlik qilgan edi"],
+    javob: 1,
+    izoh: "Bo'rining bahonalari haqiqatga zid edi, u esa shunchaki yeyish uchun sabab qidirardi. Dalil va haqiqat zo'ravonni to'xtatmasa, adolat yo'qoladi."
   }
 ];
