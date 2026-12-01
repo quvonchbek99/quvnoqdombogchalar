@@ -34,7 +34,7 @@ OQ1.push(
  {t:"tf",q:"Matnga ko‘ra, Vatanning har qarich yeri muqaddas.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Insonning Vatani juda ko‘p bo‘ladi.",a:false,e:"Vatan yagona."}]},
 
-{id:"m3",n:"3-dars",t:"O‘zbekiston — ozod diyor",b:1,
+{id:"m3",img:["../xarita-img/oqish-1-m3"],n:"3-dars",t:"O‘zbekiston — ozod diyor",b:1,
  map:{c:"Ozod Vatan",br:[
   {t:"Ozod diyor",e:"🇺🇿",k:["O‘zbekiston","buyuk","ko‘rkam"],x:"She’rda O‘zbekiston ko‘rkam va buyuk Vatan deb ta’riflanadi."},
   {t:"Zar tuproq",e:"🌾",k:["hosildor","oltin","yer"],x:"Tuprog‘i oltindek, juda hosildor."},
@@ -51,7 +51,7 @@ OQ1.push(
  {t:"tf",q:"She’rda O‘zbekiston ozod diyor deb atalgan.",a:true,e:"«O‘zbekiston — ozod diyor»."},
  {t:"tf",q:"«Bog‘» so‘zida birinchi harfni t ga almashtirsak, «tog‘» chiqadi.",a:true,e:"bog‘ — tog‘."}]},
 
-{id:"m4",n:"4-dars",t:"Vatan himoyachilari",b:1,
+{id:"m4",img:["../xarita-img/oqish-1-m4"],n:"4-dars",t:"Vatan himoyachilari",b:1,
  map:{c:"14-yanvar",br:[
   {t:"Bayram",e:"🎉",k:["14-yanvar","muhim sana","nishonlash"],x:"14-yanvar — Vatan himoyachilari kuni."},
   {t:"Qurolli Kuchlar",e:"🪖",k:["tashkil etilgan","armiya","askar"],x:"Shu kuni O‘zbekiston Qurolli Kuchlari tashkil etilgan."},
