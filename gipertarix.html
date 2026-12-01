@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gipertarix — Milliy sertifikat va attestatsiya tarix testlari | Kuvonch Academy</title>
+<meta name="description" content="Gipertarix: Milliy sertifikat imtihonlarida tushgan savollar (2023–2026, yil va variant bo‘yicha), 6–7-sinf attestatsiya namunalari va 9-sinf atamalari. Har bir sinf uchun.">
+<link rel="canonical" href="https://kuvonch.uz/gipertarix.html">
+<meta property="og:title" content="Gipertarix — tarix testlari yil va sinf bo‘yicha">
+<meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
+<meta name="theme-color" content="#1a1208">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#160f07;--card:#2c1f0e;--line:#4a3519;--tx:#fff7e8;--dim:#d8c4a0;--gold:#ffc94d;--ok:#38d27a;--bad:#ff5a5a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:radial-gradient(1200px 700px at 70% -10%,#3a2610,var(--bg));color:var(--tx);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+main{max-width:1000px;margin:0 auto;padding:clamp(10px,1.6vw,22px)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:clamp(26px,3.4vw,44px);background:linear-gradient(90deg,#ffe08a,#ff9d2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:15px}.sp{flex:1}
+.btn{border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800;background:#3a2a12;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.2)}
+.btn.go{background:linear-gradient(180deg,#ffcf55,#f39a1d);color:#2a1700;border:0}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.tabs,.chips,.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.tab,.chip{border:1px solid var(--line);background:#21170a;padding:9px 16px;border-radius:999px;font-weight:700}
+.tab.on,.chip.on{background:linear-gradient(180deg,#ffcf55,#f39a1d);color:#2a1700;border-color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.q{font-weight:700;white-space:pre-line}.n{color:var(--gold);margin-right:6px}
+.ans{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ok);background:#13261b;border-radius:8px;white-space:pre-line}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#21170a;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.ok{background:#14452b;border-color:var(--ok)}.opt.bad{background:#4d1c1c;border-color:var(--bad)}
+.score{position:sticky;top:0;z-index:5;background:#160f07ee;padding:8px 0;font-weight:900;color:var(--gold)}
+input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#1c1308;color:var(--tx);font:inherit}
+.mut{color:var(--dim);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media print{body{background:#fff;color:#000}.btn,.tabs,.chips{display:none}.card{border:1px solid #000;background:#fff}.ans{background:#fff;border:1px solid #000;display:block!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="logo">🔥 Gipertarix</span><span class="sub">Milliy sertifikat · attestatsiya · yil, variant va sinf bo‘yicha</span><span class="sp"></span>
+<a class="btn sm" href="ibrohim-tarix.html">📜 Ibrohim tarix</a><a class="btn sm" href="ibrohim.html">🏠 Ibrohim</a><a class="btn sm go" href="viktorina.html?fan=gipertarix">⚡ Viktorina</a></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+</main>
+<script src="gipertarix-1.js"></script>
+<script src="gipertarix-2.js"></script>
+<script src="gipertarix-3.js"></script>
+<script src="gipertarix-4.js"></script>
+<script>
+(function(){
+"use strict";
+var D=window.GPT_DATA||[];
+function $(s){return document.querySelector(s)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function byId(id){for(var i=0;i<D.length;i++)if(D[i].id===id)return D[i]}
+var TABS=[["yil","📅 Yillar bo‘yicha"],["att","📝 Attestatsiya"],["atama","📚 Atamalar"],["sinf","🎓 Sinflar"]];
+var tab="yil";
+function drawTabs(){var t=$("#tabs");t.innerHTML="";TABS.forEach(function(x){var b=el("button","tab"+(x[0]===tab?" on":""),x[1]);b.onclick=function(){tab=x[0];drawTabs();render()};t.appendChild(b)})}
+function render(){var v=$("#view");v.innerHTML="";({yil:yil,att:att,atama:atama,sinf:sinf})[tab](v);window.scrollTo(0,0)}
+
+/* ---- Yillar bo'yicha ---- */
+function yil(v){
+  var ex=D.filter(function(s){return s.b>=3});
+  var years=[];ex.forEach(function(s){if(years.indexOf(s.n)<0)years.push(s.n)});
+  var Y=years[years.length-1];
+  var bar=el("div","chips"),box=el("div");v.appendChild(bar);v.appendChild(box);
+  function draw(){
+    bar.innerHTML="";years.forEach(function(y){var b=el("button","chip"+(y===Y?" on":""),y+"-yil");b.onclick=function(){Y=y;draw()};bar.appendChild(b)});
+    box.innerHTML="";var g=el("div","grid");
+    ex.filter(function(s){return s.n===Y}).forEach(function(s){
+      var c=el("div","card");c.appendChild(el("h3",null,s.t.replace(" — imtihonda tushgan savollar","")));
+      c.appendChild(el("div","mut",s.q.length+" ta savol va javob"));
+      var b=el("button","btn sm go","Ochish");b.style.marginTop="8px";b.onclick=function(){open(s)};c.appendChild(b);g.appendChild(c)});
+    box.appendChild(g)}
+  function open(s){
+    v.innerHTML="";var back=el("button","btn sm","← Imtihonlar");back.onclick=function(){render()};v.appendChild(back);
+    v.appendChild(el("h2",null,s.t));
+    s.q.forEach(function(q,i){
+      var c=el("div","card"),p=el("div","q");p.appendChild(el("span","n",(i+1)+"."));p.appendChild(document.createTextNode(q.q));c.appendChild(p);
+      var a=el("div","ans",q.e);a.style.display="none";
+      var b=el("button","btn sm","Javobni ko‘rsat");b.style.marginTop="8px";
+      b.onclick=function(){var h=a.style.display==="none";a.style.display=h?"block":"none";b.textContent=h?"Yashirish":"Javobni ko‘rsat"};
+      c.appendChild(b);c.appendChild(a);v.appendChild(c)});
+    var all=el("button","btn sm","Hammasini ko‘rsat / yashir");all.onclick=function(){var cs=v.querySelectorAll(".ans");var h=cs[0]&&cs[0].style.display==="none";cs.forEach(function(x){x.style.display=h?"block":"none"})};v.insertBefore(all,v.children[2])}
+  draw()}
+
+/* ---- Attestatsiya (sinflar) + test rejimi ---- */
+function att(v){
+  v.appendChild(el("p","mut","Attestatsiya namunasidagi yakuniy testlar — javob bosilganda darhol tekshiriladi."));
+  var g=el("div","grid");
+  D.filter(function(s){return s.b===1}).forEach(function(s){
+    var c=el("div","card");c.appendChild(el("h3",null,s.t));c.appendChild(el("div","mut",s.q.length+" ta test"));
+    var r=el("div","links");var b=el("button","btn sm go","▶ Boshlash");b.onclick=function(){quiz(s)};r.appendChild(b);
+    r.appendChild(el("a","btn sm","⚡ Viktorina")).href="viktorina.html?mavzu=gp"+s.id;c.appendChild(r);g.appendChild(c)});
+  v.appendChild(g)}
+function quiz(s){
+  var v=$("#view");v.innerHTML="";var ok=0,done=0,N=s.q.length;
+  var back=el("button","btn sm","← Testlar");back.onclick=function(){render()};v.appendChild(back);
+  var sc=el("div","score","0 / "+N);v.appendChild(sc);v.appendChild(el("h2",null,s.t));
+  s.q.forEach(function(q,i){
+    var c=el("div","card"),p=el("div","q");p.appendChild(el("span","n",(i+1)+"."));p.appendChild(document.createTextNode(q.q));c.appendChild(p);
+    var answered=false,L="ABCD";
+    shuf(q.a.map(function(t,k){return{t:t,ok:k===0}})).forEach(function(o,k){
+      var b=el("button","opt",L[k]+") "+o.t);b.onclick=function(){
+        if(answered)return;answered=true;done++;
+        var bs=c.querySelectorAll(".opt");bs.forEach(function(x){x.disabled=true});
+        if(o.ok){ok++;b.classList.add("ok")}else{b.classList.add("bad");bs.forEach(function(x,j){})}
+        bs.forEach(function(x){if(x.dataset.ok==="1")x.classList.add("ok")});
+        sc.textContent=ok+" / "+N+(done===N?"  — yakun: "+Math.round(ok*100/N)+"%":"  (javob berilgan: "+done+")")};
+      b.dataset.ok=o.ok?"1":"0";c.appendChild(b)});
+    v.appendChild(c)})}
+
+/* ---- Atamalar ---- */
+function atama(v){
+  var s=byId("at9");var list=(s&&s.q||[]).map(function(q){var m=q.q.match(/^«(.+?)»/);return{t:m?m[1]:"",d:q.e.replace(/^[^—]+—\s*/,"")}});
+  var inp=el("input");inp.type="search";inp.placeholder="Atama qidirish…";v.appendChild(inp);
+  v.appendChild(el("p","mut","9-sinf atamalar tasnifi — "+list.length+" ta atama · "));
+  v.lastChild.appendChild(el("a",null,"⚡ viktorinada o‘ynash")).href="viktorina.html?mavzu=gpat9";
+  var box=el("div");v.appendChild(box);
+  function d(){box.innerHTML="";var q=inp.value.toLowerCase();list.filter(function(x){return!q||(x.t+" "+x.d).toLowerCase().indexOf(q)>=0}).forEach(function(x){var c=el("div","card");c.appendChild(el("h3",null,x.t));c.appendChild(el("div",null,x.d));box.appendChild(c)})}
+  inp.oninput=d;d()}
+
+/* ---- Sinflar ---- */
+var SINF=[
+ [5,"5-sinf",[["tarixdan-hikoyalar-5.html","📖 Tarixdan hikoyalar"]],""],
+ [6,"6-sinf",[["ibrohim-tarix.html","📜 Ibrohim tarix"],["tarix-6.html","🏺 Qadimgi dunyo tarixi"]],"a6"],
+ [7,"7-sinf",[["jahon-tarixi-7.html","🌍 Jahon tarixi"],["ozbekiston-tarixi-7.html","🏛️ O‘zbekiston tarixi"]],"a7j,a7u"],
+ [8,"8-sinf",[["jahon-tarixi-8.html","🌍 Jahon tarixi"],["ozbekiston-tarixi-8.html","🏛️ O‘zbekiston tarixi"]],""],
+ [9,"9-sinf",[["jahon-tarixi-9.html","🌍 Jahon tarixi"],["ozbekiston-tarixi-9.html","🏛️ O‘zbekiston tarixi"]],"at9"],
+ [10,"10-sinf",[["jahon-tarixi-10.html","🌍 Jahon tarixi"],["ozbekiston-tarixi-10.html","🏛️ O‘zbekiston tarixi"]],""],
+ [11,"11-sinf",[["jahon-tarixi-11.html","🌍 Jahon tarixi"],["ozbekiston-tarixi-11.html","🏛️ O‘zbekiston tarixi"]],""]];
+function sinf(v){
+  v.appendChild(el("p","mut","Har bir sinf uchun: darslik sahifalari, viktorina va (bor bo‘lsa) attestatsiya testi. Milliy sertifikat imtihon savollari — «Yillar bo‘yicha» bo‘limida."));
+  var g=el("div","grid");
+  SINF.forEach(function(x){
+    var c=el("div","card");c.appendChild(el("h3",null,"🎓 "+x[1]));var r=el("div","links");
+    x[2].forEach(function(l){r.appendChild(el("a","btn sm",l[1])).href=l[0]});
+    x[3].split(",").filter(Boolean).forEach(function(id){var s=byId(id);if(!s)return;
+      if(s.b===1){var b=el("button","btn sm go","📝 Attestatsiya testi");b.onclick=function(){tab="att";drawTabs();quiz(s)};r.appendChild(b)}
+      else{var b2=el("button","btn sm go","📚 Atamalar");b2.onclick=function(){tab="atama";drawTabs();render()};r.appendChild(b2)}});
+    r.appendChild(el("a","btn sm","⚡ Tarix viktorinasi")).href="viktorina.html?fan=tarix";
+    c.appendChild(r);g.appendChild(c)});
+  v.appendChild(g)}
+drawTabs();render();
+})();
+</script>
+</body>
+</html>

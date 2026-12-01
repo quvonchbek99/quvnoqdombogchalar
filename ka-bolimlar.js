@@ -234,7 +234,8 @@
     {"k": "satrw", "nom": "📖 SAT Reading & Writing", "guruh": "📖 SAT Reading & Writing — matnli savollar", "p": "satrw", "g": "SAT_RW", "f": ["sat-rw-data.js"], "sahifa": "sat-english.html", "fmt": "sat", "uzun": 1},
     {"k": "sherlok", "nom": "🔍 Sherlok ishlari", "guruh": "🔍 Sherlok ishlari — detektiv mantiq", "p": "shlk", "g": "SHERLOCK_ISHLAR", "f": ["sherlock-ishlar.js"], "sahifa": "sherlock.html", "fmt": "sherlok", "uzun": 1},
     {"k": "ezop", "nom": "🦊 Ezop masallari", "guruh": "🦊 Ezop masallari — mantiqiy savollar", "p": "ezp", "g": "EZOP_MASALLAR", "f": ["ezop-masallar.js"], "sahifa": "ezop-oyin.html", "fmt": "ezop", "uzun": 1},
-    {"k": "iq", "nom": "🧠 IQ va mantiq", "guruh": "🧠 IQ va mantiq — IQ markazi, Army Alpha (1917), Dyudeni jumboqlari", "p": "iq", "g": "IQ_DATA", "f": ["iq-savollar.js"], "sahifa": "iq.html"}
+    {"k": "iq", "nom": "🧠 IQ va mantiq", "guruh": "🧠 IQ va mantiq — IQ markazi, Army Alpha (1917), Dyudeni jumboqlari", "p": "iq", "g": "IQ_DATA", "f": ["iq-savollar.js"], "sahifa": "iq.html"},
+    {"k": "gipertarix", "nom": "🔥 Gipertarix", "guruh": "🔥 Gipertarix — attestatsiya namunalari (6, 7-sinf) va 9-sinf atamalari", "p": "gp", "g": "GPT_DATA", "f": ["gipertarix-1.js", "gipertarix-2.js", "gipertarix-3.js", "gipertarix-4.js"], "uzun": 1, "sahifa": "gipertarix.html"}
   ]/*MANIFEST-END*/;
 
   // AVTOMATIK — tools/bolimlar.js yozadi (qo'lda tahrirlamang): {k: [[mavzuId, nom, savollarSoni], …]}
@@ -4359,6 +4360,12 @@
       ["iqsy","IQ va mantiq · 10 Army Alpha (1917) · ma'nodosh va zid so'zlar",39],
       ["iqar","IQ va mantiq · 11 Army Alpha (1917) · arifmetik masalalar",17],
       ["iqdu","IQ va mantiq · 12 Dyudeni jumboqlari (1917)",37]
+    ],
+    "gipertarix": [
+      ["gpa6","Gipertarix · 📝 6-sinf Qadimgi dunyo tarixi — attestatsiya namunasi",35],
+      ["gpa7j","Gipertarix · 📝 7-sinf Jahon tarixi — attestatsiya namunasi",35],
+      ["gpa7u","Gipertarix · 📝 7-sinf O‘zbekiston tarixi — attestatsiya namunasi",35],
+      ["gpat9","Gipertarix · 📚 Kerakli atamalar (9-sinf)",111]
     ]
   }/*INDEX-END*/;
 

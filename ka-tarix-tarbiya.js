@@ -5,6 +5,7 @@
 (function () {
   var ASOSIY = [
     ['ibrohim-tarix.html', '📜', 'Tarix', '6-sinf · Ibrohim tarix'],
+    ['gipertarix.html', '🔥', 'Gipertarix', 'Milliy sertifikat · attestatsiya'],
     ['tarbiya-9.html', '🌱', '9-sinf', 'Tarbiya'],
     ['tarbiya-10.html', '🌱', '10-sinf', 'Tarbiya'],
     ['tarbiya-11.html', '🌱', '11-sinf', 'Tarbiya']
