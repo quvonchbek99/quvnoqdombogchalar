@@ -1949,5 +1949,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qo'chqor suvni haqiqatan loyqalagan edi", "Chunki bo'ri yeyish niyatida edi va dalil uni to'xtatmadi", "Chunki qo'chqor bo'riga yomonlik qilgan edi"],
     javob: 1,
     izoh: "Bo'rining bahonalari haqiqatga zid edi, u esa shunchaki yeyish uchun sabab qidirardi. Dalil va haqiqat zo'ravonni to'xtatmasa, adolat yo'qoladi."
+  },
+  {
+    id: "ez-236", mavzu: "topqirlik", sarlavha: "Chumoli va ariq",
+    matn: "Issiq kunda chumoli dalaga ketayotib, keng ariqqa duch keldi. Suv tez oqardi va uni kechib o'tishga kuchi yetmasdi. Shunda u ariq bo'yidagi bargli shoxga chiqib, shamol barg bilan birga uni suv ustidan olib o'tishini kutdi. Shamol esgach, barg chumoli bilan birga narigi qirg'oqqa yetib bordi.",
+    savol: "Chumoli ariqdan nima uchun quruq o'tdi?",
+    variantlar: ["Chunki u suvni kechib o'tish uchun kuchi yetarli edi", "Chunki u atrofdagi barg va shamoldan foydalanib, suv ustidan o'tdi", "Chunki ariq juda tor edi va u sakrab o'tdi"],
+    javob: 1,
+    izoh: "Chumoli o'z kuchiga ishonmay, atrofdagi imkoniyatni ko'rdi va undan foydalandi. Qiyin vaziyatda eng oddiy vositani aqlli ishlatish ham yechim bo'ladi."
   }
 ];
