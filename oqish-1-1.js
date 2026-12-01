@@ -1,6 +1,6 @@
 window.OQ1 = window.OQ1 || [];
 OQ1.push(
-{id:"m1",n:"Kirish",t:"O‘qishni bilsang o‘zing",b:1,
+{id:"m1",img:["../xarita-img/oqish-1-m1"],n:"Kirish",t:"O‘qishni bilsang o‘zing",b:1,
  map:{c:"O‘qish",br:[
   {t:"Mustaqillik",e:"📖",k:["o‘zim o‘qiyman","yordamsiz","quvonch"],x:"O‘qishni bilsak, birovdan yordam kutmaymiz."},
   {t:"Yaqinlar",e:"👵",k:["oyi","buvi","opa"],x:"O‘qishni bilmagan bola yaqinlaridan o‘qib berishni so‘raydi."},
@@ -17,7 +17,7 @@ OQ1.push(
  {t:"tf",q:"O‘qishni bilgan bola kitobni o‘zi o‘qiy oladi.",a:true,e:"Yordam kutmaydi."},
  {t:"tf",q:"She’rda o‘qishni bilish keraksiz deyilgan.",a:false,e:"«Qanday yaxshi, qanday soz»."}]},
 
-{id:"m2",n:"2-dars",t:"Siz sevgan odamlar makoni",b:1,
+{id:"m2",img:["../xarita-img/oqish-1-m2"],n:"2-dars",t:"Siz sevgan odamlar makoni",b:1,
  map:{c:"Vatan",br:[
   {t:"Tug‘ilgan joy",e:"🏡",k:["o‘sgan joy","ota-bobolar","diyor"],x:"Vatan — inson tug‘ilib o‘sgan joy."},
   {t:"Kichik Vatan",e:"🏘️",k:["xonadon","mahalla","qishloq"],x:"Uy, mahalla, qishloq, shahar — kichik Vatan."},
