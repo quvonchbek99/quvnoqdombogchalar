@@ -1925,5 +1925,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u izlashni boshlamay, dam olishni davom ettirdi", "Chunki tilla sandiq yo'q edi", "Chunki Omad uni ataylab aldagan edi"],
     javob: 0,
     izoh: "Xazinani faqat harakat qilib izlaganlar topishi mumkin. Dam olib kutish esa boylikka olib kelmaydi."
+  },
+  {
+    id: "ez-233", mavzu: "moslashuvchanlik", sarlavha: "Daryo va qattiq tosh",
+    matn: "Tog' etagidan tez oqib tushgan daryo yo'lida katta, qattiq tosh turardi. Tosh o'zining bardoshliligiga maqtanib, daryoni to'xtatishga qat'iy bel bog'ladi. Daryo esa tezligini pasaytirmay, toshga to'qnashgach, uning atrofidan egilib o'tib ketaverdi. Yillar o'tib, tosh shu oqimda ishqalanib, shakli o'zgarib, silliqlanib ketdi.",
+    savol: "Daryo nima uchun toshni yengib o'tdi?",
+    variantlar: ["Chunki egiluvchan bo'lib, qarshilik bilan kurashmasdan yo'l topdi", "Chunki tosh daryodan qo'rqib, yo'lidan chekindi", "Chunki tosh daryoni o'zi xohlagandek oqishga ruxsat berdi"],
+    javob: 0,
+    izoh: "Daryo to'siqqa qarshi bosh urmadi, balki egilib o'z yo'lini topdi. Egiluvchanlik ko'pincha qattiqlikdan kuchliroq bo'ladi."
   }
 ];
