@@ -1981,6 +1981,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki chivinlar unga yoqar edi va u ularni yo'qotishni istamasdi", "Chunki to'yib olgan chivinlar tinch yotadi, ochlari kelsa esa zarar ko'proq bo'ladi", "Chunki yo'lovchi chivinlardan ko'ra ko'proq zarar yetkazardi"],
     javob: 1,
     izoh: "Mavjud muammoni yo'qotish har doim foyda bermaydi: ba'zan u o'rniga yangi, battarroq muammo kelishi mumkin. Harakat qilishdan oldin oqibatni o'ylab ko'rish kerak."
+  },
+  {
+    id: "ez-240", mavzu: "hamkorlik", sarlavha: "G'ozlar va dehqon",
+    matn: "Ko'l qirg'og'ida bir to'da g'oz o'tlarni cho'qib yurardi. Bir kuni dehqon ularni tutmoqchi bo'lib, sekin-sekin ko'l tomon yaqinlasha boshladi. G'ozlardan biri uni birinchi bo'lib payqadi va baland ovoz bilan qichqirdi. Shu zahoti butun to'da qanot qoqib, dehqon yetib kelguncha uchib ketdi.",
+    savol: "G'ozlar nima uchun dehqon yetib kelmasdan uchib ketishdi?",
+    variantlar: ["Chunki bir g'oz xavfni payqab, qolganlarni ogohlantirdi", "Chunki ko'lning suvi birdan isib ketdi", "Chunki ular o'tlarni yeb bo'lib, uyga qaytish vaqti kelgan edi"],
+    javob: 0,
+    izoh: "Xavfni birinchi bo'lib sezgan g'oz boshqalarni ogohlantirdi va butun to'da omon qoldi. Hamkorlikda bir-birini kuzatib, xabar berish hammaning foydasiga ishlaydi."
   }
 ];
-
