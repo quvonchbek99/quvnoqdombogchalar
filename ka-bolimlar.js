@@ -4517,6 +4517,9 @@
   }
   function done() { return MANIFEST.every(function (m) { return !(INDEX[m.k] || []).length || regd[m.k]; }); }
   function has(id) { return !!BY_ID[id]; }
+  // matematika bo'limlari (1–11-sinf): matematika/algebra/geometriya + bitta harf
+  function mat(k) { return /^(matematika|algebra|geometriya)[a-z]$/.test(k); }
+  function matId(id) { return mat(BY_ID[id] || ""); }
   // savol rasmi: faqat saytdagi rasm papkalari va bayroqlar (flagcdn)
   function okImg(r) { return typeof r === "string" && /^(https:\/\/flagcdn\.com\/|[a-z0-9-]+-img\/)[\w\/.-]+\.(png|jpe?g|webp|svg)$/i.test(r); }
   function img(r, cls) { return okImg(r) ? '<img class="' + (cls || "qimg") + '" src="' + (/^https:/.test(r) ? r : BASE + r) + '" alt="Savol rasmi" loading="lazy">' : ""; }
@@ -4525,6 +4528,7 @@
   function tugmalar() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-bolim-fanlar]"), function (box) {
       MANIFEST.forEach(function (m) {
+        if (mat(m.k) !== (box.getAttribute("data-bolim-fanlar") === "mat")) return; // ="mat" — faqat matematika, aks holda matematikasiz
         var href = "viktorina.html?fan=" + m.k;
         if (!(INDEX[m.k] || []).length || box.querySelector('a[href="' + href + '"]')) return;
         var a = document.createElement("a"); a.className = "btn vk"; a.href = href; a.textContent = m.nom; box.appendChild(a);
@@ -4535,5 +4539,5 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tugmalar); else tugmalar();
   }
 
-  window.KA_BOLIM = { norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, img: img, okImg: okImg, conv: conv, count: count };
+  window.KA_BOLIM = { norm: norm, MANIFEST: MANIFEST, INDEX: INDEX, apply: apply, prep: prep, done: done, has: has, mat: mat, matId: matId, img: img, okImg: okImg, conv: conv, count: count };
 })();

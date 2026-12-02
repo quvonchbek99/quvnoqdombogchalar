@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Virtual o'yinlar — Kuvonch Academy</title>
-<meta name="description" content="67 ta virtual matematik va fizika o'yini: kamera qo'llaringizni (bir yoki bir nechta) sezadi — barmoq bilan javob tanlang, kesing, tuting, burchak yasang.">
+<meta name="description" content="11 ta virtual fizika o'yini: kamera qo'llaringizni (bir yoki bir nechta) sezadi — barmoq bilan javob tanlang, kesing, tuting.">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="icon-192.png">
 <link rel="canonical" href="https://kuvonch.uz/virtual.html">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Kuvonch Academy">
 <meta property="og:locale" content="uz_UZ">
 <meta property="og:title" content="Virtual o'yinlar — Kuvonch Academy">
-<meta property="og:description" content="67 ta virtual matematik va fizika o'yini: kamera qo'llaringizni (bir yoki bir nechta) sezadi — barmoq bilan javob tanlang, kesing, tuting, burchak yasang.">
+<meta property="og:description" content="11 ta virtual fizika o'yini: kamera qo'llaringizni (bir yoki bir nechta) sezadi — barmoq bilan javob tanlang, kesing, tuting.">
 <meta property="og:url" content="https://kuvonch.uz/virtual.html">
 <meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,10 +69,10 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-
 <nav>
 <a href="index.html">Bosh sahifa</a>
 <a href="matematika.html">📐 Matematika</a>
-<a href="virtual.html" class="on">🖐 Virtual</a>
-<a href="mashqlar.html">Mashqlar</a>
-<a href="jamoa.html">👥 Jamoa</a>
-<a href="chempionat.html">🏆 Chempionat</a>
+<a href="virtual.html" class="on" id="vOn">🖐 Virtual</a>
+<a data-mat style="display:none" href="mashqlar.html">Mashqlar</a>
+<a data-mat style="display:none" href="jamoa.html">👥 Jamoa</a>
+<a data-mat style="display:none" href="chempionat.html">🏆 Chempionat</a>
 <a href="yurak.html">❤️ Puls</a>
 </nav>
 </header>
@@ -80,8 +80,9 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-
 <div class="hero">
 <canvas id="hc"></canvas>
 <span class="kicker">Kamera + qo'l kuzatuvi</span>
-<h1><span>Virtual</span> matematik o'yinlar</h1>
-<p class="lead">67 ta o'yin (shu jumladan 10 ta fizika, 4 ta Temple Run uslubidagi yugurish va 5 ta poyga) — hech narsa bosmaysiz, kamera qo'llaringizni sezadi. Bitta, ikkita yoki to'rttagacha qo'l bir vaqtda ishlaydi: do'stingiz bilan <b>duel</b> qilib o'ynash ham mumkin.</p>
+<h1 id="vH1"><span>Virtual</span> fizika o'yinlari</h1>
+<p class="lead"><span id="vSoni">11 ta o'yin</span> — hech narsa bosmaysiz, kamera qo'llaringizni sezadi. Bitta, ikkita yoki to'rttagacha qo'l bir vaqtda ishlaydi: do'stingiz bilan <b>duel</b> qilib o'ynash ham mumkin.</p>
+<p class="lead" style="margin-top:-6px" id="vBosh">📐 <a href="virtual.html?fan=mat">Matematik virtual o'yinlar (56 ta)</a> — Matematika bo'limida.</p>
 <p class="lead" style="margin-top:-6px">⚛️ Yangi: <a href="fizika.html">Fizika laboratoriyasi</a> — o'lchov birliklari, qonunlar va kamera tajribalari; <a href="tarozi.html">⚖️ Tarozi laboratoriyasi</a> — tortish va taqqoslash.</p>
 <div class="steps">
 <div class="step"><b>1. O'yinni tanlang</b>Mavzu va o'yin turi har bir kartada yozilgan.</div>
@@ -91,8 +92,8 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-
 </div>
 </div>
 
-<a class="race" href="virtual-48.html"><span class="re">🏎️</span><span><b>YANGI: Sport mashina poygasi</b><small>Qo'l bilan boshqaring · tezlik chegarasiz · <b style="color:#5ee67a">+ ×2</b> tezlashtiradi, <b style="color:#ff6b6b">− :2</b> sekinlashtiradi · yo'lda to'siqlar · nitro · 1–4 o'yinchi</small></span><span class="rg">▶ Poygaga</span></a>
-<a class="race" href="virtual-49.html" style="background:linear-gradient(110deg,#032a2a,#0b4a5a 45%,#101a3a);border-color:#00e5ff;box-shadow:0 10px 40px -14px #00e5ff"><span class="re">📈</span><span><b>YANGI: Grafik doskasi</b><small>Funksiya grafigini barmoq bilan chizing — aniqlik foizda baholanadi · ✋ kaft = o'chirg'ich · Erkin doska: formulani yozing, grafigi chiqadi</small></span><span class="rg" style="background:#00e5ff;color:#032a2a">▶ Doskaga</span></a>
+<a class="race" data-mat href="virtual-48.html" style="display:none"><span class="re">🏎️</span><span><b>YANGI: Sport mashina poygasi</b><small>Qo'l bilan boshqaring · tezlik chegarasiz · <b style="color:#5ee67a">+ ×2</b> tezlashtiradi, <b style="color:#ff6b6b">− :2</b> sekinlashtiradi · yo'lda to'siqlar · nitro · 1–4 o'yinchi</small></span><span class="rg">▶ Poygaga</span></a>
+<a class="race" data-mat href="virtual-49.html" style="display:none;background:linear-gradient(110deg,#032a2a,#0b4a5a 45%,#101a3a);border-color:#00e5ff;box-shadow:0 10px 40px -14px #00e5ff"><span class="re">📈</span><span><b>YANGI: Grafik doskasi</b><small>Funksiya grafigini barmoq bilan chizing — aniqlik foizda baholanadi · ✋ kaft = o'chirg'ich · Erkin doska: formulani yozing, grafigi chiqadi</small></span><span class="rg" style="background:#00e5ff;color:#032a2a">▶ Doskaga</span></a>
 <div class="lvl" id="lv"><b>🎚 Qiyinlik darajasi (barcha o'yinlar uchun):</b> <button class="chip" data-d="1">🟢 Oson</button><button class="chip" data-d="2">🟡 O'rta</button><button class="chip" data-d="3">🔴 Qiyin</button><span>Oson — sekinroq, kichik sonlar · O'rta — odatiy · Qiyin — tez, katta sonlar, ko'proq variant</span></div>
 <div class="lvl" id="sf"><b>🎓 Sinf (savollar shu sinfga moslab boshlanadi):</b> <button class="chip" data-s="0">Umumiy</button><button class="chip" data-s="3">1–4</button><button class="chip" data-s="5">5</button><button class="chip" data-s="6">6</button><button class="chip" data-s="7">7</button><button class="chip" data-s="8">8</button><button class="chip" data-s="9">9</button><button class="chip" data-s="10">10–11</button><button class="chip" data-s="11">Texnikum</button><span>O'yin davomida daraja 1–5 o'zi o'zgaradi: 3 ta to'g'ri javob — yuqoriga, 2 ta xato — pastga.</span></div>
 <div id="kvp"></div>
@@ -104,22 +105,29 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-
 
 <script>window.KAV_HUB = 1;</script>
 <script src="ka-yugurish.js"></script>
-<script src="ka-virtual.js"></script>
+<script src="ka-virtual.js?v=20261202"></script>
 <script>
 (function () {
   var K = window.KAV, g = document.getElementById("g"), f = document.getElementById("f"), cur = "all";
+  // ?fan=mat: matematika o'yinlari, aks holda fizika (id lar o'zgarmaydi, faqat ro'yxat saralanadi)
+  var MAT = /[?&]fan=mat(&|$)/i.test(location.search), LIST = K.GAMES.filter(function (x) { return K.fz(x) !== MAT; });
+  if (MAT) {
+    document.title = "Virtual matematik o'yinlar — Kuvonch Academy"; document.getElementById("vOn").href = "virtual.html?fan=mat";
+    document.getElementById("vH1").innerHTML = "<span>Virtual</span> matematik o'yinlar"; document.getElementById("vSoni").textContent = LIST.length + " ta o'yin (shu jumladan yugurish va poygalar)";
+    document.getElementById("vBosh").innerHTML = "⚛️ <a href=\"virtual.html?fan=fizika\">Virtual fizika o'yinlari (" + (K.GAMES.length - LIST.length) + " ta)</a>";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mat]"), function (e) { e.style.display = ""; });
+  }
   function best(id) { try { return +localStorage.getItem("kav.best." + id) || 0; } catch (e) { return 0; } }
   function render() {
-    g.innerHTML = K.GAMES.filter(function (x) { return cur === "all" || (cur === "fizika" ? x.fan === "fizika" : x.m === cur); }).map(function (x) {
+    g.innerHTML = LIST.filter(function (x) { return cur === "all" || x.m === cur; }).map(function (x) {
       var th = K.THEMES[x.th], m = K.MECH[x.m], b = best(x.id);
       return '<a class="g" style="--c:' + th.acc + '" href="virtual-' + x.id + '.html">' +
         '<span class="n">#' + x.id + " · " + th.n.toUpperCase() + '</span><span class="e">' + m.e + "</span><h3>" + x.t + '</h3><span class="t">' + x.topic + "</span>" +
         '<div class="b"><span>' + m.n + (x.duel ? " · duel" : "") + "</span>" + (b ? '<span class="best">' + (K.stars(x.id) ? '<span style="letter-spacing:1px">' + K.starsHTML(K.stars(x.id)) + "</span> " : "") + "🏅 " + b + "</span>" : "<span>▶ O'ynash</span>") + "</div></a>";
     }).join("");
   }
-  var used = {}; K.GAMES.forEach(function (x) { used[x.m] = (used[x.m] || 0) + 1; });
-  var nf = K.GAMES.filter(function (x) { return x.fan === "fizika"; }).length;
-  f.innerHTML = '<button class="chip on" data-m="all">Hammasi (' + K.GAMES.length + ')</button>' + '<button class="chip" data-m="fizika">⚛️ Fizika (' + nf + ')</button>' + Object.keys(K.MECH).filter(function (m) { return used[m]; }).map(function (m) { return '<button class="chip" data-m="' + m + '">' + K.MECH[m].e + " " + K.MECH[m].n + " (" + used[m] + ")</button>"; }).join("");
+  var used = {}; LIST.forEach(function (x) { used[x.m] = (used[x.m] || 0) + 1; });
+  f.innerHTML = '<button class="chip on" data-m="all">Hammasi (' + LIST.length + ')</button>' + Object.keys(K.MECH).filter(function (m) { return used[m]; }).map(function (m) { return '<button class="chip" data-m="' + m + '">' + K.MECH[m].e + " " + K.MECH[m].n + " (" + used[m] + ")</button>"; }).join("");
   f.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; cur = b.getAttribute("data-m"); Array.prototype.forEach.call(f.children, function (c) { c.classList.toggle("on", c === b); }); render(); });
   render();
   // Qiyinlik darajasi — barcha o'yinlar uchun saqlanadi (kav.cfg.diff)
@@ -134,7 +142,11 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-
   sf.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; var c = getCfg(); c.sinf = +b.getAttribute("data-s"); try { localStorage.setItem("kav.cfg", JSON.stringify(c)); } catch (er) {} showSf(); });
   showSf();
   // Yutuqlar: yulduzlar, kunlik topshiriqlar, nishonlar (akkaunt yuklangach yangilanadi)
-  function showP() { var el = document.getElementById("kvp"); if (el && K.hubHTML) el.innerHTML = K.hubHTML(); }
+  function showP() { var el = document.getElementById("kvp"); if (el && K.hubHTML) el.innerHTML = K.hubHTML();
+    // "Kun o'yini" matematikadan bo'lsa, umumiy sahifada Matematika bo'limiga yo'naltiramiz
+    var a = el && !MAT && el.querySelector(".kvp-d a[href^=\"virtual-\"]"), n = a && +/virtual-(\d+)/.exec(a.getAttribute("href"))[1];
+    if (n && !LIST.some(function (x) { return x.id === n; })) { a.href = "virtual.html?fan=mat"; a.textContent = "Kun o'yini (Matematika bo'limida)"; }
+  }
   showP(); window.addEventListener("load", function () { setTimeout(function () { showP(); render(); }, 300); });
 
   // Hero fonida "skelet qo'l" animatsiyasi
@@ -151,7 +163,7 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-
       x.fillStyle = "#fff"; p.forEach(function (q) { x.beginPath(); x.arc(q[0], q[1], 3, 0, 7); x.fill(); });
     });
     x.shadowBlur = 0; x.font = "800 22px system-ui"; x.fillStyle = "#ffffff55";
-    ["7×8", "√49", "½", "π", "x²", "45°", "∑"].forEach(function (s, i) { x.fillText(s, (w * (0.45 + i * 0.08) + Math.sin(t + i) * 10) % w, h * 0.2 + Math.cos(t * 0.8 + i * 2) * 20 + (i % 3) * 30); });
+    (MAT ? ["7×8", "√49", "½", "π", "x²", "45°", "∑"] : ["v=s/t", "F=ma", "I=U/R", "ρ", "P", "Q", "m/s"]).forEach(function (s, i) { x.fillText(s, (w * (0.45 + i * 0.08) + Math.sin(t + i) * 10) % w, h * 0.2 + Math.cos(t * 0.8 + i * 2) * 20 + (i % 3) * 30); });
     requestAnimationFrame(draw);
   }
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) draw();

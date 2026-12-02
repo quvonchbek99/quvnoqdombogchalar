@@ -568,17 +568,26 @@ $("levels").addEventListener("click",function(e){var b=e.target.closest(".pick")
 
 (function(){
   var S=window.kaSavol,sel=$("topic");
+  var qp=new URLSearchParams(location.search),m=qp.get("mavzu"),d=+qp.get("daraja");
+  // ?fan=mat — faqat matematika mavzulari; aks holda matematika ro'yxatda yo'q (?mavzu=<id> havolasi har doim ishlaydi)
+  var MAT=qp.get("fan")==="mat",isMath=function(id){return /^(a|t)\d+$|^s\d+(m\d+)?$|^gf[1-68]$/.test(id);};
   if(S){
     var add=function(par,id){var o=document.createElement("option");o.value=id;o.textContent=S.title(id);par.appendChild(o);};
     var gm=document.createElement("optgroup");gm.label="🧠 Mantiq";
-    MIX.forEach(function(id){if(S.has(id))add(gm,id);});
+    if(!MAT)MIX.forEach(function(id){if(S.has(id))add(gm,id);});
     if(gm.children.length)sel.appendChild(gm);
-    var go=document.createElement("optgroup");go.label="Boshqa mavzular";
-    S.ids().filter(function(id){return MIX.indexOf(id)<0;}).sort(function(a,b){var x=S.title(a),y=S.title(b);return x<y?-1:x>y?1:0;}).forEach(function(id){add(go,id);});
+    var go=document.createElement("optgroup");go.label=MAT?"📐 Matematika":"Boshqa mavzular";
+    S.ids().filter(function(id){return (MAT||MIX.indexOf(id)<0)&&(isMath(id)===MAT||id===m);}).sort(function(a,b){var x=S.title(a),y=S.title(b);return x<y?-1:x>y?1:0;}).forEach(function(id){add(go,id);});
     if(go.children.length)sel.appendChild(go);
+    if(MAT&&go.children.length){sel.remove(0);st.topic=sel.value;}
+    if(MAT){
+      document.title="Aqlli kontrol — matematika | Kuvonch Academy";
+      document.querySelector("h1").textContent="🧠 Aqlli kontrol: matematika";
+      var sb=document.querySelector("p.sub").firstChild;
+      sb.nodeValue=sb.nodeValue.replace("Mantiqiy fikrlash o'yini.","Matematika o'yini.");
+    }
   }
   sel.onchange=function(){st.topic=sel.value;};
-  var qp=new URLSearchParams(location.search),m=qp.get("mavzu"),d=+qp.get("daraja");
   if(m&&S&&S.has(m)){sel.value=m;st.topic=m;}
   if(d>=1&&d<=3){st.level=d;Array.prototype.forEach.call($("levels").children,function(x){x.classList.toggle("sel",+x.dataset.l===d);});}
 })();

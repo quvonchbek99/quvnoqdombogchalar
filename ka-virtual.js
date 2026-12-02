@@ -959,7 +959,9 @@
       '<div class="kvp-g"><div class="kvp-d"><b>📅 Bugungi topshiriqlar</b>' + PR.rows() + "<small>Har bir topshiriq +5 🪙, uchalasi bajarilsa yana +10 🪙 (akkauntga kirgan bo'lsangiz)</small></div>" +
       '<div class="kvp-b">' + BADGES.map(function (b) { return '<span class="kvp-x' + (d.b[b[0]] ? " on" : "") + '" title="' + esc(b[3]) + '"><em>' + b[1] + "</em>" + esc(b[2]) + "</span>"; }).join("") + "</div></div></div>";
   }
-  window.KAV = { GAMES: GAMES, MECH: MECH, THEMES: THEMES, PR: PR, BADGES: BADGES, hubHTML: hubHTML, starsHTML: starsHTML, stars: function (id) { return PR.load().st[id] || 0; } };
+  function fz(g) { return g.fan === "fizika" || g.id === 63; } // 63: fizika mavzusi (tezlanish)
+  function hubUrl(g) { return "virtual.html?fan=" + (fz(g) ? "fizika" : "mat"); }
+  window.KAV = { fz: fz, GAMES: GAMES, MECH: MECH, THEMES: THEMES, PR: PR, BADGES: BADGES, hubHTML: hubHTML, starsHTML: starsHTML, stars: function (id) { return PR.load().st[id] || 0; } };
   if (window.KAV_HUB || !window.KAV_ID) return;
 
   /* =================================================================
@@ -1042,7 +1044,7 @@
   var ctx = cv.getContext("2d");
   var video = document.createElement("video"); video.id = "kv-v"; video.setAttribute("playsinline", ""); video.muted = true; video.autoplay = true; body.appendChild(video);
   var hud = document.createElement("div"); hud.className = "kv-hud";
-  hud.innerHTML = '<a class="kv-pill" href="virtual.html">← Virtual</a><span class="kv-pill" id="kv-s">⭐ 0</span><span class="kv-pill lv" id="kv-lv" title="Daraja: 3 ta to\'g\'ri javob — yuqoriga, 2 ta xato — pastga">📶 1/5</span><span class="kv-pill cb" id="kv-cb" style="display:none"></span><span class="kv-pill" id="kv-t">⏱ 60</span><span class="kv-pill" id="kv-h">✋ 0</span><span class="kv-pill" id="kv-mus" style="cursor:pointer">🎵</span>';
+  hud.innerHTML = '<a class="kv-pill" href="' + hubUrl(G) + '">← Virtual</a><span class="kv-pill" id="kv-s">⭐ 0</span><span class="kv-pill lv" id="kv-lv" title="Daraja: 3 ta to\'g\'ri javob — yuqoriga, 2 ta xato — pastga">📶 1/5</span><span class="kv-pill cb" id="kv-cb" style="display:none"></span><span class="kv-pill" id="kv-t">⏱ 60</span><span class="kv-pill" id="kv-h">✋ 0</span><span class="kv-pill" id="kv-mus" style="cursor:pointer">🎵</span>';
   body.appendChild(hud);
   setTimeout(function () { var mb = document.getElementById("kv-mus"); if (!mb) return; if (G.m === "poyga") { mb.style.display = "none"; return; } var upd = function () { mb.textContent = MUS ? "🎵 Musiqa" : "🔇 Musiqa"; }; upd(); mb.onclick = function () { MUS = !MUS; try { localStorage.setItem("kav.music", MUS ? "1" : "0"); } catch (e) {} upd(); if (MUS) musicStart(); else musicStop(); }; }, 0);
   var qEl = document.createElement("div"); qEl.className = "kv-q"; body.appendChild(qEl);
@@ -2920,7 +2922,7 @@
       "</div>" +
       (err ? '<div class="kv-err">' + err + "</div>" : "") +
       '<button class="kv-btn" id="kv-go">▶ Kamera bilan boshlash</button>' +
-      '<div class="kv-row"><button class="kv-btn gh" id="kv-mouse">🖱 Kamerasiz (sichqoncha/sensor)</button><a class="kv-btn gh" href="virtual.html">📋 Barcha o\'yinlar</a></div>' +
+      '<div class="kv-row"><button class="kv-btn gh" id="kv-mouse">🖱 Kamerasiz (sichqoncha/sensor)</button><a class="kv-btn gh" href="' + hubUrl(G) + '">📋 Barcha o\'yinlar</a></div>' +
       '<div class="kv-daily"><b>📅 Bugungi topshiriqlar</b>' + PR.rows() + "</div>" +
       '<div class="kv-note">Rekord: ' + best() + " · Duel rejimida ekran ikkiga bo'linadi: chap tomon — 1-o'yinchi, o'ng tomon — 2-o'yinchi. Video faqat sizning qurilmangizda qayta ishlanadi, hech qayerga yuborilmaydi.</div>" +
       "</div>";
@@ -2990,7 +2992,7 @@
       (S.miss.length ? '<p style="margin:12px 0 0;color:#ffd479;font-weight:800">📒 Esda tuting — xato qilgan misollaringiz:</p><div class="kv-miss">' + S.miss.slice(0, 10).map(function (m) { return "<div>" + String(m).replace(/</g, "&lt;") + "</div>"; }).join("") + "</div>" : (S.ok ? '<p style="color:#5ee67a;font-weight:800">🌟 Birorta ham xato yo\'q — barakalla!</p>' : "")) +
       (gave ? "<p>🪙 Akkountingizga <b>+" + coins + "</b> coin yozildi</p>" : (coins > 0 ? '<p class="kv-note">Coin yig\'ish uchun bosh sahifada akkountga kiring.</p>' : "")) +
       '<button class="kv-btn" id="kv-again">🔁 Yana o\'ynash</button>' +
-      '<div class="kv-row">' + (G.id < GAMES.length ? '<a class="kv-btn gh" href="virtual-' + (G.id + 1) + '.html">➡ Keyingi o\'yin</a>' : "") + '<a class="kv-btn gh" href="virtual.html">📋 Barcha o\'yinlar</a></div>' +
+      '<div class="kv-row">' + (G.id < GAMES.length && fz(GAMES[G.id]) === fz(G) ? '<a class="kv-btn gh" href="virtual-' + (G.id + 1) + '.html">➡ Keyingi o\'yin</a>' : "") + '<a class="kv-btn gh" href="' + hubUrl(G) + '">📋 Barcha o\'yinlar</a></div>' +
       '<button class="kv-btn gh" id="kv-set">⚙️ Sozlamalar</button></div>';
     sGood();
     $("kv-again").onclick = begin; $("kv-set").onclick = function () { showStart(); };

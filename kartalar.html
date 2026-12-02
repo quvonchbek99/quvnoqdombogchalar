@@ -246,8 +246,8 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
 <div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261125a"></script>
-<script src="ka-mavzular.js?v=20261125a"></script>
+<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-mavzular.js?v=20261202m"></script>
 <script src="ka-tarmoq.js?v=20261122a"></script>
 <script src="ka-kirish.js?v=20261122a"></script>
 <script src="ka-bulut.js"></script>
@@ -300,9 +300,13 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
   $("#modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
 
   /* ---------------- sozlamalar ---------------- */
-  var cfg = { rkey: "", tab: "dav", qmode: "man", topic: "t51", count: 10, ball: 1, sec: 3, think: 60, hq: false };
+  var cfg = { rkey: "", tab: "dav", qmode: "man", topic: "t51", topicMat: "", count: 10, ball: 1, sec: 3, think: 60, hq: false };
   (function () { var s = lsGet(LS_C, null); if (s) for (var k in s) if (k in cfg) cfg[k] = s[k]; })();
-  function saveCfg() { lsSet(LS_C, cfg); }
+  // matematika rejimi (?fan=mat) mavzusi alohida saqlanadi (topicMat), umumiy mavzu — topic
+  var MATR = MV.REJIM === "mat", topicUm = cfg.topic;
+  if (MATR) cfg.topic = cfg.topicMat || (MV.matmi(cfg.topic) ? cfg.topic : "t51");
+  else if (MV.matmi(cfg.topic) && !cfg.topicMat) cfg.topicMat = cfg.topic;
+  function saveCfg() { var c = {}, k; for (k in cfg) c[k] = cfg[k]; if (MATR) { c.topicMat = cfg.topic; c.topic = topicUm; } lsSet(LS_C, c); }
 
   /* ---------------- guruh ro'yxatlari ---------------- */
   function rosters() { return lsGet(LS_R, {}); }
@@ -594,7 +598,7 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
       html += '<option value="' + esc(t[0]) + '">' + esc(t[1]) + "</option>";
     });
     $("#qTopic").innerHTML = html + "</optgroup>";
-    if (TOPICS.some(function (t) { return t[0] === cfg.topic; })) $("#qTopic").value = cfg.topic;
+    if (TOPICS.some(function (t) { return t[0] === cfg.topic; })) $("#qTopic").value = cfg.topic; else cfg.topic = $("#qTopic").value;
   })();
   $$("#qMode .opt").forEach(function (b) { b.onclick = function () { cfg.qmode = b.dataset.v; saveCfg(); renderQ(); }; });
   $("#qTopic").onchange = function () { cfg.topic = this.value; saveCfg(); };

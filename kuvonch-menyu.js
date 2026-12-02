@@ -1083,7 +1083,7 @@
         var open = sections.filter(function (s) { return !s.classList.contains("collapsed"); })[0];
         tid = open ? open.id : "";
       }
-      location.href = (page || "arqon.html") + (tid && /^[a-z]\d+$/.test(tid) ? "?mavzu=" + tid : "");
+      location.href = (page || "arqon.html") + (tid && /^[a-z]\d+$/.test(tid) ? "?mavzu=" + tid : "?fan=mat");
     },
     close: function () {}
   };

@@ -6,12 +6,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kuvonch Reels — qisqa videolar | Kuvonch Academy</title>
-<meta name="description" content="Kuvonch Academy qisqa videolari: sayt imkoniyatlari, matematika tarixi, Pifagor teoremasi, IMO masalalari, ibratli hikoyalar va Ezop masallari — 9:16 Reels.">
+<meta name="description" content="Kuvonch Academy qisqa videolari: sayt imkoniyatlari, ibratli hikoyalar va Ezop masallari — 9:16 Reels.">
 <link rel="canonical" href="https://kuvonch.uz/reels.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kuvonch Academy">
 <meta property="og:title" content="Kuvonch Reels — qisqa videolar">
-<meta property="og:description" content="Matematika, ibratli hikoyalar va Ezop masallari — qisqa videolar.">
+<meta property="og:description" content="Ibratli hikoyalar va Ezop masallari — qisqa videolar.">
 <meta property="og:url" content="https://kuvonch.uz/reels.html">
 <meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
 <link rel="manifest" href="manifest.json">
@@ -115,7 +115,11 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   var ezop = (window.EZOP_MASALLAR || []).filter(function (m) { return V.id("media/ezop/" + m.id + ".mp4"); }).reverse().map(function (m) {
     return { id: m.id, cat: "ezop", src: "media/ezop/" + m.id + ".mp4", poster: "media/poster/ezop/" + m.id + ".jpg", title: m.sarlavha, desc: "Ezop masali · " + (m.mavzu || ""), link: "ezop-oyin.html", linkText: "🦊 Masal bo'yicha savollar" };
   });
-  var ALL = (window.KA_REELS || []).concat(ezop);
+  var FULL = (window.KA_REELS || []).concat(ezop);
+  // Matematika videolari faqat ?toifa=matematika (yoki shu videoning #id havolasi) bilan; #id ustun
+  var h0 = decodeURIComponent((location.hash || "").slice(1)), hx = FULL.filter(function (x) { return x.id === h0; })[0];
+  var MAT = hx ? hx.cat === "matematika" : /[?&](toifa=matematika|fan=mat)(&|$)/.test(location.search);
+  var ALL = FULL.filter(function (x) { return (x.cat === "matematika") === MAT; });
   var likes = lsGet(LS_LIKE, {}), sound = !!lsGet(LS_SND, false), cat = "all", items = [], io = null, cur = null;
 
   var ICON = {
@@ -242,12 +246,12 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
   $("#feed").addEventListener("scroll", function () { $("#hint").classList.add("off"); }, { passive: true });
   // #id yoki ?toifa= bilan ochish
   var start = decodeURIComponent((location.hash || "").slice(1)), q = /[?&]toifa=(\w+)/.exec(location.search);
-  if (q && CATS.some(function (c) { return c[0] === q[1]; })) cat = q[1];
+  if (q && CATS.some(function (c) { return c[0] === q[1]; }) && ALL.some(function (x) { return x.cat === q[1]; })) cat = q[1];
   if (start && !ALL.some(function (x) { return x.id === start; })) start = "";
   setSound(sound); renderCats(); build(start);
   addEventListener("hashchange", function () {
     var id = decodeURIComponent(location.hash.slice(1)); if (!id || (cur && items[cur.i] && items[cur.i].id === id)) return;
-    if (!items.some(function (x) { return x.id === id; })) { if (!ALL.some(function (x) { return x.id === id; })) return; cat = "all"; renderCats(); build(id); return; }
+    if (!items.some(function (x) { return x.id === id; })) { if (!ALL.some(function (x) { return x.id === id; })) { if (FULL.some(function (x) { return x.id === id; })) location.reload(); return; } cat = "all"; renderCats(); build(id); return; }
     var s = document.getElementById("r-" + id); if (s) $("#feed").scrollTop = s.offsetTop;
   });
   window.kaReels = { items: function () { return items; }, current: function () { return cur && items[cur.i]; } };

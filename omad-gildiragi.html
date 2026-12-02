@@ -112,16 +112,18 @@
 </div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261125a"></script>
-<script src="ka-mavzular.js?v=20261125a"></script>
-<script src="ka-sinf-oyin.js?v=20261117b"></script>
+<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-mavzular.js?v=20261202m"></script>
+<script src="ka-sinf-oyin.js?v=20261202m"></script>
 <script>
 (function () {
   "use strict";
   var K = window.KSO, $ = K.$, $$ = K.$$, esc = K.esc;
   var LS = "ka.gildirak.v1";
   var cfg = K.load(LS, { names: "", rm: 1, ask: 0, lvl: "2", time: 30, topics: [] });
-  var ut = K.urlTopics(); if (ut) { cfg.topics = ut; cfg.ask = 1; }
+  var ask0 = cfg.ask, ut = K.urlTopics(); if (ut) { cfg.topics = ut; cfg.ask = 1; }
+  // matematika rejimida savollar yoqiq ochiladi; umumiy sahifadagi "ask" sozlamasi o'zgarmaydi
+  var MATR = window.KA_MAVZU.REJIM === "mat"; if (MATR) cfg.ask = 1;
   cfg.topics = cfg.topics.filter(function (id) { return K.TITLE[id]; });
   document.getElementById("year").textContent = new Date().getFullYear();
   var ta = $("#names"); ta.value = cfg.names;
@@ -134,7 +136,8 @@
     var okT = !+cfg.ask || cfg.topics.length;
     $("#go").disabled = n < 2 || !okT;
     $("#sum").textContent = n < 2 ? "Kamida 2 ta ism yozing" : !okT ? "Savol uchun kamida bitta mavzu tanlang" : n + " ta ism" + (+cfg.ask ? " · savollar: " + cfg.topics.length + " ta mavzu" : "");
-    K.save(LS, cfg);
+    var c = cfg, k; if (MATR) { c = {}; for (k in cfg) c[k] = cfg[k]; c.ask = ask0; }
+    K.save(LS, c);
   }
   ta.addEventListener("input", summary);
   $("#numGo").onclick = function () { var n = Math.max(2, Math.min(60, +$("#numN").value || 30)), a = []; for (var i = 1; i <= n; i++) a.push(String(i)); ta.value = a.join("\n"); summary(); };

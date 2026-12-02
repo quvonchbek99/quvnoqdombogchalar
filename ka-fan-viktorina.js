@@ -15,7 +15,7 @@
     el.className = "kfv";
     el.innerHTML = '<div class="kfv-i" aria-hidden="true">' + (ICONS[fan] || "⚡") + '</div>' +
       '<div class="kfv-t"><b>' + (NAMES[fan] || "Fan") + ' viktorinasi</b><span>Savollar soni tanlang — viktorina shu fan bilan darhol boshlanadi</span></div>' +
-      '<div class="kfv-c"><span class="kfv-p"></span><input type="number" min="1" max="300" value="20" inputmode="numeric" aria-label="Savollar soni"><button type="button" class="kfv-go">Boshlash ▶</button><a href="' + root + 'live/">🔴 Live xona</a></div>';
+      '<div class="kfv-c"><span class="kfv-p"></span><input type="number" min="1" max="300" value="20" inputmode="numeric" aria-label="Savollar soni"><button type="button" class="kfv-go">Boshlash ▶</button><a href="' + root + 'live/' + (fan === 'mat' ? '?fan=mat' : '') + '">🔴 Live xona</a></div>';
     var box = el.querySelector(".kfv-p"), inp = el.querySelector("input");
     [10, 20, 30, 50].forEach(function (v) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = v; b.setAttribute("aria-pressed", v === n);

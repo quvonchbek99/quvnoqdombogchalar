@@ -39,9 +39,10 @@
   function load(key, def) {
     var o = {}; for (var k in def) o[k] = def[k];
     try { var s = JSON.parse(localStorage.getItem(key) || "null"); if (s) for (var k2 in s) if (k2 in o) o[k2] = s[k2]; } catch (e) {}
+    if (o.topics && o.topics.filter && M.yukla) o.topics = M.yukla(key, o.topics); // matematika va umumiy tanlov alohida
     return o;
   }
-  function save(key, o) { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }
+  function save(key, o) { if (o && o.topics && M.saqla) return M.saqla(key, o); try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }
   function toast(t, ms) {
     var el = $("#ksToast");
     if (!el) { el = document.createElement("div"); el.id = "ksToast"; el.className = "ks-toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
@@ -149,7 +150,7 @@
     if (fq && FANS.some(function (f) { return f[0] === fq; })) fan = fq;
     el.innerHTML =
       '<div class="ks-fans" role="toolbar" aria-label="Fanlar">' + FANS.filter(function (f) { return !(po.noOpen && f[0] === "bz"); }).map(function (f) { return '<button type="button" data-f="' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" +
-      '<input class="ks-field ks-tsearch" type="search" placeholder="🔎 Mavzu qidirish: kasr, logarifm, lug\'at, poytaxt, Om qonuni…" aria-label="Mavzu qidirish" autocomplete="off">' +
+      '<input class="ks-field ks-tsearch" type="search" placeholder="🔎 Mavzu qidirish: ' + (M.REJIM === "mat" ? "kasr, logarifm, foiz, vektor" : "lug\'at, poytaxt, Om qonuni") + '…" aria-label="Mavzu qidirish" autocomplete="off">' +
       '<div class="ks-chips" aria-live="polite"></div>' +
       '<div class="ks-tlist">' + GROUPS.map(function (gn, gi) {
         var rows = TOPICS.filter(function (t) { return t[2] === gi && !(po.noOpen && M.isOpen(t[0])); });
