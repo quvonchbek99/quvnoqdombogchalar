@@ -136,7 +136,7 @@ OQ1.push(
  {t:"tf",q:"Ayiq qishda uyquga ketadi.",a:true,e:"Ayiq qishda uxlaydi."},
  {t:"tf",q:"Yaxmalak — issiq ovqat nomi.",a:false,e:"Yaxmalak — sirpanchiq."}]},
 
-{id:"m9",n:"2-dars",t:"Kumush qish",b:2,
+{id:"m9",img:["../xarita-img/oqish-1-m9"],n:"2-dars",t:"Kumush qish",b:2,
  map:{c:"Kumush qish",br:[
   {t:"Qish oylari",e:"📅",k:["dekabr","yanvar","fevral"],x:"Qish dekabr, yanvar, fevraldan iborat."},
   {t:"Yaltirash",e:"✨",k:["zarra","rang","kumush"],x:"Qor yaltiragani uchun «kumush qish» deyiladi."},
