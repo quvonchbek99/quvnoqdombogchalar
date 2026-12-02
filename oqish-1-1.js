@@ -119,7 +119,7 @@ OQ1.push(
  {t:"tf",q:"She’r qahramoni har kuni reja tuzadi.",a:true,e:"«Har kun reja tuzaman»."},
  {t:"tf",q:"She’rda bola Vatanga keragi yo‘q deb o‘ylaydi.",a:false,e:"«Bordir unga keragim»."}]},
 
-{id:"m8",n:"1-dars",t:"O‘lkamda qish",b:2,
+{id:"m8",img:["../xarita-img/oqish-1-m8"],n:"1-dars",t:"O‘lkamda qish",b:2,
  map:{c:"Qishning ishi",br:[
   {t:"Muz",e:"🧊",k:["anhor","yaxmalak","sirpanish"],x:"Qish anhorni muzlatib, yaxmalak qildi."},
   {t:"Oq libos",e:"❄️",k:["qor","olam","oq nur"],x:"Qish olamga oq kiyim yopdi."},
