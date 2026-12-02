@@ -1965,5 +1965,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ular bir-biriga muhtoj edi: oshqozon ovqatdan kuch olib, butun tanaga yetkazar edi", "Chunki ular oshqozonga yetarli ish qilmagani uchun jazolandi", "Chunki ular yetarli dam olmagani uchun kasal bo'lishdi"],
     javob: 0,
     izoh: "Tana a'zolari bir-biriga bog'liq: har biri o'z vazifasini bajarib, butunning yashashiga hissa qo'shadi. Birgalikda ishlashni unutgan jamoa esa kuchdan qoladi."
+  },
+  {
+    id: "ez-238", mavzu: "topqirlik", sarlavha: "Burgut va chumchuq",
+    matn: "Burgut va chumchuq daraxt shoxida o'tirib, kim balandroq uchishini bahslashishdi. Burgut: \"Men osmonning eng yuqorisigacha ko'tarilaman\", dedi. Chumchuq jim turdi-yu, burgutning patlari orasiga yashirinib oldi. Burgut eng baland nuqtaga yetganda, chumchuq boshini ko'tarib: \"Mana, men sendan ham balandman!\" dedi.",
+    savol: "Chumchuq burgutdan baland qanday uchdi?",
+    variantlar: ["U burgutdan tezroq va kuchliroq uchdi", "U burgut ko'tarilishini kutib, o'z kuchi bilan yuqoriga chiqdi", "U burgutning patlariga yashirinib, uning yuqorisiga chiqib oldi"],
+    javob: 2,
+    izoh: "Chumchuq o'z kuchi bilan emas, burgutning kuchidan foydalanib yuqoriga chiqdi. Vaziyatni to'g'ri ko'rib, boshqa imkoniyatdan aqlli foydalanish ham g'alabaga olib boradi."
   }
 ];
