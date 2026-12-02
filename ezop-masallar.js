@@ -1989,5 +1989,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki bir g'oz xavfni payqab, qolganlarni ogohlantirdi", "Chunki ko'lning suvi birdan isib ketdi", "Chunki ular o'tlarni yeb bo'lib, uyga qaytish vaqti kelgan edi"],
     javob: 0,
     izoh: "Xavfni birinchi bo'lib sezgan g'oz boshqalarni ogohlantirdi va butun to'da omon qoldi. Hamkorlikda bir-birini kuzatib, xabar berish hammaning foydasiga ishlaydi."
+  },
+  {
+    id: "ez-241", mavzu: "sabr", sarlavha: "Ikki qurbaqa va quduq",
+    matn: "Yomg'irdan keyin ikki qurbaqa yo'lda ketayotib, chuqur quduqqa tushib qolishdi. Quduqning devorlari silliq edi va chiqadigan joy ko'rinmasdi. Birinchi qurbaqa darhol: \"Bu yerdan chiqib bo'lmaydi, baribir cho'kib o'lamiz\", deb suzishdan to'xtadi va tez orada suv tagiga cho'kib ketdi. Ikkinchi qurbaqa esa umidini uzmay, tinmay oyoqlarini qimirlatib suzdi. Tong otguncha shu holda davom etdi, va ertalab quduq og'ziga yetib, chiqib ketdi.",
+    savol: "Ikkinchi qurbaqa nima uchun omon qoldi?",
+    variantlar: ["Chunki u quduqdan chiqish uchun harakatni to'xtatmadi", "Chunki quduqning suvi juda sayoz edi", "Chunki birinchi qurbaqa uni quduqdan olib chiqdi"],
+    javob: 0,
+    izoh: "Vaziyat qiyin bo'lsa ham, harakat qilishni davom ettirgan qurbaqa imkoniyatni saqlab qoldi. Birinchi qurbaqa esa urinishdan oldin taslim bo'lib, o'z taqdirini o'zi hal qildi."
   }
 ];
