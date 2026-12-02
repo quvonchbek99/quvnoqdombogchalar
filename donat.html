@@ -70,8 +70,7 @@
 
   <h2>☕ Bir piyola kofe — karta orqali</h2>
   <p class="sub" style="margin-bottom:12px">Istalgan summa: 10 000 so'm (bir kofe) · 50 000 so'm (bir hafta) · 150 000 so'm (bir oy server). Raqamni bosib nusxa oling.</p>
-  <div class="cards" id="cards"></div>
-  <div class="empty" id="empty" hidden>Karta ma'lumotlari hali kiritilmagan.</div>
+  <div data-donat-karta="kartalar"></div>
 
   <h2 id="homiylar-h">🏆 Homiylar reytingi</h2>
   <p class="note" style="margin:0 0 10px">Pul bilan ham, havola/ulashish bilan ham yordam berganlar — hammasi shu yerda. Siz ham qo'shiling: hissa qo'shing yoki saytni ulashib, havolani <a href="https://t.me/miir1999" target="_blank" rel="noopener">@miir1999</a> ga yuboring.</p>
@@ -91,43 +90,8 @@
   <p class="thanks">Rahmat! Siz tufayli bolalar matematikani o'yin orqali o'rganadi. 🙌</p>
 </div>
 
-<script>
-/* ============================================================
-   KARTALARINGIZNI SHU YERGA YOZING.
-   Har bir karta: tur (humo / uzcard / visa / master / other),
-   nomi (bank yoki tizim nomi), raqam, egasi, izoh (ixtiyoriy).
-   Raqam bo'sh ("") bo'lsa, o'sha karta ko'rinmaydi.
-   ============================================================ */
-var KARTALAR = [
-  { tur: "humo",   nom: "Humo",            raqam: "9860 1701 0129 0824", egasi: "Mashrapov Quvonchbek", izoh: "O'zbekiston ichida" },
-  { tur: "uzcard", nom: "Uzcard",          raqam: "",                    egasi: "Mashrapov Quvonchbek", izoh: "" },
-  { tur: "visa",   nom: "Visa",            raqam: "4916 9909 0854 3579", egasi: "Mashrapov Quvonchbek", izoh: "Xalqaro o'tkazmalar uchun" },
-  { tur: "master", nom: "Mastercard",      raqam: "",                    egasi: "Mashrapov Quvonchbek", izoh: "" },
-  { tur: "other",  nom: "Payme / Click",   raqam: "",                    egasi: "",                      izoh: "Telefon raqami yoki havola" }
-];
-/* ============================================================ */
-(function(){
-  var box=document.getElementById('cards'), empty=document.getElementById('empty'), n=0;
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  KARTALAR.forEach(function(k,i){
-    if(!k.raqam||!String(k.raqam).trim())return; n++;
-    var d=document.createElement('div'); d.className='card '+(k.tur||'other');
-    d.innerHTML='<div class="top"><span>💳 '+esc(k.nom||'Karta')+'</span><span class="chip"></span></div>'+
-      '<div class="num">'+esc(k.raqam)+'</div>'+
-      '<div class="bot"><div><small>Egasi</small>'+esc(k.egasi||'')+(k.izoh?'<small style="text-transform:none;margin-top:4px">'+esc(k.izoh)+'</small>':'')+'</div>'+
-      '<button type="button" class="copy" data-i="'+i+'">Nusxa olish</button></div>';
-    box.appendChild(d);
-  });
-  if(!n)empty.hidden=false;
-  box.addEventListener('click',function(e){
-    var b=e.target.closest('.copy'); if(!b)return;
-    var t=String(KARTALAR[+b.getAttribute('data-i')].raqam).replace(/\s+/g,'');
-    var ok=function(){b.textContent='✓ Nusxalandi';setTimeout(function(){b.textContent='Nusxa olish'},1800)};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback(t,ok)})}else fallback(t,ok);
-  });
-  function fallback(t,ok){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(ta)}
-})();
-</script>
+<!-- Karta raqamlari: donat-karta.js (bosh sahifa va Matematika ham shu ro'yxatni ko'rsatadi) -->
+<script src="donat-karta.js"></script>
 <script src="ka-effektlar.js"></script>
 <script src="homiylar.js"></script>
 </body>
