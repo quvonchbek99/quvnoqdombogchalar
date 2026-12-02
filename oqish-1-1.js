@@ -170,7 +170,7 @@ OQ1.push(
  {t:"tf",q:"Qizcha chumchuqlarga rahmi kelmadi.",a:false,e:"Rahmi keldi va don sepdi."},
  {t:"tf",q:"Chumchuqlar tez orada qizchaga o‘rganib qoldi.",a:true,e:"Hikoyada shunday."}]},
 
-{id:"m11",n:"4-dars",t:"Qish faslining erkasi",b:2,
+{id:"m11",img:["../xarita-img/oqish-1-m11"],n:"4-dars",t:"Qish faslining erkasi",b:2,
  map:{c:"Laylak qor",br:[
   {t:"Erka qor",e:"❄️",k:["laylak qor","shodlik","yog‘ish"],x:"«Laylak qorda shodlik bor»."},
   {t:"Dala ko‘rpasi",e:"🛏️",k:["qir","uyqu","yumshash"],x:"Qor dalalarning ko‘rpasi, ular maza qilib uxlaydi."},
