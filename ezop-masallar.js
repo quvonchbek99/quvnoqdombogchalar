@@ -1957,5 +1957,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u suvni kechib o'tish uchun kuchi yetarli edi", "Chunki u atrofdagi barg va shamoldan foydalanib, suv ustidan o'tdi", "Chunki ariq juda tor edi va u sakrab o'tdi"],
     javob: 1,
     izoh: "Chumoli o'z kuchiga ishonmay, atrofdagi imkoniyatni ko'rdi va undan foydalandi. Qiyin vaziyatda eng oddiy vositani aqlli ishlatish ham yechim bo'ladi."
+  },
+  {
+    id: "ez-237", mavzu: "hamkorlik", sarlavha: "A'zolar va oshqozon",
+    matn: "Tanadagi a'zolar bir kuni oshqozon hech narsa qilmay, faqat yeb yotadi, deb norozi bo'lishdi. Shu sababli qo'l ovqat olib berishni, og'iz esa uni chaynashni to'xtatdi. Bir necha kundan keyin hammasi holsizlanib, kuchdan qolishdi.",
+    savol: "Nega a'zolar bir necha kundan keyin kuchdan qolishdi?",
+    variantlar: ["Chunki ular bir-biriga muhtoj edi: oshqozon ovqatdan kuch olib, butun tanaga yetkazar edi", "Chunki ular oshqozonga yetarli ish qilmagani uchun jazolandi", "Chunki ular yetarli dam olmagani uchun kasal bo'lishdi"],
+    javob: 0,
+    izoh: "Tana a'zolari bir-biriga bog'liq: har biri o'z vazifasini bajarib, butunning yashashiga hissa qo'shadi. Birgalikda ishlashni unutgan jamoa esa kuchdan qoladi."
   }
 ];
