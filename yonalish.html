@@ -242,7 +242,7 @@ function render(){
   h+=extraBlock(k);
   h+=`<div class="quiz"><h2>🧠 Tez test</h2>${d.quiz.map((q,i)=>{const ord=shuffleIdx(q[1].length);return `<div class="qq" data-i="${i}"><div class="t">${i+1}. ${esc(q[0])}</div><div class="qo">${ord.map(j=>`<button data-j="${j}">${esc(q[1][j])}</button>`).join('')}</div></div>`}).join('')}<div class="out" id="qres"></div></div>`;
   const ni=ORDER.indexOf(k), nx=ORDER[(ni+1)%ORDER.length];
-  h+=`<div class="next"><a class="btn main" href="${d.link}">${k==='oyinlar'?'👥 Do\'stlar bilan o\'ynash':k==='tarix'?'📜 Davrlar xaritasi':'✏️ Mashq qilish'} →</a><a class="btn" href="#${nx}">Keyingi: ${D[nx].ico} ${esc(D[nx].name)} →</a><a class="btn" href="matematika.html#mavzular">← Bosh sahifa</a></div>`;
+  h+=`<div class="next"><a class="btn main" href="${d.link}">${k==='oyinlar'?'👥 Do\'stlar bilan o\'ynash':k==='tarix'?'📜 Davrlar xaritasi':'✏️ Mashq qilish'} →</a><a class="btn" href="#${nx}">Keyingi: ${D[nx].ico} ${esc(D[nx].name)} →</a><a class="btn" href="matematika.html#mavzular">← Matematika</a></div>`;
   $('#main').innerHTML=h;
   bindQuiz(d); bindExtra(k);
   if(d.demos) d.demos.forEach(x=>DEMO[x]($('#demo-'+x)));
