@@ -153,7 +153,7 @@ OQ1.push(
  {t:"tf",q:"Matnga ko‘ra, ikkita bir xil qor parchasi bo‘lmaydi.",a:true,e:"Ular farq qiladi."},
  {t:"tf",q:"Qish fasli to‘rt oydan iborat.",a:false,e:"Uch oy."}]},
 
-{id:"m10",n:"3-dars",t:"Rahmdil qizcha",b:2,
+{id:"m10",img:["../xarita-img/oqish-1-m10"],n:"3-dars",t:"Rahmdil qizcha",b:2,
  map:{c:"Mehribonlik",br:[
   {t:"Qahraton",e:"🥶",k:["sovuq","qor","qiyinchilik"],x:"Qahraton qishda hamma yoq qor edi."},
   {t:"Chumchuqlar",e:"🐦",k:["och","chug‘urlash","yemish"],x:"Chumchuqlar yemish topa olmasdi."},
