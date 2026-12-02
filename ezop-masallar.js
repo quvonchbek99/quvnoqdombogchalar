@@ -1973,5 +1973,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["U burgutdan tezroq va kuchliroq uchdi", "U burgut ko'tarilishini kutib, o'z kuchi bilan yuqoriga chiqdi", "U burgutning patlariga yashirinib, uning yuqorisiga chiqib oldi"],
     javob: 2,
     izoh: "Chumchuq o'z kuchi bilan emas, burgutning kuchidan foydalanib yuqoriga chiqdi. Vaziyatni to'g'ri ko'rib, boshqa imkoniyatdan aqlli foydalanish ham g'alabaga olib boradi."
+  },
+  {
+    id: "ez-239", mavzu: "mantiq", sarlavha: "Chivinlar va kirpi",
+    matn: "Yozning jaziramasida bir kirpi o'tloq bo'ylab sekin sudralardi. Tikanlariga ko'plab chivinlar yopishib olgan, ular uning qonidan to'yib, tinchgina yotishar edi. Shu payt yo'lovchi kirpiga yaqinlashib, chivinlarni haydab yuborishni taklif qildi. Kirpi bosh chayqab: \"Yo'q, bular to'yib olgan, shuning uchun tinch yotibdi. Haydasang, ochko'z yangi chivinlar kelib, meni battarroq qiynaydi\", dedi.",
+    savol: "Nega kirpi chivinlarni haydashga rozi bo'lmadi?",
+    variantlar: ["Chunki chivinlar unga yoqar edi va u ularni yo'qotishni istamasdi", "Chunki to'yib olgan chivinlar tinch yotadi, ochlari kelsa esa zarar ko'proq bo'ladi", "Chunki yo'lovchi chivinlardan ko'ra ko'proq zarar yetkazardi"],
+    javob: 1,
+    izoh: "Mavjud muammoni yo'qotish har doim foyda bermaydi: ba'zan u o'rniga yangi, battarroq muammo kelishi mumkin. Harakat qilishdan oldin oqibatni o'ylab ko'rish kerak."
   }
 ];
+
