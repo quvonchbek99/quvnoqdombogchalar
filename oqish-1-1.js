@@ -85,7 +85,7 @@ OQ1.push(
  {t:"tf",q:"She’rda Vatanni asrash oliy burch deyilgan.",a:true,e:"She’r misrasi."},
  {t:"tf",q:"O‘qituvchi yosh avlodga bilim berib, yurtga xizmat qilmaydi.",a:false,e:"U ham yurtga xizmat qiladi."}]},
 
-{id:"m6",n:"6-dars",t:"O‘zbekiston — jonajon yurtim",b:1,
+{id:"m6",img:["../xarita-img/oqish-1-m6"],n:"6-dars",t:"O‘zbekiston — jonajon yurtim",b:1,
  map:{c:"Shaharlarimiz",br:[
   {t:"Toshkent",e:"🏙️",k:["poytaxt","binolar","xiyobon"],x:"Toshkent — poytaxt, chiroyli bino va bog‘lari ko‘p."},
   {t:"Samarqand",e:"🕌",k:["Registon","uch madrasa","Sharq mo‘jizasi"],x:"Registonni Tillakori, Ulug‘bek va Sherdor madrasalari qurshaydi."},
@@ -102,7 +102,7 @@ OQ1.push(
  {t:"tf",q:"Buxoroda qadimiy me’moriy yodgorliklar saqlangan.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Xiva Vatanimiz poytaxtidir.",a:false,e:"Poytaxt — Toshkent."}]},
 
-{id:"m7",n:"7-dars",t:"Men — shu yurtning bo‘lagi",b:1,
+{id:"m7",img:["../xarita-img/oqish-1-m7"],n:"7-dars",t:"Men — shu yurtning bo‘lagi",b:1,
  map:{c:"Vatanim bor",br:[
   {t:"Baxt",e:"😊",k:["Vatan","shodlik","faxr"],x:"«Vatanim bor — baxtim bor»."},
   {t:"Xizmat",e:"🤲",k:["el","yordam","quvvat"],x:"Elga xizmat qilib, diliga quvvat bo‘laman."},
