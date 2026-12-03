@@ -187,7 +187,7 @@ OQ1.push(
  {t:"tf",q:"Matnga ko‘ra, dunyo aholisining yarmidan ko‘pi haqiqiy qorni ko‘rmagan.",a:true,e:"Darslik fakti."},
  {t:"tf",q:"She’rda qor dalalarga zarar qiladi deyilgan.",a:false,e:"Dalalar uxlab, kuch to‘playdi."}]},
 
-{id:"m12",n:"5–6-dars",t:"Qishda bo‘lgan voqealar",b:2,
+{id:"m12",img:["../xarita-img/oqish-1-m12"],n:"5–6-dars",t:"Qishda bo‘lgan voqealar",b:2,
  map:{c:"Irisvoy va Azizvoy",br:[
   {t:"Chalish",e:"🤸",k:["yiqitish","qor","kulgi"],x:"Azizvoy Irisvoyni hammaning oldida chalib yiqitdi."},
   {t:"Alam",e:"😠",k:["o‘ch olish","izza","reja"],x:"Irisvoy o‘rtog‘ini uyaltirmoqchi bo‘ldi."},
