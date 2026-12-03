@@ -2013,5 +2013,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u inning ikkinchi chiqish yo'lini oldindan tayyorlab qo'ygan edi", "Chunki ilon inga kirishdan qo'rqib, ketib qoldi", "Chunki sichqon ilonni qo'rqitib, uni haydab yubordi"],
     javob: 0,
     izoh: "Sichqon xavf tug'ilishini kutib o'tirmasdan, oldindan qochish yo'lini tayyorlagan edi. Shu tufayli ilon uni kutib charchadi va sichqon xavfsiz chiqib ketdi. Oldindan qilingan tayyorgarlik ko'pincha hal qiluvchi bo'ladi."
+  },
+  {
+    id: "ez-244", mavzu: "ehtiyotkorlik", sarlavha: "Kaptar va tulki",
+    matn: "Tulki bir kaptarni tutmoqchi bo'ldi. U baland daraxt tagiga kelib, mehr bilan dedi: \"Sen juda go'zal qushsan, pastga tushib, sayrab ber-chi!\" Kaptar esa shoxda o'tirgancha javob berdi. U daraxt ostiga nazar tashladi: u yerda qushlar patlari va yirtilgan uya qoldiqlari sochilib yotardi. Kaptar tulkining shirin so'zlariga emas, o'sha qoldiqlarga qarab, xavfni oldindan angladi va pastga tushmadi.",
+    savol: "Kaptar nima uchun tulkining chaqirig'iga uchib tushmadi?",
+    variantlar: ["Chunki u tulkining shirin so'zlariga ishonmadi va daraxt tagidagi belgilardan xavfni angladi", "Chunki u sayrashni yoqtirmasdi", "Chunki tulki unga yomg'ir yog'ishini aytgan edi"],
+    javob: 0,
+    izoh: "Kaptar gapga emas, ko'rgan belgilarga qarab xulosa chiqardi. Maqtov yoki shirin gap ko'pincha aldash uchun ishlatilishi mumkin, shuning uchun vaziyatni dalillar bilan tekshirish kerak."
   }
 ];
