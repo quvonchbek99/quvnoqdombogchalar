@@ -98,6 +98,9 @@ th{background:var(--night-2);color:var(--teal)}
 <button data-t="c" class="on">🔲 Mikrosxemalar</button>
 <button data-t="b">🟩 Mikroplatalar</button>
 <button data-t="a">📡 Aloqa</button>
+<button data-t="w">🔌 Sxema</button>
+<button data-t="k">🧮 Hisoblagich</button>
+<button data-t="y">🛠 Yig'ish</button>
 <button data-t="h">🔗 Gibridlar</button>
 <button data-t="g">📖 Lug'at</button>
 <input id="q" type="search" placeholder="Qidirish: STM32, ELRS, GPS...">
@@ -140,9 +143,34 @@ function card(d){
   '<p><i>Ishlash prinsipi:</i> '+esc(d.p)+'</p><p><i>Ulanishi:</i> '+esc(d.u)+'</p><p class="ok"><i>✔ Ustunligi:</i> '+esc(d.a)+'</p><p class="no"><i>✘ Kamchiligi:</i> '+esc(d.k)+'</p></div></article>';
 }
 function cls(b){b=b.toLowerCase();return b.indexOf('juda')==0||b.indexOf('kuchli')==0?'b-k':(b.indexOf('kuchsiz')>=0?'b-s':'b-z')}
+
+function wiring(){
+  var N=[['bat','Batareya LiPo',20,150,'#ffc23d'],['pdb','4-in-1 ESC',230,150,'#35f0c4'],['fc','Uchish kontrolleri (FC)',440,150,'#a27bff'],['m','4 ta motor',230,30,'#9aa7d6'],['rx','Qabul qilgich (ELRS)',630,90,'#ff5e8e'],['gps','GPS + kompas',630,210,'#7c9bff'],['vtx','Kamera + VTX',440,270,'#ff8a5e'],['imu','IMU (FC ichida)',440,30,'#5ee6c7']];
+  var E=[[0,1,'Quvvat'],[1,2,'5 V + DShot'],[1,3,'Motor fazalari'],[2,4,'UART'],[2,5,'UART + I2C'],[2,6,'Video'],[7,2,'SPI']];
+var svg='<svg viewBox="0 0 800 340" style="width:100%;background:var(--night-2);border:1px solid var(--line);border-radius:16px" role="img" aria-label="Dron elektr ulanish sxemasi">';
+  E.forEach(function(e){var a=N[e[0]],b=N[e[1]];var x1=a[2]+(a[2]<b[2]?150:0),x2=b[2]+(a[2]<b[2]?0:150),y1=a[3]+22,y2=b[3]+22;if(a[2]===b[2]){x1=a[2]+75;x2=b[2]+75;y1=a[3]+(a[3]<b[3]?44:0);y2=b[3]+(a[3]<b[3]?0:44)}
+    svg+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#93a3cc" stroke-width="2" stroke-dasharray="5 4"/><text x="'+((x1+x2)/2+(x1===x2?8:0))+'" y="'+((y1+y2)/2-(x1===x2?-4:6))+'" fill="#93a3cc" font-size="11" text-anchor="'+(x1===x2?'start':'middle')+'">'+e[2]+'</text>'});
+  N.forEach(function(n){svg+='<rect x="'+n[2]+'" y="'+n[3]+'" width="150" height="44" rx="10" fill="#0c1330" stroke="'+n[4]+'" stroke-width="2"/><text x="'+(n[2]+75)+'" y="'+(n[3]+26)+'" fill="#f3f5ff" font-size="12.5" font-weight="700" text-anchor="middle">'+n[1]+'</text>'});
+  return svg+'</svg><p class="note">Strelkalar: quvvat va signal yo\'li. Batareyadan ESC orqali hamma narsa quvvat oladi; FC signal yuborib motorlarni boshqaradi.</p>'}
+function calc(){
+  return '<div class="tw" style="padding:4px"><h3 style="margin:8px 0">🧮 Uchish vaqti va tortish kuchi</h3><div class="grid" id="cf">'+
+  [['cap','Batareya sig\'imi (mAh)',1500],['cells','Yacheykalar soni (S)',4],['auw','Dron og\'irligi (g)',500],['eff','Samaradorlik (g/W)',6],['thr','Bitta motor max tyaga (g)',1000],['mot','Motorlar soni',4]].map(function(f){return '<label style="font-size:13px;color:var(--haze)">'+f[1]+'<br><input data-f="'+f[0]+'" type="number" value="'+f[2]+'" min="1" style="width:100%;margin-top:4px;font-family:inherit;font-size:14px;color:var(--chalk);background:var(--night-2);border:1px solid var(--line);border-radius:10px;padding:8px"></label>'}).join('')+
+  '</div><div class="stats" style="margin-top:14px" id="cr"></div><p class="note">Formulalar: Quvvat P = og\'irlik ÷ samaradorlik; Energiya = sig\'im × 3.7 V × S × 0.8; Vaqt = Energiya ÷ P; Tyaga nisbati = motorlar × max tyaga ÷ og\'irlik (FPV uchun ≥ 4, oddiy dron uchun ≥ 2 yaxshi).</p></div>'}
+function bindCalc(){
+  var box=document.getElementById('cf');if(!box)return;
+  function up(){var v={};[].forEach.call(box.querySelectorAll('input'),function(i){v[i.dataset.f]=parseFloat(i.value)||0});
+    var P=v.auw/Math.max(v.eff,.1),Wh=v.cap/1000*3.7*v.cells*.8,t=Wh/Math.max(P,1)*60,r=v.mot*v.thr/Math.max(v.auw,1),I=P/(3.7*Math.max(v.cells,1));
+    document.getElementById('cr').innerHTML='<div><b>'+t.toFixed(1)+' daq</b>uchish vaqti (hover)</div><div><b>'+P.toFixed(0)+' W</b>o\'rtacha quvvat</div><div><b>'+I.toFixed(1)+' A</b>o\'rtacha tok</div><div><b>'+r.toFixed(1)+' : 1</b>tyaga/og\'irlik</div>'}
+  box.addEventListener('input',up);up()}
+function steps(){
+  var S=[['Maqsadni tanlang','FPV poyga, suratga olish yoki GPS bilan avtonom. Hamma narsa shunga bog\'liq.','—'],['Ramka va propeller','5" ramka (FPV) yoki F450 (boshlovchi). Propeller o\'lchami ramkaga mos.','Ramka, propellerlar'],['Motorlar','Ramka o\'lchamiga mos KV li cho\'tkasiz motorlar (4 ta).','Motor ×4'],['ESC','4-in-1 ESC (BLHeli_S/Bluejay), motor tokiga mos.','4-in-1 ESC'],['Uchish kontrolleri','STM32F405/F722 FC, ICM-42688 IMU bilan. Stack ko\'rinishida ESC ustiga o\'rnatiladi.','FC'],['Lehim va ulash','Motor simlari → ESC, ESC → FC (DShot), batareya → ESC. Qutblarni tekshiring!','Lehim, sim'],['Qabul qilgich','ELRS qabul qilgichni FC UART ga ulang (TX↔RX), 5 V va GND.','ELRS RX'],['GPS (ixtiyoriy)','GPS+kompas modulini FC UART va I2C ga ulang; ochiq joyda sinang.','GPS'],['Video (ixtiyoriy)','Kamera → VTX → FC (OSD). Antennani mahkamlang.','Kamera, VTX'],['Dasturlash','Betaflight yoki ArduPilot: motor yo\'nalishi, pult, rejimlar, failsafe.','Kompyuter, USB'],['Propellersiz sinov','Propellerni TAKMANG: motor yo\'nalishi va pult javobini tekshiring.','—'],['Birinchi uchish','Ochiq joyda, past balandlikda uching. Batareyani 3.5 V/yacheykadan pasaytirmang.','Batareya, zaryadlagich']];
+  return '<div class="grid">'+S.map(function(x,i){return '<article class="dev"><div class="bd"><h3><small>Qadam '+(i+1)+'</small><br>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p><i>Kerak:</i> '+esc(x[2])+'</p></div></article>'}).join('')+'</div><p class="note">Xavfsizlik: LiPo batareyani qarovsiz zaryadlamang; propellerli dronni yaqin odamlar atrofida sinamang.</p>'}
 function render(){
   var h='';
-  if(tab==='g'){
+  if(tab==='w'){h=wiring()}
+  else if(tab==='k'){h=calc()}
+  else if(tab==='y'){h=steps()}
+  else if(tab==='g'){
     h='<div class="tw"><table><tr><th>Atama</th><th>Izohi</th></tr>'+D.gloss.filter(function(r){return !term||(r[0]+r[1]).toLowerCase().indexOf(term)>=0}).map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>';
   }else if(tab==='h'){
     h='<div class="tw"><table><tr><th>№</th><th>Kombinatsiya</th><th>Foydasi</th><th>Ustunligi</th><th>Kamchiligi</th><th>Baho</th></tr>'+D.hybrid.filter(function(r){return !term||r.join(' ').toLowerCase().indexOf(term)>=0}).map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td class="'+cls(r[5])+'">'+esc(r[5])+'</td></tr>'}).join('')+'</table></div>';
@@ -156,9 +184,10 @@ function render(){
   var m=document.getElementById('more');if(m)m.onclick=function(){shown+=24;render()};
 }
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.remove('on')});b.classList.add('on');tab=b.dataset.t;shown=24;render()});
-document.getElementById('q').addEventListener('input',function(){term=this.value.trim().toLowerCase();shown=24;render()});
+  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.remove('on')});b.classList.add('on');tab=b.dataset.t;shown=24;render();if(tab==='k')bindCalc()});
+document.getElementById('q').addEventListener('input',function(){term=this.value.trim().toLowerCase();shown=24;render();if(tab==='k')bindCalc()});
 render();
+if(tab==='k')bindCalc();
 
 /* ---------- 3D dron ---------- */
 var cv=document.getElementById('cv'),info=document.getElementById('part');
