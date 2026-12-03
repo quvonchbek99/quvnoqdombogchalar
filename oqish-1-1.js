@@ -238,7 +238,7 @@ OQ1.push(
  {t:"tf",q:"Kitob tanlashda kattalar bilan maslahatlashish foydali.",a:true,e:"Darslik maslahati."},
  {t:"tf",q:"Mutolaa faqat kattalar mashg‘uloti.",a:false,e:"Butun oila o‘qiydi."}]},
 
-{id:"m15",n:"3-dars",t:"Boshing to‘lsin aqlga",b:3,
+{id:"m15",img:["../xarita-img/oqish-1-m15"],n:"3-dars",t:"Boshing to‘lsin aqlga",b:3,
  map:{c:"Aql",br:[
   {t:"Yosh va aql",e:"🧠",k:["boshda","yoshda emas","dono"],x:"«Bo‘lsang ham necha yoshda, deydilar: aql boshda»."},
   {t:"Yaxshi ish",e:"👍",k:["aqlli bosh","boshlaydi","foyda"],x:"Aqlli boshlar yaxshi ishlarga boshlaydi."},
