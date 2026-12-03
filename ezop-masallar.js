@@ -1997,5 +1997,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u quduqdan chiqish uchun harakatni to'xtatmadi", "Chunki quduqning suvi juda sayoz edi", "Chunki birinchi qurbaqa uni quduqdan olib chiqdi"],
     javob: 0,
     izoh: "Vaziyat qiyin bo'lsa ham, harakat qilishni davom ettirgan qurbaqa imkoniyatni saqlab qoldi. Birinchi qurbaqa esa urinishdan oldin taslim bo'lib, o'z taqdirini o'zi hal qildi."
+  },
+  {
+    id: "ez-242", mavzu: "tayyorgarlik", sarlavha: "Qaldirg'och va chumchuq",
+    matn: "Bahor kelishi bilan qaldirg'och loy va somon tashib, kelgusi yil uchun uya qura boshladi. Chumchuq esa uni ko'rib kulib qo'ydi: \"Hali issiq kunlar ko'p, shoshmasam ham bo'ladi\", deb kun bo'yi dam olib yurdi. Kuz oxirida birdan sovuq tushib, yomg'irli kunlar boshlanganda qaldirg'och o'z uyasida bolalarini iliq saqlab qoldi. Chumchuqning esa sovuqdan panalaydigan joyi yo'q edi.",
+    savol: "Qaldirg'och nima uchun sovuq va yomg'irli kunlarda bolalarini asrab qoldi?",
+    variantlar: ["Chunki u uyasini oldindan, ob-havo yomonlashmasdan tayyorlab qo'ygan edi", "Chunki ob-havo kutilganidek yomonlashmadi", "Chunki chumchuq unga o'z uyasini bergan edi"],
+    javob: 0,
+    izoh: "Qaldirg'och tayyorgarlikni vaqtida boshlagani uchun uyasi panoh bo'ldi. Kelajakdagi xavfni oldindan o'ylab ish tutish omon qolishga yordam beradi."
   }
 ];
