@@ -43,7 +43,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-11-22"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-03"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -89,6 +89,14 @@ const PAID = { day: "", n: 0 };
 const BOT = { day: "", n: 0 };
 function paidOk(env) { const d = new Date().toISOString().slice(0, 10); if (PAID.day !== d) { PAID.day = d; PAID.n = 0; } return PAID.n < (+env.PAID_DAILY || 400); }
 function botOk(env) { const d = new Date().toISOString().slice(0, 10); if (BOT.day !== d) { BOT.day = d; BOT.n = 0; } return ++BOT.n <= (+env.BOT_DAILY || 3000); }
+// miya: sayt tanlagan provayder (claude, openai, deepseek, gemini, groq, orouter) birinchi sinaladi, band bo'lsa — qolganlari
+function yol(kind, miya) {
+  const base = ROUTES[kind];
+  if (!miya || !PROV[miya]) return base;
+  let f = base.filter(x => x[0] === miya);
+  if (!f.length) f = ROUTES.deep.concat(ROUTES.fast).filter(x => x[0] === miya).slice(0, 1);
+  return f.concat(base.filter(x => x[0] !== miya));
+}
 function provs(env) { const o = {}; for (const k in PROV) o[k] = !!env[PROV[k].key]; return o; }
 const G_STT = ["whisper-large-v3", "whisper-large-v3-turbo"];
 const LIMIT = 150, WINDOW = 10 * 60 * 1000; // bitta IP: 10 daqiqada 150 so'rov (taxminiy himoya)
@@ -209,7 +217,7 @@ async function chat(req, env, cors) {
   // effort: low | medium | high — sayt so'ragan fikrlash kuchi; max — javob (o'ylash bilan birga) uchun token chegarasi
   // fikr: true — model qanday o'ylagani ham qaytadi («Fikrlash» qismi); bo'lmasa o'ylash matni yashirin qoladi
   const o = { deep, stream, fikr: !!b.fikr || chuqur, effort: ["low", "medium", "high"].includes(b.effort) ? b.effort : deep ? "medium" : "low", maxT: Math.max(300, Math.min(8000, +b.max || (deep ? 4000 : 1000))),
-    vaqt: +b.vaqt > 0 ? Math.max(15000, Math.min(120000, +b.vaqt)) : 0 };
+    vaqt: +b.vaqt > 0 ? Math.max(15000, Math.min(120000, +b.vaqt)) : 0, miya: PROV[b.miya] ? b.miya : "" };
   // rasmdagi masala: oxirgi foydalanuvchi xabariga rasm qo'shiladi (rasm o'qiy oladigan miya kerak)
   if (b.rasm && b.rasm.b64) {
     const mime = /^image\/(png|jpe?g|webp|gif)$/.test(b.rasm.mime) ? b.rasm.mime : "image/jpeg", b64 = String(b.rasm.b64);
@@ -222,7 +230,7 @@ async function chat(req, env, cors) {
     return json(chiqish(x, o, tg, b), 200, Object.assign({ "X-Kuvi-Model": res.tag, "Access-Control-Expose-Headers": "X-Kuvi-Model" }, cors));
   }
   if (chuqur) return chuqurJavob(env, msgs, o, cors, tg, b);
-  let route = deep ? ROUTES.deep : ROUTES.fast;
+  let route = yol(deep ? "deep" : "fast", o.miya);
   // sinov uchun: faqat ro'yxatdagi modelni tanlash mumkin (masalan {"model":"groq/moonshotai/kimi-k2-instruct-0905"})
   if (b.model && typeof b.model === "string") {
     const k = b.model.indexOf("/"), pv = b.model.slice(0, k), md = b.model.slice(k + 1);
@@ -270,7 +278,7 @@ async function chuqurIsh(env, msgs, o, yoz, oqimC) {
   const t0 = Date.now(), vaqt = o.vaqt || 0, savol = oxirgiSavol(msgs);
   const bosqich = [];
   yoz("f", "### ① Reja va yechim\n");
-  const A = await bir(env, ROUTES.deep, msgs, Object.assign({}, o, { fikr: true, effort: "high", maxT: Math.min(o.maxT, 5000) }));
+  const A = await bir(env, yol("deep", o.miya), msgs, Object.assign({}, o, { fikr: true, effort: "high", maxT: Math.min(o.maxT, 5000) }));
   if (!A.text) throw new Error("bo'sh javob");
   bosqich.push({ b: "yechim", model: A.tag, s: Math.round((Date.now() - t0) / 100) / 10 });
   yoz("f", (A.fikr ? qisqart(A.fikr, 6000) : "_(model o'ylash matnini ko'rsatmadi)_") + "\n\n");
@@ -280,7 +288,7 @@ async function chuqurIsh(env, msgs, o, yoz, oqimC) {
   let V = null;
   try {
     const t1 = Date.now();
-    V = await bir(env, ROUTES.deep, [{ role: "system", content: TEKSHIR }, { role: "user", content: "SAVOL:\n" + qisqart(savol, 4000) + "\n\nJAVOB:\n" + qisqart(tozaJavob(A.text), 9000) }],
+    V = await bir(env, yol("deep", o.miya), [{ role: "system", content: TEKSHIR }, { role: "user", content: "SAVOL:\n" + qisqart(savol, 4000) + "\n\nJAVOB:\n" + qisqart(tozaJavob(A.text), 9000) }],
       { deep: true, fikr: false, effort: "medium", maxT: 2000 });
     bosqich.push({ b: "tekshiruv", model: V.tag, s: Math.round((Date.now() - t1) / 100) / 10 });
   } catch (e) { yoz("f", "_Tekshiruvchi hozir band — javob tekshiruvsiz berildi._\n\n"); }
@@ -296,7 +304,7 @@ async function chuqurIsh(env, msgs, o, yoz, oqimC) {
   const oc = Object.assign({}, o, { fikr: false, effort: "medium", maxT: Math.min(o.maxT, 4000) });
   if (oqimC) { const r = await oqimC(C, oc); if (r) { bosqich.push({ b: "tuzatish", model: r }); return { oqim: true, bosqich }; } }
   try {
-    const F = await bir(env, ROUTES.deep, C, oc);
+    const F = await bir(env, yol("deep", o.miya), C, oc);
     bosqich.push({ b: "tuzatish", model: F.tag });
     return { text: F.text || A.text, tag: F.tag || A.tag, bosqich, ms: Date.now() - t0, tuzatildi: true };
   } catch (e) { yoz("f", "_Tuzatish bosqichi bajarilmadi — dastlabki javob berildi._"); return { text: A.text, tag: A.tag, bosqich, ms: Date.now() - t0, xato: true }; }
@@ -316,7 +324,7 @@ async function chuqurJavob(env, msgs, o, cors, tg, b) {
   // uzoq o'ylaganda ulanish uzilmasin — har 8 soniyada bo'sh izoh satri (mijoz e'tiborsiz qoldiradi)
   const tick = setInterval(() => { if (!yopiq) w.write(enc.encode(": .\n\n")).catch(() => {}); }, 8000);
   const oqimC = async (C, oc) => {
-    const res = await callChat(env, ROUTES.deep, C, Object.assign({}, oc, { stream: true }));
+    const res = await callChat(env, yol("deep", o.miya), C, Object.assign({}, oc, { stream: true }));
     if (!res.r || !res.r.body) return null;
     clearInterval(tick);
     const rd = res.r.body.getReader();

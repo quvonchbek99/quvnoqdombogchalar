@@ -386,7 +386,7 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="ka-kuvi.js?v=20261127a"></script>
+<script src="ka-kuvi.js?v=20261203"></script>
 <script src="ka-xato.js?v=20261110a"></script>
 <script src="ka-ai.js?v=20261112d"></script>
 <script src="ka-ustoz-bilim.js?v=20261116a"></script>
@@ -1166,7 +1166,7 @@ function gqSTT(u8, lang, auto) {
 async function groqChat(msgs, deep, onPart, chuqur) {
   var lv = deep === true ? 1 : +deep || 0;
   GQ.rz = "";
-  var r = await fetch(gqUrl() + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, deep: lv > 0, effort: lv > 1 ? "high" : lv ? "medium" : "low", max: lv > 1 ? 6000 : lv ? 4000 : 1000, fikr: lv > 0, chuqur: !!chuqur, stream: true }) });
+  var r = await fetch(gqUrl() + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ miya: (function () { try { return localStorage.getItem("kuvi-ai.miya") || undefined; } catch (e) { return undefined; } })(), messages: msgs, deep: lv > 0, effort: lv > 1 ? "high" : lv ? "medium" : "low", max: lv > 1 ? 6000 : lv ? 4000 : 1000, fikr: lv > 0, chuqur: !!chuqur, stream: true }) });
   if (!r.ok) { var em = ""; try { em = (await r.json()).error || ""; } catch (e) {} throw new Error("groq " + r.status + " " + em); }
   var acc = "", buf = "";
   function eat(chunk, end) {
@@ -1466,6 +1466,8 @@ function sysPrompt(xo) {
     " Bir javobda ko'pi bilan bitta tegajoq so'z va bitta kinoya; ba'zi javoblarda umuman hazilsiz ham gapir.");
   if (C.tease && (C.mode === "en" || C.mode === "ielts")) base.push("Ingliz tili rejimida tegajoq so'zlarni inglizcha, qo'sh tirnoq ichida ishlat: \"silly goose\", \"sleepyhead\", \"pumpkin head\", \"noodle brain\" (masalan: Voy, \"silly goose\", yana bir o'ylab ko'r!). Hech qachon qo'pol so'z ishlatma.");
   if (C.tease && C.mode === "ru") base.push("Rus tili rejimida tegajoq so'zlarni ruscha, «» ichida ishlat: «тыковка», «соня», «растеряшка», «голова садовая» (masalan: Voy, «тыковка», yana bir o'ylab ko'r!). Hech qachon qo'pol so'z ishlatma.");
+  // 🗂 Kuvi so'zlari (kuvi-ai/sozlar.js): ro'yxatdagi so'zlar va TAQIQ so'zlar — Kuvi AI bilan umumiy
+  if (window.KuviSoz) base.push(KuviSoz.qoida({ tegajoq: !!C.tease && !/^(en|ielts|ru)$/.test(C.mode) }));
   if (C.name) base.push("O'quvchining ismi: " + C.name + ". Unga ba'zan ismi bilan murojaat qil (har gal emas).");
   else base.push("O'quvchining ismini hali bilmaysan. Mos paytda ismini so'ra. Ismini aytsa, javobing boshida, kayfiyat tegidan keyin [ism:ISMI] tegini yoz (masalan: [happy] [ism:Ali] Tanishganimdan xursandman, Ali!).");
   if (C.mode === "free" && C.fan && C.fan !== "mix") { var fn = FANLAR.filter(function (x) { return x[0] === C.fan; })[0]; if (fn) base.push("Tanlangan fan: " + fn[1].replace(/^\S+\s/, "") + " — misollarni ko'proq shu fandan ber, lekin o'quvchi boshqa narsa so'rasa ham to'liq javob ber."); }

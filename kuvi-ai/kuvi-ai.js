@@ -12,11 +12,13 @@
  *   teg(matn) -> {mood, t}  — boshidagi [happy] kabi kayfiyat tegini ajratadi
  *   latex(markdown, sarlavha) -> .tex hujjat matni   overleaf(tex)   yukla(nom, matn, mime)   word(markdown)   nusxa(matn)
  *   ping() -> Promise<{v, fikr, brains}>         server() -> Kuvi serveri manzili
+ *   miya(nom?) -> tanlangan AI (""=avto | claude | openai | deepseek | gemini | groq | orouter); sora({miya}) bilan ham beriladi
+ *   So'zlar: kuvi-ai/sozlar.js (window.KuviSoz) — «hazil» skilli bor tizimga ro'yxat va TAQIQ so'zlar o'zi qo'shiladi
  */
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-11-22";
+  var VER = "2026-12-03";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -30,6 +32,18 @@
 
   /* ---------- Agentlar va skilllar ---------- */
   var bilimP = null;
+  function sozlar() {
+    if (window.KuviSoz || window.__kvSozP) return;
+    window.__kvSozP = 1;
+    try { var s = document.createElement("script"); s.src = BASE + "sozlar.js?v=" + VER; s.async = true; document.head.appendChild(s); } catch (e) {}
+  }
+  sozlar();
+  var MIYALAR = ["claude", "openai", "deepseek", "gemini", "groq", "orouter"];
+  function miya(n) {
+    if (n !== undefined) { n = MIYALAR.indexOf(n) >= 0 ? n : ""; try { localStorage.setItem("kuvi-ai.miya", n); } catch (e) {} return n; }
+    var v = ""; try { v = localStorage.getItem("kuvi-ai.miya") || ""; } catch (e) {}
+    return MIYALAR.indexOf(v) >= 0 ? v : "";
+  }
   function bilim() {
     if (window.KUVI_BILIM) return Promise.resolve(window.KUVI_BILIM);
     if (!bilimP) bilimP = new Promise(function (res, rej) {
@@ -46,6 +60,9 @@
     var a = B.agent && B.agent[o.agent], p = [];
     p.push(o.asos || (a && a.tizim) || "Sen — Kuvi, mehribon matematik AI ustozsan.");
     (o.skill || (a && a.skill) || ["formula"]).forEach(function (k) { if (B.skill && B.skill[k]) p.push(B.skill[k]); });
+    var sk = o.skill || (a && a.skill) || [];
+    if (window.KuviSoz && (sk.indexOf("hazil") >= 0 || o.sozlar)) p.push(KuviSoz.qoida({ tegajoq: o.tegajoq }));
+    else if (window.KuviSoz) p.push("TAQIQ so'zlar (hech qachon ishlatma): " + KuviSoz.royxat().taqiq.join(", ") + ".");
     if (o.fikrlash && B.fikrlash) p.push(B.fikrlash);
     if (o.teg && B.teg) p.push(B.teg);
     if (o.qosh) p.push(o.qosh);
@@ -73,6 +90,7 @@
     var msgs = [{ role: "system", content: o.tizim || "" }].concat(o.xabarlar || []);
     // 🧠🧠 (lv 2) — «to'liq chuqur o'ylash»: server avval yechadi, keyin mustaqil tekshiradi, xato bo'lsa tuzatadi
     var body = { messages: msgs, deep: lv > 0, chuqur: lv > 1, effort: lv > 1 ? "high" : lv ? "medium" : "low", max: o.max || (lv > 1 ? 6000 : lv ? 4000 : 1600), fikr: lv > 0 || !!o.fikr, stream: true };
+    var mv = o.miya !== undefined ? o.miya : miya(); if (mv) body.miya = mv; // tanlangan AI birinchi sinaladi
     if (!window.fetch) return Promise.reject(new Error("brauzer eski"));
     return fetch(server() + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: o.signal })
       .then(function (r) {
@@ -477,7 +495,7 @@
   }
 
   window.KuviAI = {
-    v: VER, base: BASE, server: server, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg,
+    v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
     fikrPanel: fikrPanel, amallar: amallar, stil: stil,
     _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato }
