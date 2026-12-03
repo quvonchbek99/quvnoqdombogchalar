@@ -2005,5 +2005,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u uyasini oldindan, ob-havo yomonlashmasdan tayyorlab qo'ygan edi", "Chunki ob-havo kutilganidek yomonlashmadi", "Chunki chumchuq unga o'z uyasini bergan edi"],
     javob: 0,
     izoh: "Qaldirg'och tayyorgarlikni vaqtida boshlagani uchun uyasi panoh bo'ldi. Kelajakdagi xavfni oldindan o'ylab ish tutish omon qolishga yordam beradi."
+  },
+  {
+    id: "ez-243", mavzu: "tayyorgarlik", sarlavha: "Ilon va sichqon",
+    matn: "Ilon bir kuni sichqonning inini topib, uning og'zi oldida poylab yotdi. Sichqon ichkarida o'tirib, chiqishga jur'at qila olmadi. Ilon sabrli edi, ammo sichqon ham beparvo emas edi: u inning orqa tomonida ikkinchi, yashirin chiqish yo'lini oldindan qazib qo'ygan edi. Ilon kutib-kutib charchagach, ketishga majbur bo'ldi. Sichqon esa orqa yo'ldan sekin chiqib, dala tomon xavfsiz qochib ketdi.",
+    savol: "Sichqon nima uchun ilondan omon qoldi?",
+    variantlar: ["Chunki u inning ikkinchi chiqish yo'lini oldindan tayyorlab qo'ygan edi", "Chunki ilon inga kirishdan qo'rqib, ketib qoldi", "Chunki sichqon ilonni qo'rqitib, uni haydab yubordi"],
+    javob: 0,
+    izoh: "Sichqon xavf tug'ilishini kutib o'tirmasdan, oldindan qochish yo'lini tayyorlagan edi. Shu tufayli ilon uni kutib charchadi va sichqon xavfsiz chiqib ketdi. Oldindan qilingan tayyorgarlik ko'pincha hal qiluvchi bo'ladi."
   }
 ];
