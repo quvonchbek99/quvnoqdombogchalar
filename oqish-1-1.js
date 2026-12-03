@@ -255,7 +255,7 @@ OQ1.push(
  {t:"tf",q:"She’rga ko‘ra, aqlli boshlar yaxshi ishlarga boshlaydi.",a:true,e:"She’r misrasi."},
  {t:"tf",q:"She’rda aql faqat yoshga bog‘liq deyilgan.",a:false,e:"«Aql yoshda emas»."}]},
 
-{id:"m16",n:"4-dars",t:"Eng yaxshi sovg‘a",b:3,
+{id:"m16",img:["../xarita-img/oqish-1-m16"],n:"4-dars",t:"Eng yaxshi sovg‘a",b:3,
  map:{c:"Sovg‘a",br:[
   {t:"Tug‘ilgan kun",e:"🎂",k:["Doniyor","mehmonlar","tabrik"],x:"Doniyorga mehmonlar sovg‘alar olib keldi."},
   {t:"O‘yinchoqlar",e:"🧸",k:["yuradigan","gapiradigan","zerikish"],x:"Bolalar o‘ynab-o‘ynab zerikishdi."},
