@@ -2021,5 +2021,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u tulkining shirin so'zlariga ishonmadi va daraxt tagidagi belgilardan xavfni angladi", "Chunki u sayrashni yoqtirmasdi", "Chunki tulki unga yomg'ir yog'ishini aytgan edi"],
     javob: 0,
     izoh: "Kaptar gapga emas, ko'rgan belgilarga qarab xulosa chiqardi. Maqtov yoki shirin gap ko'pincha aldash uchun ishlatilishi mumkin, shuning uchun vaziyatni dalillar bilan tekshirish kerak."
+  },
+  {
+    id: "ez-245", mavzu: "idrok", sarlavha: "Burgut va cho'pon",
+    matn: "Baland qoyada yashaydigan burgut bir kuni o'tloqda o'ynab yurgan kichkina qo'y bolasini ko'rib qoldi. U qanotlarini yoyib pastga sho'ng'idi va bolani changallariga ilmoqchi bo'ldi. Ammo qo'y bolasi burgut o'ylagandan ancha og'ir ekan, qush uni ko'tarolmay, jun ichiga ilinib qoldi. Shu payt yetib kelgan cho'pon burgutni qo'lga oldi.",
+    savol: "Burgut nima uchun qo'y bolasini ko'tarib keta olmadi?",
+    variantlar: ["Chunki qo'y bolasi juda kichik edi va u uni ko'rmadi", "Chunki u qo'y bolasini yeyishni istamagan edi", "Chunki u o'z kuchini va o'ljaning og'irligini to'g'ri baholamagan edi"],
+    javob: 2,
+    izoh: "Burgut o'z kuchini ortiqcha baholadi va o'ljaning og'irligini hisobga olmadi. Har qanday harakatdan oldin imkoniyatimizni to'g'ri baholash kerak, aks holda shoshqaloqlik o'zimizga zarar keltiradi."
   }
 ];
