@@ -1,6 +1,6 @@
 /*!
  * Kuvonch Academy — 💳 karta orqali qo'llab-quvvatlash (donat-karta.js)
- *  Kartalar bitta joyda: donat.html, bosh sahifa, matematika.html va sahifa pastidagi "Buy me a coffee" bandi shu ro'yxatni ko'rsatadi.
+ *  Kartalar faqat donat.html da ko'rsatiladi.
  *  Ulash:  <div data-donat-karta></div>          — to'liq qism: summa, kartalar, chek haqida eslatma, reytingga havola
  *          <div data-donat-karta="kartalar"></div> — faqat kartalar (donat.html)
  *          <div data-donat-karta="ixcham"></div>   — ixcham qator (homiylar.js bandi)
