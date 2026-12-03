@@ -2029,5 +2029,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qo'y bolasi juda kichik edi va u uni ko'rmadi", "Chunki u qo'y bolasini yeyishni istamagan edi", "Chunki u o'z kuchini va o'ljaning og'irligini to'g'ri baholamagan edi"],
     javob: 2,
     izoh: "Burgut o'z kuchini ortiqcha baholadi va o'ljaning og'irligini hisobga olmadi. Har qanday harakatdan oldin imkoniyatimizni to'g'ri baholash kerak, aks holda shoshqaloqlik o'zimizga zarar keltiradi."
+  },
+  {
+    id: "ez-246", mavzu: "mantiq", sarlavha: "Chumchuq va bo'ri",
+    matn: "Ochko'z bo'ri bir chumchuqni tutmoqchi bo'ldi. Chumchuq qalin tikanzor ichiga uchib kirib, eng ichkari shoxga o'tirib oldi. Bo'ri tikanlar orasiga bosh suqdi, ammo tanasi katta bo'lgani uchun ichkariga sig'madi va junlari tikanlarga ilinib qoldi. Chumchuq esa tikanlar orasidan osongina chiqib, uchib ketdi.",
+    savol: "Nima uchun bo'ri chumchuqqa yeta olmadi?",
+    variantlar: ["Chunki chumchuq juda tez uchar edi va bo'ri uni ko'ra olmadi", "Chunki o'zining katta tanasi bilan tor tikanlar orasiga sig'a olmadi", "Chunki bo'ri chumchuqqa achinib, uni tutishdan voz kechdi"],
+    javob: 1,
+    izoh: "Bo'ri kuchiga tayanib tor joyga kirmoqchi bo'ldi, ammo joyning sharoitini hisobga olmadi. Maqsadga erishishda kuchdan ko'ra joyni va o'z imkoniyatlarimizni to'g'ri tanlash muhimroq."
   }
 ];
