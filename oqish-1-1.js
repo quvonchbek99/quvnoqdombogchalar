@@ -221,7 +221,7 @@ OQ1.push(
  {t:"tf",q:"Kitob har xil savollarga javob topishga yordam beradi.",a:true,e:"«Har savolga bor javob»."},
  {t:"tf",q:"Barcha kitoblarning mazmuni bir xil.",a:false,e:"Xilma-xil."}]},
 
-{id:"m14",n:"2-dars",t:"Qiziqarli mashg‘ulot",b:3,
+{id:"m14",img:["../xarita-img/oqish-1-m14"],n:"2-dars",t:"Qiziqarli mashg‘ulot",b:3,
  map:{c:"Mutolaa olami",br:[
   {t:"Oyi",e:"👩‍🍳",k:["pazandalik","taom","kitob"],x:"Oyi pazandalik kitoblarini yaxshi ko‘radi."},
   {t:"Dada",e:"🚗",k:["avtomobil","jurnal","qiziqish"],x:"Dada avtomobil haqidagi jurnallarni yoqtiradi."},
