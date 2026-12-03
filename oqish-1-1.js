@@ -204,7 +204,7 @@ OQ1.push(
  {t:"tf",q:"Do‘stdan o‘ch olish uchun yelim quyish yaxshi ish.",a:false,e:"Bu noto‘g‘ri xatti-harakat."},
  {t:"tf",q:"Voqea qish faslida boshlangan.",a:true,e:"Bolalar qorga yiqilgan."}]},
 
-{id:"m13",n:"1-dars",t:"Kitob — hammabop",b:3,
+{id:"m13",img:["../xarita-img/oqish-1-m13"],n:"1-dars",t:"Kitob — hammabop",b:3,
  map:{c:"Kitob",br:[
   {t:"Hayot oynasi",e:"🪞",k:["hayot","bilim","durdona"],x:"Kitob — hayot oynasi, bilimlar onasi."},
   {t:"Odob",e:"🙂",k:["o‘rgatadi","tarbiya","yaxshilik"],x:"Kitob odob o‘rgatadi."},
