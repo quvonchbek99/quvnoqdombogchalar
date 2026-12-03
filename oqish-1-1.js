@@ -289,7 +289,7 @@ OQ1.push(
  {t:"tf",q:"Navoiy kitob o‘qishni yoqtirmagan.",a:false,e:"Juda yaxshi ko‘rgan."},
  {t:"tf",q:"«Dong taratdi» — mashhur bo‘ldi degani.",a:true,e:"Lug‘atda shunday."}]},
 
-{id:"m18",n:"6-dars",t:"Kitob — buyuk donishmand",b:3,
+{id:"m18",img:["../xarita-img/oqish-1-m18"],n:"6-dars",t:"Kitob — buyuk donishmand",b:3,
  map:{c:"Rivoyat",br:[
   {t:"Podsho savoli",e:"👑",k:["eng kerakli","xabardor","vazirlar"],x:"Podsho dunyodagi eng zo‘r va kerakli narsa nimaligini so‘radi."},
   {t:"Javobsizlik",e:"😠",k:["yoqmadi","g‘azab","izlash"],x:"Vazirlar javobi podshoga yoqmadi."},
