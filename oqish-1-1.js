@@ -306,7 +306,7 @@ OQ1.push(
  {t:"tf",q:"Donishmand javob berishdan oldin uzoq ikkilandi.",a:false,e:"Hech ikkilanmay javob berdi."},
  {t:"tf",q:"Kitob bilim beradi.",a:true,e:"Rivoyat xulosasi."}]},
 
-{id:"m19",n:"7-dars",t:"Kutubxona — nurxona",b:3,
+{id:"m19",img:["../xarita-img/oqish-1-m19"],n:"7-dars",t:"Kutubxona — nurxona",b:3,
  map:{c:"Kutubxona",br:[
   {t:"Nurxona",e:"💡",k:["kitoblar","nur","bilim"],x:"Kitob ko‘p bo‘lgani uchun kutubxona — nurxona."},
   {t:"Xotira",e:"🧠",k:["mustahkam","so‘z boyligi","aql"],x:"O‘qish xotirani mustahkamlaydi, so‘z boyligini oshiradi."},
