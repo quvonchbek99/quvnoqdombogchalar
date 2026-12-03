@@ -272,7 +272,7 @@ OQ1.push(
  {t:"tf",q:"Sovg‘alar orasida kitobchalar juda ko‘p edi.",a:false,e:"Bor-yo‘g‘i bitta."},
  {t:"tf",q:"Kitob o‘qish nutqni ravon qiladi.",a:true,e:"Matnda shunday."}]},
 
-{id:"m17",n:"5-dars",t:"Kitobsevar bobom",b:3,
+{id:"m17",img:["../xarita-img/oqish-1-m17"],n:"5-dars",t:"Kitobsevar bobom",b:3,
  map:{c:"Alisher Navoiy",br:[
   {t:"Buyuk inson",e:"⭐",k:["shoir","olim","davlat arbobi"],x:"Navoiy buyuk shoir, olim va davlat arbobi bo‘lgan."},
   {t:"Bolaligi",e:"👦",k:["5–6 yosh","yod olish","she’rlar"],x:"U besh-olti yoshida ko‘p she’rlarni yod bilgan."},
