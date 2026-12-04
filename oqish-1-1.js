@@ -340,7 +340,7 @@ OQ1.push(
  {t:"tf",q:"Kitobni ko‘zga juda yaqin tutib o‘qish foydali.",a:false,e:"Ko‘z toliqadi."},
  {t:"tf",q:"Asralgan darslik boshqa o‘quvchiga ham xizmat qiladi.",a:true,e:"She’r mazmuni."}]},
 
-{id:"m21",n:"1-dars",t:"Salom senga, gulbahor",b:4,
+{id:"m21",img:["../xarita-img/oqish-1-m21"],n:"1-dars",t:"Salom senga, gulbahor",b:4,
  map:{c:"Bahor keldi",br:[
   {t:"Chaqqon fasl",e:"🌱",k:["chechan","shaxdam","kelish"],x:"Bahor fasllarning chaqqoni."},
   {t:"Tenglik",e:"⚖️",k:["kun","tun","tenglashish"],x:"Bahorda kun va tun tenglashadi."},
