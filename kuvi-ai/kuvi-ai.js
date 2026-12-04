@@ -18,7 +18,7 @@
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-03";
+  var VER = "2026-12-04";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -91,6 +91,8 @@
     // 🧠🧠 (lv 2) — «to'liq chuqur o'ylash»: server avval yechadi, keyin mustaqil tekshiradi, xato bo'lsa tuzatadi
     var body = { messages: msgs, deep: lv > 0, chuqur: lv > 1, effort: lv > 1 ? "high" : lv ? "medium" : "low", max: o.max || (lv > 1 ? 6000 : lv ? 4000 : 1600), fikr: lv > 0 || !!o.fikr, stream: true };
     var mv = o.miya !== undefined ? o.miya : miya(); if (mv) body.miya = mv; // tanlangan AI birinchi sinaladi
+    // 📷 rasmdagi masala: {mime, b64} — server rasm o'qiydigan miyaga beradi (javob oqimsiz keladi)
+    if (o.rasm && o.rasm.b64) { body.rasm = o.rasm; body.stream = false; body.chuqur = false; }
     if (!window.fetch) return Promise.reject(new Error("brauzer eski"));
     return fetch(server() + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: o.signal })
       .then(function (r) {
@@ -479,13 +481,65 @@
       }
     };
   }
+  /* ---------- 🔊 Ovoz: javobni o'qib berish va 🎤 gapirib so'rash (Kuvi serveri: /tts, /gstt) ---------- */
+  var audio = null;
+  function oqib(t, o) {
+    o = o || {};
+    if (audio) { try { audio.pause(); } catch (e) {} var eski = audio; audio = null; if (eski.kvMatn === t) return Promise.resolve("stop"); }
+    return fetch(server() + "/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: String(t).slice(0, 4000), md: true, lang: o.til || "uz", g: o.g || "f", mood: o.mood || "neutral" }) })
+      .then(function (r) { if (!r.ok) throw new Error(xato(r.status)); return r.blob(); })
+      .then(function (b) { var a = new Audio(URL.createObjectURL(b)); a.kvMatn = t; audio = a; a.onended = function () { if (audio === a) audio = null; }; return a.play(); });
+  }
+  // mikrofon: tingla() → {toxtat: fn}; toxtatilganda onMatn(matn) chaqiriladi
+  function tingla(o) {
+    o = o || {};
+    if (!navigator.mediaDevices || !window.MediaRecorder) return Promise.reject(new Error("brauzer mikrofonni qo‘llamaydi"));
+    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+      var tur = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"].filter(function (x) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x); })[0] || "";
+      var rec = new MediaRecorder(st, tur ? { mimeType: tur } : undefined), bol = [], t0 = Date.now();
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) bol.push(e.data); };
+      rec.onstop = function () {
+        st.getTracks().forEach(function (x) { x.stop(); });
+        var b = new Blob(bol, { type: (rec.mimeType || tur || "audio/webm").split(";")[0] });
+        if (Date.now() - t0 < 600 || !b.size) { if (o.onMatn) o.onMatn(""); return; }
+        fetch(server() + "/gstt?auto=1", { method: "POST", headers: { "Content-Type": b.type }, body: b })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(xato(r.status, j.error)); return j; }); })
+          .then(function (j) { if (o.onMatn) o.onMatn(String(j.text || "").trim()); }, function (e) { if (o.onXato) o.onXato(e); });
+      };
+      rec.start();
+      var tm = setTimeout(function () { if (rec.state === "recording") rec.stop(); }, 55000); // server 60 soniyagacha qabul qiladi
+      return { toxtat: function () { clearTimeout(tm); if (rec.state === "recording") rec.stop(); } };
+    });
+  }
+  // 📷 rasm fayli → {mime, b64}; katta rasm 1600 px gacha kichraytiriladi
+  function rasmOl(file) {
+    return new Promise(function (res, rej) {
+      if (!file || !/^image\//.test(file.type)) return rej(new Error("rasm tanlang"));
+      var rd = new FileReader();
+      rd.onerror = function () { rej(new Error("rasmni o‘qib bo‘lmadi")); };
+      rd.onload = function () {
+        var img = new Image();
+        img.onerror = function () { rej(new Error("rasm ochilmadi")); };
+        img.onload = function () {
+          var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          var d = c.toDataURL("image/jpeg", 0.85);
+          res({ mime: "image/jpeg", b64: d.slice(d.indexOf(",") + 1), url: d });
+        };
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
   function amallar(joy, md, o) {
     stil(); o = o || {};
     var w = document.createElement("div"); w.className = "kv-amal";
-    w.innerHTML = '<button type="button" data-a="nusxa">📋 Nusxa</button><button type="button" data-a="word">📝 Word</button><button type="button" data-a="tex">⬇ .tex</button><button type="button" data-a="overleaf">🌿 Overleaf</button>';
+    w.innerHTML = '<button type="button" data-a="ovoz">🔊 O‘qib ber</button><button type="button" data-a="nusxa">📋 Nusxa</button><button type="button" data-a="word">📝 Word</button><button type="button" data-a="tex">⬇ .tex</button><button type="button" data-a="overleaf">🌿 Overleaf</button>';
     w.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       var a = b.getAttribute("data-a"), t = typeof md === "function" ? md() : md;
+      if (a === "ovoz") { b.disabled = true; oqib(String(t).replace(MOODS, "")).then(function () { b.disabled = false; }, function (er) { b.disabled = false; toast("Ovoz: " + ((er && er.message) || er)); }); return; }
       if (a === "nusxa") nusxa(String(t).replace(MOODS, "")).then(function () { toast("Javob nusxalandi (formulalar LaTeX'da)"); });
       if (a === "word") word(t).then(function (k) { toast(k === "html" ? "Word'ga joylang (Ctrl+V) — formulalar tenglama bo‘ladi" : "Matn nusxalandi"); });
       if (a === "tex") yukla("kuvi-ai.tex", latex(t, o.sarlavha || ""), "application/x-tex");
@@ -497,7 +551,7 @@
   window.KuviAI = {
     v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
-    fikrPanel: fikrPanel, amallar: amallar, stil: stil,
+    fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, tingla: tingla, rasmOl: rasmOl,
     _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato }
   };
 })();

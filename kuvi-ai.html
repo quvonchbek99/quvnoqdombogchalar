@@ -64,6 +64,11 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 .think button{font:inherit;font-size:12.5px;border:0;background:transparent;color:var(--text);padding:6px 9px;cursor:pointer;white-space:nowrap}
 .think button[aria-pressed=true]{background:var(--accent-2);color:var(--bg)}
 .bar .sp{flex:1}
+.ib{font:inherit;font-size:17px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:12px;min-width:40px;height:40px;cursor:pointer}
+.ib.on{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.ilova{display:flex;align-items:center;gap:8px;margin:2px 6px 6px;font-size:13px;color:var(--text-dim)}.ilova img{max-height:64px;border-radius:8px}
+.ilova button{font:inherit;border:0;background:none;color:var(--text-dim);cursor:pointer;text-decoration:underline}
+.msg.u img{display:block;max-width:220px;border-radius:10px;margin-bottom:6px}
 .send{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--accent);color:var(--bg);min-width:46px;height:40px;padding:0 12px;cursor:pointer}
 .send[disabled]{opacity:.5;cursor:default}.stop{background:var(--bad);color:var(--bg)}
 .note{font-size:12px;color:var(--text-dim);text-align:center;margin:6px 0 0}
@@ -109,6 +114,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
   <form class="in" id="f" autocomplete="off">
     <div class="box">
       <label class="sr" for="ta" style="position:absolute;left:-9999px">Savol</label>
+      <div class="ilova" id="ilova" hidden><img id="ilovaImg" alt="Tanlangan rasm"><span>Rasm qo‘shildi</span><button type="button" id="ilovaX">olib tashlash</button></div>
       <textarea id="ta" rows="1" maxlength="6000" placeholder="Misol, masala yoki formula yozing…"></textarea>
       <div class="bar">
         <div class="think" role="group" aria-label="Fikrlash darajasi" id="think">
@@ -117,6 +123,9 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
           <button type="button" data-l="2" title="Eng chuqur: qiyin va olimpiada masalalari uchun">🧠🧠 Chuqur</button>
         </div>
         <span class="sp"></span>
+        <input type="file" id="rasmF" accept="image/*" hidden>
+        <button class="ib" id="rasmB" type="button" title="Rasmdagi masala (📷)" aria-label="Rasm qo‘shish">📷</button>
+        <button class="ib" id="mikB" type="button" title="Gapirib so‘rang (🎤)" aria-label="Ovoz bilan so‘rash">🎤</button>
         <button class="send" id="send" type="submit" aria-label="Yuborish" title="Yuborish">➤</button>
       </div>
     </div>
@@ -128,9 +137,9 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 
 <script src="ka-kuvi.js?v=20261203"></script>
 <script src="ka-ai.js?v=20261112d"></script>
-<script src="kuvi-ai/agentlar.js?v=20261127a"></script>
+<script src="kuvi-ai/agentlar.js?v=20261204"></script>
 <script src="kuvi-ai/sozlar.js?v=20261203"></script>
-<script src="kuvi-ai/kuvi-ai.js?v=20261203"></script>
+<script src="kuvi-ai/kuvi-ai.js?v=20261204"></script>
 <script>
 (function () {
   "use strict";
@@ -186,16 +195,34 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
     setFace(H.length ? (H[H.length - 1].m || "neutral") : "happy");
     scrollEnd();
   }
-  function userBubble(t) { var u = document.createElement("div"); u.className = "msg u"; log.appendChild(u); K.chiz(u, t); return u; }
+  function userBubble(t, img) { var u = document.createElement("div"); u.className = "msg u"; log.appendChild(u); K.chiz(u, t); if (img) { var im = document.createElement("img"); im.src = img; im.alt = "Rasm"; u.insertBefore(im, u.firstChild); } return u; }
+  // 📷 rasm va 🎤 ovoz
+  var rasm = null;
+  function rasmQoy(r) { rasm = r; $("#ilova").hidden = !r; if (r) $("#ilovaImg").src = r.url; }
+  $("#rasmB").addEventListener("click", function () { $("#rasmF").click(); });
+  $("#rasmF").addEventListener("change", function () { var f = this.files && this.files[0]; this.value = ""; if (f) K.rasmOl(f).then(rasmQoy, function (e) { K.toast(e.message || e); }); });
+  $("#ilovaX").addEventListener("click", function () { rasmQoy(null); });
+  ta.addEventListener("paste", function (e) { var it = e.clipboardData && e.clipboardData.files && e.clipboardData.files[0]; if (it && /^image\//.test(it.type)) { e.preventDefault(); K.rasmOl(it).then(rasmQoy); } });
+  var mik = null;
+  $("#mikB").addEventListener("click", function () {
+    var b = this;
+    if (mik) { mik.toxtat(); mik = null; b.classList.remove("on"); b.textContent = "⏳"; return; }
+    K.tingla({
+      onMatn: function (t) { b.textContent = "🎤"; if (t) { ta.value = (ta.value ? ta.value + " " : "") + t; ta.dispatchEvent(new Event("input")); ta.focus(); } else K.toast("Ovoz eshitilmadi — qayta urinib ko‘ring"); },
+      onXato: function (e) { b.textContent = "🎤"; K.toast("Ovoz: " + ((e && e.message) || e)); }
+    }).then(function (m) { mik = m; b.classList.add("on"); b.textContent = "■"; K.toast("Gapiring… tugatgach yana bosing"); }, function (e) { K.toast("Mikrofon: " + ((e && e.message) || e)); });
+  });
   function modelTeg(d, m, ms) { if (!m && !ms) return; var s = document.createElement("div"); s.className = "kv-model"; s.textContent = (m ? "miya: " + m : "") + (ms ? " · " + Math.round(ms / 1000) + " s" : ""); d.appendChild(s); }
   function scrollEnd() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
 
   /* ---- Yuborish ---- */
   function yubor(t) {
     t = String(t || "").trim();
-    if (!t || busy) return;
+    if ((!t && !rasm) || busy) return;
+    if (!t) t = "Rasmdagi topshiriqni qadam-baqadam yechib ber.";
     var H = hist(); H.push({ r: "u", t: t }); ls(key(), H.slice(-30));
-    userBubble(t);
+    var rs = rasm; rasmQoy(null);
+    userBubble(t, rs && rs.url);
     ta.value = ""; ta.style.height = "auto";
     var d = kuviBubble(), ans = d.querySelector(".ans"), lv = level;
     ans.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
@@ -207,7 +234,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
     xabarlar.push({ role: "user", content: t });
     var oxirgi = "", mood = "";
     K.sora({
-      tizim: tizim, xabarlar: xabarlar, fikrlash: lv, signal: ctrl && ctrl.signal,
+      tizim: tizim, xabarlar: xabarlar, fikrlash: lv, signal: ctrl && ctrl.signal, rasm: rs,
       onFikr: function (f) { if (panel) panel.yangila(f); },
       onJavob: function (j) { var x = K.teg(j); if (x.mood && x.mood !== mood) { mood = x.mood; setFace(mood); } oxirgi = x.t; if (panel && x.t) panel.yigil(); K.chiz(ans, x.t || " "); }
     }).then(function (r) {

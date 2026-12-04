@@ -30,6 +30,8 @@
  *        GROQ_KEY  = <Groq API kaliti gsk_…> (Secret turi; console.groq.com → API Keys, kartasiz bepul)
  *      Ixtiyoriy «miyalar» (Secret turi; qo'shilsa o'zi ulanadi):
  *        OPENROUTER_KEY — openrouter.ai → Keys (bepul DeepSeek va boshqa :free modellar; kartasiz kuniga 50 so'rov)
+ *        NVIDIA_KEY     — build.nvidia.com → Get API Key (bepul sinov: DeepSeek V4.1 Flash, GLM; rasm o'qiydigan modellar ham).
+ *                         Diqqat: bepul endpoint «prototip uchun», NVIDIA so'rovlarni saqlashi mumkin — shuning uchun navbatda keyinroq.
  *        SAMBANOVA_KEY  — cloud.sambanova.ai → API Keys (bepul, kartasiz; kuniga ~20 so'rov — oxirgi zaxira)
  *      Kalitsiz bepul miya: Cloudflare Workers AI (binding «AI», kuniga 10 000 neuron bepul) — wrangler.kuvi.toml
  *        orqali joylansa o'zi ulanadi; qo'lda joylansa: Worker → Settings → Bindings → Add → Workers AI → nomi AI.
@@ -77,8 +79,10 @@ const PROV = {
   openai: { url: "https://api.openai.com/v1/chat/completions", key: "OPENAI_KEY", paid: 1 },
   // Cloudflare Workers AI — kalit kerak emas: Worker'ning o'z «AI» binding'i (kuniga 10 000 neuron bepul, ma'lumot o'qitishga ishlatilmaydi)
   cfai: { bind: "AI" },
-  sambanova: { url: "https://api.sambanova.ai/v1/chat/completions", key: "SAMBANOVA_KEY" }
+  sambanova: { url: "https://api.sambanova.ai/v1/chat/completions", key: "SAMBANOVA_KEY" },
+  nvidia: { url: "https://integrate.api.nvidia.com/v1/chat/completions", key: "NVIDIA_KEY" }
 };
+const NV = "https://integrate.api.nvidia.com/v1";
 // [provayder, model nomini almashtiruvchi o'zgaruvchi, standart modellar]
 const ROUTES = {
   deep: [
@@ -89,13 +93,15 @@ const ROUTES = {
     ["groq", "", G_DEEP],
     ["cfai", "CF_MODELS", ["@cf/openai/gpt-oss-120b"]],
     ["gemini", "GEMINI_MODEL", ["gemini-2.5-flash"]],
+    ["nvidia", "NV_MODELS", ["deepseek-ai/deepseek-v4.1-flash", "z-ai/glm-5.3"]],
     ["orouter", "OR_MODELS", ["deepseek/deepseek-v4-flash:free", "deepseek/deepseek-r1-0528:free", "deepseek/deepseek-chat-v3.1:free"]],
     ["sambanova", "SN_MODELS", ["gpt-oss-120b", "DeepSeek-V3.1"]]
   ],
   fast: [["groq", "", G_CHAT], ["cfai", "CF_FAST", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]], ["gemini", "GEMINI_FAST", ["gemini-2.5-flash-lite"]],
-    ["orouter", "OR_FAST", ["deepseek/deepseek-v4-flash:free"]], ["sambanova", "SN_FAST", ["gpt-oss-120b"]]],
+    ["nvidia", "NV_FAST", ["deepseek-ai/deepseek-v4.1-flash"]], ["orouter", "OR_FAST", ["deepseek/deepseek-v4-flash:free"]], ["sambanova", "SN_FAST", ["gpt-oss-120b"]]],
   // rasm o'qiy oladigan miyalar (Groq'da hozir bunday model yo'q)
-  vision: [["gemini", "GEMINI_VISION", ["gemini-2.5-flash", "gemini-2.5-flash-lite"]], ["openai", "OPENAI_VISION", ["gpt-5-mini"]], ["orouter", "OR_VISION", ["google/gemma-3-27b-it:free", "mistralai/mistral-small-3.2-24b-instruct:free"]]]
+  vision: [["gemini", "GEMINI_VISION", ["gemini-2.5-flash", "gemini-2.5-flash-lite"]], ["openai", "OPENAI_VISION", ["gpt-5-mini"]],
+    ["nvidia", "NV_VISION", ["meta/llama-4-maverick-17b-128e-instruct", "meta/llama-3.2-90b-vision-instruct"]], ["orouter", "OR_VISION", ["google/gemma-3-27b-it:free", "mistralai/mistral-small-3.2-24b-instruct:free"]]]
 };
 const cool = new Map(); // band/limit tugagan model — bir muddat chetlab o'tiladi
 const PAID = { day: "", n: 0 };
@@ -135,7 +141,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     if (url.pathname === "/ping") return json({ ok: true, v: VER, fikr: true, chuqur: true, tg: true, region: env.AZ_REGION || "", key: !!env.AZ_KEY, groq: !!env.GROQ_KEY, brains: provs(env), agent: !!(env.AGENT_URL || AGENT_URL) }, 200, cors);
     if (!ok) return json({ error: "ruxsat yo'q" }, 403, cors);
-    if (bot) { if (url.pathname !== "/chat") return json({ error: "ruxsat yo'q" }, 403, cors); if (!botOk(env)) return json({ error: "bot uchun kunlik limit tugadi" }, 429, cors); }
+    if (bot) { if (!/^\/(chat|gstt|tts)$/.test(url.pathname)) return json({ error: "ruxsat yo'q" }, 403, cors); if (!botOk(env)) return json({ error: "bot uchun kunlik limit tugadi" }, 429, cors); }
     else {
       const ip = req.headers.get("CF-Connecting-IP") || "?", now = Date.now(), h = hits.get(ip) || { t: now, n: 0 };
       // Cloudflare Rate Limiting binding — barcha serverlarda umumiy (wrangler.kuvi.toml: daqiqasiga 20)
@@ -173,8 +179,13 @@ async function tgRelay(req, env, ctx) {
 
 async function tts(req, env, cors) {
   const b = await req.json().catch(() => ({}));
-  const text = String(b.text || "").replace(/\s+/g, " ").trim().slice(0, 600);
+  let raw = String(b.text || "");
+  // md: true — javob matni (Markdown + LaTeX) ovozga tayyorlanadi: formulalar o'qiladigan ko'rinishga, belgilar olib tashlanadi
+  if (b.md) raw = lxMatn(raw.replace(/```[\s\S]*?```/g, " ").replace(/\[(?:neutral|happy|love|think|strict|jealous|sad|wow|laugh|cry|shy|wink)\]/gi, ""))
+    .replace(/[#*_`>|]+/g, " ").replace(/【|】/g, "");
+  const text = raw.replace(/\s+/g, " ").trim().slice(0, 600);
   if (!text) return json({ error: "matn yo'q" }, 400, cors);
+  const ogg = b.fmt === "ogg"; // Telegram ovozli xabari uchun OGG/Opus
   const lang = ["uz", "en", "ru"].includes(b.lang) ? b.lang : "uz", g = b.g === "m" ? "m" : "f";
   const voice = VOICES[lang + "-" + g], md = MOOD[b.mood] || MOOD.neutral;
   const rate = clamp(md[0] + (Number(b.rate) || 0), -30, 30), pitch = clamp(md[1], -20, 20);
@@ -182,11 +193,11 @@ async function tts(req, env, cors) {
     '<prosody rate="' + sign(rate) + '%" pitch="' + sign(pitch) + '%">' + esc(text) + "</prosody></voice></speak>";
   const r = await fetch("https://" + env.AZ_REGION + ".tts.speech.microsoft.com/cognitiveservices/v1", {
     method: "POST",
-    headers: { "Ocp-Apim-Subscription-Key": env.AZ_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "kuvonch-kuvi" },
+    headers: { "Ocp-Apim-Subscription-Key": env.AZ_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": ogg ? "ogg-24khz-16bit-mono-opus" : "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "kuvonch-kuvi" },
     body: ssml
   });
   if (!r.ok) return json({ error: "azure " + r.status, detail: (await r.text()).slice(0, 200) }, r.status === 429 ? 429 : 502, cors);
-  return new Response(r.body, { headers: Object.assign({ "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=2592000" }, cors) });
+  return new Response(r.body, { headers: Object.assign({ "Content-Type": ogg ? "audio/ogg" : "audio/mpeg", "Cache-Control": "public, max-age=2592000" }, cors) });
 }
 
 async function stt(req, env, url, cors) {
@@ -388,6 +399,10 @@ function bodyFor(p, model, msgs, o) {
     b.max_tokens = mx; b.temperature = 0.6; b.reasoning = { effort: o.effort === "high" ? "high" : "medium", exclude: !o.fikr };
   } else if (p === "gemini") {
     b.max_tokens = mx; b.temperature = o.deep ? 0.6 : 0.85; b.reasoning_effort = o.deep ? (o.effort === "high" ? "high" : "medium") : "low";
+  } else if (p === "nvidia") {
+    b.max_tokens = Math.min(mx, 8000); b.temperature = o.deep ? 0.6 : 0.8;
+    // DeepSeek/GLM: o'ylash rejimi shablon orqali yoqiladi; o'ylash matni delta.reasoning_content da keladi
+    if (/deepseek|glm/i.test(model)) b.chat_template_kwargs = { thinking: !!o.deep, enable_thinking: !!o.deep };
   } else if (p === "sambanova") {
     b.max_tokens = Math.min(mx, 4000); b.temperature = o.deep ? 0.5 : 0.8;
     if (/gpt-oss/i.test(model)) b.reasoning_effort = o.effort;
@@ -477,6 +492,7 @@ async function cfaiRun(AI, model, msgs, o) {
 async function models(env, cors) {
   const out = { brains: provs(env), groq: [] };
   if (env.GROQ_KEY) { try { const r = await fetch(GROQ + "/models", { headers: { "Authorization": "Bearer " + env.GROQ_KEY } }); const j = await r.json(); out.groq = (j.data || []).map(m => m.id).sort(); } catch (e) { out.err = String(e).slice(0, 100); } }
+  if (env.NVIDIA_KEY) { try { const r = await fetch(NV + "/models", { headers: { "Authorization": "Bearer " + env.NVIDIA_KEY } }); const j = await r.json(); out.nvidia = (j.data || []).map(m => m.id).filter(x => /deepseek|glm|qwen|gpt-oss|llama-4|vision/i.test(x)).sort(); } catch (e) { out.nverr = String(e).slice(0, 100); } }
   return json(out, 200, cors);
 }
 
@@ -630,18 +646,23 @@ async function gstt(req, env, url, cors) {
   const audio = await req.arrayBuffer();
   if (!audio.byteLength) return json({ error: "ovoz yo'q" }, 400, cors);
   if (audio.byteLength > 1900000) return json({ error: "ovoz juda uzun (60 soniyagacha)" }, 413, cors);
-  let r = await whisper(env, audio, lang);
+  // ovoz turi: brauzer — webm/ogg/mp4, Telegram — ogg (opus); bo'lmasa wav
+  const ct = String(req.headers.get("Content-Type") || "").toLowerCase();
+  const ext = /webm/.test(ct) ? "webm" : /ogg|opus/.test(ct) ? "ogg" : /mp4|m4a|aac/.test(ct) ? "m4a" : /mpeg|mp3/.test(ct) ? "mp3" : "wav";
+  let r = await whisper(env, audio, lang, ext);
   // til avto: o'zbekchani Whisper ba'zan turkcha/qozoqcha deb o'ylaydi — o'zbekcha deb qayta tinglaymiz
-  if (r.ok && !lang && !/^(en|ru|uz)$/.test(r.lang)) r = await whisper(env, audio, "uz");
+  if (r.ok && !lang && !/^(en|ru|uz)$/.test(r.lang)) r = await whisper(env, audio, "uz", ext);
   if (!r.ok) return json({ error: "groq " + r.err }, /^429/.test(r.err) ? 429 : 502, cors);
   return json({ text: r.text, lang: r.lang, model: r.model }, 200, cors);
 }
 const WL = { english: "en", en: "en", russian: "ru", ru: "ru", uzbek: "uz", uz: "uz" };
-async function whisper(env, audio, lang) {
+async function whisper(env, audio, lang, ext) {
+  ext = ext || "wav";
+  const MT = { wav: "audio/wav", webm: "audio/webm", ogg: "audio/ogg", m4a: "audio/mp4", mp3: "audio/mpeg" };
   let last = "";
   for (const model of G_STT) {
     const fd = new FormData();
-    fd.append("file", new Blob([audio], { type: "audio/wav" }), "ovoz.wav");
+    fd.append("file", new Blob([audio], { type: MT[ext] || "audio/wav" }), "ovoz." + ext);
     fd.append("model", model); fd.append("response_format", lang ? "json" : "verbose_json"); fd.append("temperature", "0");
     if (lang) fd.append("language", lang);
     if (lang === "uz") fd.append("prompt", "O'zbekcha, lotin yozuvida.");
