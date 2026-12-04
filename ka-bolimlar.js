@@ -34,7 +34,7 @@
   if (window.KA_BOLIM) return;
 
   var MANIFEST = /*MANIFEST*/[
-    {"k": "ibrohim", "nom": "📜 Ibrohim tarix", "guruh": "📜 Ibrohim tarix — 5–7-sinf tarix + milliy sertifikat", "p": "it", "g": "IT_DATA", "f": ["ibrohim-tarix-1.js", "ibrohim-tarix-2.js", "ibrohim-tarix-3.js", "ibrohim-tarix-4.js", "ibrohim-tarix-5.js", "ibrohim-tarix-6.js", "ibrohim-tarix-7.js", "ibrohim-tarix-bilim.js"], "img": "it-img/", "sahifa": "ibrohim-tarix.html"},
+    {"k": "ibrohim", "nom": "📜 Ibrohim tarix", "guruh": "📜 Ibrohim tarix — 5–11-sinf tarix + atamalar + milliy sertifikat", "p": "it", "g": "IT_DATA", "f": ["ibrohim-tarix-1.js", "ibrohim-tarix-2.js", "ibrohim-tarix-3.js", "ibrohim-tarix-4.js", "ibrohim-tarix-5.js", "ibrohim-tarix-6.js", "ibrohim-tarix-7.js", "ibrohim-tarix-atama.js", "ibrohim-tarix-bilim.js"], "img": "it-img/", "sahifa": "ibrohim-tarix.html"},
     {"k": "sinftarbiya", "nom": "🤝 10-sinf tarbiya", "guruh": "🤝 10-sinf Tarbiya — «Baxt va muvaffaqiyat sirlari»", "p": "tv", "g": "T10", "f": ["tarbiya-10-1.js", "tarbiya-10-2.js"], "img": "t10-img/", "sahifa": "tarbiya-10.html"},
     {"k": "onatilia", "nom": "📖 1-sinf ona tili", "guruh": "📖 1-sinf Ona tili", "p": "ona", "g": "OT1", "f": ["ona-tili-1-1.js", "ona-tili-1-2.js"], "sahifa": "ona-tili-1.html"},
     {"k": "oqisha", "nom": "📚 1-sinf o‘qish", "guruh": "📚 1-sinf O‘qish savodxonligi", "p": "oqi", "g": "OQ1", "f": ["oqish-1-1.js", "oqish-1-2.js"], "sahifa": "oqish-1.html"},
@@ -309,6 +309,11 @@
       ["its6","Ibrohim tarix · Mill. 6 Sovet davri va mustaqillik yo'li",5],
       ["its7","Ibrohim tarix · Mill. 7 Mustaqil O'zbekiston — iqtisodiyot va jamiyat",5],
       ["its8","Ibrohim tarix · Mill. 8 O'zbekiston madaniyati va fan (mustaqillik davri)",4],
+      ["ita1","Ibrohim tarix · 9-sinf At.1 Siyosiy hokimiyat va kuchlar (9-sinf)",8],
+      ["ita2","Ibrohim tarix · 9-sinf At.2 Iqtisodiy atamalar: kapital, monopoliya, kartel (9-sinf)",8],
+      ["ita3","Ibrohim tarix · 10-sinf At.1 Ikki jahon urushi davri: fashizm, NATO, Marshall (10-sinf)",9],
+      ["ita4","Ibrohim tarix · 10-sinf At.2 Mafkura va jamiyat: liberalizm, konservatizm, shovinizm (10-sinf)",8],
+      ["ita5","Ibrohim tarix · 11-sinf At. Globallashuv va XXI asr atamalar (11-sinf)",9],
       ["itb1","Ibrohim tarix · ★ Davlat bayroqlari",198],
       ["itb2","Ibrohim tarix · ★ Poytaxtlar",306],
       ["itb3","Ibrohim tarix · ★ Pul birliklari",201],
