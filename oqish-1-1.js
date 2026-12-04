@@ -323,7 +323,7 @@ OQ1.push(
  {t:"tf",q:"Kitoblar tasavvurni kengaytiradi.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Matnda maktab kutubxonasiga a’zo bo‘lmaslik maslahat berilgan.",a:false,e:"A’zo bo‘ling deyilgan."}]},
 
-{id:"m20",n:"8-dars",t:"Kitobni toza saqlang",b:3,
+{id:"m20",img:["../xarita-img/oqish-1-m20"],n:"8-dars",t:"Kitobni toza saqlang",b:3,
  map:{c:"Kitobni asra",br:[
   {t:"Yirtma",e:"🚫",k:["buklamaslik","chizmaslik","ehtiyot"],x:"Kitobni yirtmaymiz, buklamaymiz, chizmaymiz."},
   {t:"Keyingi o‘quvchi",e:"🔄",k:["uka","qo‘ldan qo‘lga","toza"],x:"Darslik keyin boshqa bolaga o‘tadi."},
