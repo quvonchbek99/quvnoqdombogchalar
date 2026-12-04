@@ -374,7 +374,7 @@ OQ1.push(
  {t:"tf",q:"Bahorda momaqaldiroq bo‘lishi mumkin.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Bahorda daraxtlar barglarini to‘kadi.",a:false,e:"Barg yozadi."}]},
 
-{id:"m23",n:"3-dars",t:"Onajonim qo‘llari",b:4,
+{id:"m23",img:["../xarita-img/oqish-1-m23"],n:"3-dars",t:"Onajonim qo‘llari",b:4,
  map:{c:"Onajonim",br:[
   {t:"Non",e:"🫓",k:["tandir","pishirish","sir"],x:"Bola tandirda non pishishini kuzatadi."},
   {t:"Issiq cho‘g‘",e:"🔥",k:["yuz","qizish","orqaga qaytish"],x:"Tandir juda issiq, bola ortga qaytadi."},
