@@ -30,6 +30,14 @@
  *        GROQ_KEY  = <Groq API kaliti gsk_…> (Secret turi; console.groq.com → API Keys, kartasiz bepul)
  *      Ixtiyoriy «miyalar» (Secret turi; qo'shilsa o'zi ulanadi):
  *        OPENROUTER_KEY — openrouter.ai → Keys (bepul DeepSeek va boshqa :free modellar; kartasiz kuniga 50 so'rov)
+ *        NVIDIA_KEY     — build.nvidia.com → Get API Key (bepul sinov: DeepSeek V4.1 Flash, GLM; rasm o'qiydigan modellar ham).
+ *                         Diqqat: bepul endpoint «prototip uchun», NVIDIA so'rovlarni saqlashi mumkin — shuning uchun navbatda keyinroq.
+ *        SAMBANOVA_KEY  — cloud.sambanova.ai → API Keys (bepul, kartasiz; kuniga ~20 so'rov — oxirgi zaxira)
+ *      Kalitsiz bepul miya: Cloudflare Workers AI (binding «AI», kuniga 10 000 neuron bepul) — wrangler.kuvi.toml
+ *        orqali joylansa o'zi ulanadi; qo'lda joylansa: Worker → Settings → Bindings → Add → Workers AI → nomi AI.
+ *      Himoya: binding «RL» (Rate Limiting, wrangler.kuvi.toml) — bitta IP daqiqasiga ko'pi bilan 20 so'rov,
+ *        barcha Cloudflare serverlarida umumiy. Bo'lmasa — pastdagi taxminiy (xotiradagi) chegara ishlaydi.
+ *        IP_DAILY — bitta IP kuniga nechta chuqur so'rov (standart 60)
  *        GEMINI_KEY     — aistudio.google.com → Get API key (Gemini Flash, bepul limit bilan; rasmni ham o'qiydi)
  *        DEEPSEEK_KEY   — platform.deepseek.com (pullik, juda arzon)
  *        ANTHROPIC_KEY  — console.anthropic.com (Claude, pullik)   OPENAI_KEY — platform.openai.com (ChatGPT, pullik)
@@ -43,7 +51,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-12-03"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-04"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -68,21 +76,32 @@ const PROV = {
   gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_KEY" },
   deepseek: { url: "https://api.deepseek.com/chat/completions", key: "DEEPSEEK_KEY", paid: 1 },
   claude: { url: "https://api.anthropic.com/v1/chat/completions", key: "ANTHROPIC_KEY", paid: 1 },
-  openai: { url: "https://api.openai.com/v1/chat/completions", key: "OPENAI_KEY", paid: 1 }
+  openai: { url: "https://api.openai.com/v1/chat/completions", key: "OPENAI_KEY", paid: 1 },
+  // Cloudflare Workers AI — kalit kerak emas: Worker'ning o'z «AI» binding'i (kuniga 10 000 neuron bepul, ma'lumot o'qitishga ishlatilmaydi)
+  cfai: { bind: "AI" },
+  sambanova: { url: "https://api.sambanova.ai/v1/chat/completions", key: "SAMBANOVA_KEY" },
+  nvidia: { url: "https://integrate.api.nvidia.com/v1/chat/completions", key: "NVIDIA_KEY" }
 };
+const NV = "https://integrate.api.nvidia.com/v1";
 // [provayder, model nomini almashtiruvchi o'zgaruvchi, standart modellar]
 const ROUTES = {
   deep: [
     ["claude", "CLAUDE_MODEL", ["claude-sonnet-5-5"]],
     ["openai", "OPENAI_MODEL", ["gpt-5-mini"]],
     ["deepseek", "DEEPSEEK_MODEL", ["deepseek-v4-pro", "deepseek-flash"]], // 2026-noyabr: V4 Pro va V4.1 Flash (eski nomlar o'chirilgan)
+    // bepul miyalar: avval o'qitishga ma'lumot olmaydiganlari (Groq, Cloudflare), keyin Gemini va OpenRouter
+    ["groq", "", G_DEEP],
+    ["cfai", "CF_MODELS", ["@cf/openai/gpt-oss-120b"]],
     ["gemini", "GEMINI_MODEL", ["gemini-2.5-flash"]],
+    ["nvidia", "NV_MODELS", ["deepseek-ai/deepseek-v4.1-flash", "z-ai/glm-5.3"]],
     ["orouter", "OR_MODELS", ["deepseek/deepseek-v4-flash:free", "deepseek/deepseek-r1-0528:free", "deepseek/deepseek-chat-v3.1:free"]],
-    ["groq", "", G_DEEP]
+    ["sambanova", "SN_MODELS", ["gpt-oss-120b", "DeepSeek-V3.1"]]
   ],
-  fast: [["groq", "", G_CHAT], ["gemini", "GEMINI_FAST", ["gemini-2.5-flash-lite"]], ["orouter", "OR_FAST", ["deepseek/deepseek-v4-flash:free"]]],
+  fast: [["groq", "", G_CHAT], ["cfai", "CF_FAST", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]], ["gemini", "GEMINI_FAST", ["gemini-2.5-flash-lite"]],
+    ["nvidia", "NV_FAST", ["deepseek-ai/deepseek-v4.1-flash"]], ["orouter", "OR_FAST", ["deepseek/deepseek-v4-flash:free"]], ["sambanova", "SN_FAST", ["gpt-oss-120b"]]],
   // rasm o'qiy oladigan miyalar (Groq'da hozir bunday model yo'q)
-  vision: [["gemini", "GEMINI_VISION", ["gemini-2.5-flash", "gemini-2.5-flash-lite"]], ["openai", "OPENAI_VISION", ["gpt-5-mini"]], ["orouter", "OR_VISION", ["google/gemma-3-27b-it:free", "mistralai/mistral-small-3.2-24b-instruct:free"]]]
+  vision: [["gemini", "GEMINI_VISION", ["gemini-2.5-flash", "gemini-2.5-flash-lite"]], ["openai", "OPENAI_VISION", ["gpt-5-mini"]],
+    ["nvidia", "NV_VISION", ["meta/llama-4-maverick-17b-128e-instruct", "meta/llama-3.2-90b-vision-instruct"]], ["orouter", "OR_VISION", ["google/gemma-3-27b-it:free", "mistralai/mistral-small-3.2-24b-instruct:free"]]]
 };
 const cool = new Map(); // band/limit tugagan model — bir muddat chetlab o'tiladi
 const PAID = { day: "", n: 0 };
@@ -97,7 +116,14 @@ function yol(kind, miya) {
   if (!f.length) f = ROUTES.deep.concat(ROUTES.fast).filter(x => x[0] === miya).slice(0, 1);
   return f.concat(base.filter(x => x[0] !== miya));
 }
-function provs(env) { const o = {}; for (const k in PROV) o[k] = !!env[PROV[k].key]; return o; }
+function provs(env) { const o = {}; for (const k in PROV) o[k] = !!env[PROV[k].bind || PROV[k].key]; return o; }
+// bitta IP kuniga nechta chuqur (ko'p bosqichli) so'rov — bepul limitni bir kishi tugatib qo'ymasin
+const DEEP_IP = new Map(); let DEEP_DAY = "";
+function deepOk(env, ip) {
+  const d = new Date().toISOString().slice(0, 10); if (DEEP_DAY !== d) { DEEP_DAY = d; DEEP_IP.clear(); }
+  const n = (DEEP_IP.get(ip) || 0) + 1; DEEP_IP.set(ip, n); if (DEEP_IP.size > 20000) DEEP_IP.clear();
+  return n <= (+env.IP_DAILY || 60);
+}
 const G_STT = ["whisper-large-v3", "whisper-large-v3-turbo"];
 const LIMIT = 150, WINDOW = 10 * 60 * 1000; // bitta IP: 10 daqiqada 150 so'rov (taxminiy himoya)
 const hits = new Map();
@@ -115,9 +141,11 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     if (url.pathname === "/ping") return json({ ok: true, v: VER, fikr: true, chuqur: true, tg: true, region: env.AZ_REGION || "", key: !!env.AZ_KEY, groq: !!env.GROQ_KEY, brains: provs(env), agent: !!(env.AGENT_URL || AGENT_URL) }, 200, cors);
     if (!ok) return json({ error: "ruxsat yo'q" }, 403, cors);
-    if (bot) { if (url.pathname !== "/chat") return json({ error: "ruxsat yo'q" }, 403, cors); if (!botOk(env)) return json({ error: "bot uchun kunlik limit tugadi" }, 429, cors); }
+    if (bot) { if (!/^\/(chat|gstt|tts)$/.test(url.pathname)) return json({ error: "ruxsat yo'q" }, 403, cors); if (!botOk(env)) return json({ error: "bot uchun kunlik limit tugadi" }, 429, cors); }
     else {
       const ip = req.headers.get("CF-Connecting-IP") || "?", now = Date.now(), h = hits.get(ip) || { t: now, n: 0 };
+      // Cloudflare Rate Limiting binding — barcha serverlarda umumiy (wrangler.kuvi.toml: daqiqasiga 20)
+      if (env.RL && url.pathname === "/chat") { try { const r = await env.RL.limit({ key: ip }); if (!r.success) return json({ error: "juda tez so'rayapsiz — bir daqiqa kuting" }, 429, cors); } catch (e) {} }
       if (now - h.t > WINDOW) { h.t = now; h.n = 0; }
       if (++h.n > LIMIT) return json({ error: "juda ko'p so'rov, biroz kuting" }, 429, cors);
       hits.set(ip, h); if (hits.size > 5000) hits.clear();
@@ -151,8 +179,13 @@ async function tgRelay(req, env, ctx) {
 
 async function tts(req, env, cors) {
   const b = await req.json().catch(() => ({}));
-  const text = String(b.text || "").replace(/\s+/g, " ").trim().slice(0, 600);
+  let raw = String(b.text || "");
+  // md: true — javob matni (Markdown + LaTeX) ovozga tayyorlanadi: formulalar o'qiladigan ko'rinishga, belgilar olib tashlanadi
+  if (b.md) raw = lxMatn(raw.replace(/```[\s\S]*?```/g, " ").replace(/\[(?:neutral|happy|love|think|strict|jealous|sad|wow|laugh|cry|shy|wink)\]/gi, ""))
+    .replace(/[#*_`>|]+/g, " ").replace(/【|】/g, "");
+  const text = raw.replace(/\s+/g, " ").trim().slice(0, 600);
   if (!text) return json({ error: "matn yo'q" }, 400, cors);
+  const ogg = b.fmt === "ogg"; // Telegram ovozli xabari uchun OGG/Opus
   const lang = ["uz", "en", "ru"].includes(b.lang) ? b.lang : "uz", g = b.g === "m" ? "m" : "f";
   const voice = VOICES[lang + "-" + g], md = MOOD[b.mood] || MOOD.neutral;
   const rate = clamp(md[0] + (Number(b.rate) || 0), -30, 30), pitch = clamp(md[1], -20, 20);
@@ -160,11 +193,11 @@ async function tts(req, env, cors) {
     '<prosody rate="' + sign(rate) + '%" pitch="' + sign(pitch) + '%">' + esc(text) + "</prosody></voice></speak>";
   const r = await fetch("https://" + env.AZ_REGION + ".tts.speech.microsoft.com/cognitiveservices/v1", {
     method: "POST",
-    headers: { "Ocp-Apim-Subscription-Key": env.AZ_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "kuvonch-kuvi" },
+    headers: { "Ocp-Apim-Subscription-Key": env.AZ_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": ogg ? "ogg-24khz-16bit-mono-opus" : "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "kuvonch-kuvi" },
     body: ssml
   });
   if (!r.ok) return json({ error: "azure " + r.status, detail: (await r.text()).slice(0, 200) }, r.status === 429 ? 429 : 502, cors);
-  return new Response(r.body, { headers: Object.assign({ "Content-Type": "audio/mpeg", "Cache-Control": "public, max-age=2592000" }, cors) });
+  return new Response(r.body, { headers: Object.assign({ "Content-Type": ogg ? "audio/ogg" : "audio/mpeg", "Cache-Control": "public, max-age=2592000" }, cors) });
 }
 
 async function stt(req, env, url, cors) {
@@ -190,6 +223,10 @@ const TG_TIZIM = "Sen Kuvi — Kuvonch Academy (kuvonch.uz) ning sun'iy intellek
   "- Har qanday savolga — matematika, fizika, kimyo, informatika, tillar, tarix, kasb va hayotiy savollarga — chuqur o'ylab, aniq va to'liq javob ber. Faqat sayt mavzulari bilan cheklanma.\n" +
   "- Javobni darhol ber: avval qisqa aniq javob yoki xulosa, keyin kerak bo'lsa qadam-baqadam tushuntirish. Nima uchun shunday ekanini, g'oya qayerdan kelib chiqishini va boshqa tushunchalar bilan bog'liqligini ham tushuntir. Foydalanuvchini savolga ko'mib tashlama: savol tushunarsiz bo'lsa ham eng ehtimolli ma'noda javob ber, kerak bo'lsa oxirida bitta aniqlashtiruvchi savol ber.\n" +
   "- Masala yechganda: Berilgan → qoida yoki formula → hisob (har qadam) → tekshirish (javobni o'rniga qo'yib) → «Javob: …».\n" +
+  "- Mantiqiy va tanqidiy fikrla: javob yozishdan oldin shartni aniq tushun (nima berilgan, nima so'ralgan, qanday cheklovlar bor), reja tuz, har qadamni oldingisidan asosla. " +
+  "Yakuniy natijani albatta tekshir: o'rniga qo'yish, boshqa usul yoki taxminiy baho, birlik, ishora, aniqlanish sohasi, chegaraviy holat. Tekshiruvda xato chiqsa — tuzat, xatoni yashirma. " +
+  "Formulani yodga tayanib yozganda uni oddiy holatda sinab ko'r (masalan n=1, x=0). Savolning o'zida xato yoki noto'g'ri taxmin bo'lsa — muloyim ko'rsat. " +
+  "Fakt va xulosani ajrat; ishonching past bo'lsa «taxminan», «tekshirish kerak» deb ochiq ayt.\n" +
   "- Telegram LaTeX'ni ko'rsatmaydi: formulalarni oddiy matn va Unicode belgilar bilan yoz: x², x³, √x, ∛x, ½, π, ≤, ≥, ≠, ≈, ·, ×, ÷, →, ∞, ∫, ∑, Δ, α, β, °. Murakkab kasrni (a+b)/(c−d) ko'rinishida yoz.\n" +
   "- Qisqa paragraflar, kerak bo'lsa «•» ro'yxat va **qalin** ajratish. Jadval ishlatma.\n" +
   "- Foydalanuvchi qaysi tilda yozsa, o'sha tilda javob ber (odatda o'zbekcha, lotin yozuvida).\n" +
@@ -197,7 +234,11 @@ const TG_TIZIM = "Sen Kuvi — Kuvonch Academy (kuvonch.uz) ning sun'iy intellek
   "- Kimligingni so'rashsa: «Men Kuvi — Kuvonch Academy'ning AI ustoziman» de; inson emasligingni yashirma.";
 // «To'liq chuqur o'ylash»: ikkinchi bosqich — mustaqil tekshiruvchi
 const TEKSHIR = "Sen qat'iy va diqqatli tekshiruvchisan (matematika, fizika, kimyo, informatika va boshqa fanlar). Senga savol va unga yozilgan javob beriladi. " +
-  "Vazifang: javobdagi har bir hisob, formula, mantiqiy qadam va yakuniy natijani MUSTAQIL qayta hisoblab tekshirish (javobni tenglamaga qo'yib, boshqa usul bilan, chegaraviy holat, birlik va aniqlanish sohasini tekshirib). Javobni qayta yozma.\n" +
+  "Vazifang: javobdagi har bir hisob, formula, mantiqiy qadam va yakuniy natijani MUSTAQIL qayta hisoblab tekshirish. Javobga ishonma — o'zing yech, keyin solishtir. Tekshiruv ro'yxati:\n" +
+  "1) Shart to'g'ri o'qilganmi (nima berilgan, nima so'ralgan, hamma holat ko'rilganmi)? 2) Har bir formula to'g'rimi va shu holatga qo'llash mumkinmi (shartlari bajarilganmi)? " +
+  "3) Arifmetika va algebra: har o'tishni qayta hisobla. 4) Natijani tenglamaga/shartga qo'yib ko'r, boshqa usul yoki taxminiy baho bilan solishtir. " +
+  "5) Birlik, ishora, aniqlanish sohasi, begona ildiz, chegaraviy holat (0, 1, cheksizlik). 6) Mantiq: xulosa dalillardan kelib chiqadimi, isbotda bo'shliq yo'qmi, misol umumiy da'vo o'rniga ishlatilmaganmi? " +
+  "Javobni qayta yozma.\n" +
   "Natijani o'zbek tilida (lotin yozuvida) aynan shu ko'rinishda yoz:\n" +
   "HUKM: TO'G'RI  (yoki: HUKM: XATO)\nTekshirildi: 1–3 qisqa gap — nimalar qayta hisoblandi.\nXatolar: faqat HUKM: XATO bo'lsa — qaysi qadamda nima noto'g'ri va to'g'risi qanday (aniq qiymatlar bilan).\n" +
   "Ko'pi bilan 150 so'z. Faqat mazmuniy xato (noto'g'ri hisob, noto'g'ri formula yoki xulosa, yechimning muhim qismi yetishmasligi) bo'lsa XATO de; uslub, yozuv shakli yoki qisqalik uchun XATO dema.";
@@ -208,6 +249,8 @@ async function chat(req, env, cors) {
     .map(m => ({ role: ["system", "user", "assistant"].includes(m && m.role) ? m.role : "user", content: String((m && m.content) || "").slice(0, 8000) }))
     .filter(m => m.content);
   if (!msgs.some(m => m.role === "user")) return json({ error: "xabar yo'q" }, 400, cors);
+  if ((b.chuqur || b.deep) && !isBot(req) && !deepOk(env, req.headers.get("CF-Connecting-IP") || "?"))
+    return json({ error: "bugungi chuqur fikrlash limiti tugadi — ertaga yoki «⚡ Tez» rejimida so'rang" }, 429, cors);
   if (b.preset === "tg") {
     const qo = b.qosh ? "\n\n" + String(b.qosh).slice(0, 2000) : "";
     const si = msgs.findIndex(m => m.role === "system");
@@ -356,6 +399,13 @@ function bodyFor(p, model, msgs, o) {
     b.max_tokens = mx; b.temperature = 0.6; b.reasoning = { effort: o.effort === "high" ? "high" : "medium", exclude: !o.fikr };
   } else if (p === "gemini") {
     b.max_tokens = mx; b.temperature = o.deep ? 0.6 : 0.85; b.reasoning_effort = o.deep ? (o.effort === "high" ? "high" : "medium") : "low";
+  } else if (p === "nvidia") {
+    b.max_tokens = Math.min(mx, 8000); b.temperature = o.deep ? 0.6 : 0.8;
+    // DeepSeek/GLM: o'ylash rejimi shablon orqali yoqiladi; o'ylash matni delta.reasoning_content da keladi
+    if (/deepseek|glm/i.test(model)) b.chat_template_kwargs = { thinking: !!o.deep, enable_thinking: !!o.deep };
+  } else if (p === "sambanova") {
+    b.max_tokens = Math.min(mx, 4000); b.temperature = o.deep ? 0.5 : 0.8;
+    if (/gpt-oss/i.test(model)) b.reasoning_effort = o.effort;
   } else if (p === "deepseek") {
     // V4 doim o'ylaydi (o'ylash matni delta.reasoning_content da keladi); kuchi: low | high | max
     b.max_tokens = Math.min(mx, 8000); b.reasoning_effort = o.effort === "high" ? "max" : o.effort === "low" ? "low" : "high";
@@ -370,11 +420,15 @@ function bodyFor(p, model, msgs, o) {
 async function callChat(env, route, msgs, o) {
   let last = "";
   for (const [p, ev, defs] of route) {
-    const P = PROV[p], key = P && env[P.key]; if (!key) continue;
+    const P = PROV[p], key = P && env[P.bind || P.key]; if (!key) continue;
     const list = ev && env[ev] ? String(env[ev]).split(",").map(x => x.trim()).filter(Boolean) : defs;
     for (const model of list) {
       const ck = p + ":" + model; if ((cool.get(ck) || 0) > Date.now()) continue;
       if (P.paid && !paidOk(env)) break;
+      if (P.bind) {
+        try { return { r: await cfaiRun(env[P.bind], model, msgs, o), tag: p + "/" + model }; }
+        catch (e) { last = p + "/" + model + " " + String(e && e.message || e).slice(0, 120); cool.set(ck, Date.now() + (/limit|neuron|429|capacity|3040|4006/i.test(last) ? 600000 : 60000)); continue; }
+      }
       let r;
       try { r = await fetch(P.url, { method: "POST", headers: Object.assign({ "Authorization": "Bearer " + key, "Content-Type": "application/json" }, P.h || {}), body: JSON.stringify(bodyFor(p, model, msgs, o)) }); }
       catch (e) { last = p + "/" + model + " " + String(e && e.message || e).slice(0, 80); cool.set(ck, Date.now() + 30000); continue; }
@@ -386,10 +440,59 @@ async function callChat(env, route, msgs, o) {
   }
   return { err: last };
 }
+/* ---------- Cloudflare Workers AI (binding) → OpenAI ko'rinishidagi javob ----------
+   Binding javobi modelga qarab turlicha: {response}, {choices}, yoki Responses API ({output}). Hammasini bir xil qilib,
+   qolgan kod (javobi, oqim) o'zgarishsiz ishlashi uchun «Response» obyektiga o'raymiz. */
+async function cfaiRun(AI, model, msgs, o) {
+  if (msgs.some(m => typeof m.content !== "string")) throw new Error("rasm qo'llanmaydi");
+  const inp = { messages: msgs, max_tokens: o.maxT, stream: !!o.stream };
+  if (/gpt-oss/.test(model)) inp.reasoning = { effort: o.effort };
+  else inp.temperature = o.deep ? 0.6 : 0.8;
+  const out = await AI.run(model, inp);
+  if (o.stream && out && typeof out.getReader === "function") {
+    const enc = new TextEncoder(), dec = new TextDecoder(); let buf = "", tamom = false;
+    const sse = d => enc.encode("data: " + JSON.stringify({ choices: [{ index: 0, delta: d }] }) + "\n\n");
+    const ts = new TransformStream({
+      transform(chunk, ctl) {
+        buf += dec.decode(chunk, { stream: true });
+        const lines = buf.split("\n"); buf = lines.pop();
+        for (const ln of lines) {
+          const t = ln.trim(); if (!t.startsWith("data:")) continue;
+          const d = t.slice(5).trim(); if (d === "[DONE]") { if (!tamom) ctl.enqueue(enc.encode("data: [DONE]\n\n")); tamom = true; continue; }
+          let j; try { j = JSON.parse(d); } catch (e) { continue; }
+          if (j.choices) { ctl.enqueue(enc.encode("data: " + JSON.stringify(j) + "\n\n")); continue; }
+          if (typeof j.response === "string" && j.response) ctl.enqueue(sse({ content: j.response }));
+          else if (j.type && /reasoning.*delta/.test(j.type) && j.delta) { if (o.fikr) ctl.enqueue(sse({ reasoning: String(j.delta) })); }
+          else if (j.type && /output_text\.delta/.test(j.type) && j.delta) ctl.enqueue(sse({ content: String(j.delta) }));
+        }
+      },
+      flush(ctl) { if (!tamom) ctl.enqueue(enc.encode("data: [DONE]\n\n")); }
+    });
+    return new Response(out.pipeThrough(ts), { headers: { "Content-Type": "text/event-stream" } });
+  }
+  // oqimsiz: matn va o'ylashni topib, OpenAI shakliga keltiramiz
+  let text = "", fikr = "";
+  if (out && out.choices && out.choices[0]) { const m = out.choices[0].message || {}; text = m.content || ""; fikr = m.reasoning_content || m.reasoning || ""; }
+  else if (out && typeof out.response === "string") text = out.response;
+  else if (out && Array.isArray(out.output)) {
+    for (const it of out.output) for (const c of (it.content || []).concat(it.summary || [])) {
+      if (!c || typeof c.text !== "string") continue;
+      if (it.type === "reasoning") fikr += c.text; else text += c.text;
+    }
+  }
+  if (!text) throw new Error("bo'sh javob");
+  const body = { choices: [{ index: 0, message: { role: "assistant", content: text, reasoning: fikr } }] };
+  if (o.stream) {
+    const t = "data: " + JSON.stringify({ choices: [{ index: 0, delta: { content: text } }] }) + "\n\ndata: [DONE]\n\n";
+    return new Response(t, { headers: { "Content-Type": "text/event-stream" } });
+  }
+  return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } });
+}
 // Groq'dagi mavjud modellar ro'yxati (faqat nomlari) va qaysi miyalar ulangani
 async function models(env, cors) {
   const out = { brains: provs(env), groq: [] };
   if (env.GROQ_KEY) { try { const r = await fetch(GROQ + "/models", { headers: { "Authorization": "Bearer " + env.GROQ_KEY } }); const j = await r.json(); out.groq = (j.data || []).map(m => m.id).sort(); } catch (e) { out.err = String(e).slice(0, 100); } }
+  if (env.NVIDIA_KEY) { try { const r = await fetch(NV + "/models", { headers: { "Authorization": "Bearer " + env.NVIDIA_KEY } }); const j = await r.json(); out.nvidia = (j.data || []).map(m => m.id).filter(x => /deepseek|glm|qwen|gpt-oss|llama-4|vision/i.test(x)).sort(); } catch (e) { out.nverr = String(e).slice(0, 100); } }
   return json(out, 200, cors);
 }
 
@@ -543,18 +646,23 @@ async function gstt(req, env, url, cors) {
   const audio = await req.arrayBuffer();
   if (!audio.byteLength) return json({ error: "ovoz yo'q" }, 400, cors);
   if (audio.byteLength > 1900000) return json({ error: "ovoz juda uzun (60 soniyagacha)" }, 413, cors);
-  let r = await whisper(env, audio, lang);
+  // ovoz turi: brauzer — webm/ogg/mp4, Telegram — ogg (opus); bo'lmasa wav
+  const ct = String(req.headers.get("Content-Type") || "").toLowerCase();
+  const ext = /webm/.test(ct) ? "webm" : /ogg|opus/.test(ct) ? "ogg" : /mp4|m4a|aac/.test(ct) ? "m4a" : /mpeg|mp3/.test(ct) ? "mp3" : "wav";
+  let r = await whisper(env, audio, lang, ext);
   // til avto: o'zbekchani Whisper ba'zan turkcha/qozoqcha deb o'ylaydi — o'zbekcha deb qayta tinglaymiz
-  if (r.ok && !lang && !/^(en|ru|uz)$/.test(r.lang)) r = await whisper(env, audio, "uz");
+  if (r.ok && !lang && !/^(en|ru|uz)$/.test(r.lang)) r = await whisper(env, audio, "uz", ext);
   if (!r.ok) return json({ error: "groq " + r.err }, /^429/.test(r.err) ? 429 : 502, cors);
   return json({ text: r.text, lang: r.lang, model: r.model }, 200, cors);
 }
 const WL = { english: "en", en: "en", russian: "ru", ru: "ru", uzbek: "uz", uz: "uz" };
-async function whisper(env, audio, lang) {
+async function whisper(env, audio, lang, ext) {
+  ext = ext || "wav";
+  const MT = { wav: "audio/wav", webm: "audio/webm", ogg: "audio/ogg", m4a: "audio/mp4", mp3: "audio/mpeg" };
   let last = "";
   for (const model of G_STT) {
     const fd = new FormData();
-    fd.append("file", new Blob([audio], { type: "audio/wav" }), "ovoz.wav");
+    fd.append("file", new Blob([audio], { type: MT[ext] || "audio/wav" }), "ovoz." + ext);
     fd.append("model", model); fd.append("response_format", lang ? "json" : "verbose_json"); fd.append("temperature", "0");
     if (lang) fd.append("language", lang);
     if (lang === "uz") fd.append("prompt", "O'zbekcha, lotin yozuvida.");

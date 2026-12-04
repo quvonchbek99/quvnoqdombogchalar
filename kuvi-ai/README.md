@@ -17,11 +17,12 @@ Ikkala saytda bitta miya, bitta agentlar va skilllar to'plami ishlaydi.
 
 | Fayl | Vazifasi |
 |---|---|
-| `kuvi-ai/agentlar.js` | agentlar (javob, maslahatchi, ilmiy), skilllar (formula, ilmiy), fikrlash qoidalari — ikkala sayt shu fayldan oladi |
+| `kuvi-ai/agentlar.js` | agentlar (javob, maslahatchi, ilmiy), skilllar (formula, mantiq, ilmiy, hazil), fikrlash qoidalari — ikkala sayt shu fayldan oladi |
 | `kuvi-ai/kuvi-ai.js` | mijoz moduli: `/chat` oqimi, «Kuvi qanday fikrladi» paneli, markdown + KaTeX, eksport (.tex, Overleaf, Word) |
 | `kuvi-ai.html` | Kuvi AI sahifasi |
 | `kuvi-ai/SKILL-ilmiy-yozish.md` | Kuvi AI boshlanadigan skill: ilmiy yozish dasturlari va to'liq matematik format |
 | `tools/kuvi-ovoz-worker.js` | server: miya (`/chat`, `fikr: true` — fikrlash oqimi) va ovoz (`/tts`, `/stt`, `/gstt`) |
+| `wrangler.kuvi.toml` | server joylash sozlamasi: Workers AI va Rate Limit binding'lari (kalitlar bu yerda yo'q) |
 | `.github/workflows/kuvi-server.yml` | agent: server fayli o'zgarsa Cloudflare'ga o'zi joylaydi |
 
 ## 3. Serverni yangilash (bir marta kerak)
@@ -49,13 +50,22 @@ Saytga, GitHub'ga yoki chatga qo'ymang — Worker ularni yashiradi.
 |---|---|---|---|
 | `GROQ_KEY` | oddiy suhbat, bepul fikrlash (openai/gpt-oss-120b), ovozni tanish | bepul, kartasiz | console.groq.com → API Keys |
 | `DEEPSEEK_KEY` | kuchli «Fikrlash» (DeepSeek V4 Pro) — fikrlash jarayoni ko'rinadi | pullik, juda arzon (balans to'ldiriladi) | platform.deepseek.com → Top up → API keys |
+| — (kalit kerak emas) | **Cloudflare Workers AI** (`@cf/openai/gpt-oss-120b`) — kalitsiz bepul zaxira, `AI` binding orqali | bepul, kuniga 10 000 neuron | `wrangler.kuvi.toml` o'zi ulaydi; qo'lda: Worker → Settings → Bindings → Add → Workers AI → nomi `AI` |
 | `OPENROUTER_KEY` | bepul zaxira (DeepSeek `:free` modellar) | bepul, kuniga ~50 so'rov | openrouter.ai → Keys |
-| `GEMINI_KEY` | zaxira (Gemini Flash) | bepul limit bilan | aistudio.google.com → Get API key |
+| `GEMINI_KEY` | zaxira (Gemini Flash), rasmdagi masalani o'qiydi | bepul limit bilan (⚠️ bepul tarifda Google so'rovlarni o'qitishga ishlatishi mumkin) | aistudio.google.com → Get API key |
+| `NVIDIA_KEY` | DeepSeek V4.1 Flash va GLM (bepul endpoint), rasm o'qiydigan Llama modellari | bepul sinov (⚠️ «prototip uchun»; NVIDIA so'rovlarni saqlashi mumkin, ba'zan band) | build.nvidia.com → Get API Key |
+| `SAMBANOVA_KEY` | oxirgi bepul zaxira (gpt-oss-120b) | bepul, kuniga ~20 so'rov | cloud.sambanova.ai → API Keys |
+| `IP_DAILY` | bitta IP kuniga nechta chuqur so'rov (standart 60), oddiy o'zgaruvchi | — | — |
 | `ANTHROPIC_KEY` | Claude Sonnet 5.5 — kuchli, lekin fikrlash matnini qaytarmaydi | pullik | console.anthropic.com |
 | `OPENAI_KEY` | GPT-5 mini — fikrlash matnini qaytarmaydi | pullik | platform.openai.com |
 | `PAID_DAILY` | pullik miyaga kunlik so'rov chegarasi (standart 400), oddiy o'zgaruvchi | — | — |
 
-Chuqur fikrlash tartibi — kaliti bor birinchisi ishlaydi: **Claude → OpenAI → DeepSeek → Gemini → OpenRouter → Groq**.
+Chuqur fikrlash tartibi — kaliti bor birinchisi ishlaydi: **Claude → OpenAI → DeepSeek → Groq → Cloudflare AI → Gemini → NVIDIA (DeepSeek) → OpenRouter (DeepSeek) → SambaNova**.
+Oddiy suhbat: **Groq → Cloudflare AI → Gemini → NVIDIA → OpenRouter → SambaNova**. Bepul miyalarda avval ma'lumotni o'qitishga ishlatmaydiganlari turadi.
+Biri band bo'lsa yoki limiti tugasa, server keyingisiga o'zi o'tadi.
+
+**Himoya:** kalitlar faqat serverda; saytlar ro'yxati (CORS) — faqat kuvonch.uz va texnikum1son.uz; bitta IP daqiqasiga 20 ta so'rov
+(`RL` binding, barcha serverlarda umumiy) va kuniga 60 ta chuqur so'rov; pullik miyaga kunlik chegara (`PAID_DAILY`).
 Fikrlash jarayoni ko'rinsin desangiz, chuqur fikrlash uchun DeepSeek yoki Groq qoldiring (Claude/OpenAI kalitini qo'shmang).
 Pullik kalitda provayder kabinetida oylik chegara qo'ying — narxlar o'zgarib turadi.
 
@@ -70,3 +80,14 @@ Pullik kalitda provayder kabinetida oylik chegara qo'ying — narxlar o'zgarib t
 - `kuvi-ai.html?rejim=ilmiy&fikr=2&q=...` — rejim, fikrlash darajasi va savolni havola orqali berish.
 - Formulani bosish — LaTeX nusxa. Word'da: **Alt+=** → LaTeX → joylang (yoki «📝 Word» tugmasi).
 - «🌿 Overleaf» — javob to'liq LaTeX hujjat bo'lib overleaf.com'da ochiladi (pdfLaTeX).
+
+## 7. Ko'rish, eshitish, gapirish, bilim bazasi, video (2026-12-04)
+
+- **📷 Ko'rish** — kuvi-ai.html'da 📷 tugmasi (yoki rasmni joylash Ctrl+V); Telegram botga rasm yuborish. Rasm o'qiydigan miya: `GEMINI_KEY`, `NVIDIA_KEY` yoki OpenRouter.
+- **🎤 Eshitish** — kuvi-ai.html'da 🎤 tugmasi; botga ovozli xabar. Server `/gstt` (Groq Whisper, `GROQ_KEY`) brauzer (webm) va Telegram (ogg) ovozini tushunadi.
+- **🔊 Gapirish** — har javob ostida «🔊 O'qib ber»; botda ovozli savolga javob ovozli xabar bilan ham keladi (`KUVI_OVOZ` = HA). Ovoz: Azure (`AZ_KEY`, `AZ_REGION`), formulalar o'qiladigan ko'rinishga o'tadi.
+- **📚 Bilim bazasi (Telegram)** — bot jadvalidagi **«Bilim»** varag'i: A — kalit so'zlar, B — ma'lumot (kurslar, narx, manzil, jadval…). Savolga mos 3 ta qator Kuvi'ga beriladi; Kuvi shunga tayanib javob beradi, yo'q narsani to'qimaydi. Varaq birinchi ishga tushishda o'zi yaratiladi. Suhbat xotirasi — oxirgi 6 savol-javob.
+- **🗣 Tabiiy muloqot** — `tabiiy` skilli (odamga yaqin, jonli o'zbek tili, suhbatni eslash).
+- **🎬 Video yaratuvchi** — yangi rejim: hook, sahnalar jadvali, ovoz matni, har sahna uchun AI video prompti (Kling/Veo/Runway/Higgsfield), CapCut'da yig'ish. Videoning o'zini bepul API yaratib bera olmaydi — Kuvi tayyor reja va promptlarni beradi, ovozni «🔊» bilan oladi; avtomatik video uchun `tools/ezop-video.py` namunasi bor (ffmpeg + bepul ovoz).
+- Bot fayli: `apps-script/agent-bot-kuvi.gs` → Apps Script loyihasidagi Kuvi.gs ga nusxalab, **Deploy → Manage deployments → New version**.
+

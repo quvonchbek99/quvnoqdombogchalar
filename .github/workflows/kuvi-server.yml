@@ -15,6 +15,7 @@ on:
     paths:
       - "tools/kuvi-ovoz-worker.js"
       - ".github/workflows/kuvi-server.yml"
+      - "wrangler.kuvi.toml"
   workflow_dispatch:
 
 permissions:
@@ -52,7 +53,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy tools/kuvi-ovoz-worker.js --name kuvi-ovoz --compatibility-date 2026-11-01 --keep-vars
+          command: deploy --config wrangler.kuvi.toml --keep-vars
 
       - name: Server javob beryaptimi (/ping)
         if: steps.k.outputs.bor == '1'

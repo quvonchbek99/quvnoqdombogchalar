@@ -14,11 +14,14 @@
  *   • Eski rejim: har daqiqada poll() o'zi tekshiradi (webhook o'chirilgan bo'lsa).
  *  ▶ webhookUlash — tezkor rejimni yoqadi (Deploy → Web app qilingandan keyin, bir marta)
  *  ▶ webhookOchir — eski (har daqiqa) rejimga qaytaradi
+ *  🎤 Ovozli xabar — Kuvi eshitadi (Groq Whisper, server orqali), javob beradi va (KUVI_OVOZ = HA) javobni ovoz bilan ham yuboradi.
+ *  📚 Bilim bazasi — jadvaldagi «Bilim» varag'i: A — kalit so'zlar, B — ma'lumot. Savolga mos qatorlar Kuvi'ga beriladi,
+ *     Kuvi Kuvonch Academy, kurslar, narx, manzil kabi savollarga shu ma'lumotga tayanib to'liq javob beradi (to'qimaydi).
  *  ▶ kuviSinov    — Kuvi serveriga sinov savoli yuborib, javobni Log'da ko'rsatadi (Telegram'ga hech narsa yubormaydi)
  */
 
 const KUVI_SERVER = 'https://kuvi-ovoz.quvonchmash12.workers.dev';
-const KUVI_MIGRATSIYA = 'kuvi-2';
+const KUVI_MIGRATSIYA = 'kuvi-3';
 
 /* ================= Har daqiqada (trigger) ================= */
 
@@ -226,6 +229,7 @@ function kuviXabar_(token, s, props, cache, m, majburDaraja) {
       chat_id: m.chat.id, parse_mode: 'HTML', link_preview_options: { is_disabled: true },
       text: 'Salom' + (ism ? ', ' + kvH_(ism) : '') + '! 👋 Men <b>Kuvi</b> — Kuvonch Academy\'ning AI ustoziman.\n\n' +
         'Istalgan savolingizni yozing: matematika, fizika, kimyo, informatika, tillar va boshqa fanlar. Masala yuborsangiz — qadam-baqadam yechib, javobni tekshirib beraman.\n\n' +
+        '🎤 Ovozli xabar yuborsangiz ham tushunaman va ovoz bilan javob beraman. 📷 Masalaning rasmini yuborsangiz — yechib beraman.\n' +
         '🧠 Qiyin masala bo\'lsa, boshiga <b>/chuqur</b> deb yozing: avval yechaman, keyin mustaqil tekshiraman, xato bo\'lsa tuzataman.\n' +
         '📊 Kunlik limit: ' + lim.kun + ' ta savol (shundan ' + lim.chuqur + ' tasi chuqur o\'ylash).\n\n' +
         'Masalan: <i>2x² − 5x + 2 = 0 ni yech</i> yoki <i>Integral nima? Sodda tushuntir</i>.'
@@ -238,11 +242,16 @@ function kuviXabar_(token, s, props, cache, m, majburDaraja) {
     return;
   }
   if (/^\/tozala\b/i.test(t)) { cache.remove('kvc|' + m.chat.id); kvYubor_(token, { chat_id: m.chat.id, text: 'Suhbat tarixi tozalandi 🧹' }); return; }
-  if (!t && !m.photo) {
-    if (shaxsiy && (m.voice || m.audio || m.video_note)) kvYubor_(token, { chat_id: m.chat.id, text: 'Ovozli xabarni hozircha tushunmayman — savolni matn qilib yozing 🙏', reply_parameters: { message_id: m.message_id, allow_sending_without_reply: true } });
-    return;
+  let ovoz = false;
+  if (!t && !m.photo && (m.voice || m.audio || m.video_note)) {
+    if (!shaxsiy && !(m.reply_to_message && m.reply_to_message.from && m.reply_to_message.from.is_bot)) return;
+    try { tg_(token, 'sendChatAction', { chat_id: m.chat.id, action: 'typing' }); } catch (e) {}
+    t = kvOvozMatn_(token, m.voice || m.audio || m.video_note);
+    if (!t) { kvYubor_(token, kvP_(m, { text: '🎤 Ovozni tushuna olmadim — biroz aniqroq gapiring yoki matn qilib yozing 🙏' })); return; }
+    ovoz = true;
   }
-  kuviJavob_(token, s, props, cache, m, { matn: t, daraja: majburDaraja });
+  if (!t && !m.photo) return;
+  kuviJavob_(token, s, props, cache, m, { matn: t, daraja: majburDaraja, ovoz: ovoz });
 }
 
 // «🧠 Chuqur o'ylab tekshir» tugmasi
@@ -298,6 +307,9 @@ function kuviJavob_(token, s, props, cache, m, o) {
   const xabarlar = kvKontekst_(cache, m.chat.id);
   xabarlar.push({ role: 'user', content: t || 'Rasmdagi topshiriqni qadam-baqadam yechib ber.' });
   let qosh = String(s.KUVI_QOSHIMCHA || '');
+  const bilim = kvBilim_(t);
+  if (bilim) qosh += (qosh ? '\n' : '') + bilim;
+  if (o.ovoz) qosh += (qosh ? '\n' : '') + 'Foydalanuvchi savolni OVOZ bilan berdi (matn avtomatik tanildi, so\'zlarda xato bo\'lishi mumkin — ma\'nosini tushunib javob ber). Javob ovoz bilan ham o\'qib beriladi: birinchi 2–3 gapda asosiy javobni sodda, og\'zaki tilda ayt.';
   if (biznes) qosh += (qosh ? '\n' : '') + 'Bu suhbat Quvonchbek ustozning shaxsiy Telegram chatida bo\'lyapti; ustoz hozir band (' + (o.holat || 'band') + '). Sen uning AI yordamchisisan: savolga yordam ber, javob ixcham bo\'lsin (ko\'pi bilan ~220 so\'z). Ustoz nomidan va\'da berma — uchrashuv, narx, baho, ruxsat kabi masalalarda «Ustoz bo\'shaganda o\'zi javob beradi» de.';
   let j;
   try {
@@ -315,6 +327,7 @@ function kuviJavob_(token, s, props, cache, m, o) {
   }
   const bolaklar = (j.tg && j.tg.length) ? j.tg : [kvH_(j.text || '…')];
   if (biznes) bolaklar[0] = '🤖 <b>Kuvi</b> — Quvonchbek ustozning AI yordamchisi:\n\n' + bolaklar[0];
+  if (o.ovoz) bolaklar[0] = '🎤 <i>«' + kvH_(qisqa_(t, 300)) + '»</i>\n\n' + bolaklar[0];
   const tugma = !biznes && daraja < 2 && kuviLimit_(props, s, m.from.id, 2, false).chuqurQoldi > 0
     ? { inline_keyboard: [[{ text: '🧠 Chuqur o\'ylab tekshir', callback_data: 'kv:c' }]] } : null;
   for (let i = 0; i < bolaklar.length; i++) {
@@ -322,6 +335,7 @@ function kuviJavob_(token, s, props, cache, m, o) {
     if (i === 0 && joy) kvTahrir_(token, m, joy.message_id, bolaklar[0], oxirgi ? tugma : null);
     else kvYubor_(token, kvP_(m, { text: bolaklar[i], parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: oxirgi && tugma ? tugma : undefined }));
   }
+  if (o.ovoz && (!s.KUVI_OVOZ || ha_(s.KUVI_OVOZ))) kvOvozYubor_(token, m, j.text || '');
   kvKontekstSaqla_(cache, m.chat.id, t || '[rasm]', j.text || '');
   jurnal_(ism_(m.from), 'Kuvi javob berdi', (biznes ? '(shaxsiy chat) ' : '') + (daraja === 2 ? '🧠 ' : '') + qisqa_(t || '[rasm]', 70));
 }
@@ -330,7 +344,7 @@ function kuviJavob_(token, s, props, cache, m, o) {
 function kuviSora_(xabarlar, o) {
   const d = o.daraja || 0;
   // chat uslubi: qisqa, sarlavha va chiziqlarsiz — xuddi odam yozgandek
-  const chat = 'CHAT USLUBI: bu Telegram suhbati. Javobni xuddi tirik ustoz chatda yozgandek ber: qisqa va aniq (odatda 3–10 qator), sarlavha, «———» chiziq va ortiqcha qalin matnsiz. Masala yechganda qadamlarni raqamlab yoz, oxirida «Javob: …». Foydalanuvchiga «siz» deb murojaat qil.';
+  const chat = 'CHAT USLUBI: bu Telegram suhbati. Javobni xuddi tirik, mehribon ustoz chatda yozgandek ber: qisqa va aniq (odatda 3–10 qator), sodda og\'zaki o\'zbek tili, sarlavha, «———» chiziq va ortiqcha qalin matnsiz. Rasmiy-kitobiy iboralar («mazkur», «ta\'kidlash joizki») va bo\'sh maqtov ishlatma. Suhbatda avval aytilganlarni (ism, sinf, mavzu) esla. Masala yechganda qadamlarni raqamlab yoz, oxirida «Javob: …». Foydalanuvchiga «siz» deb murojaat qil.';
   const body = {
     messages: xabarlar, preset: 'tg', tg: true, stream: false, qosh: chat + (o.qosh ? '\n' + o.qosh : ''),
     deep: d >= 1, chuqur: d === 2, fikr: d >= 1, tgFikr: d >= 1,
@@ -470,7 +484,7 @@ function kvTahrir_(token, m, msgId, html, markup) {
     try { return tg_(token, 'editMessageText', q); } catch (x) { return kvYubor_(token, kvP_(m, { text: html, parse_mode: 'HTML', reply_markup: markup || undefined })); }
   }
 }
-// suhbat xotirasi: oxirgi 3 savol-javob (6 soatgacha)
+// suhbat xotirasi: oxirgi 6 savol-javob (6 soatgacha)
 function kvKontekst_(cache, chatId) {
   let a = [];
   try { a = JSON.parse(cache.get('kvc|' + chatId) || '[]'); } catch (e) {}
@@ -481,8 +495,10 @@ function kvKontekst_(cache, chatId) {
 function kvKontekstSaqla_(cache, chatId, q, a) {
   let arr = [];
   try { arr = JSON.parse(cache.get('kvc|' + chatId) || '[]'); } catch (e) {}
-  arr.push({ q: qisqa_(q, 1200), a: qisqa_(a, 1800) });
-  if (arr.length > 3) arr = arr.slice(-3);
+  arr.push({ q: qisqa_(q, 1000), a: qisqa_(a, 1400) });
+  if (arr.length > 6) arr = arr.slice(-6);
+  // CacheService bitta qiymat uchun 100 KB gacha — oshsa eskilarini tashlaymiz
+  while (arr.length > 1 && JSON.stringify(arr).length > 90000) arr.shift();
   try { cache.put('kvc|' + chatId, JSON.stringify(arr), 21600); } catch (e) {}
 }
 // rasmni Telegram'dan olib, base64 qiladi (4 MB gacha)
@@ -493,6 +509,77 @@ function kvRasm_(token, photos) {
   const blob = UrlFetchApp.fetch('https://api.telegram.org/file/bot' + token + '/' + f.file_path).getBlob();
   return { mime: 'image/jpeg', b64: Utilities.base64Encode(blob.getBytes()) };
 }
+/* ---------- 🎤 Ovoz: eshitish (Telegram ovozi → matn) va gapirish (javob → ovozli xabar) ---------- */
+function kvOvozMatn_(token, f) {
+  if (!f || !f.file_id) return '';
+  if (f.duration && f.duration > 60) return '';
+  if (f.file_size && f.file_size > 1900000) return '';
+  try {
+    const fl = tg_(token, 'getFile', { file_id: f.file_id });
+    const blob = UrlFetchApp.fetch('https://api.telegram.org/file/bot' + token + '/' + fl.file_path).getBlob();
+    const tur = /\.mp4$|\.m4a$/i.test(fl.file_path) ? 'audio/mp4' : /\.mp3$/i.test(fl.file_path) ? 'audio/mpeg' : 'audio/ogg';
+    const r = UrlFetchApp.fetch(KUVI_SERVER + '/gstt?auto=1', {
+      method: 'post', contentType: tur, payload: blob.getBytes(), headers: { 'X-Kuvi-Mijoz': 'bot' }, muteHttpExceptions: true
+    });
+    if (r.getResponseCode() !== 200) { jurnal_('', 'Kuvi ovoz xato', qisqa_(r.getContentText(), 120)); return ''; }
+    return String(JSON.parse(r.getContentText()).text || '').trim();
+  } catch (e) { jurnal_('', 'Kuvi ovoz xato', qisqa_(String(e.message || e), 120)); return ''; }
+}
+function kvOvozYubor_(token, m, matn) {
+  if (!matn) return;
+  try {
+    const r = UrlFetchApp.fetch(KUVI_SERVER + '/tts', {
+      method: 'post', contentType: 'application/json', headers: { 'X-Kuvi-Mijoz': 'bot' }, muteHttpExceptions: true,
+      payload: JSON.stringify({ text: matn, md: true, lang: 'uz', g: 'f', fmt: 'ogg' })
+    });
+    if (r.getResponseCode() !== 200) return;
+    const p = { chat_id: String(m.chat.id), voice: r.getBlob().setName('kuvi.ogg') };
+    if (m.business_connection_id) p.business_connection_id = m.business_connection_id;
+    UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendVoice', { method: 'post', payload: p, muteHttpExceptions: true });
+  } catch (e) {}
+}
+
+/* ---------- 📚 Bilim bazasi: «Bilim» varag'i (A — kalit so'zlar, B — ma'lumot) ---------- */
+function kvBilimRoyxat_() {
+  const cache = CacheService.getScriptCache();
+  const c = cache.get('kvbilim');
+  if (c) { try { return JSON.parse(c); } catch (e) {} }
+  let rows = [];
+  try {
+    const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Bilim');
+    if (sh && sh.getLastRow() > 1) rows = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getDisplayValues()
+      .map(function (r) { return { k: String(r[0] || '').trim(), v: String(r[1] || '').trim() }; })
+      .filter(function (r) { return r.v; });
+  } catch (e) {}
+  try { const js = JSON.stringify(rows); if (js.length < 95000) cache.put('kvbilim', js, 600); } catch (e) {}
+  return rows;
+}
+function kvSozlar_(t) {
+  return norm_(String(t || '')).toLowerCase().replace(/[ʻʼ‘’`']/g, "'").split(/[^a-zа-яёўқғҳ0-9']+/i)
+    .filter(function (w) { return w.length >= 3; });
+}
+// savolga eng mos 3 ta qator — Kuvi'ga «ishonchli ma'lumot» sifatida beriladi
+function kvBilim_(t) {
+  const rows = kvBilimRoyxat_();
+  if (!rows.length || !t) return '';
+  const q = kvSozlar_(t);
+  if (!q.length) return '';
+  const top = rows.map(function (r) {
+    const kal = kvSozlar_(r.k), mat = kvSozlar_(r.v);
+    let ball = 0;
+    q.forEach(function (w) {
+      const stem = w.slice(0, Math.max(4, w.length - 3)); // o'zbekcha qo'shimchalar: kurslari → kurs
+      if (kal.some(function (x) { return x.indexOf(stem) === 0 || w.indexOf(x) === 0; })) ball += 3;
+      else if (mat.some(function (x) { return x.indexOf(stem) === 0; })) ball += 1;
+    });
+    return { r: r, ball: ball };
+  }).filter(function (x) { return x.ball >= 3; }).sort(function (a, b) { return b.ball - a.ball; }).slice(0, 3);
+  if (!top.length) return '';
+  return "BILIM BAZASI (Kuvonch Academy haqidagi ishonchli ma'lumot). Savol shularga oid bo'lsa, faqat shu ma'lumotga tayanib to'liq javob ber; " +
+    "bu yerda yo'q narx, sana, manzil yoki raqamni to'qima — «aniq ma'lumotni ustozdan so'rang» de:\n" +
+    top.map(function (x) { return '• ' + qisqa_(x.r.v, 1500); }).join('\n');
+}
+
 function botNomi_(token, props) {
   let n = props.getProperty('BOT_USERNAME');
   if (!n) { try { n = tg_(token, 'getMe', {}).username || ''; props.setProperty('BOT_USERNAME', n); } catch (e) { n = ''; } }
@@ -568,6 +655,17 @@ function migratsiyaKuvi_() {
   qosh('KUVI_CHUQUR', '5', "Shundan nechtasi «to'liq chuqur o'ylash» (yechim → tekshiruv)");
   qosh('KUVI_ADMINLAR', '', 'Cheksiz foydalanadigan Telegram ID lar (vergul bilan)');
   qosh('KUVI_QOSHIMCHA', '', "Kuvi'ga qo'shimcha ko'rsatma (ixtiyoriy)");
+  qosh('KUVI_OVOZ', 'HA', 'Ovozli xabarga Kuvi javobni ovoz bilan ham yuboradi (YO\'Q — faqat matn)');
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    if (!ss.getSheetByName('Bilim')) {
+      const b = ss.insertSheet('Bilim');
+      b.appendRow(["Kalit so'zlar (vergul bilan)", "Ma'lumot (Kuvi shunga tayanib javob beradi)"]);
+      b.appendRow(['kurs, kurslar, dars, guruh, yozilish', "Kuvonch Academy kurslari haqida shu yerga yozing: qaysi fanlar, qaysi sinflar, qachon, qanday yozilish (masalan: kuvonch.uz)."]);
+      b.appendRow(['sayt, kuvonch.uz, platforma, bepul', "kuvonch.uz — Kuvonch Academy'ning ta'lim sayti: darsliklar, testlar, o'yinlar va Kuvi AI (kuvonch.uz/kuvi-ai.html)."]);
+      b.setFrozenRows(1); b.setColumnWidth(1, 260); b.setColumnWidth(2, 640);
+    }
+  } catch (e) {}
   qosh('KURS_TUGMALAR', "YO'Q", "HA — agent salomida kurs/guruh tugmalari ham chiqadi (reklama). YO'Q — chiqmaydi, faqat so'rasa");
   p.setProperty('KUVI_MIGRATSIYA', KUVI_MIGRATSIYA);
   jurnal_('', 'Kuvi AI qo\'shildi', 'Sozlamalar: KUVI_* qatorlari');
