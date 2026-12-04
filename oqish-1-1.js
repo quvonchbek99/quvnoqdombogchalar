@@ -391,7 +391,7 @@ OQ1.push(
  {t:"tf",q:"Tandir issig‘idan bola ortga qaytadi.",a:true,e:"«Darrov ortga qaytaman»."},
  {t:"tf",q:"She’r otaning ishi haqida.",a:false,e:"Ona qo‘llari haqida."}]},
 
-{id:"m24",n:"4-dars",t:"Uchib keladi qushlar",b:4,
+{id:"m24",img:["../xarita-img/oqish-1-m24"],n:"4-dars",t:"Uchib keladi qushlar",b:4,
  map:{c:"Bahor darakchilari",br:[
   {t:"Turnalar",e:"🦩",k:["qur-qurey","osmon","bahor"],x:"Turnalar bahorni olib keladi."},
   {t:"Maftuna",e:"👧",k:["tong","deraza","savol"],x:"Maftuna qush ovozidan uyg‘ondi."},
