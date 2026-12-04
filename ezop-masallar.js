@@ -2037,5 +2037,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki chumchuq juda tez uchar edi va bo'ri uni ko'ra olmadi", "Chunki o'zining katta tanasi bilan tor tikanlar orasiga sig'a olmadi", "Chunki bo'ri chumchuqqa achinib, uni tutishdan voz kechdi"],
     javob: 1,
     izoh: "Bo'ri kuchiga tayanib tor joyga kirmoqchi bo'ldi, ammo joyning sharoitini hisobga olmadi. Maqsadga erishishda kuchdan ko'ra joyni va o'z imkoniyatlarimizni to'g'ri tanlash muhimroq."
+  },
+  {
+    id: "ez-247", mavzu: "sabab", sarlavha: "Ayiq va tor eshik",
+    matn: "Ayiq asal omboriga kirish uchun tor eshikdan sudralib o'tdi. Ichkarida topgan asalni to'yguncha yeb, qorni ancha kattalashib ketdi. Chiqishga uringanda esa qorni tor eshikdan o'tmadi. Ayiq g'azablanib: \"Bu eshik juda tor qilib yasalgan!\", dedi.",
+    savol: "Ayiq nima uchun eshikdan chiqa olmadi?",
+    variantlar: ["Chunki ichkarida ko'p asal yeb, qorni kattalashib qolgan edi", "Chunki eshik kirgandan keyin torayib qolgan edi", "Chunki qo'riqchi uni ko'rib qolib, eshikni yopgan edi"],
+    javob: 0,
+    izoh: "Ayiq sababni eshikdan izladi, lekin qorni katta bo'lishiga o'zi sabab bo'lgan edi. Muammoning haqiqiy sababini avval o'zimizdan izlash kerak."
   }
 ];
