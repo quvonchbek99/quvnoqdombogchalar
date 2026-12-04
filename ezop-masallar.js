@@ -2045,5 +2045,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ichkarida ko'p asal yeb, qorni kattalashib qolgan edi", "Chunki eshik kirgandan keyin torayib qolgan edi", "Chunki qo'riqchi uni ko'rib qolib, eshikni yopgan edi"],
     javob: 0,
     izoh: "Ayiq sababni eshikdan izladi, lekin qorni katta bo'lishiga o'zi sabab bo'lgan edi. Muammoning haqiqiy sababini avval o'zimizdan izlash kerak."
+  },
+  {
+    id: "ez-248", mavzu: "mantiq", sarlavha: "Chol va tovuqlari",
+    matn: "Chol har kuni ertalab tovuqlariga don separ, tovuqlar esa hovlida erkin yurardi. Bir kuni chol devor ustida tulkining sirg'alib o'tganini ko'rdi. U darhol tovuqlarni qo'raga yig'ib, eshikni mahkam yopdi. Tulki bir necha kun atrofda aylanib yurdi, ammo qo'ra mustahkam bo'lgani uchun ichkariga kira olmadi. Oxiri u boshqa ovqat izlab ketdi.",
+    savol: "Chol tovuqlarni nega qo'raga yopdi?",
+    variantlar: ["Chunki tovuqlar endi don yemaydigan bo'lib qolgan edi", "Chunki tulki yaqin atrofda ekanini ko'rib, tovuqlarni himoya qilmoqchi bo'ldi", "Chunki u tovuqlarni sotib yuborishga qaror qilgan edi"],
+    javob: 1,
+    izoh: "Chol tulkining yaqinlashganini ko'rib xavfni oldindan oldi. Mantiqiy xulosa: xavf belgisi ko'ringanda himoya choralarini tezda ko'rish oqilona harakatdir."
   }
 ];
+
