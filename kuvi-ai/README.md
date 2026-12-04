@@ -17,11 +17,12 @@ Ikkala saytda bitta miya, bitta agentlar va skilllar to'plami ishlaydi.
 
 | Fayl | Vazifasi |
 |---|---|
-| `kuvi-ai/agentlar.js` | agentlar (javob, maslahatchi, ilmiy), skilllar (formula, ilmiy), fikrlash qoidalari — ikkala sayt shu fayldan oladi |
+| `kuvi-ai/agentlar.js` | agentlar (javob, maslahatchi, ilmiy), skilllar (formula, mantiq, ilmiy, hazil), fikrlash qoidalari — ikkala sayt shu fayldan oladi |
 | `kuvi-ai/kuvi-ai.js` | mijoz moduli: `/chat` oqimi, «Kuvi qanday fikrladi» paneli, markdown + KaTeX, eksport (.tex, Overleaf, Word) |
 | `kuvi-ai.html` | Kuvi AI sahifasi |
 | `kuvi-ai/SKILL-ilmiy-yozish.md` | Kuvi AI boshlanadigan skill: ilmiy yozish dasturlari va to'liq matematik format |
 | `tools/kuvi-ovoz-worker.js` | server: miya (`/chat`, `fikr: true` — fikrlash oqimi) va ovoz (`/tts`, `/stt`, `/gstt`) |
+| `wrangler.kuvi.toml` | server joylash sozlamasi: Workers AI va Rate Limit binding'lari (kalitlar bu yerda yo'q) |
 | `.github/workflows/kuvi-server.yml` | agent: server fayli o'zgarsa Cloudflare'ga o'zi joylaydi |
 
 ## 3. Serverni yangilash (bir marta kerak)
@@ -49,13 +50,21 @@ Saytga, GitHub'ga yoki chatga qo'ymang — Worker ularni yashiradi.
 |---|---|---|---|
 | `GROQ_KEY` | oddiy suhbat, bepul fikrlash (openai/gpt-oss-120b), ovozni tanish | bepul, kartasiz | console.groq.com → API Keys |
 | `DEEPSEEK_KEY` | kuchli «Fikrlash» (DeepSeek V4 Pro) — fikrlash jarayoni ko'rinadi | pullik, juda arzon (balans to'ldiriladi) | platform.deepseek.com → Top up → API keys |
+| — (kalit kerak emas) | **Cloudflare Workers AI** (`@cf/openai/gpt-oss-120b`) — kalitsiz bepul zaxira, `AI` binding orqali | bepul, kuniga 10 000 neuron | `wrangler.kuvi.toml` o'zi ulaydi; qo'lda: Worker → Settings → Bindings → Add → Workers AI → nomi `AI` |
 | `OPENROUTER_KEY` | bepul zaxira (DeepSeek `:free` modellar) | bepul, kuniga ~50 so'rov | openrouter.ai → Keys |
-| `GEMINI_KEY` | zaxira (Gemini Flash) | bepul limit bilan | aistudio.google.com → Get API key |
+| `GEMINI_KEY` | zaxira (Gemini Flash), rasmdagi masalani o'qiydi | bepul limit bilan (⚠️ bepul tarifda Google so'rovlarni o'qitishga ishlatishi mumkin) | aistudio.google.com → Get API key |
+| `SAMBANOVA_KEY` | oxirgi bepul zaxira (gpt-oss-120b) | bepul, kuniga ~20 so'rov | cloud.sambanova.ai → API Keys |
+| `IP_DAILY` | bitta IP kuniga nechta chuqur so'rov (standart 60), oddiy o'zgaruvchi | — | — |
 | `ANTHROPIC_KEY` | Claude Sonnet 5.5 — kuchli, lekin fikrlash matnini qaytarmaydi | pullik | console.anthropic.com |
 | `OPENAI_KEY` | GPT-5 mini — fikrlash matnini qaytarmaydi | pullik | platform.openai.com |
 | `PAID_DAILY` | pullik miyaga kunlik so'rov chegarasi (standart 400), oddiy o'zgaruvchi | — | — |
 
-Chuqur fikrlash tartibi — kaliti bor birinchisi ishlaydi: **Claude → OpenAI → DeepSeek → Gemini → OpenRouter → Groq**.
+Chuqur fikrlash tartibi — kaliti bor birinchisi ishlaydi: **Claude → OpenAI → DeepSeek → Groq → Cloudflare AI → Gemini → OpenRouter → SambaNova**.
+Oddiy suhbat: **Groq → Cloudflare AI → Gemini → OpenRouter → SambaNova**. Bepul miyalarda avval ma'lumotni o'qitishga ishlatmaydiganlari turadi.
+Biri band bo'lsa yoki limiti tugasa, server keyingisiga o'zi o'tadi.
+
+**Himoya:** kalitlar faqat serverda; saytlar ro'yxati (CORS) — faqat kuvonch.uz va texnikum1son.uz; bitta IP daqiqasiga 20 ta so'rov
+(`RL` binding, barcha serverlarda umumiy) va kuniga 60 ta chuqur so'rov; pullik miyaga kunlik chegara (`PAID_DAILY`).
 Fikrlash jarayoni ko'rinsin desangiz, chuqur fikrlash uchun DeepSeek yoki Groq qoldiring (Claude/OpenAI kalitini qo'shmang).
 Pullik kalitda provayder kabinetida oylik chegara qo'ying — narxlar o'zgarib turadi.
 
