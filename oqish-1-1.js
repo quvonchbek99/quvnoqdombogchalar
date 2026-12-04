@@ -357,7 +357,7 @@ OQ1.push(
  {t:"tf",q:"Bahorda butun tabiat uyg‘onadi.",a:true,e:"She’r mazmuni."},
  {t:"tf",q:"Bahor she’rida dalalar muzlaydi.",a:false,e:"Dalalarda ekin ekiladi."}]},
 
-{id:"m22",n:"2-dars",t:"Bahor ta’rifi",b:4,
+{id:"m22",img:["../xarita-img/oqish-1-m22"],n:"2-dars",t:"Bahor ta’rifi",b:4,
  map:{c:"Zumrad bahor",br:[
   {t:"Nomlari",e:"👰",k:["fasllar kelinchagi","zumrad","ko‘rkam"],x:"Bahorni «Fasllar kelinchagi», «Zumrad bahor» deyishadi."},
   {t:"Ob-havo",e:"🌦️",k:["iliq nur","yomg‘ir","momaqaldiroq"],x:"Bahorda yomg‘ir va momaqaldiroq tez-tez bo‘ladi."},
