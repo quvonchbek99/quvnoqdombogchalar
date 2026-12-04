@@ -216,6 +216,9 @@ body.simm .qimg img{max-height:20vh}body.simm .qt{font-size:clamp(20px,2.4vw,38p
 <script src="ibrohim-tarix-2.js"></script>
 <script src="ibrohim-tarix-3.js"></script>
 <script src="ibrohim-tarix-4.js"></script>
+<script src="ibrohim-tarix-5.js"></script>
+<script src="ibrohim-tarix-6.js"></script>
+<script src="ibrohim-tarix-7.js"></script>
 <script src="ibrohim-tarix-rasm.js"></script>
 <script src="ibrohim-tarix-bilim.js"></script>
 <script>
@@ -240,7 +243,7 @@ function sTick(){beep(1000,.05,"square",.05)}
 
 /* ---------- SOZLASH ---------- */
 function seg(id,vals,key,lab){var el=$(id);el.innerHTML="";vals.forEach(function(v){var b=document.createElement("button");b.textContent=lab?lab(v):v;if(S[key]===v)b.className="on";b.onclick=function(){S[key]=v;seg(id,vals,key,lab);if(key==="n")renderTeams();if(key==="mode"&&v==="sim"&&S.n>3){S.n=3;seg("segN",[2,3,4,5,6],"n");renderTeams()}modeHint();save()};el.appendChild(b)})}
-function renderTopics(){var h="";for(var b=1;b<=6;b++){h+='<div class="bolim"><div class="bh">'+BOL[b]+' <button class="btn sm" onclick="selB('+b+')">+ bo‘lim</button></div><div class="tlist">';D.filter(function(d){return d.b===b}).forEach(function(d){h+='<div class="tp'+(S.sel[d.id]?" on":"")+'" onclick="tog(\''+d.id+'\')"><b>'+d.n+'</b><span>'+esc(d.t)+' <small style="color:var(--dim)">('+d.q.length+')</small></span><button class="lx" title="Xarita bilan tushuntirish" onclick="event.stopPropagation();openLes(\''+d.id+'\')">🗺️</button></div>'});h+="</div></div>"}$("tlist").innerHTML=h;var n=0;D.forEach(function(d){n+=d.q.length});$("stat").textContent=D.length+" mavzu · "+n+" savol"}
+function renderTopics(){var h="";for(var b=1;b<=10;b++){if(!BOL[b])continue;h+='<div class="bolim"><div class="bh">'+BOL[b]+' <button class="btn sm" onclick="selB('+b+')">+ bo‘lim</button></div><div class="tlist">';D.filter(function(d){return d.b===b}).forEach(function(d){h+='<div class="tp'+(S.sel[d.id]?" on":"")+'" onclick="tog(\''+d.id+'\')"><b>'+d.n+'</b><span>'+esc(d.t)+' <small style="color:var(--dim)">('+d.q.length+')</small></span><button class="lx" title="Xarita bilan tushuntirish" onclick="event.stopPropagation();openLes(\''+d.id+'\')">🗺️</button></div>'});h+="</div></div>"}$("tlist").innerHTML=h;var n=0;D.forEach(function(d){n+=d.q.length});$("stat").textContent=D.length+" mavzu · "+n+" savol"}
 function tog(id){S.sel[id]=!S.sel[id];if(!S.sel[id])delete S.sel[id];renderTopics();save()}
 function selAll(v){S.sel={};if(v)D.forEach(function(d){S.sel[d.id]=1});renderTopics();save()}
 function selB(b){var all=D.filter(function(d){return d.b===b}).every(function(d){return S.sel[d.id]});D.forEach(function(d){if(d.b===b){if(all)delete S.sel[d.id];else S.sel[d.id]=1}});renderTopics();save()}
