@@ -2101,5 +2101,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Eshikning qulfini buzib", "Ochiq derazadan", "Dehqonning o'zi ichkariga taklif qildi"],
     javob: 1,
     izoh: "Dehqon eshikka ishonib, derazani e'tiborsiz qoldirgan. Bitta himoyani mustahkamlab, ikkinchi zaif joyni unutish ham xavfni ochiq qoldiradi."
+  },
+  {
+    id: "ez-255", mavzu: "ehtiyot", sarlavha: "Bo'ri va kaptar",
+    matn: "Daraxt shoxida bir kaptar uya qurgan edi, uyasida ikki bolasi bor edi. Bir kuni pastda bo'ri aylanib yurganini ko'rdi. Kaptar bolalarini darhol uyaning chuqurroq joyiga, shoxlar orasiga yashirdi va o'zi ham jim o'tirdi. Bo'ri daraxtga chiqishga urindi, ammo uzun shoxlardan o'tolmadi va hech narsa olmay ketdi.",
+    savol: "Kaptar bolalarini nima uchun saqlab qoldi?",
+    variantlar: ["Ularni bo'ri bilan do'stlashtirgani uchun", "Ularni bo'ri yeta olmaydigan joyga yashirgani uchun", "Bo'ri uxlab qolgani uchun"],
+    javob: 1,
+    izoh: "Kaptar xavfni oldindan sezib, bolalarini bo'ri yeta olmaydigan joyga yashirdi. Xavf yaqinlashmasdan oldin tayyorgarlik ko'rish eng ishonchli himoya bo'ladi."
   }
 ];
