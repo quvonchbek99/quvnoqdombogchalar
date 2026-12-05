@@ -2093,6 +2093,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u olovdan qo'rqmaydi deb o'ylardi", "Chunki shamol olovni to'xtatib qo'ydi", "Chunki xavf yaqinlashganda darhol xavfsiz joyga qochmadi"],
     javob: 2,
     izoh: "Quyon olov uzoqda ekan deb kutib turdi va xavf kuchayguncha qochishni kechiktirdi. Xavf paydo bo'lganda vaqtida harakat qilish, uni kutib turishdan ko'ra ancha xavfsizroq."
+  },
+  {
+    id: "ez-254", mavzu: "ehtiyotkorlik", sarlavha: "Ochiq deraza",
+    matn: "Dehqon uyidan chiqib ketayotib, eshigini mahkam qulfladi, ammo derazasini ochiq qoldirdi. Ko'chadan o'tayotgan o'g'ri qulfga qarab, uni ochishga urinmadi. Lekin deraza ochiq ekanini ko'rib, hech qiynalmay ichkariga kirdi va uyni talon-taroj qildi. Dehqon qaytib kelganda, eshik qulfi butligini ko'rib xotirjam bo'ldi, ammo uyida hech narsa qolmagan edi.",
+    savol: "O'g'ri uyga qanday kirdi?",
+    variantlar: ["Eshikning qulfini buzib", "Ochiq derazadan", "Dehqonning o'zi ichkariga taklif qildi"],
+    javob: 1,
+    izoh: "Dehqon eshikka ishonib, derazani e'tiborsiz qoldirgan. Bitta himoyani mustahkamlab, ikkinchi zaif joyni unutish ham xavfni ochiq qoldiradi."
   }
 ];
-
