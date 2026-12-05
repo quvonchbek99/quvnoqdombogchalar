@@ -2085,5 +2085,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki pichan yetarli darajada bo'lmadi", "Chunki u qaysi dastani tanlashni hal qila olmadi", "Chunki pichan zaharli edi"],
     javob: 1,
     izoh: "Eshak ikki teng imkon orasida tanlashni cho'zib, ish qilmadi. Bu masal ortiqcha o'ylash va qaror qabul qilmaslik ham oqibatga olib kelishini ko'rsatadi."
+  },
+  {
+    id: "ez-253", mavzu: "ehtiyotkorlik", sarlavha: "O'rmon olovi",
+    matn: "Quruq yoz kunlarining birida o'rmonning chekkasida tasodifan olov chiqdi. Hayvonlar bir-biriga xabar berib, tezda xavfsiz tomonga yugurishdi. Quyon esa olov hali uzoqda ekanini ko'rib, o'zini tinchlantirdi va joyidan qimirlamadi. Shamol kuchayib, olov tez tarqaldi, quyon yetib kelganida esa chiqish yo'li allaqachon yopilgan edi.",
+    savol: "Quyon nima uchun xavfdan qutula olmadi?",
+    variantlar: ["Chunki u olovdan qo'rqmaydi deb o'ylardi", "Chunki shamol olovni to'xtatib qo'ydi", "Chunki xavf yaqinlashganda darhol xavfsiz joyga qochmadi"],
+    javob: 2,
+    izoh: "Quyon olov uzoqda ekan deb kutib turdi va xavf kuchayguncha qochishni kechiktirdi. Xavf paydo bo'lganda vaqtida harakat qilish, uni kutib turishdan ko'ra ancha xavfsizroq."
   }
 ];
+
