@@ -2077,5 +2077,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u kosani sindirmoqchi bo'lgan edi", "Chunki suv sathini ko'tarib, tumshug'iga yetadigan qilmoqchi bo'ldi", "Chunki toshchalar kosadagi suvni iliq qilishi kerak edi"],
     javob: 1,
     izoh: "Qarg'a muammoni tahlil qilib, suv sathini ko'tarish yo'lini topdi. Bu masal qiyinchilikka duch kelganda sabr bilan o'ylab, mavjud vositalardan oqilona foydalanish kerakligini ko'rsatadi."
+  },
+  {
+    id: "ez-252", mavzu: "qaror", sarlavha: "Ikki dasta pichan",
+    matn: "Bir eshakning oldiga bir xil katta ikki dasta pichan qo'yilgan edi. Eshak qaysi birini yeyishni tanlay olmay, bir dastadan ikkinchisiga qarab turaverdi. Ikkalasi ham bir xil ekanini ko'rgach, u yana ko'proq o'ylab qoldi. Oxiri tanlay olmay, och holda yiqilib o'ldi.",
+    savol: "Eshak nega ochlikdan o'ldi?",
+    variantlar: ["Chunki pichan yetarli darajada bo'lmadi", "Chunki u qaysi dastani tanlashni hal qila olmadi", "Chunki pichan zaharli edi"],
+    javob: 1,
+    izoh: "Eshak ikki teng imkon orasida tanlashni cho'zib, ish qilmadi. Bu masal ortiqcha o'ylash va qaror qabul qilmaslik ham oqibatga olib kelishini ko'rsatadi."
   }
 ];
