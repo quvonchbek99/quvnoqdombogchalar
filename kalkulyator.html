@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulyator — ilmiy, tenglama, kasr, foiz, grafik | Kuvonch Academy</title>
+<meta name="description" content="Bepul onlayn kalkulyator o'zbek tilida: ilmiy kalkulyator (sin, cos, log, ildiz, faktorial), kvadrat tenglama yechimi qadamlari bilan, kasrlar, foizlar, EKUB va EKUK, funksiya grafigi.">
+<link rel="canonical" href="https://kuvonch.uz/kalkulyator.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kuvonch Academy"><meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Kalkulyator — Kuvonch Academy">
+<meta property="og:description" content="Ilmiy kalkulyator, tenglama yechuvchi, kasrlar, foizlar, EKUB/EKUK va grafik — yechim qadamlari bilan.">
+<meta property="og:url" content="https://kuvonch.uz/kalkulyator.html"><meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5ee6c7">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<script>if(/[?&]mini=1/.test(location.search))document.documentElement.className+=" mini";</script>
+<style>
+:root{--bg:#0b1220;--bg-soft:#111a2e;--card:#141f38;--border:#243252;--text:#eef2ff;--text-dim:#9fb0d0;--accent:#5ee6c7;--accent-2:#7c9bff;--bad:#ff8585}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 20% 0%,#16213f 0%,var(--bg) 55%);color:var(--text);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 40px}
+a{color:var(--accent)}
+.hero{padding:22px 0 8px}.kicker{font-size:13px;color:var(--accent);font-weight:700}
+.hero h1{margin:6px 0 4px;font-size:clamp(26px,4vw,38px)}.lead{color:var(--text-dim);margin:0}
+.dim{color:var(--text-dim);font-size:13.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 14px}
+.tab{border:1px solid var(--border);background:var(--bg-soft);color:var(--text);font:600 14px/1 inherit;padding:10px 14px;border-radius:999px;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#5ee6c7,#7c9bff);color:#081019;border-color:transparent}
+.pane{display:none}.pane.on{display:block}
+#p-ilmiy.on{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){#p-ilmiy.on{grid-template-columns:1fr}}
+.calc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.disp{background:#081019;border:1px solid #1b2a46;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.d-top{display:flex;justify-content:space-between;gap:8px;min-height:18px;font-size:12.5px;color:var(--text-dim)}
+.mode{font-weight:800;color:#ffd479;cursor:pointer}.prev{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:right;flex:1}
+.expr{width:100%;background:transparent;border:0;outline:0;color:var(--text);font:600 26px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:right;padding:4px 0}
+.res{min-height:30px;text-align:right;font:600 18px/1.4 ui-monospace,monospace;color:var(--text-dim);word-break:break-all}
+.res.big b{font-size:28px;color:var(--accent)}.res .fr2{color:#ffd479;font-size:16px}.res.err{color:var(--bad);font-size:14px}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.k{height:50px;border-radius:12px;border:1px solid #2a3a60;background:#1b2745;color:var(--text);font:700 19px/1 inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .06s,background .15s}
+.k:active{transform:scale(.95)}.k:hover{background:#233256}
+.k.fn{background:#141f38;font-size:14.5px;color:#cbd6f5}.k.op{background:#24305a;color:#7c9bff;font-size:22px}
+.k.del{background:#3a1f2a;color:#ffb3b3;font-size:16px}.k.eq{background:linear-gradient(135deg,#5ee6c7,#7c9bff);color:#081019;font-size:24px;border:0}
+.k.on{outline:2px solid #ffd479}
+.side{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px}
+.box h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.mini{border:1px solid var(--border);background:var(--bg-soft);color:var(--text-dim);border-radius:999px;padding:5px 10px;font:600 12px/1 inherit;cursor:pointer}
+.hist{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.hist button{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--bg-soft);border:1px solid transparent;border-radius:10px;color:var(--text);padding:8px 10px;font:500 14px/1.3 ui-monospace,monospace;cursor:pointer}
+.hist button:hover{border-color:var(--accent)}.hist button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-dim)}.hist b{color:var(--accent);white-space:nowrap}
+.hint code{background:#081019;padding:1px 5px;border-radius:5px;color:#ffd479}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.st{border:1px solid var(--border);background:var(--bg-soft);color:var(--text);padding:8px 12px;border-radius:10px;font:600 14px/1 inherit;cursor:pointer}.st.on{border-color:var(--accent);color:var(--accent)}
+.form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.form label{display:flex;gap:6px;align-items:center;font-weight:700}
+.form .row{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+input[type=text],select{background:#081019;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 10px;font:600 16px/1.2 inherit;width:90px}
+input[type=text]:focus{outline:0;border-color:var(--accent)}
+.out{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;line-height:1.6}
+.out p{margin:4px 0}.out .ans{font-size:20px;font-weight:800;color:var(--accent)}.out .err,.err{color:var(--bad)}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.fr input{width:80px;text-align:center}.fr hr{width:80px;border:0;border-top:2px solid var(--text);margin:2px 0}
+.pf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.pf input{width:110px}.pf b{margin-left:auto;color:var(--accent);font-size:18px}
+.gfx{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.gfx label{display:flex;gap:6px;align-items:center;font-weight:700}.gfx label i{width:12px;height:12px;border-radius:50%;display:inline-block}.gfx input{width:170px}
+#gcv{width:100%;height:460px;border-radius:14px;border:1px solid var(--border);touch-action:none;cursor:grab;display:block}
+.foot{margin-top:26px;text-align:center}
+/* doska ichidagi kichik rejim */
+html.mini body{background:#0e1628}
+html.mini .wrap{padding:6px}
+html.mini .knav-head,html.mini .hero,html.mini .tabs,html.mini .side,html.mini .foot{display:none!important}
+[hidden]{display:none!important}
+html.mini #p-ilmiy.on{display:block}
+html.mini .calc{border:0;box-shadow:none;padding:4px;background:transparent}
+html.mini .keys{gap:4px}html.mini .k{height:38px;font-size:15px;border-radius:9px;padding:0}html.mini .k.fn{font-size:11px}html.mini .res{min-height:22px;font-size:14px}
+html.mini .expr{font-size:20px}html.mini .res.big b{font-size:22px}html.mini .disp{margin-bottom:6px;padding:6px 10px}
+</style>
+<link rel="stylesheet" href="ka-nav.css">
+<script>if(!/[?&]mini=1/.test(location.search)){var st=document.createElement("script");st.async=true;st.src="statistika.js";document.head.appendChild(st)}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="wrap">
+<header class="knav-head">
+<a class="brand" href="index.html" title="Bosh sahifa"><span class="brand-badge">π</span>Kuvonch Academy</a>
+<nav class="knav" aria-label="Bo'limlar">
+<a href="live/"><i class="ni rd">🔴</i>Live</a>
+<a href="matematika.html" aria-current="page"><i class="ni bl">📐</i>Matematika</a>
+<a href="english/"><i class="ni pr">🇬🇧</i>Ingliz tili</a>
+<a href="rus-tili/"><i class="ni rs">🇷🇺</i>Rus tili</a>
+<a href="ibrohim.html"><i class="ni gd">📜</i>Ibrohim</a>
+<details class="kdd"><summary><i class="ni gd">📚</i>Fanlar<b aria-hidden="true">▾</b></summary><div class="kdd-p"><div class="kdd-h">Fanlar</div><div class="kdd-g"><a href="fizika.html"><i class="ni">⚛️</i>Fizika</a><a href="viktorina.html?fan=kimyo"><i class="ni">🧪</i>Kimyo</a><a href="viktorina.html?fan=biologiya"><i class="ni">🧬</i>Biologiya</a><a href="viktorina.html?fan=geografiya"><i class="ni">🌍</i>Geografiya</a><a href="viktorina.html?fan=tarix"><i class="ni">📜</i>Tarix</a><a href="viktorina.html?fan=informatika"><i class="ni">💻</i>Informatika</a><a href="viktorina.html?fan=ona"><i class="ni">📝</i>Ona tili</a><a href="viktorina.html?fan=adabiyot"><i class="ni">📖</i>Adabiyot</a><a href="viktorina.html?fan=huquq"><i class="ni">⚖️</i>Huquq</a><a href="viktorina.html?fan=iqtisod"><i class="ni">💰</i>Iqtisodiyot</a><a href="viktorina.html?fan=astronomiya"><i class="ni">🔭</i>Astronomiya</a><a href="robototexnika.html"><i class="ni">🤖</i>Robototexnika</a><a href="avtotest/"><i class="ni">🚗</i>Avtotest</a><a href="viktorina.html?fan=mantiq"><i class="ni">🧠</i>Mantiq</a><a href="iq.html"><i class="ni">💡</i>IQ markazi</a></div><div class="kdd-h">Boshqa bo'limlar</div><div class="kdd-g"><a href="oyinlar.html"><i class="ni">🎮</i>O'yinlar</a><a href="sinf-oyinlari.html"><i class="ni">🎯</i>Sinf o'yinlari</a><a href="kuvi-ai.html"><i class="ni">🗣</i>Kuvi AI</a><a href="donat.html"><i class="ni">☕</i>Donat</a><a href="ibrohim-tarix.html"><i class="ni">📚</i>Tarix va Tarbiya</a><a href="milliy-oyinlar.html"><i class="ni">🪀</i>Bolalikdagi o'yinlar</a><a href="desmos.html"><i class="ni">📈</i>Desmos (SAT)</a><a href="skaner.html"><i class="ni">📷</i>Karta skaneri</a><a href="havolalar.html"><i class="ni">🔗</i>Havolalar</a></div></div></details>
+</nav>
+<script>if(!/[?&]mini=1/.test(location.search)){var m=document.createElement("script");m.src="ka-menyu.js";m.defer=true;document.currentScript.after(m)}</script>
+</header>
+<script>(function(){var a=document.querySelector('.knav [aria-current]');if(a){var n=a.parentNode;n.scrollLeft=Math.max(0,a.offsetLeft-n.clientWidth/2+a.offsetWidth/2)}})()</script>
+
+<div class="hero">
+<span class="kicker">🧮 Matematika · Kalkulyator</span>
+<h1>Kalkulyator</h1>
+<p class="lead">Ilmiy kalkulyator, tenglama yechuvchi, kasrlar, foizlar, EKUB/EKUK va grafik — yechim qadamlari bilan.</p>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tab on" data-tab="ilmiy">🧮 Ilmiy</button>
+<button class="tab" data-tab="tenglama">⚖️ Tenglama</button>
+<button class="tab" data-tab="kasr">½ Kasr</button>
+<button class="tab" data-tab="foiz">% Foiz</button>
+<button class="tab" data-tab="ekub">🔢 EKUB/EKUK</button>
+<button class="tab" data-tab="grafik">📈 Grafik</button>
+</div>
+
+<!-- ============ ILMIY ============ -->
+<section class="pane on" id="p-ilmiy">
+<div class="calc">
+  <div class="disp">
+    <div class="d-top"><span id="mode" class="mode" title="Burchak birligi">DEG</span><span id="prev" class="prev"></span></div>
+    <input id="expr" class="expr" autocomplete="off" spellcheck="false" inputmode="none" placeholder="0" aria-label="Ifoda">
+    <div id="res" class="res">&nbsp;</div>
+  </div>
+  <div class="keys">
+    <button class="k fn" data-k="sin(">sin</button><button class="k fn" data-k="cos(">cos</button><button class="k fn" data-k="tan(">tg</button><button class="k fn" data-k="ctg(">ctg</button><button class="k fn" data-a="deg">DEG/RAD</button>
+    <button class="k fn" data-k="asin(">arcsin</button><button class="k fn" data-k="acos(">arccos</button><button class="k fn" data-k="atan(">arctg</button><button class="k fn" data-k="ln(">ln</button><button class="k fn" data-k="log(">lg</button>
+    <button class="k fn" data-k="√(">√</button><button class="k fn" data-k="^2">x²</button><button class="k fn" data-k="^">xʸ</button><button class="k fn" data-k="!">n!</button><button class="k fn" data-k="abs(">|x|</button>
+    <button class="k fn" data-k="π">π</button><button class="k fn" data-k="e">e</button><button class="k fn" data-k="(">(</button><button class="k fn" data-k=")">)</button><button class="k fn" data-k="%">%</button>
+    <button class="k" data-k="7">7</button><button class="k" data-k="8">8</button><button class="k" data-k="9">9</button><button class="k del" data-a="back">⌫</button><button class="k del" data-a="ac">AC</button>
+    <button class="k" data-k="4">4</button><button class="k" data-k="5">5</button><button class="k" data-k="6">6</button><button class="k op" data-k="×">×</button><button class="k op" data-k="÷">÷</button>
+    <button class="k" data-k="1">1</button><button class="k" data-k="2">2</button><button class="k" data-k="3">3</button><button class="k op" data-k="+">+</button><button class="k op" data-k="−">−</button>
+    <button class="k" data-k="0">0</button><button class="k" data-k=".">,</button><button class="k fn" data-k="Ans">Ans</button><button class="k fn" data-a="frac" title="O'nli ↔ oddiy kasr">a/b</button><button class="k eq" data-a="eq">=</button>
+  </div>
+</div>
+<div class="side">
+  <div class="box"><h3>🕘 Tarix <button class="mini" id="clrHist">tozalash</button></h3><div id="hist" class="hist"><p class="dim">Hali hisob-kitob yo'q.</p></div></div>
+  <div class="box hint"><h3>⌨️ Klaviatura</h3><p>Raqamlar va <code>+ - * / ^ ( )</code> to'g'ridan-to'g'ri yoziladi. <b>Enter</b> — natija, <b>Esc</b> — tozalash. Masalan: <code>2sin(30)+√16</code>, <code>log(2,8)</code>, <code>5!</code>, <code>3/4+5/6</code>.</p></div>
+</div>
+</section>
+
+<!-- ============ TENGLAMA ============ -->
+<section class="pane" id="p-tenglama">
+<div class="sub">
+<button class="st on" data-st="kv">ax² + bx + c = 0</button><button class="st" data-st="ch">ax + b = 0</button><button class="st" data-st="sis">2 noma'lumli sistema</button>
+</div>
+<div class="form" data-f="kv"><label>a <input type="text" id="kv-a" value="1"></label><label>b <input type="text" id="kv-b" value="-5"></label><label>c <input type="text" id="kv-c" value="6"></label></div>
+<div class="form" data-f="ch" hidden><label>a <input type="text" id="ch-a" value="3"></label><label>b <input type="text" id="ch-b" value="-12"></label></div>
+<div class="form" data-f="sis" hidden>
+  <div class="row"><input type="text" id="s-a1" value="2"><span>x +</span><input type="text" id="s-b1" value="3"><span>y =</span><input type="text" id="s-c1" value="13"></div>
+  <div class="row"><input type="text" id="s-a2" value="1"><span>x +</span><input type="text" id="s-b2" value="-1"><span>y =</span><input type="text" id="s-c2" value="-1"></div>
+</div>
+<div id="tg-out" class="out"></div>
+</section>
+
+<!-- ============ KASR ============ -->
+<section class="pane" id="p-kasr">
+<div class="frow">
+  <div class="fr"><input type="text" id="f-a" value="3"><hr><input type="text" id="f-b" value="4"></div>
+  <select id="f-op"><option>+</option><option>−</option><option>×</option><option>÷</option></select>
+  <div class="fr"><input type="text" id="f-c" value="5"><hr><input type="text" id="f-d" value="6"></div>
+</div>
+<div id="kasr-out" class="out"></div>
+<div class="box" style="margin-top:14px"><h3>🔁 Aylantirish</h3>
+<div class="frow"><input type="text" id="f-dec" value="0,375" style="width:140px"><span class="dim">o'nli kasr yoki aralash son (masalan 2 3/5)</span></div>
+<div id="conv-out" class="out"></div></div>
+</section>
+
+<!-- ============ FOIZ ============ -->
+<section class="pane" id="p-foiz">
+<div class="pf"><input type="text" id="p1a" value="15"><span>% i</span><input type="text" id="p1b" value="240000"><span>dan</span><b id="p1r"></b></div>
+<div class="pf"><input type="text" id="p2a" value="45"><span>soni</span><input type="text" id="p2b" value="180"><span>ning necha foizi?</span><b id="p2r"></b></div>
+<div class="pf"><input type="text" id="p3a" value="150000"><span>ni</span><input type="text" id="p3b" value="20"><span>% ga</span><select id="p3o"><option value="1">oshirish</option><option value="-1">kamaytirish</option></select><b id="p3r"></b></div>
+<div class="pf"><input type="text" id="p4a" value="80000"><span>dan</span><input type="text" id="p4b" value="100000"><span>ga o'zgarish</span><b id="p4r"></b></div>
+<div class="pf"><span>Chegirmadan keyingi narx</span><input type="text" id="p5a" value="85000"><span>, chegirma</span><input type="text" id="p5b" value="15"><span>% → asl narx</span><b id="p5r"></b></div>
+<div class="pf"><span>Omonat</span><input type="text" id="p6a" value="1000000"><span>so'm, yiliga</span><input type="text" id="p6b" value="20"><span>%,</span><input type="text" id="p6c" value="3"><span>yil (murakkab foiz)</span><b id="p6r"></b></div>
+</section>
+
+<!-- ============ EKUB ============ -->
+<section class="pane" id="p-ekub">
+<div class="frow"><input type="text" id="e-in" value="48, 180, 72" style="flex:1;min-width:200px"><span class="dim">vergul bilan ajratilgan butun sonlar</span></div>
+<div id="ekub-out" class="out"></div>
+</section>
+
+<!-- ============ GRAFIK ============ -->
+<section class="pane" id="p-grafik">
+<div class="gfx">
+  <label class="g1"><i style="background:#5ee6c7"></i>y = <input type="text" id="g1" value="x^2-4"></label>
+  <label class="g2"><i style="background:#ffb300"></i>y = <input type="text" id="g2" value="2sin(x)" placeholder="ixtiyoriy"></label>
+  <label class="g3"><i style="background:#ff6b9a"></i>y = <input type="text" id="g3" value="" placeholder="ixtiyoriy"></label>
+  <span class="dim">Grafikda <b>x</b> radianda. G'ildirak/barmoq — kattalashtirish, sudrash — siljitish.</span>
+  <button class="mini" id="gReset">⟲ Markaz</button>
+</div>
+<canvas id="gcv" height="460"></canvas>
+<div id="gInfo" class="dim" style="margin-top:6px;min-height:20px"></div>
+</section>
+
+<p class="foot dim">Boshqa vositalar: <a href="desmos.html">Desmos (SAT)</a> · <a href="mashqlar.html">Mashqlar</a> · <a href="matematika.html">Matematika bo'limi</a></p>
+
+</div>
+<script>
+(function () {
+"use strict";
+var MINI = /[?&]mini=1/.test(location.search);
+if (MINI) document.documentElement.classList.add("mini");
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+/* ===================== Ifoda tahlilchisi (eval ishlatilmaydi) ===================== */
+var DEG = true; try { DEG = localStorage.getItem("ka.kalk.deg") !== "0"; } catch (e) {}
+var ANS = 0;
+function toRad(x) { return DEG ? x * Math.PI / 180 : x; }
+function fromRad(x) { return DEG ? x * 180 / Math.PI : x; }
+function clean(x) { return Math.abs(x) < 1e-12 ? 0 : x; }
+function fact(n) {
+  if (n < 0 || Math.floor(n) !== n) throw new Error("n! faqat natural son uchun");
+  if (n > 170) return Infinity;
+  var r = 1; for (var i = 2; i <= n; i++) r *= i; return r;
+}
+var FN = {
+  sin: function (x) { return clean(Math.sin(toRad(x))); },
+  cos: function (x) { return clean(Math.cos(toRad(x))); },
+  tan: function (x) { var c = Math.cos(toRad(x)); if (Math.abs(c) < 1e-12) throw new Error("tg aniqlanmagan"); return clean(Math.sin(toRad(x)) / c); },
+  tg: null, ctg: function (x) { var s = Math.sin(toRad(x)); if (Math.abs(s) < 1e-12) throw new Error("ctg aniqlanmagan"); return clean(Math.cos(toRad(x)) / s); },
+  cot: null,
+  asin: function (x) { if (x < -1 || x > 1) throw new Error("arcsin: |x| ≤ 1 bo'lishi kerak"); return fromRad(Math.asin(x)); },
+  acos: function (x) { if (x < -1 || x > 1) throw new Error("arccos: |x| ≤ 1 bo'lishi kerak"); return fromRad(Math.acos(x)); },
+  atan: function (x) { return fromRad(Math.atan(x)); },
+  arcsin: null, arccos: null, arctg: null,
+  sqrt: function (x) { if (x < 0) throw new Error("Manfiy sondan kvadrat ildiz yo'q"); return Math.sqrt(x); },
+  cbrt: Math.cbrt,
+  ln: function (x) { if (x <= 0) throw new Error("ln: x > 0 bo'lishi kerak"); return Math.log(x); },
+  log: function (a, b) {
+    if (b === undefined) { if (a <= 0) throw new Error("lg: x > 0 bo'lishi kerak"); return clean(Math.log10(a)); }
+    if (a <= 0 || a === 1 || b <= 0) throw new Error("log(asos, x): asos > 0, ≠ 1, x > 0"); return clean(Math.log(b) / Math.log(a));
+  },
+  lg: null, abs: Math.abs, exp: Math.exp, round: Math.round, floor: Math.floor, ceil: Math.ceil,
+  root: function (x, n) { if (n === undefined) return Math.sqrt(x); if (x < 0 && n % 2 === 1) return -Math.pow(-x, 1 / n); return Math.pow(x, 1 / n); }
+};
+FN.tg = FN.tan; FN.cot = FN.ctg; FN.arcsin = FN.asin; FN.arccos = FN.acos; FN.arctg = FN.atan; FN.lg = FN.log;
+FN["√"] = FN.sqrt;
+
+function tokenize(s) {
+  s = s.replace(/×|·/g, "*").replace(/÷|:/g, "/").replace(/−|–/g, "-").replace(/,(?=\s*\d)(?![^()]*\))/g, ".").replace(/\s+/g, "");
+  var t = [], i = 0;
+  while (i < s.length) {
+    var c = s[i], m;
+    if ((m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i))) && /[\d.]/.test(c)) { t.push({ k: "n", v: parseFloat(m[0]) }); i += m[0].length; continue; }
+    if ((m = /^(arcsin|arccos|arctg|asin|acos|atan|sqrt|cbrt|root|abs|exp|round|floor|ceil|sin|cos|tan|ctg|cot|tg|ln|log|lg|Ans|ans|pi|π|e|x|√)/.exec(s.slice(i)))) {
+      var w = m[0]; i += w.length;
+      if (w === "π" || w === "pi") t.push({ k: "n", v: Math.PI });
+      else if (w === "e") t.push({ k: "n", v: Math.E });
+      else if (w === "Ans" || w === "ans") t.push({ k: "n", v: ANS });
+      else if (w === "x") t.push({ k: "x" });
+      else t.push({ k: "f", v: w });
+      continue;
+    }
+    if ("+-*/^()!%,".indexOf(c) > -1) { t.push({ k: c }); i++; continue; }
+    if (c === "²") { t.push({ k: "^" }); t.push({ k: "n", v: 2 }); i++; continue; }
+    if (c === "³") { t.push({ k: "^" }); t.push({ k: "n", v: 3 }); i++; continue; }
+    throw new Error("Tushunarsiz belgi: " + c);
+  }
+  // yashirin ko'paytirish: 2π, 2(3), )(, 3sin, x(…)
+  var o = [];
+  for (var j = 0; j < t.length; j++) {
+    var a = o[o.length - 1], b = t[j];
+    if (a && (a.k === "n" || a.k === "x" || a.k === ")" || a.k === "!" || a.k === "%") && (b.k === "n" || b.k === "x" || b.k === "f" || b.k === "(")) o.push({ k: "*" });
+    o.push(b);
+  }
+  return o;
+}
+// rekursiv tushish: expr = term (+|- term)*; term = unary ((*|/) unary)*; unary = -unary | pow; pow = post (^ unary)?; post = atom (!|%)*
+function parse(src) {
+  var t = tokenize(src), p = 0;
+  if (!t.length) throw new Error("");
+  function peek() { return t[p] && t[p].k; }
+  function eat(k) { if (peek() !== k) throw new Error(k === ")" ? "Qavs yopilmagan" : "Ifoda to'liq emas"); p++; }
+  function expr() { var n = term(); while (peek() === "+" || peek() === "-") { var o = t[p++].k, r = term(); n = { o: o, a: n, b: r }; } return n; }
+  function term() { var n = unary(); while (peek() === "*" || peek() === "/") { var o = t[p++].k, r = unary(); n = { o: o, a: n, b: r }; } return n; }
+  function unary() { if (peek() === "-") { p++; return { o: "neg", a: unary() }; } if (peek() === "+") { p++; return unary(); } return pow(); }
+  function pow() { var b = post(); if (peek() === "^") { p++; return { o: "^", a: b, b: unary() }; } return b; }
+  function post() { var n = atom(); while (peek() === "!" || peek() === "%") { n = { o: t[p++].k, a: n }; } return n; }
+  function atom() {
+    var k = peek();
+    if (k === "n") return { v: t[p++].v };
+    if (k === "x") { p++; return { x: 1 }; }
+    if (k === "(") { p++; var e = expr(); if (peek() === ")") p++; return e; } // oxirgi qavslar yopilmasa ham kechiramiz
+    if (k === "f") {
+      var f = t[p++].v, args = [];
+      if (peek() === "(") {
+        p++; args.push(expr());
+        while (peek() === ",") { p++; args.push(expr()); }
+        if (peek() === ")") p++;
+      } else args.push(pow()); // √9, sin30
+      return { f: f, args: args };
+    }
+    throw new Error("Ifoda to'liq emas");
+  }
+  var tree = expr();
+  if (p < t.length) throw new Error(t[p].k === ")" ? "Ortiqcha qavs" : "Ifoda noto'g'ri");
+  return tree;
+}
+function ev(n, x) {
+  if ("v" in n) return n.v;
+  if (n.x) return x;
+  if (n.f) { var fn = FN[n.f]; return fn.apply(null, n.args.map(function (a) { return ev(a, x); })); }
+  var a = ev(n.a, x);
+  switch (n.o) {
+    case "neg": return -a;
+    case "!": return fact(a);
+    case "%": return a / 100;
+  }
+  var b = ev(n.b, x);
+  switch (n.o) {
+    case "+": return a + b; case "-": return a - b; case "*": return a * b;
+    case "/": if (b === 0) throw new Error("Nolga bo'lish mumkin emas"); return a / b;
+    case "^": var r = Math.pow(a, b); if (isNaN(r) && a < 0) { var q = toFrac(b); if (q && q[1] % 2 === 1) r = (q[0] % 2 ? -1 : 1) * Math.pow(-a, b); } return r;
+  }
+}
+function calc(s, x) { return ev(parse(s), x); }
+window.kaKalk = { calc: calc };
+
+/* ===================== Kasr va son ko'rinishi ===================== */
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a; }
+function toFrac(x, maxD) {
+  maxD = maxD || 10000; if (!isFinite(x)) return null;
+  var s = x < 0 ? -1 : 1; x = Math.abs(x);
+  var h1 = 1, h0 = 0, k1 = 0, k0 = 1, b = x;
+  for (var i = 0; i < 40; i++) {
+    var a = Math.floor(b), h2 = a * h1 + h0, k2 = a * k1 + k0;
+    if (k2 > maxD) break;
+    h0 = h1; h1 = h2; k0 = k1; k1 = k2;
+    if (Math.abs(x - h1 / k1) < 1e-10 * Math.max(1, x)) return [s * h1, k1];
+    if (b - a < 1e-14) break; b = 1 / (b - a);
+  }
+  return null;
+}
+function fmt(x) {
+  if (typeof x !== "number" || isNaN(x)) return "Aniqlanmagan";
+  if (!isFinite(x)) return x > 0 ? "∞" : "−∞";
+  if (Math.abs(x) >= 1e15 || (Math.abs(x) < 1e-7 && x !== 0)) return x.toExponential(8).replace(/\.?0+e/, "e").replace("e", " · 10^").replace("^+", "^");
+  var r = parseFloat(x.toPrecision(12));
+  return String(r).replace("-", "−").replace(".", ",");
+}
+function fracStr(x) {
+  var f = toFrac(x); if (!f || f[1] === 1) return null;
+  var w = Math.trunc(f[0] / f[1]), r = Math.abs(f[0] % f[1]);
+  return (f[0] < 0 ? "−" : "") + Math.abs(f[0]) + "/" + f[1] + (w ? "  (" + (f[0] < 0 ? "−" : "") + Math.abs(w) + " " + r + "/" + f[1] + ")" : "");
+}
+function num(id) { var v = String($(id).value).trim(); if (!v) return NaN; try { return calc(v); } catch (e) { return NaN; } }
+
+/* ===================== ILMIY KALKULYATOR ===================== */
+var inp = $("expr"), res = $("res"), prev = $("prev"), showFrac = false, last = null;
+var HIST = []; try { HIST = JSON.parse(localStorage.getItem("ka.kalk.tarix") || "[]"); } catch (e) {}
+function paintMode() { $("mode").textContent = DEG ? "DEG" : "RAD"; }
+function live() {
+  var s = inp.value.trim();
+  if (!s) { res.innerHTML = "&nbsp;"; res.className = "res"; return; }
+  try { var v = calc(s); last = v; res.textContent = "= " + (showFrac && fracStr(v) ? fracStr(v) : fmt(v)); res.className = "res soft"; }
+  catch (e) { res.textContent = e.message ? "⚠ " + e.message : " "; res.className = "res err"; if (!e.message) res.innerHTML = "&nbsp;"; }
+}
+function equals() {
+  var s = inp.value.trim(); if (!s) return;
+  try {
+    var v = calc(s); ANS = v;
+    var fs = fracStr(v);
+    prev.textContent = s + " =";
+    res.innerHTML = "<b>" + esc(fmt(v)) + "</b>" + (fs ? ' <span class="fr2">= ' + esc(fs) + "</span>" : "");
+    res.className = "res big";
+    HIST.unshift({ e: s, r: fmt(v), f: fs || "" }); HIST = HIST.slice(0, 30);
+    try { localStorage.setItem("ka.kalk.tarix", JSON.stringify(HIST)); } catch (e) {}
+    paintHist();
+    inp.value = String(parseFloat(v.toPrecision(12)));
+    justEq = true;
+  } catch (e) { res.textContent = "⚠ " + (e.message || "Xato"); res.className = "res err"; }
+}
+var justEq = false;
+function insert(k) {
+  if (justEq) { justEq = false; if (!/^[+×÷−*/^!%-]/.test(k)) inp.value = ""; }
+  var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, b = inp.selectionEnd == null ? a : inp.selectionEnd;
+  if (document.activeElement !== inp) { a = b = inp.value.length; }
+  inp.value = inp.value.slice(0, a) + k + inp.value.slice(b);
+  var c = a + k.length;
+  try { inp.setSelectionRange(c, c); } catch (e) {}
+  live();
+}
+function paintHist() {
+  var h = $("hist");
+  if (!HIST.length) { h.innerHTML = '<p class="dim">Hali hisob-kitob yo\'q.</p>'; return; }
+  h.innerHTML = HIST.map(function (x, i) { return '<button data-i="' + i + '"><span>' + esc(x.e) + '</span><b>= ' + esc(x.r) + (x.f ? ' <small>(' + esc(x.f.split("  ")[0]) + ')</small>' : "") + "</b></button>"; }).join("");
+}
+document.querySelectorAll(".keys .k").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var a = b.dataset.a;
+    if (a === "eq") return equals();
+    if (a === "ac") { inp.value = ""; prev.textContent = ""; justEq = false; live(); return; }
+    if (a === "back") { justEq = false; var p = document.activeElement === inp ? inp.selectionStart : inp.value.length; if (p > 0) { inp.value = inp.value.slice(0, p - 1) + inp.value.slice(p); try { inp.setSelectionRange(p - 1, p - 1); } catch (e) {} } live(); return; }
+    if (a === "deg") { DEG = !DEG; try { localStorage.setItem("ka.kalk.deg", DEG ? "1" : "0"); } catch (e) {} paintMode(); live(); return; }
+    if (a === "frac") { showFrac = !showFrac; b.classList.toggle("on", showFrac); if (res.classList.contains("big") && last != null) { var v = ANS, fs = fracStr(v); res.innerHTML = "<b>" + esc(showFrac && fs ? fs : fmt(v)) + "</b>"; } else live(); return; }
+    var k = b.dataset.k;
+    if (justEq && /^[+×÷−^!%]/.test(k)) justEq = false;
+    insert(k);
+  });
+});
+$("mode").onclick = function () { document.querySelector('[data-a="deg"]').click(); };
+inp.addEventListener("input", function () { justEq = false; live(); });
+inp.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === "=") { e.preventDefault(); equals(); }
+  else if (e.key === "Escape") { inp.value = ""; prev.textContent = ""; live(); }
+});
+// telefonda tizim klaviaturasi chiqmasin, kompyuterda esa yozish mumkin bo'lsin
+if (!matchMedia("(pointer:coarse)").matches) inp.removeAttribute("inputmode");
+document.addEventListener("keydown", function (e) {
+  if (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (!$("p-ilmiy").classList.contains("on")) return;
+  if (/^[\d+\-*/^().!%]$/.test(e.key)) { e.preventDefault(); insert(e.key); }
+  else if (e.key === "Enter") { e.preventDefault(); equals(); }
+  else if (e.key === "Backspace") { e.preventDefault(); document.querySelector('[data-a="back"]').click(); }
+  else if (e.key === "Escape") { document.querySelector('[data-a="ac"]').click(); }
+});
+$("hist").addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (!b) return; inp.value = HIST[+b.dataset.i].e; justEq = false; live(); });
+$("clrHist").onclick = function () { HIST = []; try { localStorage.removeItem("ka.kalk.tarix"); } catch (e) {} paintHist(); };
+paintMode(); paintHist();
+
+/* ===================== Tablar ===================== */
+function openTab(n) {
+  document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === n); });
+  document.querySelectorAll(".pane").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + n); });
+  if (n === "grafik") drawG();
+  try { history.replaceState(null, "", "#" + n); } catch (e) {}
+}
+document.querySelectorAll(".tab").forEach(function (b) { b.onclick = function () { openTab(b.dataset.tab); }; });
+var h0 = location.hash.slice(1); if (!MINI && $("p-" + h0)) openTab(h0);
+
+/* ===================== TENGLAMA ===================== */
+var ST = "kv";
+document.querySelectorAll(".st").forEach(function (b) { b.onclick = function () { ST = b.dataset.st; document.querySelectorAll(".st").forEach(function (x) { x.classList.toggle("on", x === b); }); document.querySelectorAll(".form").forEach(function (f) { f.hidden = f.dataset.f !== ST; }); solve(); }; });
+function n2(x) { var f = toFrac(x, 1000); return f && f[1] !== 1 ? (f[0] < 0 ? "−" : "") + Math.abs(f[0]) + "/" + f[1] : fmt(x); }
+function sgn(x, first) { return x < 0 ? (first ? "−" : " − ") + fmt(-x) : (first ? "" : " + ") + fmt(x); }
+function solve() {
+  var o = $("tg-out"), h = "";
+  if (ST === "kv") {
+    var a = num("kv-a"), b = num("kv-b"), c = num("kv-c");
+    if ([a, b, c].some(isNaN)) { o.innerHTML = '<p class="err">Koeffitsiyentlarni kiriting.</p>'; return; }
+    if (a === 0) { o.innerHTML = '<p class="dim">a = 0 bo\'lsa tenglama chiziqli bo\'ladi:</p>' + lin(b, c); return; }
+    var D = b * b - 4 * a * c;
+    h += "<p>Tenglama: <b>" + sgn(a, 1) + "x²" + sgn(b) + "x" + sgn(c) + " = 0</b></p>";
+    h += "<p>1) Diskriminant: D = b² − 4ac = (" + fmt(b) + ")² − 4·(" + fmt(a) + ")·(" + fmt(c) + ") = <b>" + fmt(D) + "</b></p>";
+    if (D < 0) {
+      var re = -b / (2 * a), im = Math.sqrt(-D) / (2 * Math.abs(a));
+      h += "<p>2) D &lt; 0 — <b>haqiqiy ildizlar yo'q</b>.</p><p class=\"dim\">Kompleks ildizlar: x = " + n2(re) + " ± " + fmt(im) + "i</p>";
+    } else if (D === 0) {
+      h += "<p>2) D = 0 — bitta (karrali) ildiz: x = −b / (2a) = <b>" + n2(-b / (2 * a)) + "</b></p>";
+    } else {
+      var sq = Math.sqrt(D), x1 = (-b + sq) / (2 * a), x2 = (-b - sq) / (2 * a);
+      h += "<p>2) √D = " + (Number.isInteger(sq) ? fmt(sq) : "√" + fmt(D) + " ≈ " + fmt(sq)) + "</p>";
+      h += "<p>3) x₁,₂ = (−b ± √D) / (2a)</p><p class=\"ans\">x₁ = " + n2(x1) + " &nbsp;&nbsp; x₂ = " + n2(x2) + "</p>";
+      h += "<p class=\"dim\">Tekshirish (Viyet): x₁ + x₂ = " + n2(x1 + x2) + " = −b/a, &nbsp; x₁·x₂ = " + n2(x1 * x2) + " = c/a</p>";
+    }
+    var xv = -b / (2 * a); h += "<p class=\"dim\">Parabola uchi: (" + n2(xv) + "; " + n2(a * xv * xv + b * xv + c) + "), shoxlari " + (a > 0 ? "yuqoriga" : "pastga") + ".</p>";
+  } else if (ST === "ch") {
+    var A = num("ch-a"), B = num("ch-b");
+    if (isNaN(A) || isNaN(B)) { o.innerHTML = '<p class="err">Koeffitsiyentlarni kiriting.</p>'; return; }
+    h = lin(A, B);
+  } else {
+    var a1 = num("s-a1"), b1 = num("s-b1"), c1 = num("s-c1"), a2 = num("s-a2"), b2 = num("s-b2"), c2 = num("s-c2");
+    if ([a1, b1, c1, a2, b2, c2].some(isNaN)) { o.innerHTML = '<p class="err">Barcha koeffitsiyentlarni kiriting.</p>'; return; }
+    var d = a1 * b2 - a2 * b1, dx = c1 * b2 - c2 * b1, dy = a1 * c2 - a2 * c1;
+    h += "<p>{ " + sgn(a1, 1) + "x" + sgn(b1) + "y = " + fmt(c1) + "<br>&nbsp;&nbsp;" + sgn(a2, 1) + "x" + sgn(b2) + "y = " + fmt(c2) + "</p>";
+    h += "<p>Kramer usuli: Δ = " + fmt(a1) + "·" + fmt(b2) + " − " + fmt(a2) + "·" + fmt(b1) + " = <b>" + fmt(d) + "</b>, Δx = <b>" + fmt(dx) + "</b>, Δy = <b>" + fmt(dy) + "</b></p>";
+    if (d === 0) h += "<p class=\"ans\">" + (dx === 0 && dy === 0 ? "Cheksiz ko'p yechim (tenglamalar bir xil)" : "Yechim yo'q (to'g'ri chiziqlar parallel)") + "</p>";
+    else h += "<p class=\"ans\">x = Δx/Δ = " + n2(dx / d) + " &nbsp;&nbsp; y = Δy/Δ = " + n2(dy / d) + "</p>";
+  }
+  o.innerHTML = h;
+}
+function lin(a, b) {
+  var h = "<p>Tenglama: <b>" + sgn(a, 1) + "x" + sgn(b) + " = 0</b></p>";
+  if (a === 0) return h + "<p class=\"ans\">" + (b === 0 ? "Har qanday x yechim bo'ladi" : "Yechim yo'q") + "</p>";
+  return h + "<p>" + sgn(a, 1) + "x = " + fmt(-b) + "</p><p class=\"ans\">x = " + n2(-b / a) + "</p>";
+}
+document.querySelectorAll("#p-tenglama input").forEach(function (i) { i.addEventListener("input", solve); });
+solve();
+
+/* ===================== KASR ===================== */
+function fracOp() {
+  var a = Math.round(num("f-a")), b = Math.round(num("f-b")), c = Math.round(num("f-c")), d = Math.round(num("f-d")), op = $("f-op").value, o = $("kasr-out");
+  if ([a, b, c, d].some(isNaN)) { o.innerHTML = '<p class="err">Butun sonlarni kiriting.</p>'; return; }
+  if (!b || !d) { o.innerHTML = '<p class="err">Maxraj 0 bo\'lishi mumkin emas.</p>'; return; }
+  var n, m, h = "<p><b>" + a + "/" + b + " " + op + " " + c + "/" + d + "</b></p>";
+  if (op === "+" || op === "−") {
+    var L = Math.abs(b * d) / gcd(b, d), k1 = L / b, k2 = L / d;
+    h += "<p>1) Umumiy maxraj: EKUK(" + b + ", " + d + ") = " + L + "</p>";
+    h += "<p>2) " + a + "·" + k1 + "/" + L + " " + op + " " + c + "·" + k2 + "/" + L + " = " + (a * k1) + "/" + L + " " + op + " " + (c * k2) + "/" + L + "</p>";
+    n = op === "+" ? a * k1 + c * k2 : a * k1 - c * k2; m = L;
+    h += "<p>3) = " + n + "/" + m + "</p>";
+  } else if (op === "×") { n = a * c; m = b * d; h += "<p>Suratlar va maxrajlar ko'paytiriladi: (" + a + "·" + c + ")/(" + b + "·" + d + ") = " + n + "/" + m + "</p>"; }
+  else { if (!c) { o.innerHTML = '<p class="err">Nolga bo\'lib bo\'lmaydi.</p>'; return; } n = a * d; m = b * c; h += "<p>Ikkinchi kasr teskarisiga ko'paytiriladi: " + a + "/" + b + " × " + d + "/" + c + " = " + n + "/" + m + "</p>"; }
+  if (m < 0) { n = -n; m = -m; }
+  var g = gcd(n, m) || 1; if (g > 1) h += "<p>Qisqartiramiz (EKUB = " + g + "): " + n + "/" + m + " = " + (n / g) + "/" + (m / g) + "</p>";
+  n /= g; m /= g;
+  var w = Math.trunc(n / m), r = Math.abs(n % m);
+  h += '<p class="ans">= ' + (m === 1 ? n : n + "/" + m) + (w && r ? " = " + w + " " + r + "/" + m : "") + " ≈ " + fmt(n / m) + "</p>";
+  o.innerHTML = h;
+}
+function conv() {
+  var s = $("f-dec").value.trim().replace(",", "."), o = $("conv-out"), v, m;
+  if ((m = /^(-?\d+)\s+(\d+)\/(\d+)$/.exec(s))) v = (+m[1] < 0 ? -1 : 1) * (Math.abs(+m[1]) + m[2] / m[3]);
+  else { try { v = calc(s); } catch (e) { v = NaN; } }
+  if (isNaN(v)) { o.innerHTML = '<p class="err">Son kiriting.</p>'; return; }
+  var fs = fracStr(v);
+  o.innerHTML = '<p class="ans">' + esc(fmt(v)) + (fs ? " = " + esc(fs) : "") + "</p><p class=\"dim\">Foizda: " + fmt(v * 100) + "%</p>";
+}
+document.querySelectorAll("#p-kasr input, #p-kasr select").forEach(function (i) { i.addEventListener("input", function () { fracOp(); conv(); }); });
+fracOp(); conv();
+
+/* ===================== FOIZ ===================== */
+function money(x) { if (!isFinite(x)) return "—"; var r = Math.round(x * 100) / 100; return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, " ").replace(".", ","); }
+function foiz() {
+  var a, b;
+  a = num("p1a"); b = num("p1b"); $("p1r").textContent = "= " + money(a * b / 100);
+  a = num("p2a"); b = num("p2b"); $("p2r").textContent = b ? "= " + money(a / b * 100) + "%" : "—";
+  a = num("p3a"); b = num("p3b"); var s = +$("p3o").value; $("p3r").textContent = "= " + money(a * (1 + s * b / 100));
+  a = num("p4a"); b = num("p4b"); $("p4r").textContent = a ? (b >= a ? "▲ +" : "▼ ") + money((b - a) / a * 100) + "%" : "—";
+  a = num("p5a"); b = num("p5b"); $("p5r").textContent = b < 100 ? "= " + money(a / (1 - b / 100)) : "—";
+  a = num("p6a"); b = num("p6b"); var n = num("p6c"), r = a * Math.pow(1 + b / 100, n); $("p6r").textContent = "= " + money(r) + " (foyda " + money(r - a) + ")";
+}
+document.querySelectorAll("#p-foiz input, #p-foiz select").forEach(function (i) { i.addEventListener("input", foiz); });
+foiz();
+
+/* ===================== EKUB / EKUK ===================== */
+function factor(n) { var f = {}, d = 2; while (n > 1 && d * d <= n) { while (n % d === 0) { f[d] = (f[d] || 0) + 1; n /= d; } d++; } if (n > 1) f[n] = (f[n] || 0) + 1; return f; }
+function fstr(f) { var k = Object.keys(f); return k.length ? k.map(function (p) { return p + (f[p] > 1 ? "<sup>" + f[p] + "</sup>" : ""); }).join(" · ") : "1"; }
+function ekub() {
+  var o = $("ekub-out"), xs = $("e-in").value.split(/[,;\s]+/).filter(Boolean).map(Number);
+  if (!xs.length || xs.some(function (x) { return !Number.isInteger(x) || x <= 0 || x > 1e12; })) { o.innerHTML = '<p class="err">Musbat butun sonlarni vergul bilan kiriting.</p>'; return; }
+  var h = "<p><b>Tub ko'paytuvchilarga ajratish:</b></p>", fs = xs.map(factor);
+  xs.forEach(function (x, i) { h += "<p>" + x + " = " + fstr(fs[i]) + (Object.keys(fs[i]).length === 1 && fs[i][x] === 1 ? ' <span class="dim">(tub son)</span>' : "") + "</p>"; });
+  var g = xs.reduce(gcd), l = xs.reduce(function (a, b) { return a / gcd(a, b) * b; });
+  var gf = {}, lf = {};
+  fs.forEach(function (f) { Object.keys(f).forEach(function (p) { lf[p] = Math.max(lf[p] || 0, f[p]); }); });
+  Object.keys(fs[0]).forEach(function (p) { var m = Math.min.apply(null, fs.map(function (f) { return f[p] || 0; })); if (m) gf[p] = m; });
+  h += '<p class="ans">EKUB = ' + fstr(gf) + " = " + g + "</p><p class=\"dim\">Umumiy tub ko'paytuvchilar eng kichik daraja bilan olinadi.</p>";
+  h += '<p class="ans">EKUK = ' + fstr(lf) + " = " + l + "</p><p class=\"dim\">Barcha tub ko'paytuvchilar eng katta daraja bilan olinadi.</p>";
+  if (xs.length === 2) h += "<p class=\"dim\">Tekshirish: EKUB · EKUK = " + g + " · " + l + " = " + (g * l) + " = " + xs[0] + " · " + xs[1] + "</p>";
+  if (xs.length === 1) { var x = xs[0], dv = []; for (var i = 1; i * i <= x; i++) if (x % i === 0) { dv.push(i); if (i * i !== x) dv.push(x / i); } dv.sort(function (a, b) { return a - b; }); h += "<p>Bo'luvchilari (" + dv.length + " ta): " + dv.join(", ") + "</p>"; }
+  o.innerHTML = h;
+}
+$("e-in").addEventListener("input", ekub); ekub();
+
+/* ===================== GRAFIK ===================== */
+var gcv = $("gcv"), gx = gcv.getContext("2d"), V = { cx: 0, cy: 0, s: 40 };
+var GC = ["#5ee6c7", "#ffb300", "#ff6b9a"];
+function gTrees() {
+  return ["g1", "g2", "g3"].map(function (id) { var s = $(id).value.trim(); if (!s) return null; try { var t = parse(s); ev(t, 1); return t; } catch (e) { return { err: e.message || "xato" }; } });
+}
+function drawG() {
+  if (!$("p-grafik").classList.contains("on")) return;
+  var dpr = Math.min(2, devicePixelRatio || 1), W = gcv.clientWidth, H = gcv.clientHeight;
+  gcv.width = W * dpr; gcv.height = H * dpr; gx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  gx.fillStyle = "#0b1220"; gx.fillRect(0, 0, W, H);
+  var X = function (x) { return W / 2 + (x - V.cx) * V.s; }, Y = function (y) { return H / 2 - (y - V.cy) * V.s; };
+  var x0 = V.cx - W / 2 / V.s, x1 = V.cx + W / 2 / V.s, y0 = V.cy - H / 2 / V.s, y1 = V.cy + H / 2 / V.s;
+  var st = Math.pow(10, Math.floor(Math.log10(80 / V.s))); if (st * V.s < 40) st *= 2; if (st * V.s < 40) st *= 2.5;
+  gx.lineWidth = 1; gx.strokeStyle = "#1b2a46"; gx.beginPath();
+  for (var x = Math.ceil(x0 / st) * st; x <= x1; x += st) { gx.moveTo(X(x), 0); gx.lineTo(X(x), H); }
+  for (var y = Math.ceil(y0 / st) * st; y <= y1; y += st) { gx.moveTo(0, Y(y)); gx.lineTo(W, Y(y)); }
+  gx.stroke();
+  gx.strokeStyle = "#7c8bb0"; gx.beginPath(); gx.moveTo(X(0), 0); gx.lineTo(X(0), H); gx.moveTo(0, Y(0)); gx.lineTo(W, Y(0)); gx.stroke();
+  gx.fillStyle = "#9fb0d0"; gx.font = "11px system-ui,sans-serif";
+  var lab = function (v) { return String(+v.toPrecision(6)).replace(".", ","); };
+  for (x = Math.ceil(x0 / st) * st; x <= x1; x += st) if (Math.abs(x) > st / 2) gx.fillText(lab(x), X(x) + 3, Math.min(H - 4, Math.max(12, Y(0) + 13)));
+  for (y = Math.ceil(y0 / st) * st; y <= y1; y += st) if (Math.abs(y) > st / 2) gx.fillText(lab(y), Math.min(W - 30, Math.max(3, X(0) + 4)), Y(y) - 3);
+  var savedDeg = DEG; DEG = false; // grafikda x radianda
+  var info = [];
+  gTrees().forEach(function (t, i) {
+    if (!t) return;
+    if (t.err) { info.push('<span style="color:' + GC[i] + '">' + (i + 1) + "-funksiya: " + esc(t.err) + "</span>"); return; }
+    gx.strokeStyle = GC[i]; gx.lineWidth = 2.2; gx.beginPath();
+    var pen = false, py = null;
+    for (var px = 0; px <= W; px += 1) {
+      var xv = x0 + px / V.s, yv;
+      try { yv = ev(t, xv); } catch (e) { yv = NaN; }
+      if (!isFinite(yv)) { pen = false; continue; }
+      var sy = Y(yv);
+      if (pen && py != null && Math.abs(sy - py) > H * 2) pen = false; // uzilish (tg kabi)
+      if (pen) gx.lineTo(px, sy); else gx.moveTo(px, sy);
+      pen = true; py = sy;
+    }
+    gx.stroke();
+  });
+  DEG = savedDeg;
+  $("gInfo").innerHTML = info.join(" · ");
+}
+["g1", "g2", "g3"].forEach(function (id) { $(id).addEventListener("input", drawG); });
+$("gReset").onclick = function () { V = { cx: 0, cy: 0, s: 40 }; drawG(); };
+addEventListener("resize", drawG);
+gcv.addEventListener("wheel", function (e) {
+  e.preventDefault(); var r = gcv.getBoundingClientRect(), mx = e.clientX - r.left - r.width / 2, my = e.clientY - r.top - r.height / 2;
+  var wx = V.cx + mx / V.s, wy = V.cy - my / V.s, k = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  V.s = Math.max(2, Math.min(2000, V.s * k)); V.cx = wx - mx / V.s; V.cy = wy + my / V.s; drawG();
+}, { passive: false });
+var ptr = {}, pinch = null;
+gcv.addEventListener("pointerdown", function (e) { gcv.setPointerCapture(e.pointerId); ptr[e.pointerId] = [e.clientX, e.clientY]; });
+gcv.addEventListener("pointermove", function (e) {
+  if (!ptr[e.pointerId]) return;
+  var ids = Object.keys(ptr);
+  if (ids.length === 1) { var p = ptr[e.pointerId]; V.cx -= (e.clientX - p[0]) / V.s; V.cy += (e.clientY - p[1]) / V.s; }
+  ptr[e.pointerId] = [e.clientX, e.clientY];
+  if (ids.length === 2) { var a = ptr[ids[0]], b = ptr[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) V.s = Math.max(2, Math.min(2000, V.s * d / pinch)); pinch = d; }
+  drawG();
+});
+function up(e) { delete ptr[e.pointerId]; pinch = null; }
+gcv.addEventListener("pointerup", up); gcv.addEventListener("pointercancel", up);
+gcv.addEventListener("click", function (e) {
+  var r = gcv.getBoundingClientRect(), xv = V.cx + (e.clientX - r.left - r.width / 2) / V.s, savedDeg = DEG; DEG = false;
+  var out = gTrees().map(function (t, i) { if (!t || t.err) return ""; try { return '<span style="color:' + GC[i] + '">y' + (i + 1) + "(" + fmt(+xv.toFixed(3)) + ") = " + fmt(ev(t, +xv.toFixed(3))) + "</span>"; } catch (er) { return ""; } }).filter(Boolean);
+  DEG = savedDeg; if (out.length) $("gInfo").innerHTML = out.join(" &nbsp; ");
+});
+})();
+
+</script>
+<script>if(!/[?&]mini=1/.test(location.search)){["akkount.js","ka-til.js"].forEach(function(s){var e=document.createElement("script");e.src=s;e.defer=true;document.body.appendChild(e)})}</script>
+</body>
+</html>

@@ -42,21 +42,144 @@
     var gs = OYINLAR.filter(um ? boshqa : function (g) { return g.u !== "viktorina.html?aralash=1"; }).filter(function (g) { return norm(g.n + " " + g.t + " " + (g.fan || "")).indexOf(q) > -1; }).slice(0, 12);
     return { t: ts, g: gs };
   }
+  /* ---------- Kuchli qidiruv (Matematika bo'limi): bo'limlar, mavzular, elektron kitob, kurslar, o'yinlar ---------- */
+  var CYR = { "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"s","ч":"ch","ш":"sh","щ":"sh","ъ":"","ы":"i","ь":"","э":"e","ю":"yu","я":"ya","ў":"o","қ":"q","ғ":"g","ҳ":"h" };
+  function nz(s) {
+    return String(s).toLowerCase().replace(/[а-яёўқғҳ]/g, function (c) { return CYR[c] != null ? CYR[c] : c; })
+      .replace(/(\d+)\s*-?\s*(sinf|синф)/g, " sinf$1 ").replace(/π/g, " pi ").replace(/√/g, " ildiz ").replace(/[ʻʼ‘’`'´]/g, "").replace(/[^a-z0-9\s]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function lev1(a, b) { // a va b orasidagi farq ≤ 1 harfmi (almashtirish/qo'shish/tushirib qoldirish)
+    if (a === b) return true; var la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+    if (la === lb) { var k = 0; while (k < la && a[k] === b[k]) k++; if (k < la - 1 && a[k] === b[k + 1] && a[k + 1] === b[k] && a.slice(k + 2) === b.slice(k + 2)) return true; } // yonma-yon harflar almashgan
+    var i = 0, j = 0, d = 0;
+    while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
+    return d + (la - i) + (lb - j) <= 1;
+  }
+  var TUR = { b: ["🧭", "Bo'limlar va vositalar"], m: ["📘", "Mavzular (mashq va testlar)"], k: ["📖", "Elektron kitob 1–11-sinf"], n: ["π", "Noldan π gacha"], g: ["🎮", "O'yinlar"] };
+  var DOCS = null, idxP = null;
+  function mk(t, nom, url, iz, kw, ic) { var nn = nz(nom), xx = nz((iz || "") + " " + (kw || "")); return { t: t, nom: nom, url: url, iz: iz || "", ic: ic, nn: nn, xx: xx, ww: (nn + " " + xx).split(" ") }; }
+  function buildDocs() {
+    var d = [];
+    (window.KA_MAT_INDEKS || []).forEach(function (r) { d.push(mk(r[0], r[1], r[2], r[3], r[4])); });
+    if (!window.KA_MAT_INDEKS) MAVZULAR.forEach(function (m) { d.push(mk("m", m.n, "mashqlar.html#" + m.id, "", "")); });
+    OYINLAR.forEach(function (g) {
+      if (g.u === "viktorina.html?aralash=1" || boshqa(g) && !/arqon|viktorina|kataklar|shoh-savol|oltin-sandiq|mol-ur|moslashtir/.test(g.u)) return;
+      d.push(mk("g", g.n, matUrl(g), g.t, g.fan, g.e));
+    });
+    return d;
+  }
+  function loadIdx() {
+    if (window.KA_MAT_INDEKS) return Promise.resolve();
+    if (!idxP) idxP = new Promise(function (ok) {
+      var sc = document.createElement("script"); sc.src = "ka-mat-indeks.js?v=20261205"; sc.async = true;
+      sc.onload = sc.onerror = function () { DOCS = null; ok(); }; document.head.appendChild(sc);
+    });
+    return idxP;
+  }
+  function find(q) {
+    var toks = nz(q).split(" ").filter(Boolean); if (!toks.length) return [];
+    if (!DOCS) DOCS = buildDocs();
+    var out = [];
+    DOCS.forEach(function (d) {
+      var sc = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var t = toks[i], p = d.nn.indexOf(t);
+        if (p > -1) { sc += 10 + (p === 0 || d.nn[p - 1] === " " ? 6 : 0) + (d.nn === t ? 20 : 0); continue; }
+        if (d.xx.indexOf(t) > -1) { sc += 3; continue; }
+        if (t.length >= 4 && !/\d/.test(t) && d.ww.some(function (w) { return w.length >= 3 && (lev1(t, w) || lev1(t, w.slice(0, t.length))); })) { sc += 2; continue; }
+        return;
+      }
+      sc += d.t === "b" ? 4 : d.t === "m" ? 3 : 0;
+      out.push({ d: d, s: sc - d.nn.length / 200 });
+    });
+    out.sort(function (a, b) { return b.s - a.s; });
+    return out;
+  }
+  function hl(text, q) {
+    var h = esc(text), toks = nz(q).split(" ").filter(function (t) { return t.length > 1; });
+    if (!toks.length) return h;
+    var src = text.toLowerCase().replace(/[ʻʼ‘’`'´]/g, "'"), marks = [];
+    toks.forEach(function (t) { var re = new RegExp(t.split("").join("'?"), "g"), m; while ((m = re.exec(src))) marks.push([m.index, m.index + m[0].length]); });
+    if (!marks.length) return h;
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var r = "", pos = 0;
+    marks.forEach(function (m) { if (m[0] < pos) return; r += esc(text.slice(pos, m[0])) + "<mark>" + esc(text.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
+    return r + esc(text.slice(pos));
+  }
+  var CSS2 = ".ka-q mark{background:rgba(255,212,121,.28);color:inherit;border-radius:3px;padding:0 1px}.ka-q-res a.act{background:rgba(94,230,199,.16);outline:1px solid rgba(94,230,199,.5)}" +
+    ".ka-q-res a .nm{display:flex;flex-direction:column;gap:2px;min-width:0}.ka-q-res a .nm i{font-style:normal;font-size:12px;color:#9fb0d0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".ka-q-res a .ic{width:24px;text-align:center;flex:0 0 24px}.ka-q-res .more{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.05);color:#5ee6c7;font:600 13px/1 inherit;padding:9px 12px;cursor:pointer}" +
+    ".ka-q-res .cnt{padding:8px 12px;font-size:12px;color:#9fb0d0;border-bottom:1px solid rgba(255,255,255,.06)}.ka-q-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}" +
+    ".ka-q-chips button{border:1px solid rgba(124,155,255,.35);background:rgba(124,155,255,.08);color:#eef2ff;border-radius:999px;padding:6px 11px;font:600 13px/1 inherit;cursor:pointer}" +
+    ".ka-q .kbd{position:absolute;right:12px;top:12px;font:700 11px/1 ui-monospace,monospace;color:#9fb0d0;border:1px solid rgba(159,176,208,.4);border-radius:6px;padding:4px 6px;pointer-events:none}" +
+    ".ka-q input:focus+.kbd,.ka-q.has .kbd{display:none}@media(pointer:coarse){.ka-q .kbd{display:none}}.ka-q-res{max-height:min(460px,65vh)}";
+  var MASHHUR = ["Kalkulyator", "Kvadrat tenglama", "Logarifm", "Trigonometriya", "Foiz", "Pifagor", "Kasrlar", "Hosila", "Ehtimollik", "Progressiya"];
+
   function renderBox(host, base) {
     var um = host.getAttribute("data-fan") === "boshqa";
-    host.innerHTML = '<div class="ka-q"><input type="search" placeholder="' + (um ? "🔎 O'yin yoki bo'lim qidiring: sudoku, shaxmat, fizika, Om…" : "🔎 Mavzu yoki o'yin qidiring: logarifm, 63, poyga, fizika, Om…") + '" aria-label="Qidiruv"><div class="ka-q-res"></div></div>';
+    if (!um) return renderPro(host);
+    host.innerHTML = '<div class="ka-q"><input type="search" placeholder="🔎 O\'yin yoki bo\'lim qidiring: sudoku, shaxmat, fizika, Om…" aria-label="Qidiruv"><div class="ka-q-res"></div></div>';
     var inp = host.querySelector("input"), res = host.querySelector(".ka-q-res");
     inp.addEventListener("input", function () {
       var q = inp.value.trim();
       if (!q) { res.className = "ka-q-res"; res.innerHTML = ""; return; }
       var r = search(q, um), html = "";
-      if (r.t.length) html += '<div class="h">📘 Mavzular</div>' + r.t.map(function (m) { return '<a href="' + base + '#' + m.id + '"><span>📄</span><span>' + esc(m.n) + '</span></a>'; }).join("");
-      if (r.g.length) html += '<div class="h">🎮 O\'yinlar</div>' + r.g.map(function (g) { return '<a href="' + (um ? g.u.replace(/[?&]mavzu=\{id\}/, "") : matUrl(g)) + '"><span>' + g.e + '</span><span>' + esc(g.n) + '</span><small>' + esc(g.t) + '</small></a>'; }).join("");
+      if (r.g.length) html += '<div class="h">🎮 O\'yinlar</div>' + r.g.map(function (g) { return '<a href="' + g.u.replace(/[?&]mavzu=\{id\}/, "") + '"><span>' + g.e + '</span><span>' + esc(g.n) + '</span><small>' + esc(g.t) + '</small></a>'; }).join("");
       if (!html) html = '<div class="no">Hech narsa topilmadi. Boshqa so\'z bilan urinib ko\'ring.</div>';
       res.innerHTML = html; res.className = "ka-q-res on";
     });
     document.addEventListener("click", function (e) { if (!host.contains(e.target)) res.className = "ka-q-res"; });
     inp.addEventListener("focus", function () { if (inp.value.trim()) res.className = "ka-q-res on"; });
+  }
+  function renderPro(host) {
+    var st = document.createElement("style"); st.textContent = CSS2; document.head.appendChild(st);
+    host.innerHTML = '<div class="ka-q"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 Matematikadan qidiring: mavzu, sinf, formula, o\'yin, kalkulyator…" aria-label="Matematika bo\'yicha qidiruv"><span class="kbd">/</span><div class="ka-q-res" role="listbox"></div></div>';
+    var box = host.querySelector(".ka-q"), inp = host.querySelector("input"), res = host.querySelector(".ka-q-res"), open = {}, act = -1, tm = 0;
+    function links() { return res.querySelectorAll("a"); }
+    function setAct(i) { var L = links(); if (!L.length) return; act = (i + L.length) % L.length; L.forEach(function (a, j) { a.classList.toggle("act", j === act); }); L[act].scrollIntoView({ block: "nearest" }); }
+    function chips() {
+      res.innerHTML = '<div class="h">🔥 Ko\'p qidiriladi</div><div class="ka-q-chips">' + MASHHUR.map(function (m) { return "<button type=\"button\">" + esc(m) + "</button>"; }).join("") + "</div>";
+      res.className = "ka-q-res on";
+    }
+    function show() {
+      var q = inp.value.trim(); act = -1; box.classList.toggle("has", !!q);
+      if (!q) { chips(); return; }
+      var r = find(q);
+      if (!r.length) { res.innerHTML = '<div class="no">«' + esc(q) + '» bo\'yicha hech narsa topilmadi. Qisqaroq yoki boshqa so\'z yozib ko\'ring (masalan: <b>logarifm</b>, <b>7-sinf</b>, <b>EKUK</b>).</div>'; res.className = "ka-q-res on"; return; }
+      var g = {}, ord = []; r.forEach(function (x) { if (!g[x.d.t]) { g[x.d.t] = []; ord.push(x.d.t); } g[x.d.t].push(x.d); }); // guruhlar eng mos natijasi bo'yicha tartiblanadi
+      var html = '<div class="cnt">' + r.length + " ta natija</div>";
+      ord.forEach(function (t) {
+        var L = g[t]; if (!L) return;
+        var lim = open[t] ? 60 : t === "b" ? 5 : 6;
+        html += '<div class="h">' + TUR[t][0] + " " + TUR[t][1] + " · " + L.length + "</div>";
+        html += L.slice(0, lim).map(function (d) {
+          return '<a href="' + esc(d.url) + '"><span class="ic">' + (d.ic || TUR[t][0]) + '</span><span class="nm"><span>' + hl(d.nom, q) + "</span>" + (d.iz ? "<i>" + esc(d.iz) + "</i>" : "") + "</span></a>";
+        }).join("");
+        if (L.length > lim) html += '<button type="button" class="more" data-t="' + t + '">Yana ' + (L.length - lim) + " ta ko'rsatish ↓</button>";
+      });
+      res.innerHTML = html; res.className = "ka-q-res on";
+    }
+    inp.addEventListener("input", function () { open = {}; clearTimeout(tm); tm = setTimeout(show, 60); });
+    inp.addEventListener("focus", function () { loadIdx().then(function () { if (document.activeElement === inp || inp.value) show(); }); show(); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setAct(act + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setAct(act - 1); }
+      else if (e.key === "Enter") { var L = links(); var a = L[act > -1 ? act : 0]; if (a) { e.preventDefault(); location.href = a.href; } }
+      else if (e.key === "Escape") { res.className = "ka-q-res"; inp.blur(); }
+    });
+    res.addEventListener("click", function (e) {
+      var m = e.target.closest(".more"); if (m) { open[m.dataset.t] = 1; show(); return; }
+      var c = e.target.closest(".ka-q-chips button"); if (c) { inp.value = c.textContent; show(); inp.focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!host.contains(e.target)) res.className = "ka-q-res"; });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey) return;
+      var a = document.activeElement; if (a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable)) return;
+      e.preventDefault(); inp.focus(); inp.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+    // ?q=… bilan kelinsa — darrov qidiramiz
+    var q0 = (location.search.match(/[?&]q=([^&]+)/) || [])[1];
+    if (q0) { inp.value = decodeURIComponent(q0.replace(/\+/g, " ")); loadIdx().then(show); }
   }
 
   function init() {
