@@ -425,7 +425,7 @@ OQ1.push(
  {t:"tf",q:"Qizil kitobdagi gullarni xohlagancha yulish mumkin.",a:false,e:"Ularni asraymiz."},
  {t:"tf",q:"Boychechak iliq quyosh nurini yoqtiradi.",a:true,e:"Darslikda shunday."}]},
 
-{id:"m26",n:"6–7-dars",t:"Bahorning taomi — sumalak",b:4,
+{id:"m26",img:["../xarita-img/oqish-1-m26"],n:"6–7-dars",t:"Bahorning taomi — sumalak",b:4,
  map:{c:"Sumalak ertagi",br:[
   {t:"Samolyotjon",e:"✈️",k:["armon","sayyohlar","tatib ko‘rish"],x:"Samolyotjon sumalakdan tatib ko‘rmoqchi bo‘ldi."},
   {t:"Quyosh bobo",e:"☀️",k:["shart","yordam","kichraytirish"],x:"Quyosh bobo bir piyola sumalak keltirishni shart qildi."},
