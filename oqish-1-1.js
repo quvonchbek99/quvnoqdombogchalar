@@ -408,7 +408,7 @@ OQ1.push(
  {t:"tf",q:"Qushlarga g‘amxo‘rlik qilishimiz kerak.",a:true,e:"Ular do‘stlarimiz."},
  {t:"tf",q:"Maftunaga bahor yoqmadi.",a:false,e:"«Bahor unda yaxshi ekan-da» dedi."}]},
 
-{id:"m25",n:"5-dars",t:"Ko‘klamni boshlab kelding",b:4,
+{id:"m25",img:["../xarita-img/oqish-1-m25"],n:"5-dars",t:"Ko‘klamni boshlab kelding",b:4,
  map:{c:"Boychechak",br:[
   {t:"Ilk gul",e:"🌼",k:["erta","bahor","birinchi"],x:"Boychechak — bahorning ilk guli."},
   {t:"Binafsha",e:"💜",k:["gunafsha","o‘zish","oldin"],x:"Boychechak binafshadan oldin chiqadi."},
