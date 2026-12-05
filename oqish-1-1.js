@@ -442,7 +442,7 @@ OQ1.push(
  {t:"tf",q:"Samolyotjon va’dasini bajarmadi.",a:false,e:"U va’dasini unutmadi."},
  {t:"tf",q:"Sumalak — bahor taomi.",a:true,e:"Bahorda pishiriladi."}]},
 
-{id:"m27",n:"8-dars",t:"Butun borliq seni der",b:4,
+{id:"m27",img:["../xarita-img/oqish-1-m27"],n:"8-dars",t:"Butun borliq seni der",b:4,
  map:{c:"Tabiat mehri",br:[
   {t:"Gulzor",e:"🌺",k:["chaman","ko‘z","quvonch"],x:"Gullar ko‘zni quvontiradi."},
   {t:"Buloq",e:"💧",k:["tog‘ qori","chanqoq","suv"],x:"Erigan suv chanqoqni qondiradi."},
