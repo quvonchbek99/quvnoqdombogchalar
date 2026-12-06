@@ -2133,5 +2133,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki it kun bo'yi hech qanday ish qilmagan edi", "Chunki it juda semirib ketgan edi", "Chunki ustaxonada ovqat qolmagan edi"],
     javob: 0,
     izoh: "Ovqat mehnatga qarab beriladi. It kun bo'yi qo'riqlash o'rniga uxlab yotgani uchun ulush olmadi. Har kim o'z mehnati bilan o'z ulushini topadi."
+  },
+  {
+    id: "ez-259", mavzu: "mehnat", sarlavha: "Cho'milayotgan bola",
+    matn: "Bir kuni yo'l bo'yida arava botqoqqa botib, g'ildiragi loyga qadalib qolgan edi. Bola qo'rqib ketib, o'tib borayotgan Gerkulesga yordam so'rab qichqirdi. Gerkules unga qarab: \"O'zing harakat qil, yelkangni g'ildirakka tirab ko'r, keyin menga yordam so'raysan\" dedi. Bola o'zi kuchanib, aravani loydan chiqardi.",
+    savol: "Gerkules bolaga nima uchun darhol yordam bermadi?",
+    variantlar: ["Chunki Gerkules aravani ko'rmagan edi", "Chunki bola avval o'zi harakat qilishi kerak edi", "Chunki u bolani yaxshi ko'rmasdi"],
+    javob: 1,
+    izoh: "Gerkules bolaga avval o'z kuchini ishga solishni o'rgatdi. Har kim o'z harakatini qilgach, boshqalarning yordami ham samarali bo'ladi."
   }
 ];
