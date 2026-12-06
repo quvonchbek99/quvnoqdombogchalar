@@ -2117,5 +2117,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ular bir-birini yaxshi ko'rmasdi", "Chunki bo'lib beruvchi oxirgi bo'lakni olishini bilardi", "Chunki asal juda kam edi va hech kim olmadi"],
     javob: 1,
     izoh: "Bo'lib beruvchi oxirgi tanlaydi, shuning uchun u bo'laklarni iloji boricha teng qilishga harakat qiladi. Adolatli qoida odamlar orasida ishonch va hamkorlikni mustahkamlaydi."
+  },
+  {
+    id: "ez-257", mavzu: "mantiq", sarlavha: "Qarg'a va burgut",
+    matn: "Bir qarg'a burgutning qo'yni changalida baland ko'tarib ketayotganini ko'rdi. U ham xuddi shunday qilmoqchi bo'lib, katta bir qo'chqorning ustiga shiddat bilan tushdi. Ammo oyoqlari qalin junga ilinib qoldi va qarg'a qochib keta olmadi. Cho'pon kelib, uni tutib oldi va bolalariga o'yinchoq qilib berdi.",
+    savol: "Qarg'a nima uchun tutib olindi?",
+    variantlar: ["Chunki u o'zining kuchi yetmaydigan ishni burgutga taqlid qilib qildi", "Chunki u qo'yni juda yaxshi ko'rardi", "Chunki cho'pon burgutni tutmoqchi edi"],
+    javob: 0,
+    izoh: "Qarg'a burgutning kuchiga ega emasligini hisobga olmadi va uni taqlid qilmoqchi bo'ldi. Shuning uchun oyoqlari junga ilinib qoldi. Har kim o'z imkoniyatini bilib ish qilishi kerak."
   }
 ];
