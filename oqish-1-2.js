@@ -119,7 +119,7 @@ OQ1.push(
  {t:"tf",q:"Bulutni momiq paxta kabi qo‘l bilan tutib bo‘ladi.",a:false,e:"U suv zarralari."},
  {t:"tf",q:"Bobur Amir Temurning avlodi.",a:true,e:"Matnda shunday."}]},
 
-{id:"m36",n:"8-dars",t:"Suv tomchisining sayohati",b:5,
+{id:"m36",img:["../xarita-img/oqish-1-m36"],n:"8-dars",t:"Suv tomchisining sayohati",b:5,
  map:{c:"Suv aylanishi",br:[
   {t:"Bug‘lanish",e:"♨️",k:["qizish","par","ko‘tarilish"],x:"Suv yuzasi qiziganda bug‘lanadi."},
   {t:"Bulut",e:"☁️",k:["birlashish","tomchi","shamol"],x:"Tomchilar birlashib bulut bo‘ladi, shamol yoyadi."},
