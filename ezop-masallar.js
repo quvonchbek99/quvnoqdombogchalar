@@ -2157,5 +2157,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki non juda qimmat sota boshladi", "Chunki xaridorlar uning aldashini bilib, unga ishonishni to'xtatdi", "Chunki u boshqa shaharga ko'chib ketdi"],
     javob: 1,
     izoh: "Aldash bir marta sezilsa, odamlar ishonchni yo'qotadi. Ishonch yo'qolgach, mijozlar ham qaytib kelmaydi."
+  },
+  {
+    id: "ez-262", mavzu: "ahloq", sarlavha: "Ikki xo'roz",
+    matn: "Ikki xo'roz hovlidagi bir tovuq uchun uzoq vaqt jang qildi. Oxiri g'olib chiqqan xo'roz maqtanib, uyning eng baland tomiga chiqdi va qanotlarini qoqib, ovozini butun hovliga eshittirdi. Shu payt osmonda aylanib yurgan burgut uni ko'rib qoldi va shoshilib pastga tushib, xo'rozni ilib ketdi. Yengilgan xo'roz esa jimgina butazorga yashirinib, tirik qoldi.",
+    savol: "G'olib xo'roz nega burgutga yem bo'lib qoldi?",
+    variantlar: ["Chunki u jangda yengilib, qochishga majbur bo'ldi", "Chunki u baland joyda maqtanib, o'zini ochiq ko'rsatdi", "Chunki burgut uning ovozini eshitmagan edi"],
+    javob: 1,
+    izoh: "G'alabadan keyin ortiqcha maqtanish xavfni oshirdi: xo'roz o'zini dushman ko'ziga tashladi. Yengilgan xo'roz esa ehtiyotkorligi tufayli saqlanib qoldi."
   }
 ];
