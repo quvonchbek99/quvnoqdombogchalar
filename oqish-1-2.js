@@ -187,7 +187,7 @@ OQ1.push(
  {t:"tf",q:"Chol faqat boyligiga qarab merosxo‘r tanladi.",a:false,e:"Aqlga qaradi."},
  {t:"tf",q:"Ertaklar to‘qima bo‘lsa ham hikmatga boy.",a:true,e:"Darslik misralari."}]},
 
-{id:"m40",n:"3-dars",t:"Zukko bo‘lgin, bolajon",b:6,
+{id:"m40",img:["../xarita-img/oqish-1-m40"],n:"3-dars",t:"Zukko bo‘lgin, bolajon",b:6,
  map:{c:"Og‘zaki ijod",br:[
   {t:"Topishmoq",e:"❓",k:["zehn","belgi","o‘xshatish"],x:"Topishmoq topsak, zehnimiz o‘tkirlashadi."},
   {t:"Maqol",e:"💬",k:["o‘git","hikmat","qisqa"],x:"Maqollarda o‘git va hikmat bor."},
@@ -204,7 +204,7 @@ OQ1.push(
  {t:"tf",q:"Topishmoq zehnni charxlaydi.",a:true,e:"«Zehnimiz o‘tkir bo‘lar»."},
  {t:"tf",q:"Topishmoqda narsaning nomi albatta ochiq aytiladi.",a:false,e:"Belgilari orqali topiladi."}]},
 
-{id:"m41",n:"4-dars",t:"Harakatda barakat",b:6,
+{id:"m41",img:["../xarita-img/oqish-1-m41"],n:"4-dars",t:"Harakatda barakat",b:6,
  map:{c:"Rivoyat",br:[
   {t:"Yong‘in",e:"🔥",k:["o‘rmon","xavf","jonivorlar"],x:"O‘rmonga o‘t ketdi."},
   {t:"Ikki guruh",e:"👥",k:["suv tashish","tomosha","tanlov"],x:"Bir qism suv tashidi, bir qism tomosha qildi."},
@@ -221,7 +221,7 @@ OQ1.push(
  {t:"tf",q:"Hamma jonivorlar o‘tni o‘chirishda qatnashdi.",a:false,e:"Ba’zilari tomosha qildi."},
  {t:"tf",q:"Kichik hissa ham qadrli.",a:true,e:"Chumoli misoli."}]},
 
-{id:"m42",n:"5-dars",t:"Boychechak qo‘shig‘i",b:6,
+{id:"m42",img:["../xarita-img/oqish-1-m42"],n:"5-dars",t:"Boychechak qo‘shig‘i",b:6,
  map:{c:"Xalq qo‘shig‘i",br:[
   {t:"Boychechak",e:"🌼",k:["ilk gul","bahor","yorib chiqqan"],x:"Boychechak qattiq yerni yorib chiqadi."},
   {t:"Ayron",e:"🥛",k:["qozon","ulashish","hazil"],x:"«Boychechagim boylandi, qozon to‘la ayrondir»."},
