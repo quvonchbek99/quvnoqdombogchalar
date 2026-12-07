@@ -2165,5 +2165,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u jangda yengilib, qochishga majbur bo'ldi", "Chunki u baland joyda maqtanib, o'zini ochiq ko'rsatdi", "Chunki burgut uning ovozini eshitmagan edi"],
     javob: 1,
     izoh: "G'alabadan keyin ortiqcha maqtanish xavfni oshirdi: xo'roz o'zini dushman ko'ziga tashladi. Yengilgan xo'roz esa ehtiyotkorligi tufayli saqlanib qoldi."
+  },
+  {
+    id: "ez-263", mavzu: "hamkorlik", sarlavha: "Qo'chqor va qassob",
+    matn: "Cho'ponning qo'ylari orasida bir nechta qo'y qassobni ko'rganda, \"Bu mening navbatim emas\" deb o'ylab, o'tlarini yeyishda davom etdi. Qassob esa birma-bir qo'ylarni olib ketaverdi. Oxirida qolgan qo'ylar ham o'zini yolg'iz va ojiz his qildi.",
+    savol: "Qolgan qo'ylar nega ojiz qolib ketdi?",
+    variantlar: ["Chunki qassob faqat kechasi kelardi", "Chunki ularning o'tloqi tugab qolgan edi", "Chunki birgalikda harakat qilmay, har biri boshqaning xavfiga befarq qaradi"],
+    javob: 2,
+    izoh: "Xavf boshqa birovning boshiga tushganda \"bu mening ishim emas\" deb o'ylash bizni ham zaif qiladi. Birgalikda turilmasa, navbat hammaga yetib keladi."
   }
 ];
