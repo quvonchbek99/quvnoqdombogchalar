@@ -68,7 +68,7 @@ OQ1.push(
  {t:"tf",q:"Yulduzlar bizga uzoqdan mitti bo‘lib ko‘rinadi.",a:true,e:"Aslida ulkan."},
  {t:"tf",q:"Oy Yerga eng yaqin yulduzdir.",a:false,e:"Oy yulduz emas; yaqin yulduz — Quyosh."}]},
 
-{id:"m33",n:"5-dars",t:"Mirzo Ulug‘bek",b:5,
+{id:"m33",img:["../xarita-img/oqish-1-m33"],n:"5-dars",t:"Mirzo Ulug‘bek",b:5,
  map:{c:"Olim va shoh",br:[
   {t:"Nevara",e:"👑",k:["Amir Temur","avlod","shoh"],x:"Ulug‘bek Amir Temurning nevarasi."},
   {t:"15 yosh",e:"🎓",k:["podshohlik","yoshlik","mas’uliyat"],x:"U 15 yoshidan yurtni boshqargan."},
@@ -85,7 +85,7 @@ OQ1.push(
  {t:"tf",q:"Mirzo Ulug‘bek yulduzlarni kuzatgan.",a:true,e:"Rasadxonada."},
  {t:"tf",q:"Ulug‘bek faqat savdogar bo‘lgan.",a:false,e:"U olim va shoh."}]},
 
-{id:"m34",n:"6-dars",t:"Koinotga parvoz",b:5,
+{id:"m34",img:["../xarita-img/oqish-1-m34"],n:"6-dars",t:"Koinotga parvoz",b:5,
  map:{c:"Koinot",br:[
   {t:"Cheksiz fazo",e:"🌌",k:["yulduz","sayyora","kometa"],x:"Koinot — chegarasiz ulkan fazo."},
   {t:"Yer",e:"🌍",k:["uchinchi","moviy","uyimiz"],x:"Yer Quyosh sistemasida uchinchi, fazodan moviy to‘pdek."},
@@ -102,7 +102,7 @@ OQ1.push(
  {t:"tf",q:"Fazogirlar parvozdan oldin maxsus tayyorgarlik ko‘radi.",a:true,e:"Matnda shunday."},
  {t:"tf",q:"Koinotning aniq chegarasi bor va u juda kichik.",a:false,e:"U ulkan, chegarasiz."}]},
 
-{id:"m35",n:"7-dars",t:"Bobur va ona sabog‘i",b:5,
+{id:"m35",img:["../xarita-img/oqish-1-m35"],n:"7-dars",t:"Bobur va ona sabog‘i",b:5,
  map:{c:"Bobur",br:[
   {t:"Andijon",e:"🏡",k:["tug‘ilgan","Umarshayx","avlod"],x:"Bobur Andijonda tug‘ilgan, Amir Temur avlodi."},
   {t:"Shoh va shoir",e:"✒️",k:["podshoh","olim","12 yosh"],x:"12 yoshida taxtga o‘tirgan, Hindistonda shohlik qilgan."},
