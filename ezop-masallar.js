@@ -2173,5 +2173,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qassob faqat kechasi kelardi", "Chunki ularning o'tloqi tugab qolgan edi", "Chunki birgalikda harakat qilmay, har biri boshqaning xavfiga befarq qaradi"],
     javob: 2,
     izoh: "Xavf boshqa birovning boshiga tushganda \"bu mening ishim emas\" deb o'ylash bizni ham zaif qiladi. Birgalikda turilmasa, navbat hammaga yetib keladi."
+  },
+  {
+    id: "ez-264", mavzu: "mehnat", sarlavha: "Ikki sincap",
+    matn: "Kuz boshida ikki sincap bir daraxtda yashardi. Birinchisi yong'oqlarni kovakka yig'ib, har kuni ozgina zahira to'pladi. Ikkinchisi esa yozning mevalarini yeb, qishga hech narsa tayyorlamadi. Qor yog'ib, yo'llar yopilganda birinchi sincap issiq kovakda tinch o'tirib, o'z zahirasidan yedi.",
+    savol: "Qish kelganda birinchi sincap nega ochlikdan xavfsiz bo'ldi?",
+    variantlar: ["Chunki u qishda uxlamadi", "Chunki u kuzda zahira to'plab, qishga oldindan tayyorlandi", "Chunki qor yog'ishi uni ochlikdan saqladi"],
+    javob: 1,
+    izoh: "Qiyin davr kelishini oldindan bilib, zahira to'plash omon qolishni ta'minlaydi. Qish kelishi aniq edi, shuning uchun tayyorgarlik qilgan sincap xavfsiz qoldi."
   }
 ];
