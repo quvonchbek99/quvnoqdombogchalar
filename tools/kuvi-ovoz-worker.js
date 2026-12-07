@@ -43,6 +43,8 @@
  *        ANTHROPIC_KEY  — console.anthropic.com (Claude, pullik)   OPENAI_KEY — platform.openai.com (ChatGPT, pullik)
  *        PAID_DAILY     — pullik miyaga kuniga nechta chuqur so'rov (standart 400; asosiy chegarani provayder kabinetida qo'ying)
  *        BOT_DAILY      — Telegram botdan kuniga nechta so'rov (standart 3000)
+ *        BOT_SECRET     — Telegram agent bot (Apps Script) uchun maxfiy kalit, kamida 24 belgi. Apps Script'da ham
+ *                         Skript xossasi KUVI_BOT_KALIT = shu qiymat bo'lishi kerak. Qo'yilmasa bot yo'li yopiq.
  *        Model nomini almashtirish (ixtiyoriy, vergul bilan): CLAUDE_MODEL, OPENAI_MODEL, DEEPSEEK_MODEL, GEMINI_MODEL, OR_MODELS
  *        AGENT_URL — Telegram agent bot (Apps Script web app …/exec); bo'lmasa pastdagi AGENT_URL ishlatiladi
  *   3) Worker manzilini (https://kuvi-ovoz.<...>.workers.dev) sayt sozlamasiga yozamiz.
@@ -127,15 +129,25 @@ function deepOk(env, ip) {
 const G_STT = ["whisper-large-v3", "whisper-large-v3-turbo"];
 const LIMIT = 150, WINDOW = 10 * 60 * 1000; // bitta IP: 10 daqiqada 150 so'rov (taxminiy himoya)
 const hits = new Map();
-// Apps Script (Telegram agent bot) — brauzer emas, Origin yubormaydi
-function isBot(req) { return req.headers.get("X-Kuvi-Mijoz") === "bot" && /Google-Apps-Script/i.test(req.headers.get("User-Agent") || ""); }
+// Apps Script (Telegram agent bot) — brauzer emas, Origin yubormaydi. Sarlavhalarni har kim soxtalashtira oladi,
+// shuning uchun bot faqat maxfiy kalit bilan tan olinadi: Cloudflare Secret BOT_SECRET == «X-Kuvi-Kalit» sarlavhasi.
+function tengmi(a, b) {
+  a = String(a || ""); b = String(b || "");
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+function isBot(req, env) {
+  return req.headers.get("X-Kuvi-Mijoz") === "bot" && !!(env && env.BOT_SECRET) && String(env.BOT_SECRET).length >= 24
+    && tengmi(req.headers.get("X-Kuvi-Kalit"), env.BOT_SECRET);
+}
 
 export default {
   async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin") || "";
     const url = new URL(req.url);
     if (url.pathname === "/tg" && req.method === "POST") return tgRelay(req, env, ctx);
-    const bot = isBot(req);
+    const bot = isBot(req, env);
     const ok = ORIGINS.includes(origin) || bot;
     const cors = { "Access-Control-Allow-Origin": ORIGINS.includes(origin) ? origin : ORIGINS[0], "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
@@ -145,7 +157,7 @@ export default {
     else {
       const ip = req.headers.get("CF-Connecting-IP") || "?", now = Date.now(), h = hits.get(ip) || { t: now, n: 0 };
       // Cloudflare Rate Limiting binding — barcha serverlarda umumiy (wrangler.kuvi.toml: daqiqasiga 20)
-      if (env.RL && url.pathname === "/chat") { try { const r = await env.RL.limit({ key: ip }); if (!r.success) return json({ error: "juda tez so'rayapsiz — bir daqiqa kuting" }, 429, cors); } catch (e) {} }
+      if (env.RL && /^\/(chat|tts|stt|gstt)$/.test(url.pathname)) { try { const r = await env.RL.limit({ key: url.pathname === "/chat" ? ip : ip + url.pathname }); if (!r.success) return json({ error: "juda tez so'rayapsiz — bir daqiqa kuting" }, 429, cors); } catch (e) {} }
       if (now - h.t > WINDOW) { h.t = now; h.n = 0; }
       if (++h.n > LIMIT) return json({ error: "juda ko'p so'rov, biroz kuting" }, 429, cors);
       hits.set(ip, h); if (hits.size > 5000) hits.clear();
@@ -249,7 +261,7 @@ async function chat(req, env, cors) {
     .map(m => ({ role: ["system", "user", "assistant"].includes(m && m.role) ? m.role : "user", content: String((m && m.content) || "").slice(0, 8000) }))
     .filter(m => m.content);
   if (!msgs.some(m => m.role === "user")) return json({ error: "xabar yo'q" }, 400, cors);
-  if ((b.chuqur || b.deep) && !isBot(req) && !deepOk(env, req.headers.get("CF-Connecting-IP") || "?"))
+  if ((b.chuqur || b.deep) && !isBot(req, env) && !deepOk(env, req.headers.get("CF-Connecting-IP") || "?"))
     return json({ error: "bugungi chuqur fikrlash limiti tugadi — ertaga yoki «⚡ Tez» rejimida so'rang" }, 429, cors);
   if (b.preset === "tg") {
     const qo = b.qosh ? "\n\n" + String(b.qosh).slice(0, 2000) : "";

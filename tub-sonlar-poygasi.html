@@ -1203,7 +1203,7 @@
     const payload = { name: state.name, group: state.group,
       topic: "🏁 Poyga: " + RULE().label + " (" + (state.car||"") + ", baho " + grade + ", aniqlik " + acc + "%, seriya " + state.bestStreak + ")",
       correct: state.correctCount, total: Math.max(state.correctCount, state.attempts||0), date: new Date().toLocaleString("uz-UZ") };
-    fetch(RESULTS_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+    (window.kaNatijaToken ? window.kaNatijaToken() : Promise.resolve(null)).then(tok => { if (tok) payload.idToken = tok; return fetch(RESULTS_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); })
       .then(r => { if(r.ok) els.saveStatus.textContent += "  ·  Google jadvalga ham yuborildi ☁️"; })
       .catch(() => { els.saveStatus.textContent += "  ·  Google jadvalga yuborilmadi (internet yo'q)"; });
   }

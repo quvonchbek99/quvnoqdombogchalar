@@ -28,18 +28,82 @@ function verifyAdmin(idToken) {
   } catch (err) { return false; }
 }
 
+// Firebase kirish tokenini tekshiradi va profilni (users/{uid}) serverdan oladi: { uid, name, group } yoki null.
+// Ism va guruh mijoz yuborganidan emas, profil hujjatidan olinadi — boshqa o'quvchi nomidan yozib bo'lmaydi.
+function verifyStudent(idToken) {
+  if (!idToken || String(idToken).length > 4096) return null;
+  try {
+    var r = UrlFetchApp.fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + FIREBASE_API_KEY, {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify({ idToken: String(idToken) }), muteHttpExceptions: true
+    });
+    if (r.getResponseCode() !== 200) return null;
+    var users = JSON.parse(r.getContentText()).users || [];
+    if (!users.length) return null;
+    var uid = users[0].localId;
+    var d = UrlFetchApp.fetch('https://firestore.googleapis.com/v1/projects/' + FIREBASE_PROJECT +
+      '/databases/(default)/documents/users/' + encodeURIComponent(uid), {
+      headers: { Authorization: 'Bearer ' + idToken }, muteHttpExceptions: true
+    });
+    if (d.getResponseCode() !== 200) return null;
+    var f = JSON.parse(d.getContentText()).fields || {};
+    var val = function (k) { return f[k] && f[k].stringValue ? String(f[k].stringValue) : ''; };
+    return { uid: uid, name: val('name'), group: val('group') };
+  } catch (err) { return null; }
+}
+
+// Oddiy cheklagich: kalit bo'yicha `win` soniyada ko'pi bilan `max` ta (CacheService, taxminiy)
+function limitOk(key, max, win) {
+  var c = CacheService.getScriptCache(), k = 'rl:' + key, n = Number(c.get(k) || 0);
+  if (n >= max) return false;
+  c.put(k, String(n + 1), win);
+  return true;
+}
+
+// Mijozdan kelgan natijani tekshirish va tozalash
+function cleanResult(data) {
+  var correct = Math.floor(Number(data.correct)), total = Math.floor(Number(data.total));
+  if (!(total >= 1 && total <= 500) || !(correct >= 0 && correct <= total)) return null;
+  return {
+    name: String(data.name || '').replace(/\s+/g, ' ').trim().slice(0, 40),
+    group: String(data.group || '').replace(/\s+/g, ' ').trim().slice(0, 20),
+    topic: String(data.topic || '').replace(/\s+/g, ' ').trim().slice(0, 160),
+    correct: correct, total: total,
+    date: String(data.date || '').slice(0, 40)
+  };
+}
+
+function handleResult(data) {
+  var r = cleanResult(data);
+  if (!r) return { ok: false, error: "Natija noto'g'ri" };
+  var who = data.idToken ? verifyStudent(data.idToken) : null;
+  if (who) {
+    // Akkauntga kirgan o'quvchi: profil ma'lumoti, daqiqasiga 6 ta, kuniga 300 ta
+    if (!limitOk('u:' + who.uid, 6, 60) || !limitOk('ud:' + who.uid, 300, 21600)) return { ok: false, error: "Juda ko'p natija — biroz kuting" };
+    r.name = who.name || r.name; r.group = who.group || r.group; r.uid = who.uid;
+  } else {
+    // Akkauntsiz (mehmon): jadvalga «tasdiqlanmagan» deb yoziladi, Telegram va pochtaga yuborilmaydi; umumiy cheklov
+    if (!r.name) return { ok: false, error: 'Ism kiritilmagan' };
+    if (!limitOk('g:min', 20, 60) || !limitOk('g:soat', 200, 3600)) return { ok: false, error: "Juda ko'p natija — biroz kuting" };
+    r.uid = '';
+  }
+  writeToSheet(r);
+  // Bildirishnomalar faqat tasdiqlangan natijalar uchun va soatiga 60 tadan oshmaydi
+  if (who && limitOk('xabar:soat', 60, 3600)) { sendToTelegram(r); sendEmailToTeacher(r); }
+  return { ok: true, tasdiq: !!who };
+}
+
 function doPost(e) {
   var result = { ok: true };
   try {
-    var data = JSON.parse(e.postData.contents);
+    var raw = (e && e.postData && e.postData.contents) || '';
+    if (raw.length > 300000) throw new Error("So'rov juda katta");
+    var data = JSON.parse(raw);
     if (data.action === 'addQuestions') {
       result = handleAddQuestions(data);
     } else if (data.action === 'addTopic') {
       result = handleAddTopic(data);
     } else {
-      writeToSheet(data);
-      sendToTelegram(data);
-      sendEmailToTeacher(data);
+      result = handleResult(data);
     }
   } catch (err) {
     result = { ok: false, error: String(err) };
@@ -57,17 +121,29 @@ function doGet(e) {
   return ContentService.createTextOutput(JSON.stringify({ ok: true, info: 'Mashqlar natijalari webhook ishlayapti.' })).setMimeType(ContentService.MimeType.JSON);
 }
 
+// Jadvalda formula sifatida ishlab ketmasin (=, +, -, @ bilan boshlangan matn)
+function safeCell(v) { v = String(v == null ? '' : v); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
+
 function writeToSheet(data) {
-  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  var sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) { sheet = ss.insertSheet(SHEET_NAME); }
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['Vaqt', "F.I.Sh", 'Guruh', 'Mavzu', "To'g'ri", 'Jami', 'Sana']);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet) { sheet = ss.insertSheet(SHEET_NAME); }
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['Vaqt', "F.I.Sh", 'Guruh', 'Mavzu', "To'g'ri", 'Jami', 'Sana', 'Holat']);
+    } else if (sheet.getRange(1, 8).getValue() === '') {
+      sheet.getRange(1, 8).setValue('Holat');
+    }
+    sheet.insertRowAfter(1); // yangi natija sarlavhadan keyin, eng tepaga qo'shiladi
+    var row = 2;
+    sheet.getRange(row, 2, 1, 3).setNumberFormat('@');
+    sheet.getRange(row, 1, 1, 8).setValues([[ new Date(), safeCell(data.name), safeCell(data.group), safeCell(data.topic),
+      data.correct, data.total, safeCell(data.date), data.uid ? '✅ akkount' : '⚠️ tasdiqlanmagan' ]]);
+  } finally {
+    lock.releaseLock();
   }
-  sheet.insertRowAfter(1); // yangi natija sarlavhadan keyin, eng tepaga qo'shiladi
-  var row = 2;
-  sheet.getRange(row, 2, 1, 2).setNumberFormat('@');
-  sheet.getRange(row, 1, 1, 7).setValues([[ new Date(), data.name || '', data.group || '', data.topic || '', data.correct, data.total, data.date || '' ]]);
 }
 
 function sendToTelegram(data) {
@@ -164,7 +240,7 @@ function listDynamicTopics() {
 }
 
 function testSetup() {
-  var sample = { name: 'Test Testov', group: 'demo', topic: 'Sinov mavzu', correct: 4, total: 5, date: new Date().toLocaleString('uz-UZ') };
+  var sample = { name: 'Test Testov', group: 'demo', topic: 'Sinov mavzu', correct: 4, total: 5, date: new Date().toLocaleString('uz-UZ'), uid: 'sinov' };
   writeToSheet(sample);
   sendToTelegram(sample);
   sendEmailToTeacher(sample);

@@ -85,9 +85,9 @@ service cloud.firestore {
         && getAfter(up).data.get('bc', 0) == get(up).data.get('bc', 0) - cost(d.days);
     }
 
-    // O'quvchi profili: hamma kirgan foydalanuvchi reytingni ko'ra oladi, o'zgartirish faqat egasiga
+    // O'quvchi profili: faqat egasi, admin va admin tasdiqlagan o'qituvchi o'qiydi (reyting — pastdagi reyting/{uid} da)
     match /users/{uid} {
-      allow read: if signedIn();
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isTeacher());
       allow create: if signedIn() && request.auth.uid == uid
         && validProfile(request.resource.data)
         && request.resource.data.coins <= 5000
@@ -106,9 +106,24 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
-    // Parol o'zgarsa ham asl (eski) parol bilan kirish: faqat shifrlangan matn (ochish uchun asl parol kerak)
+    // Reyting uchun ochiq nusxa: faqat ism, guruh, avatar va tanga. Qiymatlar users/{uid} dagi bilan aynan teng bo'lishi shart.
+    match /reyting/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && (request.auth.uid == uid || isAdmin())
+        && request.resource.data.keys().hasOnly(['name','group','av','coins'])
+        && exists(/databases/$(database)/documents/users/$(uid))
+        && request.resource.data.name == get(/databases/$(database)/documents/users/$(uid)).data.name
+        && request.resource.data.group == get(/databases/$(database)/documents/users/$(uid)).data.group
+        && request.resource.data.av == get(/databases/$(database)/documents/users/$(uid)).data.av
+        && request.resource.data.coins == get(/databases/$(database)/documents/users/$(uid)).data.coins;
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // Parol o'zgarsa ham asl (eski) parol bilan kirish: faqat shifrlangan matn (ochish uchun asl parol kerak).
+    // Hujjat nomi ism+guruh xeshi — uni bilgan kishi bittasini o'qiydi, ro'yxatni (list) hech kim ololmaydi.
     match /kalit/{id} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if false;
       allow create, update: if signedIn() && request.auth.token.email == id + '@kuvonch.academy'
         && request.resource.data.keys().hasOnly(['cn','cb','at'])
         && request.resource.data.cn is string && request.resource.data.cn.size() <= 400
@@ -122,8 +137,10 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid','name','group','topic','correct','total','at'])
         && request.resource.data.uid == request.auth.uid
-        && str(request.resource.data.name, 40)
-        && request.resource.data.group is string && request.resource.data.group.size() <= 20
+        // ism va guruh profil hujjatidagi bilan bir xil bo'lishi shart — boshqa o'quvchi nomidan yozib bo'lmaydi
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && request.resource.data.name == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name
+        && request.resource.data.group == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.group
         && str(request.resource.data.topic, 120)
         && request.resource.data.correct is int && request.resource.data.total is int
         && request.resource.data.correct >= 0

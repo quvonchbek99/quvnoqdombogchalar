@@ -22,6 +22,10 @@
 
 const KUVI_SERVER = 'https://kuvi-ovoz.quvonchmash12.workers.dev';
 const KUVI_MIGRATSIYA = 'kuvi-3';
+// Kuvi serveriga bot ekanini isbotlash: Skript xossasi KUVI_BOT_KALIT = Cloudflare'dagi BOT_SECRET (bir xil, kamida 24 belgi)
+function kvSarlavha_() {
+  return { 'X-Kuvi-Mijoz': 'bot', 'X-Kuvi-Kalit': PropertiesService.getScriptProperties().getProperty('KUVI_BOT_KALIT') || '' };
+}
 
 /* ================= Har daqiqada (trigger) ================= */
 
@@ -353,7 +357,7 @@ function kuviSora_(xabarlar, o) {
   if (o.rasm) body.rasm = o.rasm;
   const r = UrlFetchApp.fetch(KUVI_SERVER + '/chat', {
     method: 'post', contentType: 'application/json', payload: JSON.stringify(body),
-    headers: { 'X-Kuvi-Mijoz': 'bot' }, muteHttpExceptions: true
+    headers: kvSarlavha_(), muteHttpExceptions: true
   });
   let j = {};
   try { j = JSON.parse(r.getContentText()); } catch (e) {}
@@ -519,7 +523,7 @@ function kvOvozMatn_(token, f) {
     const blob = UrlFetchApp.fetch('https://api.telegram.org/file/bot' + token + '/' + fl.file_path).getBlob();
     const tur = /\.mp4$|\.m4a$/i.test(fl.file_path) ? 'audio/mp4' : /\.mp3$/i.test(fl.file_path) ? 'audio/mpeg' : 'audio/ogg';
     const r = UrlFetchApp.fetch(KUVI_SERVER + '/gstt?auto=1', {
-      method: 'post', contentType: tur, payload: blob.getBytes(), headers: { 'X-Kuvi-Mijoz': 'bot' }, muteHttpExceptions: true
+      method: 'post', contentType: tur, payload: blob.getBytes(), headers: kvSarlavha_(), muteHttpExceptions: true
     });
     if (r.getResponseCode() !== 200) { jurnal_('', 'Kuvi ovoz xato', qisqa_(r.getContentText(), 120)); return ''; }
     return String(JSON.parse(r.getContentText()).text || '').trim();
@@ -529,7 +533,7 @@ function kvOvozYubor_(token, m, matn) {
   if (!matn) return;
   try {
     const r = UrlFetchApp.fetch(KUVI_SERVER + '/tts', {
-      method: 'post', contentType: 'application/json', headers: { 'X-Kuvi-Mijoz': 'bot' }, muteHttpExceptions: true,
+      method: 'post', contentType: 'application/json', headers: kvSarlavha_(), muteHttpExceptions: true,
       payload: JSON.stringify({ text: matn, md: true, lang: 'uz', g: 'f', fmt: 'ogg' })
     });
     if (r.getResponseCode() !== 200) return;

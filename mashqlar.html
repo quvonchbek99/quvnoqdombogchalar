@@ -5095,6 +5095,8 @@ async function finishTest() {
   const statusEl = document.getElementById('tm-send-status');
   statusEl.textContent = 'Natija yuborilmoqda...';
   try {
+    const tok = await (window.kaNatijaToken ? window.kaNatijaToken() : Promise.resolve(null));
+    if (tok) payload.idToken = tok;
     const res = await fetch(RESULTS_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },

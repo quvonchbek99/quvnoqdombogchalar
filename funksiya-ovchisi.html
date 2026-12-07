@@ -805,7 +805,7 @@ function setStatus(t,col){ const s=$('status'); if(t!==lastSt){ s.textContent=t;
 /* ================= NATIJANI YUBORISH ================= */
 const QKEY='ka_fn_queue';
 function queue(){ try{ return JSON.parse(store.get(QKEY)||'[]'); }catch(e){ return []; } }
-async function post(p){ const r=await fetch(RESULTS_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}); if(!r.ok) throw new Error(r.status); }
+async function post(p){ const tok=await (window.kaNatijaToken ? window.kaNatijaToken() : Promise.resolve(null)); const r=await fetch(RESULTS_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(tok?Object.assign({},p,{idToken:tok}):p)}); if(!r.ok) throw new Error(r.status); }
 async function flushQueue(){ const q=queue(); if(!q.length) return; const left=[]; for(const p of q){ try{ await post(p); }catch(e){ left.push(p); } } store.set(QKEY,JSON.stringify(left.slice(-30))); }
 let lastPayload=null;
 async function sendResult(p){
