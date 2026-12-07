@@ -2181,5 +2181,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u qishda uxlamadi", "Chunki u kuzda zahira to'plab, qishga oldindan tayyorlandi", "Chunki qor yog'ishi uni ochlikdan saqladi"],
     javob: 1,
     izoh: "Qiyin davr kelishini oldindan bilib, zahira to'plash omon qolishni ta'minlaydi. Qish kelishi aniq edi, shuning uchun tayyorgarlik qilgan sincap xavfsiz qoldi."
+  },
+  {
+    id: "ez-265", mavzu: "topqirlik", sarlavha: "Lochin va chumoli",
+    matn: "Tepada uchib yurgan lochin pastda yo'lda ketayotgan chumolini ko'rib qoldi. U chumoli ustiga shiddat bilan tushdi, lekin chumoli shoshilmay yaqin atrofdagi tosh ostidagi tor yoriqqa kirib yashirindi. Lochin qanotlarini qanchalik qattiq qoqmasin, uning katta tanasi yoriqqa sig'madi va u ov qila olmay uchib ketdi.",
+    savol: "Lochin chumolini nega tuta olmadi?",
+    variantlar: ["Chunki chumoli uchib ketgan edi", "Chunki lochin katta bo'lib, chumoli yashirinib olgan tor joyga sig'mas edi", "Chunki lochin chumoli bilan do'st bo'lishni xohlagan edi"],
+    javob: 1,
+    izoh: "Chumoli kichik bo'lgani uchun tor yoriqqa kirib, xavfdan yashirinib oldi. Katta yirtqich esa o'sha joyga sig'maydi. Kichiklik ba'zan eng yaxshi himoya bo'lishi mumkin."
   }
 ];
+
