@@ -2189,6 +2189,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki chumoli uchib ketgan edi", "Chunki lochin katta bo'lib, chumoli yashirinib olgan tor joyga sig'mas edi", "Chunki lochin chumoli bilan do'st bo'lishni xohlagan edi"],
     javob: 1,
     izoh: "Chumoli kichik bo'lgani uchun tor yoriqqa kirib, xavfdan yashirinib oldi. Katta yirtqich esa o'sha joyga sig'maydi. Kichiklik ba'zan eng yaxshi himoya bo'lishi mumkin."
+  },
+  {
+    id: "ez-266", mavzu: "mantiq", sarlavha: "Savdogarning uch sandig'i",
+    matn: "Savdogar uchta sandiqdan birida oltin tanga, boshqasida ilon, uchinchisida esa hech narsa yo'qligini aytdi. Birinchi sandiq qopqog'iga yozilgan: \"Oltin shu sandiqda.\" Ikkinchisida: \"Bu sandiqda ilon yo'q.\" Uchinchisida: \"Bu sandiqda oltin yo'q.\" Savdogar faqat bitta yozuv rost ekanini aytdi.",
+    savol: "Oltin qaysi sandiqda?",
+    variantlar: ["Birinchi sandiqda", "Ikkinchi sandiqda", "Uchinchi sandiqda"],
+    javob: 2,
+    izoh: "Har bir variantni sinab ko'ramiz. Oltin birinchi yoki ikkinchi sandiqda bo'lsa, kamida ikkita yozuv rost chiqadi, bu shartga zid. Oltin uchinchi sandiqda bo'lsa, ilon birinchi sandiqda bo'ladi va faqat ikkinchi yozuv rost bo'ladi, shartga mos keladi."
   }
 ];
 
