@@ -136,7 +136,7 @@ OQ1.push(
  {t:"tf",q:"Suv tabiatda aylanib turadi.",a:true,e:"Bug‘lanadi va yog‘adi."},
  {t:"tf",q:"Bulutlar hech qachon shaklini o‘zgartirmaydi.",a:false,e:"Doimo o‘zgaradi."}]},
 
-{id:"m37",n:"9-dars",t:"Ajoyib so‘zlar: qo‘llar",b:5,
+{id:"m37",img:["../xarita-img/oqish-1-m37"],n:"9-dars",t:"Ajoyib so‘zlar: qo‘llar",b:5,
  map:{c:"Qo‘li ...",br:[
   {t:"Ochiq qo‘l",e:"🤲",k:["saxiy","ulashish","qizg‘anmaslik"],x:"Qizg‘anchiq bo‘lmagan kishi — «ochiq qo‘l»."},
   {t:"Qo‘li gul",e:"🌷",k:["hunar","usta","mohir"],x:"Hunarli bola — «ikki qo‘li gul»."},
@@ -153,7 +153,7 @@ OQ1.push(
  {t:"tf",q:"«Qo‘li gul» iborasi kishining qo‘lida chinakam gul borligini bildiradi.",a:false,e:"Bu hunarli degani."},
  {t:"tf",q:"Ba’zi iboralar ko‘chma ma’noda ishlatiladi.",a:true,e:"Qo‘li zar, qo‘li shirin."}]},
 
-{id:"m38",n:"1-dars",t:"Mehnat noni shirin",b:6,
+{id:"m38",img:["../xarita-img/oqish-1-m38"],n:"1-dars",t:"Mehnat noni shirin",b:6,
  map:{c:"Shakardan shirin",br:[
   {t:"Ertak",e:"📖",k:["xalq","orzu","adolat"],x:"Ertakda xalqning orzusi va donoligi bor."},
   {t:"Oila",e:"👵",k:["chol","kampir","o‘g‘il"],x:"Kambag‘al chol o‘tinchilik qilardi."},
@@ -170,7 +170,7 @@ OQ1.push(
  {t:"tf",q:"Ertakda cholning uchta farzandi bor edi.",a:false,e:"Yagona farzand."},
  {t:"tf",q:"Ertaklar yaxshilikka yetaklaydi.",a:true,e:"Matnda shunday."}]},
 
-{id:"m39",n:"2-dars",t:"Aql va boylik",b:6,
+{id:"m39",img:["../xarita-img/oqish-1-m39"],n:"2-dars",t:"Aql va boylik",b:6,
  map:{c:"Merosxo‘r",br:[
   {t:"Ota sharti",e:"👴",k:["aqlli","davlatmand","meros"],x:"Ota aqlli va davlatmand o‘g‘il merosxo‘r bo‘lishini aytdi."},
   {t:"Uzuk",e:"💍",k:["zumrad","oltin","ko‘rsatish"],x:"Bir o‘g‘il zumrad ko‘zli oltin uzugini ko‘rsatdi."},
