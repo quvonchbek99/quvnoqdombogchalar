@@ -255,7 +255,7 @@ OQ1.push(
  {t:"tf",q:"Sehrli so‘zlar odamlarga yoqadi.",a:true,e:"She’r mazmuni."},
  {t:"tf",q:"So‘zimizdan tarbiyamiz bilinmaydi.",a:false,e:"So‘z — ko‘zgu."}]},
 
-{id:"m44",n:"2-dars",t:"Kiyinish odobi",b:7,
+{id:"m44",img:["../xarita-img/oqish-1-m44"],n:"2-dars",t:"Kiyinish odobi",b:7,
  map:{c:"Eng qimmat libos",br:[
   {t:"Rivoyat",e:"📜",k:["Ardasher Bobak","o‘g‘il","nasihat"],x:"Ota o‘g‘liga qimmat kiyim haqida nasihat qildi."},
   {t:"Mato",e:"🧵",k:["go‘zal xulq","ezgu ish","bezak"],x:"Eng qimmat libosning matosi — go‘zal xulq va ezgu ish."},
