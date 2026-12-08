@@ -44,3 +44,13 @@ masala yechimi «Berilgan → Yechish → Tekshirish → Javob (\boxed)» tuzilm
 - Server: `.github/workflows/kuvi-server.yml` — repo Secrets'da `CLOUDFLARE_API_TOKEN` va `CLOUDFLARE_ACCOUNT_ID` bo'lsa
   `tools/kuvi-ovoz-worker.js` o'zgarganda o'zi joylaydi (`--keep-vars`); bo'lmasa Cloudflare'da Edit code → Deploy.
 - Kalitlar jadvali va narxlar: `kuvi-ai/README.md`.
+
+## «Tushunmadim?» yordamchisi (ka-tushun.js)
+
+- `ka-tushun.js` — statistika.js orqali butun saytda yuklanadi: o'ng chetdagi 💡 tugma va matn belgilanganda «💡 Tushuntir».
+  Ekrandagi sahifa matnini (`kaTushun.kontekst()`) `tushun` agenti + `pedagog` skilliga (`agentlar.js`) qo'shib `KuviAI.sora` ga beradi.
+- Amallar: o'quvchi (sodda, qadam, hayot, esla, konspekt, mini-test) va o'qituvchi (reja, test, usul, xato, uy, o'yin). Matnlari `AMAL` ichida.
+- Mini-test formati: `S: / A) B) C) D) / T: / I: / ---` (JSON emas — LaTeX teskari chiziqlari buzilmasin); `testAjrat` o'qiydi.
+- Xotira: `localStorage["ka.tushun"]` = `{rol, sinf, mv:[{t,u,ts,n,l,b,q}]}`; sinf `ka.sinf` bilan umumiy (bosh sahifadagi sinf tanlash).
+- Test, imtihon va o'yin sahifalarida chiqmaydi (fayl boshidagi ro'yxat); bitta sahifada o'chirish: `<html data-tushun-off>`.
+- Rang mavzusi «Yorqin quvnoq» (`q`) — `ka-fasl.js` dagi standart; asli och fonli sahifalarga tegmaydi (`ochFon`).
