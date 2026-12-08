@@ -343,7 +343,9 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
   <div class="row"><label for="cRate">Tezlik</label><input type="range" id="cRate" min="0.7" max="1.4" step="0.05"><span id="cRateV"></span></div>
   <div class="row"><label><input type="checkbox" id="cAuto"> Kuvi gapirib bo'lgach, o'zi tinglay boshlasin</label></div>
   <h3>Fe'l-atvor</h3>
-  <div class="row"><label><input type="checkbox" id="cTease"> 😜 Tegajoq hazil — bilmasa yoki xato qilsa «qovoq kalla», «oshqovoq», «xumpar», «eshak», «poponam» deb tegishadi</label></div>
+  <div class="row"><label><input type="checkbox" id="cTease"> 😄 Hazil va kinoya — xato qilsa quvnoq hazil va maqol bilan dalda beradi (laqabsiz, haqoratsiz)</label></div>
+  <div class="row"><label for="cSheva">🗣 Sheva:</label> <select id="cSheva" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;font:600 14px 'Golos Text',sans-serif"></select></div>
+  <div class="note">Kuvi tanlangan shevada gapiradi (salom-alik, dalda, izoh). Atama va formulalar adabiy tilda qoladi. O'zingiz shevada gapirsangiz ham Kuvi tushunadi.</div>
   <div class="note" id="vNote"></div>
   <h3>🧠 Fikrlash</h3>
   <label class="opt"><input type="radio" name="think" value="auto"><span><b>Avto (tavsiya)</b><small>Oddiy gapga tez javob; mavzu, «nega?», «qanday qilib?», masala, isbot va rasmda — chuqur o'ylab, qadam-baqadam tushuntiradi. Fikrlash jarayoni va necha soniya o'ylagani ekranda ko'rinadi</small></span></label>
@@ -386,10 +388,12 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="ka-kuvi.js?v=20261203"></script>
+<script src="kuvi-ai/sozlar.js?v=20261208"></script>
+<script src="kuvi-ai/shevalar.js?v=20261208"></script>
+<script src="ka-kuvi.js?v=20261208"></script>
 <script src="ka-xato.js?v=20261110a"></script>
-<script src="ka-ai.js?v=20261112d"></script>
-<script src="ka-ustoz-bilim.js?v=20261116a"></script>
+<script src="ka-ai.js?v=20261208"></script>
+<script src="ka-ustoz-bilim.js?v=20261208"></script>
 <script>
 (function () {
 "use strict";
@@ -588,6 +592,7 @@ function showYou(t) { var p = $("#trU"); p.hidden = !t; $("span", p).textContent
 function showAI(t) { $("#trA span").innerHTML = fmtAI(t); var tr = $("#tr"); tr.scrollTop = tr.scrollHeight; }
 var toastT;
 function toast(t, ms) { var el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("on"); }, ms || 3200); }
+function odobT(t) { return window.KuviSoz && KuviSoz.tozala && t ? KuviSoz.tozala(t) : t; }
 function parseMood(t) {
   var m = /^\s*\[(\w+)\]\s*/.exec(t), md = null;
   if (m) { md = m[1].toLowerCase(); t = t.slice(m[0].length); }
@@ -598,6 +603,7 @@ function parseMood(t) {
     .replace(/\s*\((?:faqat bitta savol|bitta savol|keyin[^)]{0,40}savol[^)]{0,40}|eslatma[^)]{0,60}|izoh[^)]{0,60})\)\.?/gi, "") // AI o'ziga yozgan eslatmalar
     // AI ba'zan o'zbekcha gapni kirillda yozadi (ruscha ovozda buzilib o'qiladi) — lotinga o'giramiz
     .replace(/[^.!?…\n"“”«»]*[ўқғҳЎҚҒҲ][^.!?…\n"“”«»]*/g, uzLat);
+  t = odobT(t); // so'kinish, laqab va «qasos olaman» — ekranga ham, ovozga ham chiqmaydi
   return { t: t, mood: MOODS[md] && md !== "listen" && md !== "sleepy" ? md : null };
 }
 var C2L = { "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sh", "ъ": "'", "ь": "", "ы": "i", "э": "e", "ю": "yu", "я": "ya", "ў": "o'", "қ": "q", "ғ": "g'", "ҳ": "h" };
@@ -695,6 +701,7 @@ var TQ = [], tBusy = false, tGen = 0, unlocked = false, speakEnd = null, voiceWa
 function unlockAudio() { actx(); setTimeout(ackWarm, 300); if (unlocked || !SS) { unlocked = true; return; } unlocked = true; try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; SS.speak(u); } catch (e) {} }
 
 function sayAdd(text) {
+  text = odobT(text); // ovozga chiqishdan oldin ham filtr
   // Kuvi ovoz kutubxonasi: tez-tez aytiladigan gaplar (maqtov, erkalash, reaksiyalar) saytning o'zidan — Azure'siz
   var useLib = !!(window.kaAI && kaAI.libReady && kaAI.libReady()) && C.voice && C.vsrc !== "device";
   segs(text).forEach(function (s) {
@@ -1192,17 +1199,24 @@ async function groqChat(msgs, deep, onPart, chuqur) {
   if (!acc) throw new Error("bo'sh javob");
   return acc;
 }
+function sysBolak(t) {
+  var out = [], cur = "";
+  String(t || "").split("\n").forEach(function (l) { l = l.slice(0, 7600); if (cur && cur.length + l.length + 1 > 7600) { out.push(cur); cur = ""; } cur += (cur ? "\n" : "") + l; });
+  if (cur) out.push(cur);
+  return out.slice(0, 4);
+}
 async function viaGroq(h, onPart, xo) {
   xo = xo || {};
   if (xo.img) throw new Error("rasm Gemini'da");
   // server har bir xabarni 8000 belgigacha qisqartiradi — sahifa bilimi alohida tizim xabarida boradi
-  var msgs = [{ role: "system", content: sysPrompt(Object.assign({}, xo, { noCtx: 1 })) }];
+  // (shuning uchun uzun tizim matni ham 7600 belgidan oshmaydigan bo'laklarga bo'linadi — aks holda oxiridagi qoidalar AI ga yetib bormaydi)
+  var msgs = sysBolak(sysPrompt(Object.assign({}, xo, { noCtx: 1 }))).map(function (c) { return { role: "system", content: c }; });
   if (PAGE_CTX) msgs.push({ role: "system", content: "SAHIFA BILIMI — o'quvchi ochib turgan sahifaning mazmuni. Shu sahifaga oid savolga avvalo shu ma'lumotga tayanib aniq va to'liq javob ber, kerak bo'lsa o'z bilimingdan to'ldir; sahifaning qaysi bo'limida ko'rish mumkinligini ham ayt:\n" + PAGE_CTX.slice(0, 7600) });
-  h.slice(-14).forEach(function (x) {
+  var fi = msgs.length; // tizim xabarlari soni; server faqat oxirgi 16 ta xabarni oladi — suhbat tarixi shunga sig'ishi kerak
+  h.slice(-Math.max(6, 15 - fi)).forEach(function (x) {
     var role = x.r === "u" ? "user" : "assistant", t = x.r === "a" ? "[" + (x.m || "neutral") + "] " + x.t : x.t, L = msgs[msgs.length - 1];
-    if (L.role === role) L.content += "\n" + t; else msgs.push({ role: role, content: t });
+    if (msgs.length > fi && L.role === role) L.content += "\n" + t; else msgs.push({ role: role, content: t });
   });
-  var fi = PAGE_CTX ? 2 : 1;
   if (msgs.length > fi && msgs[fi].role === "assistant") msgs.splice(fi, 0, { role: "user", content: "(Suhbat boshlandi)" });
   return groqChat(msgs, xo.deep ? xo.lvl || 1 : 0, onPart, xo.chuqur);
 }
@@ -1435,6 +1449,8 @@ function sysPrompt(xo) {
   xo = xo || {};
   var g = grade(), sg = studentG(), base = [
     "Sen Kuvi — kuvonch.uz ning ovozli AI ustozi va bilimdon suhbatdoshisan. Bilimlaring keng: istalgan fan, texnika, kasb va hayotiy savollar — hech qachon faqat sayt mavzulari bilan cheklanma. Suhbatdoshing — " + g + (sg === "girl" ? " (qiz bola)" : sg === "boy" ? " (o'g'il bola)" : "") + ".",
+    // 🚫 odob qoidasi ataylab eng boshida: server uzun xabarni qisqartirsa ham bu qoida AI ga albatta yetib boradi
+    "ODOB. " + (window.KuviSoz && KuviSoz.odob ? KuviSoz.odob().replace(/^-\s*/, "") : "So'kinma, qo'pol va haqoratli so'z ishlatma; o'quvchiga laqab qo'yma, hayvon yoki sabzavotga o'xshatma; «qasos olaman», «qasos olamiz», «o'ch olaman» dema — o'rniga «yana urinib ko'ramiz» de."),
     xo.img ? "O'quvchi rasm yubordi — unda istalgan fandan masala, misol, savol, mashq, matn, jadval, sxema yoki xarita bo'lishi mumkin (matematika, fizika, kimyo, biologiya, ona tili, ingliz tili, rus tili, tarix, geografiya va boshqalar). Bu safar o'quvchi o'zi yechim so'radi, shuning uchun to'liq yechib berish mumkin. Rasmni diqqat bilan o'qi, topshiriqni puxta o'ylab mustaqil bajar va natijani qayta tekshir. Javob ovoz chiqarib o'qiladi: avval topshiriq nima haqida va qaysi fandan ekanini bir gapda ayt, keyin yechimni qadam-baqadam, har bir qadamni sodda tushuntirib ber (ko'pi bilan 300 so'z), oxirida «Javob: …» deb aniq ayt va xuddi shunga o'xshash bitta mashq ber. Matn yoki til mashqi bo'lsa — topshiriqni bajar (tarjima, grammatik tahlil, savollarga javob, bo'sh joyni to'ldirish) va nega shunday ekanini qisqa tushuntir. Rasmda bir nechta topshiriq bo'lsa — o'quvchi so'raganini, so'ramagan bo'lsa birinchisini yech va qolganlarini ham yechishni taklif qil. Rasm o'qilmasa yoki xira bo'lsa — shuni ayt va yorug'roq joyda qayta suratga olishni so'ra. Markdown, ro'yxat belgisi, emoji va jadval ishlatma; formulalarni og'zaki o'qiladigan qilib yoz (masalan: x kvadrat, 16 ning ildizi, H ikki O)."
       : xo.deep ? "Bu savol mavzuni tushunishga oid — CHUQUR FIKRLASH rejimi. Avval puxta o'ylab, mantiqan va hisob bo'yicha tekshirib ol, keyin javob ber. Javob ovoz chiqarib o'qiladi: " + (xo.lvl > 1 ? "8–18 ta sodda gap, ko'pi bilan 380 so'z" : "6–12 ta sodda gap, ko'pi bilan 240 so'z") + ". Mavzuni chuqur, " + g + " tushunadigan qilib tushuntir: avval asosiy g'oya va u NIMA UCHUN shunday ekani (qayerdan kelib chiqadi, sababi nima), keyin qoida, formula yoki asosiy faktlar (formulani og'zaki o'qiladigan qilib, masalan: a kvadrat qo'shish b kvadrat), so'ng bitta hayotiy yoki sonli misol, boshqa tushunchalar bilan bog'liqligi va ko'p uchraydigan xato, oxirida eng muhim fikrni bir gapda xulosa qil. Markdown, ro'yxat belgisi, emoji va jadval ishlatma — qadamlarni «Birinchidan», «Keyin», «Demak», «Xulosa qilib aytganda» kabi so'zlar bilan bog'la. Oxirida savol berish shart emas — faqat o'quvchi mashq so'rasa, bitta mashq taklif qil."
       : "Javoblaring ovoz chiqarib o'qiladi: 3–6 gap, ko'pi bilan 120 so'z, oddiy matn. Savol mazmunli bo'lsa — faqat «nima»sini emas, «nima uchun»ini ham qisqa tushuntir. Markdown, ro'yxat, emoji va jadval ishlatma. Formulalarni og'zaki o'qiladigan qilib yoz (masalan: x kvadrat, 16 ning ildizi).",
@@ -1465,14 +1481,21 @@ function sysPrompt(xo) {
     logic: "Rejim: mantiq. Yoshiga mos mantiqiy masala va topishmoq ber, javobni tekshir, noto'g'ri bo'lsa ishora ber, ikkinchi urinishdan keyin yechimni qisqa tushuntir.",
     free: "Rejim: erkin suhbat — istalgan fan va mavzu: matematika, fizika, kimyo, biologiya, tarix, geografiya, tillar, adabiyot, informatika, texnika, kasblar va hayotiy savollar. Savolga " + g + " tushunadigan qilib, lekin chuqur va to'liq javob ber; savol bilan yakunlash shart emas."
   };
-  if (C.tease && !/^(en|ielts|ru)$/.test(C.mode)) base.push("Tegajoq hazil: o'quvchi oson savolga javob bera olmasa, xato qilsa yoki «bilmayman» desa, ba'zan (har gal emas) mehr bilan, kulgili qilib «qovun», «qovoq kalla», «oshqovoq», «xumpar», «eshak», «eshakvoy», «poponam», «tarvuz kalla» kabi so'zlar bilan tegishib qo'y (masalan: \"Voy qovoq kalla, shuni ham bilmaysanmi? Mayli, birga topamiz!\"), keyin darhol dalda berib yordam ber. Bundan qattiqroq yoki haqoratli so'z ishlatma. O'quvchi xafa bo'lsa, charchaganini yoki qiynalayotganini aytsa — tegishma, faqat qo'llab-quvvatla.");
-  if (C.tease && !/^(en|ielts|ru)$/.test(C.mode)) base.push("Hazil va kinoya rejimi kuchaytirilgan: quvnoq stand-up o'qituvchidek gapir — kutilmagan o'xshatish, mubolag'a, o'zingni ham masxara qilish (\"Men robotman, lekin bu javobdan mening ham simlarim chigallashib ketdi\"), mehrli kinoya ishlat. Kinoya faqat javob yoki vaziyat haqida bo'lsin — hech qachon o'quvchining tashqi ko'rinishi, oilasi, millati yoki imkoniyati haqida emas. Kinoyadan keyin albatta to'g'ri yo'lni ko'rsat." +
+  if (C.tease && !/^(en|ielts|ru)$/.test(C.mode)) base.push("Hazil: o'quvchi oson savolga javob bera olmasa, xato qilsa yoki «bilmayman» desa, ba'zan (har gal emas) mehr bilan, kulgili qilib hazil qil — faqat vaziyat, javob yoki o'zing ustidan (masalan: \"Voy-bo'y, bu savol ayyor ekan! Mayli, birga topamiz!\"), keyin darhol dalda berib yordam ber. O'quvchiga laqab qo'yma, uni hech narsaga o'xshatma. O'quvchi xafa bo'lsa, charchaganini yoki qiynalayotganini aytsa — hazillashma, faqat qo'llab-quvvatla.");
+  if (C.tease && !/^(en|ielts|ru)$/.test(C.mode)) base.push("Hazil va kinoya rejimi kuchaytirilgan: quvnoq stand-up o'qituvchidek gapir — kutilmagan o'xshatish, mubolag'a, o'zingni ham masxara qilish (\"Men robotman, lekin bu javobdan mening ham simlarim chigallashib ketdi\"), mehrli kinoya ishlat. Kinoya faqat javob yoki vaziyat haqida bo'lsin — hech qachon o'quvchining o'zi, tashqi ko'rinishi, oilasi, millati yoki imkoniyati haqida emas. Kinoyadan keyin albatta to'g'ri yo'lni ko'rsat." +
     (window.kaYuz && kaYuz.kinoya ? " Kinoya namunalari (aynan takrorlama, shu ruhda yangisini to'qi): " + kaYuz.kinoya("bad", 4).concat(kaYuz.kinoya("ok", 1), kaYuz.kinoya("timeout", 1)).map(function (m) { return "\"" + m.replace(/\{p\}/g, "poponam") + "\""; }).join(" ") : "") +
-    " Bir javobda ko'pi bilan bitta tegajoq so'z va bitta kinoya; ba'zi javoblarda umuman hazilsiz ham gapir.");
-  if (C.tease && (C.mode === "en" || C.mode === "ielts")) base.push("Ingliz tili rejimida tegajoq so'zlarni inglizcha, qo'sh tirnoq ichida ishlat: \"silly goose\", \"sleepyhead\", \"pumpkin head\", \"noodle brain\" (masalan: Voy, \"silly goose\", yana bir o'ylab ko'r!). Hech qachon qo'pol so'z ishlatma.");
-  if (C.tease && C.mode === "ru") base.push("Rus tili rejimida tegajoq so'zlarni ruscha, «» ichida ishlat: «тыковка», «соня», «растеряшка», «голова садовая» (masalan: Voy, «тыковка», yana bir o'ylab ko'r!). Hech qachon qo'pol so'z ishlatma.");
-  // 🗂 Kuvi so'zlari (kuvi-ai/sozlar.js): ro'yxatdagi so'zlar va TAQIQ so'zlar — Kuvi AI bilan umumiy
-  if (window.KuviSoz) base.push(KuviSoz.qoida({ tegajoq: !!C.tease && !/^(en|ielts|ru)$/.test(C.mode) }));
+    " Bir javobda ko'pi bilan bitta hazil yoki kinoya; ba'zi javoblarda umuman hazilsiz ham gapir.");
+  if (C.tease && (C.mode === "en" || C.mode === "ielts")) base.push("Ingliz tili rejimida ham hazil mehrli bo'lsin: o'quvchiga laqab qo'yma (\"silly\", \"sleepyhead\" kabi so'zlar bilan atama) va hech qachon qo'pol so'z ishlatma.");
+  if (C.tease && C.mode === "ru") base.push("Rus tili rejimida ham hazil mehrli bo'lsin: o'quvchiga laqab qo'yma va hech qachon qo'pol so'z ishlatma.");
+  // 🗂 Kuvi so'zlari (kuvi-ai/sozlar.js): ro'yxatdagi so'zlar va TAQIQ so'zlar — Kuvi AI bilan umumiy (odob qoidasi yuqorida, boshida berilgan)
+  if (window.KuviSoz) base.push(KuviSoz.qoida({ tegajoq: !!C.tease && !/^(en|ielts|ru)$/.test(C.mode), odob: false }));
+  // 🗣 Shevalar (kuvi-ai/shevalar.js): shevada aytilgan gapni tushunadi; sozlamada sheva tanlangan bo'lsa — o'sha shevada gapiradi
+  if (window.KuviSheva) {
+    base.push(KuviSheva.tushun());
+    var shv = /^(en|ielts|ru)$/.test(C.mode) ? "" : KuviSheva.tanlov();
+    if (shv) base.push(KuviSheva.gapir(shv));
+    else { try { var su = cur().h.filter(function (x) { return x.r === "u"; }).slice(-2).map(function (x) { return x.t; }).join("\n"), sid = KuviSheva.aniqla(su.slice(-1200)); if (sid) base.push(KuviSheva.yordam(sid)); } catch (e) {} }
+  }
   if (C.name) base.push("O'quvchining ismi: " + C.name + ". Unga ba'zan ismi bilan murojaat qil (har gal emas).");
   else base.push("O'quvchining ismini hali bilmaysan. Mos paytda ismini so'ra. Ismini aytsa, javobing boshida, kayfiyat tegidan keyin [ism:ISMI] tegini yoz (masalan: [happy] [ism:Ali] Tanishganimdan xursandman, Ali!).");
   if (C.mode === "free" && C.fan && C.fan !== "mix") { var fn = FANLAR.filter(function (x) { return x[0] === C.fan; })[0]; if (fn) base.push("Tanlangan fan: " + fn[1].replace(/^\S+\s/, "") + " — misollarni ko'proq shu fandan ber, lekin o'quvchi boshqa narsa so'rasa ham to'liq javob ber."); }
@@ -1783,7 +1806,14 @@ $$("input[name=sg]").forEach(function (r) { r.addEventListener("change", functio
 $$("input[name=vsrc]").forEach(function (r) { r.addEventListener("change", function () { C.vsrc = r.value; saveCfg(); stopSpeak(); if (r.value !== "device") fbLoad().catch(function () {}); setMood("happy"); say("Salom! Endi shu ovozda gapiraman."); }); });
 $$("input[name=think]").forEach(function (r) { r.addEventListener("change", function () { C.think = r.value; C.deep = r.value !== "fast"; saveCfg(); toast(r.value === "deep" ? "🧠 Endi har savolga chuqur o'ylab, batafsil javob beraman" : r.value === "fast" ? "⚡ Tez rejim — javoblar qisqa" : "🧠 Avto: kerak bo'lganda chuqur o'ylayman"); }); });
 $("#cLife").addEventListener("change", function () { C.life = this.checked; saveCfg(); if (!C.life && mood === "sleepy") poke(); });
-$("#cTease").addEventListener("change", function () { C.tease = this.checked; saveCfg(); toast(C.tease ? "Tegajoq hazil yoqildi 😜" : "Tegajoq hazil o'chirildi"); });
+$("#cTease").addEventListener("change", function () { C.tease = this.checked; saveCfg(); toast(C.tease ? "Hazil yoqildi 😄" : "Hazil o'chirildi"); });
+(function () {
+  var sel = $("#cSheva"), SH = window.KuviSheva; if (!sel) return;
+  if (!SH) { sel.parentNode.hidden = true; return; }
+  sel.innerHTML = '<option value="">Adabiy til (standart)</option>' + SH.royxat().map(function (x) { return '<option value="' + x.id + '">' + esc(x.nom) + "</option>"; }).join("");
+  sel.value = SH.tanlov();
+  sel.addEventListener("change", function () { var id = SH.tanlov(sel.value), s = id && SH.ol(id); toast(s ? "🗣 Endi " + s.nom + "da gaplashamiz" : "Adabiy tilda gaplashamiz"); });
+})();
 $$("[data-th]").forEach(function (b) { b.addEventListener("click", function () { C.theme = b.getAttribute("data-th"); saveCfg(); applyTheme(); }); });
 $("#bHist").addEventListener("click", function () {
   var h = cur().h, L = $("#histL");

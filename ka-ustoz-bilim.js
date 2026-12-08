@@ -113,9 +113,9 @@
   var PRAISE = ["Barakalla! To'g'ri!", "Zo'r! Aynan shunday!", "Ofarin, juda yaxshi!", "Ana, ko'rdingmi, uddalading!", "To'ppa-to'g'ri! Qoyil!", "Ajoyib! To'g'ri!", "Voy, zo'rsan-ku!",
     "Mana bu boshqa gap!", "Qoyilman! Miyang kompyuterdan ham tez ishlayapti!", "Yashavor! To'g'ri topding!", "Mukammal javob! Shunday davom et!", "Aql bovar qilmaydi! Juda zo'r!", "Ana endi gap bor! Barakalla!"];
   var CRY = ["Uhu-uhu, yig'lab yubordim-ku! Burnim ham oqib ketdi.", "Voy-voy, ko'z yoshlarim to'kildi!", "Uhu-uhu... mayli, yig'lamayman, birga o'rganamiz."];
-  // Tegajoq hazil (sozlamada o'chirsa bo'ladi): bilmasa yoki xato qilsa, mehr bilan tegishadi
-  var TEASE = ["Voy qovoq kalla-ey!", "Ey oshqovoq, shuni ham bilmaysanmi?", "Qovunjon, bir o'ylab ko'r-chi!", "Hay qovoq kallajonim...", "Oshqovoqcha, bunisi oson-ku!", "Voy qovun-ey, shunga ham-a?", "Qovoq kalla, uxlab qoldingmi?",
-    "Ey xumpar, qayoqqa qarayapsan?", "Voy eshakvoy-ey!", "Eshak-ey, yana o'ylab ko'r!", "Voy poponam-ey, shuni ham bilmaysanmi?", "Hay poponam...", "Tarvuz kalla, bunisi oson-ku!", "Xumparvoy, miyangni ishlat-chi!"];
+  // Hazil (sozlamada o'chirsa bo'ladi): bilmasa yoki xato qilsa, mehr bilan hazil qiladi — laqabsiz, haqoratsiz
+  var TEASE = ["Voy-bo'y, bu safar shoshib qolding-ku!", "Hay-hay, yana bir o'ylab ko'r-chi!", "Bu savol ayyor ekan — yana bir qara-chi!", "Voy poponam-ey, bunisi oson edi-ku!", "Hay poponam...",
+    "Kalkulyatorim ham hayron qoldi!", "Miyani bir charxlab olamiz, qani!", "Shoshma-shoshma, bir nafas olib, qayta o'yla.", "Ie, javob yo'lda adashib qolibdi-ku!"];
   function tz(ctx) {
     if (!(ctx && ctx.tease && Math.random() < .65)) return "";
     var l = mlang(ctx); if (l !== "uz" && window.kaYuz && kaYuz.teaseW) return pick(["Voy, ", "Ey, ", "Hay, "]) + kaYuz.teaseW(l) + "! ";

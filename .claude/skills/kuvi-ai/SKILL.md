@@ -54,3 +54,19 @@ masala yechimi «Berilgan → Yechish → Tekshirish → Javob (\boxed)» tuzilm
 - Xotira: `localStorage["ka.tushun"]` = `{rol, sinf, mv:[{t,u,ts,n,l,b,q}]}`; sinf `ka.sinf` bilan umumiy (bosh sahifadagi sinf tanlash).
 - Test, imtihon va o'yin sahifalarida chiqmaydi (fayl boshidagi ro'yxat); bitta sahifada o'chirish: `<html data-tushun-off>`.
 - Rang mavzusi «Yorqin quvnoq» (`q`) — `ka-fasl.js` dagi standart; asli och fonli sahifalarga tegmaydi (`ochFon`).
+
+## Odob filtri va shevalar (2026-12-08)
+
+- **Server cheklovi (muhim):** Worker har bir xabarni 8000 belgigacha qisqartiradi va faqat oxirgi 16 tasini oladi. Uzun tizim matni
+  bitta xabarda yuborilsa — oxiridagi qoidalar AI ga YETIB BORMAYDI (avval TAQIQ ro'yxati shu sabab ishlamagan). Shuning uchun
+  `KuviAI.sora` tizim matnini `bolak()` bilan ≤7600 belgili bir nechta `system` xabarga bo'ladi; ai-ustoz.html da `sysBolak()`.
+  Yangi qoida qo'shsang — bo'laklar soni + tarix 16 tadan oshmasligini tekshir.
+- `kuvi-ai/sozlar.js` → `KuviSoz.tozala(matn)`: so'kinish, laqab («qovoq kalla», «xumpar»…), odamga qaratilgan «eshak/ahmoq…» va
+  «qasos olaman / o'ch olaman» ni chiqishdan oldin olib tashlaydi. `sora()` (oqim va yakuniy javob), ai-ustoz `parseMood`/`sayAdd`,
+  `kaAI.text` — hammasi shu filtrdan o'tadi. `KuviSoz.odob()` — tizim matniga qo'shiladigan qoida (ai-ustoz'da eng boshida).
+  Sinov: `node` bilan ijobiy/salbiy misollar — «Eshak, ot va tuya — uy hayvonlari», «тупой угол», «Dangasaning ertasi bitmas» O'ZGARMASLIGI shart.
+- `tegajoq` ro'yxati endi laqab emas, hazil GAPLAR (hech kimni kamsitmaydi). ka-kuvi.js, ka-ustoz-bilim.js va ovoz/k kutubxonasidan laqabli gaplar olib tashlangan.
+- `kuvi-ai/shevalar.js` → `KuviSheva`: 3 lahja + 7 sheva (toshkent, andijon, namangan, samarqand, qipchoq, xorazm, shimoliy): belgi, lugat, namuna, iz.
+  `tushun()` har doim tizim matnida; `gapir(id)` — foydalanuvchi tanlagan sheva (`localStorage["kuvi-ai.sheva"]`, faqat javob/tushun/sheva agentlarida);
+  `yordam(id)` — `sora()` o'quvchi yozuvida sheva belgilarini topsa (`aniqla`). `tizim({sheva:false})` — test va hujjatlar shevasiz.
+  Lug'atga faqat manbada tasdiqlangan so'z qo'shiladi (fayl boshidagi manbalar ro'yxati).

@@ -66,7 +66,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 .bar .sp{flex:1}
 .ib{font:inherit;font-size:17px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:12px;min-width:40px;height:40px;cursor:pointer}
 .ib.on{background:var(--bad);color:var(--bg);border-color:var(--bad)}
-.ilova{display:flex;align-items:center;gap:8px;margin:2px 6px 6px;font-size:13px;color:var(--text-dim)}.ilova img{max-height:64px;border-radius:8px}
+.ilova{display:flex;align-items:center;gap:8px;margin:2px 6px 6px;font-size:13px;color:var(--text-dim)}.ilova[hidden]{display:none}.ilova img{max-height:64px;border-radius:8px}
 .ilova button{font:inherit;border:0;background:none;color:var(--text-dim);cursor:pointer;text-decoration:underline}
 .msg.u img{display:block;max-width:220px;border-radius:10px;margin-bottom:6px}
 .send{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--accent);color:var(--bg);min-width:46px;height:40px;padding:0 12px;cursor:pointer}
@@ -84,6 +84,10 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 .sets .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 8px}
 .sets button{font:inherit;font-size:14px;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--accent);color:var(--bg);font-weight:700}
 .sets button.gh{background:transparent;color:var(--text);border:1px solid var(--line)}
+.sets input[type=search]{width:100%;font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+.shv h4{margin:12px 0 4px;font-size:14px}.shv ul{margin:4px 0 6px 18px;padding:0;font-size:13.5px}.shv li{margin:2px 0}
+.shv .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px;font-size:13.5px;margin:6px 0 10px}
+.shv .lg span b{color:var(--accent)}.shv .nm{font-size:13.5px;margin:2px 0}.shv .nm i{color:var(--text-dim);font-style:normal}
 </style>
 </head>
 <body>
@@ -107,6 +111,16 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
     <p class="fl">Asosiy ro'yxat <code>kuvi-ai/sozlar.js</code> faylida. Bu yerda qo'shganlaringiz shu brauzerda saqlanadi va Kuvi AI, AI ustoz hamda viktorinadagi Kuvi'ga ulanadi. So'zlarni vergul bilan ajrating.</p>
     <div id="sozF"></div>
     <div class="row"><button type="button" id="sozSaqla">Saqlash</button><button type="button" class="gh" id="sozTozala">Qo'shganlarimni tozalash</button><span class="fl" id="sozMsg"></span></div>
+  </details>
+
+  <details class="sets" id="shevaSet">
+    <summary>🗣 Sheva — Kuvi qaysi shevada gaplashsin (o'zbek shevalari lug'ati)</summary>
+    <label for="sheva">Shevani tanlang — Kuvi salom-alik, dalda va izohlarda shu shevada gapiradi. Formulalar, atamalar, test va hujjatlar adabiy tilda qoladi. Tanlov AI ustoz va «💡 Tushunmadim?» yordamchisiga ham ulanadi.</label>
+    <select id="sheva"></select>
+    <p class="fl" id="shevaHol"></p>
+    <label for="shevaQ">🔎 Sheva so'zini izlash (masalan: tuxum, pishik, narvon, ona)</label>
+    <input type="search" id="shevaQ" placeholder="so'z yozing…" autocomplete="off">
+    <div class="shv" id="shevaLug"></div>
   </details>
 
   <main class="log" id="log" role="log" aria-live="polite"></main>
@@ -135,11 +149,12 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
   </form>
 </div>
 
-<script src="ka-kuvi.js?v=20261203"></script>
-<script src="ka-ai.js?v=20261112d"></script>
-<script src="kuvi-ai/agentlar.js?v=20261208"></script>
-<script src="kuvi-ai/sozlar.js?v=20261203"></script>
-<script src="kuvi-ai/kuvi-ai.js?v=20261208"></script>
+<script src="ka-kuvi.js?v=20261208"></script>
+<script src="ka-ai.js?v=20261208"></script>
+<script src="kuvi-ai/agentlar.js?v=20261208b"></script>
+<script src="kuvi-ai/sozlar.js?v=20261208"></script>
+<script src="kuvi-ai/shevalar.js?v=20261208"></script>
+<script src="kuvi-ai/kuvi-ai.js?v=20261208b"></script>
 <script>
 (function () {
   "use strict";
@@ -278,8 +293,36 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
   }
   if (K.miya) { miyaChiz(null); ms.addEventListener("change", function () { K.miya(ms.value); miyaChiz(lastBr); }); } else $("#miyaSet").hidden = true;
   var lastBr = null;
+  /* ---- 🗣 Shevalar ---- */
+  (function () {
+    var SH = window.KuviSheva, sel = $("#sheva"), lug = $("#shevaLug"), q = $("#shevaQ");
+    if (!SH || !K.sheva) { $("#shevaSet").hidden = true; return; }
+    function ro() { return SH.royxat(); }
+    function shevaChiz() {
+      var cur = K.sheva(), s = cur ? SH.ol(cur) : null, h = "";
+      sel.innerHTML = '<option value="">Adabiy til (standart)</option>' + ro().map(function (x) { return '<option value="' + x.id + '"' + (x.id === cur ? " selected" : "") + ">" + esc(x.nom) + " — " + esc(x.qisqa) + "</option>"; }).join("");
+      $("#shevaHol").textContent = s ? "Tanlangan: " + s.nom + ". Hududi: " + s.hudud + "." : "Hozir Kuvi adabiy tilda gapiradi. Shevada yozsangiz ham tushunadi.";
+      if (s) {
+        h += "<h4>" + esc(s.nom) + " — belgilari</h4><ul>" + s.belgi.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>";
+        h += "<h4>Lug'at (sheva → adabiy til)</h4><div class=\"lg\">" + s.lugat.map(function (x) { return "<span><b>" + esc(x[0]) + "</b> — " + esc(x[1]) + "</span>"; }).join("") + "</div>";
+        h += "<h4>Namuna gaplar</h4>" + s.namuna.map(function (x) { return '<p class="nm">«' + esc(x[0]) + "» <i>— " + esc(x[1]) + "</i></p>"; }).join("");
+      } else {
+        h += "<h4>O'zbek tilining uch lahjasi</h4>" + SH.lahjalar().map(function (l) { return '<p class="nm"><b>' + esc(l.nom) + ".</b> <i>" + esc(l.hudud) + "</i></p><ul>" + l.belgi.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>"; }).join("");
+      }
+      lug.innerHTML = h;
+    }
+    function izla() {
+      var t = q.value.trim(); if (t.length < 2) { shevaChiz(); return; }
+      var r = SH.izla(t);
+      lug.innerHTML = "<h4>«" + esc(t) + "» bo'yicha topildi: " + r.length + " ta</h4>" + (r.length ? '<div class="lg">' + r.map(function (x) { return "<span><b>" + esc(x.soz) + "</b> — " + esc(x.mano) + " <i>(" + esc(x.sheva) + ")</i></span>"; }).join("") + "</div>" :
+        '<p class="nm">Lug\'atda yo\'q. «🗣 Shevashunos» rejimida Kuvi\'dan so\'rab ko\'ring.</p>');
+    }
+    shevaChiz();
+    sel.addEventListener("change", function () { K.sheva(sel.value); q.value = ""; shevaChiz(); });
+    q.addEventListener("input", izla);
+  })();
   /* ---- 🗂 Kuvi so'zlari ---- */
-  var SZ = window.KuviSoz, SN = { maqtov: "👏 Maqtov", erkalash: "🤗 Erkalash", tegajoq: "😜 Tegajoq (faqat o'quvchiga)", dalda: "💪 Dalda", undov: "😮 Undovlar", gaplar: "💬 Tayyor gaplar (nuqta-vergul ; bilan ajrating)", taqiq: "⛔ TAQIQ — Kuvi hech qachon aytmaydi", ochir: "🗑 Fayldagi ro'yxatdan chiqariladigan so'zlar" };
+  var SZ = window.KuviSoz, SN = { maqtov: "👏 Maqtov", erkalash: "🤗 Erkalash", tegajoq: "😄 Hazil gaplar (laqabsiz, haqoratsiz)", dalda: "💪 Dalda", undov: "😮 Undovlar", gaplar: "💬 Tayyor gaplar (nuqta-vergul ; bilan ajrating)", taqiq: "⛔ TAQIQ — Kuvi hech qachon aytmaydi", ochir: "🗑 Fayldagi ro'yxatdan chiqariladigan so'zlar" };
   function sozChiz() {
     if (!SZ) { $("#sozSet").hidden = true; return; }
     var q = SZ.qosh(), r = SZ.royxat();
