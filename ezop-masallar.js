@@ -2221,5 +2221,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Sariq sabzi", "To'q qizil sabzi", "Oq sabzi"],
     javob: 2,
     izoh: "Kulrang sariq olmagani uchun, u qizil yoki oq sabzi olgan bo'lishi mumkin. Agar u qizil olsa, Dumaloq oq ololmagani uchun sariqni oladi va oq sabzi Jigarrangga qoladi, bu esa shartga zid. Demak, Kulrang oq sabzi olgan."
+  },
+  {
+    id: "ez-270", mavzu: "mantiq", sarlavha: "Uch o'rdak va tulki",
+    matn: "Hovuzda Ko'k, Oq va Qora ismli uch o'rdak yashardi. Bir kuni tulki hovuz yoqasiga kelib, ulardan birini tutib ketdi. Qolgan o'rdaklar nima bo'lganini so'rashdi va har biri o'z gapini aytdi. Ko'k: \"Tutilgan o'rdak Oq emas.\" Oq: \"Tutilgan o'rdak Qora emas.\" Qora: \"Men tutilmadim.\" Ularning uchala gapidan faqat bittasi rost edi.",
+    savol: "Tulki qaysi o'rdakni tutib ketdi?",
+    variantlar: ["Ko'kni", "Oqni", "Qorani"],
+    javob: 2,
+    izoh: "Agar Ko'k yoki Oq tutilgan bo'lsa, kamida ikkita gap rost bo'lib qolardi. Faqat Qora tutilganda, bittagina rost gap qoladi: Ko'kning \"Oq emas\" gapi. Demak, tulki Qorani tutgan."
   }
 ];
