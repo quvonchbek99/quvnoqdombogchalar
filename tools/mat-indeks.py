@@ -68,6 +68,23 @@ process.stdout.write(JSON.stringify(out));
 extra = json.loads(subprocess.check_output(["node", "-e", js]))
 items += extra
 
+# 5) Dron bo'limi (dron.html): 300 qurilma, atamalar, uchish rejimlari, jarayonlar — qidiruvda «d» turi
+jsd = r"""
+const fs=require('fs'),vm=require('vm');const c={window:{}};vm.createContext(c);
+vm.runInContext(fs.readFileSync('dron-data.js','utf8'),c);vm.runInContext(fs.readFileSync('dron-bilim.js','utf8'),c);
+const D=c.window.DRON_DATA,B=c.window.DRON_BILIM,o=[],u=q=>'dron.html#q='+encodeURIComponent(q);
+o.push(['d','Dron elektronikasi — 3D dron va 300 qurilma','dron.html','Mikrosxema, mikroplata, aloqa, logika, ulanish, jarayonlar, uchish rejimlari','dron kvadrokopter fpv drone квадрокоптер дрон']);
+o.push(['d','Toshkent FPV simulyatori','fpv-simulyator.html','Dron uchirish simulyatori: Angle va Acro rejimlari','fpv simulyator dron uchirish o\'yin angle acro']);
+o.push(['d','Robototexnika — Dronlar menyusi','robototexnika.html#dron','Robototexnika sahifasidagi dron bo\'limi','robot dron']);
+[['l','Dron ishlash logikasi (PID, mikser, boshqaruv halqasi)','pid mikser mixer halqa signal'],['w','Dron ulanish sxemasi va pinlar','ulanish sxema pin uart i2c lehim'],['y','Dron yig\'ish jarayonlari bosqichma-bosqich','yig\'ish lehim proshivka sozlash sinov'],['r','Dron uchish rejimlari','angle acro horizon rth poshold rejim'],['g','Dron atamalari lug\'ati','atama lug\'at termin'],['k','Dron uchish vaqti hisoblagichi','hisoblagich batareya mah tyaga']].forEach(x=>o.push(['d',x[1],'dron.html#t='+x[0],'Dron bo\'limi',x[2]]));
+const T={chips:'Mikrosxema',boards:'Mikroplata',comm:'Aloqa vositasi'};
+['chips','boards','comm'].forEach(k=>D[k].forEach(d=>o.push(['d',d.name,u(d.name.replace(/\s*\(.*?\)/g,'')),T[k]+' · '+d.p,'dron '+d.u])));
+D.gloss.concat(B.gloss).forEach(g=>o.push(['d',g[0],u(g[0].split(/[ (\/]/)[0]),'Dron atamasi · '+g[1],'atama']));
+B.modes.forEach(m=>o.push(['d','Uchish rejimi: '+m.n,'dron.html#t=r','Dron · '+m.d,m.fw]));
+process.stdout.write(JSON.stringify(o));
+"""
+items += json.loads(subprocess.check_output(["node", "-e", jsd]))
+
 # takrorlarni olib tashlash
 uniq, keys = [], set()
 for it in items:

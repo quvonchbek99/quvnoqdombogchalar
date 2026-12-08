@@ -50,6 +50,12 @@ h1 span{background:linear-gradient(90deg,var(--teal),var(--violet));-webkit-back
 .dev .im{height:150px;background:#0a1030;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .dev .im img{width:100%;height:100%;object-fit:contain;background:#fff}
 .dev .im .ph{font-size:46px;opacity:.85}
+.dev .im{cursor:zoom-in}.dev .im .svgw{width:100%;height:100%}.dev .im svg{width:100%;height:100%;display:block}
+.dev .im .tag{position:absolute;left:6px;top:6px;font-size:10.5px;font-weight:700;color:#081019;background:#5ee6c7;border-radius:999px;padding:1px 7px}
+#lb{position:fixed;inset:0;z-index:5000!important;background:rgba(3,6,18,.88);display:none;align-items:center;justify-content:center;z-index:99;padding:18px;cursor:zoom-out}
+#lb.on{display:flex}#lb .bx{max-width:min(920px,96vw);width:100%;background:#0a1030;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#lb .bx img,#lb .bx svg{display:block;width:100%;max-height:72vh;object-fit:contain;background:#fff}#lb .bx svg{background:none}
+#lb .cap{padding:10px 14px;font-weight:700}
 .dev .im a{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:700;color:#081019;background:var(--amber);border-radius:999px;padding:2px 8px;text-decoration:none}
 .dev .bd{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
 .dev h3{font-size:14.5px;line-height:1.3}
@@ -105,20 +111,24 @@ html.embed .wrap{padding-top:10px}
 <button data-t="c" class="on">🔲 Mikrosxemalar</button>
 <button data-t="b">🟩 Mikroplatalar</button>
 <button data-t="a">📡 Aloqa</button>
-<button data-t="w">🔌 Sxema</button>
+<button data-t="l">🧠 Ishlash logikasi</button>
+<button data-t="w">🔌 Ulanish</button>
+<button data-t="y">🛠 Jarayonlar</button>
+<button data-t="r">✈️ Uchish rejimlari</button>
 <button data-t="k">🧮 Hisoblagich</button>
-<button data-t="y">🛠 Yig'ish</button>
 <button data-t="h">🔗 Gibridlar</button>
-<button data-t="g">📖 Lug'at</button>
+<button data-t="g">📖 Atamalar</button>
 <button data-t="p">🧰 F405 + ELRS 915 loyihasi</button>
-<input id="q" type="search" placeholder="Qidirish: STM32, ELRS, GPS...">
+<input id="q" type="search" placeholder="Butun bo'limdan qidirish: STM32, ELRS, PID, Acro, lehim…" aria-label="Dron bo'limidan qidirish">
 </div>
 <div id="out"></div>
-<p class="note">Rasmlar Wikimedia Commons'dan avtomatik qidiriladi. Kam uchraydigan qurilmalar uchun rasm topilmasa, «Rasm qidirish» tugmasi Google Rasmlar'ni ochadi.</p>
+<div id="lb" role="dialog" aria-label="Rasm"><div class="bx"><div id="lbi"></div><div class="cap" id="lbc"></div></div></div>
+<p class="note">Har bir qurilmaning rasmi bor: «Foto» — Wikimedia Commons'dagi haqiqiy surat, «Chizma» — korpus turi (DIP, SOIC, LQFP, QFN, TO-220…) va oyoqlari bilan chizilgan sxematik rasm. Rasmni bosing — kattalashadi; «Ko'proq rasm» Google Rasmlar'ni ochadi.</p>
 </div>
 
 <script src="three.min.js"></script>
 <script src="dron-data.js"></script>
+<script src="dron-bilim.js"></script>
 <script>
 (function(){
 var D=window.DRON_DATA,tab='c',shown=24,term='';
@@ -126,30 +136,67 @@ var ICON={c:'🔲',b:'🟩',a:'📡'};
 var out=document.getElementById('out');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function short(n){return n.replace(/\s*\(.*?\)/g,'').trim()}
-var cache={};try{cache=JSON.parse(localStorage.getItem('dronimg')||'{}')}catch(e){}
-function save(){try{localStorage.setItem('dronimg',JSON.stringify(cache))}catch(e){}}
-function findImg(name,cb){
-  var q=short(name);
-  if(q in cache){cb(cache[q]);return}
-  var u='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch='+encodeURIComponent(q)+'&prop=imageinfo&iiprop=url|mime&iiurlwidth=360&format=json&origin=*';
-  fetch(u).then(function(r){return r.json()}).then(function(j){
-    var p=j.query&&j.query.pages,res='';
-    if(p){var a=Object.keys(p).map(function(k){return p[k]}).sort(function(x,y){return x.index-y.index});
-      for(var i=0;i<a.length;i++){var ii=a[i].imageinfo&&a[i].imageinfo[0];
-        if(ii&&/image\/(jpeg|png)/.test(ii.mime)&&ii.thumburl){res=ii.thumburl;break}}}
-    cache[q]=res;save();cb(res);
-  }).catch(function(){cb('')});
-}
-var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){
-  if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target;
-  findImg(el.dataset.n,function(src){if(!src)return;var im=new Image();im.alt=el.dataset.n;im.loading='lazy';im.referrerPolicy='no-referrer';
-    im.onload=function(){var ph=el.querySelector('.ph');if(ph)ph.remove();el.insertBefore(im,el.firstChild)};im.src=src});
-})},{rootMargin:'200px'}):null;
+/* ---------- Rasmlar: Wikimedia Commons fotosi + har bir qurilma uchun chizma ---------- */
+function fp(f){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f.replace(/ /g,'_'))+'?width=420'}
+function pkgOf(n){var u=n.toUpperCase();
+  if(/U-BLOX|ATGM|SX127|SX128|CC1101|NRF24/.test(u))return['can','Modul (ekranlangan)'];
+  if(/L298N/.test(u))return['mw','Multiwatt-15'];
+  if(/7805|IRLZ44|LM2596|XL4015/.test(u))return['to220','TO-220'];
+  if(/AMS1117|LM1117/.test(u))return['sot223','SOT-223'];
+  if(/BSS138|SI2302|AP2112|MCP1700|TL431/.test(u))return['sot23','SOT-23'];
+  if(/NE555|LM358|LM393|ATTINY85/.test(u))return['dip',8,'DIP-8'];
+  if(/ATMEGA328/.test(u))return['dip',28,'DIP-28'];
+  if(/PIC16F877|PIC18F4550/.test(u))return['dip',40,'DIP-40'];
+  if(/74HC595|L293D|MCP3008|PCF8574/.test(u))return['dip',16,'DIP-16'];
+  if(/24LC|MAX485|IR210|TP4056|ACS712|SN65|W25Q|MP1584|TPS54|INA2|AON75/.test(u))return['soic',8,'SOIC-8'];
+  if(/CH340|MCP23017|PCA9685|FT232|MAX7456|AT7456|TCA9548|DRV8833|TB6612|ADS1115|MSP430/.test(u))return['soic',u.match(/MCP23017|FT232|PCA9685|MAX7456|AT7456/)?28:16,u.match(/MCP23017|FT232|PCA9685|MAX7456|AT7456/)?'SSOP-28':'TSSOP-16'];
+  if(/STM32|GD32|AT32|ATMEGA2560|DRV830/.test(u)){var L=(u.match(/^STM32[A-Z]\d{3}([A-Z])/)||[])[1],pins={K:32,C:48,R:64,V:100,Z:144}[L]||(/2560/.test(u)?100:/DRV830/.test(u)?40:48);return['qfp',pins,'LQFP-'+pins]}
+  if(/ESP32|ESP8266|RP2040|NRF52|CP2102|CH32V|EFM8/.test(u))return['qfn',0,'QFN'];
+  return['lga',0,'LGA / QFN (datchik)']}
+function chipSVG(name){
+  var k=pkgOf(name),t=esc(short(name)),W=300,H=150,o='<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+t+' chizmasi"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f3a"/><stop offset="1" stop-color="#111318"/></linearGradient></defs><rect width="300" height="150" fill="#0f5b3a"/>';
+  for(var i=0;i<6;i++)o+='<path d="M0 '+(18+i*24)+' H'+(30+i*9)+' l12 12 H300" stroke="#1d7a50" stroke-width="2" fill="none" opacity=".55"/>';
+  var pin='#c9ced8',body='url(#g)',lab='<text x="150" y="144" fill="#bfe9d2" font-size="10" text-anchor="middle" font-family="monospace">'+esc(k[k.length-1])+'</text>';
+  function txt(x,y,sz){return '<text x="'+x+'" y="'+y+'" fill="#f1f3f8" font-size="'+sz+'" font-weight="700" text-anchor="middle" font-family="monospace">'+t+'</text>'}
+  var fs=Math.max(8,Math.min(15,170/Math.max(t.length,1)));
+  if(k[0]==='dip'||k[0]==='soic'){var n=k[1]/2,bw=Math.min(240,n*14+20),bh=k[0]==='dip'?58:44,x0=150-bw/2,y0=68-bh/2,st=(bw-20)/n;
+    for(var j=0;j<n;j++){var px=x0+10+st*j+st/2-3;o+='<rect x="'+px+'" y="'+(y0-12)+'" width="6" height="12" fill="'+pin+'"/><rect x="'+px+'" y="'+(y0+bh)+'" width="6" height="12" fill="'+pin+'"/>'}
+    o+='<rect x="'+x0+'" y="'+y0+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+body+'"/><circle cx="'+(x0+10)+'" cy="'+(y0+bh-10)+'" r="3.5" fill="#555b6b"/><path d="M'+x0+' '+(68-7)+' a7 7 0 0 1 0 14" fill="#0f5b3a"/>'+txt(150,72,Math.min(fs,bw/ (t.length*0.62)))}
+  else if(k[0]==='qfp'||k[0]==='qfn'||k[0]==='lga'){var s=k[0]==='lga'?70:96,x=150-s/2,y=66-s/2,c=k[0]==='qfp'?Math.min(k[1]/4,25):(k[0]==='qfn'?12:6),L=k[0]==='qfp'?9:4;
+    for(var j=0;j<c;j++){var d=s*(.1+.8*j/Math.max(c-1,1))-1;o+='<rect x="'+(x+d)+'" y="'+(y-L)+'" width="2.4" height="'+L+'" fill="'+pin+'"/><rect x="'+(x+d)+'" y="'+(y+s)+'" width="2.4" height="'+L+'" fill="'+pin+'"/><rect x="'+(x-L)+'" y="'+(y+d)+'" width="'+L+'" height="2.4" fill="'+pin+'"/><rect x="'+(x+s)+'" y="'+(y+d)+'" width="'+L+'" height="2.4" fill="'+pin+'"/>'}
+    o+='<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" rx="'+(k[0]==='lga'?6:3)+'" fill="'+(k[0]==='lga'?'#20242d':body)+'"/><circle cx="'+(x+9)+'" cy="'+(y+9)+'" r="3" fill="#555b6b"/>';
+    var f2=Math.min(fs,(s-8)/(t.length*0.62));o+=txt(150,70,Math.max(6.5,f2))}
+  else if(k[0]==='to220'||k[0]==='mw'){var bw2=k[0]==='mw'?120:70,np=k[0]==='mw'?15:3;
+    o+='<rect x="'+(150-bw2/2)+'" y="6" width="'+bw2+'" height="34" rx="3" fill="#b7bdc8"/><circle cx="150" cy="22" r="8" fill="#0f5b3a"/><rect x="'+(150-bw2/2)+'" y="38" width="'+bw2+'" height="58" rx="2" fill="'+body+'"/>';
+    for(var j=0;j<np;j++)o+='<rect x="'+(150-bw2/2+bw2*(j+.5)/np-2)+'" y="96" width="4" height="36" fill="'+pin+'"/>';
+    o+=txt(150,72,Math.min(fs,bw2/(t.length*0.62)))}
+  else if(k[0]==='sot223'||k[0]==='sot23'){var big=k[0]==='sot223',bw3=big?90:64,bh3=big?50:36;
+    o+='<rect x="'+(150-bw3/2)+'" y="'+(70-bh3/2)+'" width="'+bw3+'" height="'+bh3+'" rx="3" fill="'+body+'"/>';
+    if(big)o+='<rect x="'+(150-bw3/3)+'" y="'+(70-bh3/2-16)+'" width="'+(bw3*2/3)+'" height="16" fill="'+pin+'"/>';else o+='<rect x="145" y="'+(70-bh3/2-12)+'" width="10" height="12" fill="'+pin+'"/>';
+    [-1,0,1].forEach(function(q){if(!big&&q===0)return;o+='<rect x="'+(150+q*bw3/3-5)+'" y="'+(70+bh3/2)+'" width="10" height="13" fill="'+pin+'"/>'});
+    o+=txt(150,74,Math.min(fs,(bw3-6)/(t.length*0.62)))}
+  else{o+='<rect x="60" y="20" width="180" height="96" rx="6" fill="#1b2a8a"/><rect x="85" y="32" width="130" height="72" rx="5" fill="#c3c8d2"/><rect x="85" y="32" width="130" height="72" rx="5" fill="none" stroke="#8f96a3" stroke-width="2"/>'+txt(150,73,Math.min(fs,120/(t.length*0.62)))+'<text x="150" y="92" fill="#555" font-size="9" text-anchor="middle" font-family="monospace">SHIELD</text>'}
+  return o+lab+'</svg>'}
+function boardSVG(name,c){var t=esc(short(name)),fs=Math.max(8,Math.min(14,200/Math.max(t.length,1)));
+  var proto=/^(SBUS|CRSF|IBUS|PPM|PWM|DSM2|MAVLINK|MSP|DSHOT|UART|I2C|SPI|CAN BUS|RS-485|ESP-NOW)/i.test(short(name));
+  var o='<svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+t+' chizmasi"><rect width="300" height="150" fill="#0a1030"/>';
+  if(proto){var d='M10 70';for(var i=0;i<14;i++){var h=(i*7%3)?40:100;d+=' H'+(10+i*20)+' V'+h}o+='<path d="'+d+' H290" stroke="#35f0c4" stroke-width="3" fill="none"/><text x="150" y="30" fill="#f3f5ff" font-size="16" font-weight="700" text-anchor="middle" font-family="monospace">'+t+'</text><text x="150" y="138" fill="#93a3cc" font-size="10" text-anchor="middle" font-family="monospace">signal / protokol</text></svg>';return o}
+  var col=c==='a'?'#1f2a6b':'#0f5b3a';
+  o+='<rect x="30" y="22" width="240" height="100" rx="8" fill="'+col+'" stroke="#2fd39a" stroke-opacity=".35"/>';
+  for(var i=0;i<14;i++){o+='<rect x="'+(44+i*15)+'" y="28" width="7" height="7" fill="#e3c25a"/><rect x="'+(44+i*15)+'" y="109" width="7" height="7" fill="#e3c25a"/>'}
+  o+='<rect x="120" y="50" width="56" height="44" rx="3" fill="#1a1d24"/><rect x="34" y="58" width="26" height="28" rx="3" fill="#b7bdc8"/>';
+  if(c==='a')o+='<path d="M262 70 V8" stroke="#d0d4dc" stroke-width="4"/><circle cx="262" cy="8" r="5" fill="#ff5e8e"/>';
+  else o+='<rect x="200" y="56" width="40" height="32" rx="3" fill="#20242d"/>';
+  return o+'<text x="150" y="142" fill="#f3f5ff" font-size="'+fs+'" font-weight="700" text-anchor="middle" font-family="monospace">'+t+'</text></svg>'}
+function drawOf(d){return d.c==='c'?chipSVG(d.name):boardSVG(d.name,d.c)}
+window.__imgFail=function(el){var box=el.parentNode;var d=box&&box.__d;el.remove();if(d){var w=document.createElement('div');w.className='svgw';w.innerHTML=drawOf(d);box.insertBefore(w,box.firstChild);var b=box.querySelector('.tag');if(b)b.textContent='Chizma'}};
 function card(d){
-  var g='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(short(d.name)+' module');
-  return '<article class="dev"><div class="im" data-n="'+esc(d.name)+'"><span class="ph">'+ICON[d.c]+'</span><a href="'+g+'" target="_blank" rel="noopener">Rasm qidirish</a></div><div class="bd"><h3><small>№'+d.n+'</small> '+esc(d.name)+'</h3>'+
+  var g='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(short(d.name)+(d.c==='c'?' chip':' module'));
+  var pic=d.img?'<img src="'+fp(d.img)+'" alt="'+esc(d.name)+' — foto" loading="lazy" referrerpolicy="no-referrer" onerror="__imgFail(this)">':'<div class="svgw">'+drawOf(d)+'</div>';
+  return '<article class="dev" data-k="'+d.c+':'+(d.n-1)+'"><div class="im" title="Kattalashtirish uchun bosing">'+pic+'<span class="tag">'+(d.img?'Foto':'Chizma')+'</span><a href="'+g+'" target="_blank" rel="noopener">Ko\'proq rasm</a></div><div class="bd"><h3><small>№'+d.n+'</small> '+esc(d.name)+'</h3>'+
   '<p><i>Ishlash prinsipi:</i> '+esc(d.p)+'</p><p><i>Ulanishi:</i> '+esc(d.u)+'</p><p class="ok"><i>✔ Ustunligi:</i> '+esc(d.a)+'</p><p class="no"><i>✘ Kamchiligi:</i> '+esc(d.k)+'</p></div></article>';
 }
+var io=null;
 function cls(b){b=b.toLowerCase();return b.indexOf('juda')==0||b.indexOf('kuchli')==0?'b-k':(b.indexOf('kuchsiz')>=0?'b-s':'b-z')}
 
 function wiring(){
@@ -181,14 +228,64 @@ function project(){
   '<h3 style="margin:18px 0 8px">🔌 Ulanish tartibi</h3><ol style="color:var(--chalk);line-height:1.7"><li>Batareya (7.4 V) → F405 BAT kirishi.</li><li>M1–M4 ulagichlarining P simlari → S1–S4; V+ / V− → batareyaga to\'g\'ridan-to\'g\'ri.</li><li>GPS → UART (TX/RX) + SDA/SCL (kompas).</li><li>ELRS 915 qabul qilgich → boshqa UART, CRSF protokoli.</li><li>INAV\'da motor tartibi, GPS va failsafe (uyga qaytish) sozlanadi.</li></ol>'+
   '<h3 style="margin:18px 0 8px">🟩 DW2631R2-GPS-7.4 plata kontaktlari</h3><div class="tw"><table class="pin"><tr><th>Kontakt</th><th>Vazifasi</th></tr>'+Q.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>'+
   '<p class="note">⚠️ Qanotdagi ESC\'lar oddiy PWM signalini qabul qilmasa, 2S uchun 4-in-1 ESC kerak bo\'ladi (~$25–35). 915 MHz chastotadan foydalanish va dron uchirish qoidalarini oldindan aniqlang.</p>'}
+var B=window.DRON_BILIM||{logic:[],conn:[],process:[],modes:[],gloss:[]};
+var GLOSS=D.gloss.concat(B.gloss).sort(function(a,b){return a[0].localeCompare(b[0])});
+function lc(x){return String(x).toLowerCase()}
+function has(x){return lc(x).indexOf(term)>=0}
+function hl(x){var t=esc(x);if(!term)return t;var i=lc(t).indexOf(esc(term).toLowerCase());return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+term.length)+'</mark>'+t.slice(i+term.length)}
+function logicView(){
+  var flow=['Pult','Radio','RX','Datchiklar','Filtr+fusion','Setpoint','PID','Mixer','ESC','Motor','Holat'];
+  var svg='<svg viewBox="0 0 900 150" style="width:100%;background:var(--night-2);border:1px solid var(--line);border-radius:16px" role="img" aria-label="Boshqaruv halqasi">';
+  flow.forEach(function(f,i){var x=12+i*80;svg+='<rect x="'+x+'" y="40" width="70" height="44" rx="9" fill="#0c1330" stroke="'+['#ff5e8e','#ff8a5e','#ffc23d','#a27bff','#7c9bff','#5ee6c7','#35f0c4','#5ee6c7','#7c9bff','#9aa7d6','#ffc23d'][i]+'" stroke-width="2"/><text x="'+(x+35)+'" y="66" fill="#f3f5ff" font-size="10.5" font-weight="700" text-anchor="middle">'+f+'</text>';if(i<flow.length-1)svg+='<path d="M'+(x+70)+' 62 h10" stroke="#93a3cc" stroke-width="2"/>'});
+  svg+='<path d="M847 84 V122 H120 V84" stroke="#35f0c4" stroke-width="2" fill="none" stroke-dasharray="6 4"/><text x="480" y="140" fill="#93a3cc" font-size="11" text-anchor="middle">Teskari aloqa: IMU yangi holatni o\'lchaydi — sikl sekundiga 1000…8000 marta takrorlanadi</text></svg>';
+  var h='<h3 style="margin:8px 0">🧠 Dron qanday ishlaydi: pultdan propellergacha</h3>'+svg+'<div class="grid" style="margin-top:14px">'+B.logic.map(function(x){return '<article class="dev"><div class="bd"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p><i>Raqamlarda:</i> '+esc(x[2])+'</p></div></article>'}).join('')+'</div>';
+  h+='<h3 style="margin:22px 0 8px">🎛 Mikser trenajyori (Quad X, Betaflight tartibi)</h3><p class="note">Stiklarni suring — FC har bir motorga qancha buyruq berishini ko\'ring. M1 orqa-o\'ng, M2 old-o\'ng, M3 orqa-chap, M4 old-chap.</p><div class="grid" id="mx">'+
+  [['t','Gaz (Throttle)',50,0,100],['r','Roll → o\'ngga',0,-50,50],['p','Pitch → oldinga',0,-50,50],['y','Yaw → o\'ngga',0,-50,50]].map(function(f){return '<label style="font-size:13px;color:var(--haze)">'+f[1]+': <b data-v="'+f[0]+'">'+f[2]+'</b><br><input data-m="'+f[0]+'" type="range" min="'+f[3]+'" max="'+f[4]+'" value="'+f[2]+'" style="width:100%"></label>'}).join('')+
+  '</div><div id="mxo" style="margin-top:10px"></div><p class="note">Formula: M1 = T − R + P − Y · M2 = T − R − P + Y · M3 = T + R + P + Y · M4 = T + R − P − Y (natija 0…100% oralig\'iga cheklanadi). Yaw: teskari aylanuvchi juftlik tezlashsa, reaktiv moment dronni buradi.</p>';
+  return h}
+function bindMix(){var box=document.getElementById('mx');if(!box)return;
+  function up(){var v={};[].forEach.call(box.querySelectorAll('input'),function(i){v[i.dataset.m]=+i.value;box.querySelector('[data-v="'+i.dataset.m+'"]').textContent=i.value});
+    var T=v.t,R=v.r/2,P=v.p/2,Y=v.y/2,M=[T-R+P-Y,T-R-P+Y,T+R+P+Y,T+R-P-Y].map(function(x){return Math.max(0,Math.min(100,x))}),nm=['M1 orqa-o\'ng','M2 old-o\'ng','M3 orqa-chap','M4 old-chap'];
+    var sv='<svg viewBox="0 0 320 220" style="width:min(100%,420px);display:block;margin:auto"><line x1="60" y1="40" x2="260" y2="180" stroke="#2b3563" stroke-width="10"/><line x1="260" y1="40" x2="60" y2="180" stroke="#2b3563" stroke-width="10"/><rect x="135" y="85" width="50" height="50" rx="8" fill="#a27bff"/><text x="160" y="80" fill="#93a3cc" font-size="11" text-anchor="middle">▲ old</text>';
+    [[260,180,0],[260,40,1],[60,180,2],[60,40,3]].forEach(function(q){var m=M[q[2]];sv+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(18+m*0.22)+'" fill="rgba(53,240,196,'+(0.15+m/130)+')" stroke="#35f0c4"/><text x="'+q[0]+'" y="'+(q[1]+4)+'" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">'+Math.round(m)+'%</text><text x="'+q[0]+'" y="'+(q[1]+(q[1]<100?-30:40))+'" fill="#93a3cc" font-size="10" text-anchor="middle">'+nm[q[2]]+'</text>'});
+    document.getElementById('mxo').innerHTML=sv+'</svg>'}
+  box.addEventListener('input',up);up()}
+function connView(){
+  return wiring()+'<h3 style="margin:18px 0 8px">🔌 Har bir qism qayerga ulanadi</h3><div class="tw"><table><tr><th>Qism</th><th>Qayerga / qaysi pin</th><th>Ulanish</th><th>Muhim</th></tr>'+B.conn.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'}).join('')+'</table></div><p class="note">Qoida: UART da doim TX → RX, RX → TX (kesishgan). I2C da SDA → SDA, SCL → SCL. Quvvat simlarida qutbni har doim multimetr bilan tekshiring.</p>'}
+function procView(){var k=0;
+  return '<h3 style="margin:8px 0">🛠 Dron yaratish: barcha jarayonlar bosqichma-bosqich</h3><p class="note">'+B.process.length+' bosqich, '+B.process.reduce(function(a,b){return a+b.s.length},0)+' qadam — g\'oyadan birinchi parvoz va xizmat ko\'rsatishgacha.</p>'+
+  B.process.map(function(st){return '<h3 style="margin:18px 0 8px;color:var(--teal)">'+esc(st.b)+'</h3><div class="grid">'+st.s.map(function(x){k++;return '<article class="dev"><div class="bd"><h3><small>Qadam '+k+'</small><br>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p><i>Kerak:</i> '+esc(x[2])+'</p></div></article>'}).join('')+'</div>'}).join('')+
+  '<p class="note">Xavfsizlik: LiPo batareyani qarovsiz zaryadlamang; propellerli dronni odamlar yaqinida sinamang; sozlashni doim propellersiz bajaring.</p>'}
+function modesView(){
+  return '<h3 style="margin:8px 0">✈️ Uchish rejimlari</h3><p class="note">Rejim FC stik buyrug\'ini qanday tushunishini belgilaydi. Pultdagi AUX kalitga biriktiriladi (Betaflight/INAV: Modes bo\'limi).</p>'+
+  '<div class="more" style="margin:6px 0 16px"><button type="button" data-sim="angle">▶ Simulyatorda uchish — Angle</button> <button type="button" data-sim="acro">▶ Simulyatorda uchish — Acro</button> <a href="fpv-simulyator.html" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;margin-left:8px">↗ Simulyatorni alohida ochish</a></div><div id="simbox"></div>'+
+  '<div class="grid">'+B.modes.map(function(m){return '<article class="dev"><div class="bd"><h3>'+m.e+' '+esc(m.n)+'</h3><p>'+esc(m.d)+'</p><p><i>Kerakli datchiklar:</i> '+esc(m.sen)+'</p><p><i>Kim uchun:</i> '+esc(m.kim)+'</p><p><i>Proshivkada:</i> '+esc(m.fw)+'</p>'+(m.sim?'<p><button type="button" data-sim="'+m.sim+'" style="font-family:inherit;font-weight:700;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--teal);color:#081019">▶ Simulyatorda sinash</button></p>':'')+'</div></article>'}).join('')+'</div>'}
+function glossView(){var L=GLOSS.filter(function(r){return !term||has(r[0]+' '+r[1])});
+  return '<p class="note">'+L.length+' ta atama</p><div class="tw"><table><tr><th>Atama</th><th>Izohi</th></tr>'+L.map(function(r){return '<tr><td><b>'+hl(r[0])+'</b></td><td>'+hl(r[1])+'</td></tr>'}).join('')+'</table></div>'}
+var TN={c:'🔲 Mikrosxemalar',b:'🟩 Mikroplatalar',a:'📡 Aloqa',l:'🧠 Ishlash logikasi',w:'🔌 Ulanish',y:'🛠 Jarayonlar',r:'✈️ Uchish rejimlari',g:'📖 Atamalar',h:'🔗 Gibridlar',p:'🧰 Loyiha'};
+function searchAll(){
+  var R=[],n=0;
+  function sec(t,rows){if(rows.length){n+=rows.length;R.push('<h3 style="margin:18px 0 8px">'+TN[t]+' <small style="color:var(--haze)">('+rows.length+')</small> <button type="button" data-go="'+t+'" style="font-family:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--teal);border-radius:999px;padding:2px 10px;cursor:pointer">bo\'limga o\'tish</button></h3>'+rows.join(''))}}
+  ['c','b','a'].forEach(function(t){var L=D[{c:'chips',b:'boards',a:'comm'}[t]].filter(function(d){return has(d.name+' '+d.p+' '+d.u+' '+d.a+' '+d.k+' '+pkgOf(d.name).join(' '))});
+    if(L.length)sec(t,['<div class="grid">'+L.slice(0,t===tab?shown:12).map(card).join('')+'</div>'+(L.length>12?'<p class="note">Yana '+(L.length-12)+' ta — «bo\'limga o\'tish»ni bosing.</p>':'')])});
+  function row(a,b){return '<div class="dev" style="margin:6px 0"><div class="bd"><h3>'+hl(a)+'</h3><p>'+hl(b)+'</p></div></div>'}
+  sec('l',B.logic.filter(function(x){return has(x.join(' '))}).map(function(x){return row(x[0],x[1]+' '+x[2])}));
+  sec('w',B.conn.filter(function(x){return has(x.join(' '))}).map(function(x){return row(x[0],x[1]+' · '+x[3])}));
+  var ps=[];B.process.forEach(function(st){st.s.forEach(function(x){if(has(st.b+' '+x.join(' ')))ps.push(row(st.b+' — '+x[0],x[1]))})});sec('y',ps);
+  sec('r',B.modes.filter(function(m){return has(m.n+' '+m.d+' '+m.fw+' '+m.sen)}).map(function(m){return row(m.e+' '+m.n,m.d)}));
+  sec('g',GLOSS.filter(function(r){return has(r[0]+' '+r[1])}).map(function(r){return row(r[0],r[1])}));
+  sec('h',D.hybrid.filter(function(r){return has(r.join(' '))}).map(function(r){return row(r[1],r[2]+' · '+r[3])}));
+  return '<p class="note">«'+esc(term)+'» bo\'yicha '+n+' ta natija butun dron bo\'limidan.</p>'+(R.join('')||'<p class="note">Hech narsa topilmadi. Boshqa so\'z bilan urinib ko\'ring yoki Kuvi\'dan so\'rang (o\'ng pastdagi robot).</p>')}
 function render(){
   var h='';
-  if(tab==='p'){h=project()}
-  else if(tab==='w'){h=wiring()}
+  if(term&&tab!=='k'){h=searchAll()}
+  else if(tab==='l'){h=logicView()}
+  else if(tab==='r'){h=modesView()}
+  else if(tab==='p'){h=project()}
+  else if(tab==='w'){h=connView()}
   else if(tab==='k'){h=calc()}
-  else if(tab==='y'){h=steps()}
-  else if(tab==='g'){
-    h='<div class="tw"><table><tr><th>Atama</th><th>Izohi</th></tr>'+D.gloss.filter(function(r){return !term||(r[0]+r[1]).toLowerCase().indexOf(term)>=0}).map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>';
+  else if(tab==='y'){h=procView()}
+  else if(tab==='g'){h=glossView()
   }else if(tab==='h'){
     h='<div class="tw"><table><tr><th>№</th><th>Kombinatsiya</th><th>Foydasi</th><th>Ustunligi</th><th>Kamchiligi</th><th>Baho</th></tr>'+D.hybrid.filter(function(r){return !term||r.join(' ').toLowerCase().indexOf(term)>=0}).map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td><td class="'+cls(r[5])+'">'+esc(r[5])+'</td></tr>'}).join('')+'</table></div>';
   }else{
@@ -197,14 +294,39 @@ function render(){
     if(list.length>shown)h+='<div class="more"><button id="more">Yana ko\'rsatish ('+(list.length-shown)+')</button></div>';
   }
   out.innerHTML=h;
-  if(io)[].forEach.call(out.querySelectorAll('.im'),function(e){io.observe(e)});
+  [].forEach.call(out.querySelectorAll('.dev[data-k]'),function(a){var k=a.dataset.k.split(':'),L=D[{c:'chips',b:'boards',a:'comm'}[k[0]]];a.querySelector('.im').__d=L&&L[+k[1]]});
   var m=document.getElementById('more');if(m)m.onclick=function(){shown+=24;render()};
+  if(tab==='l'&&!term)bindMix();
 }
-document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.remove('on')});b.classList.add('on');tab=b.dataset.t;shown=24;render();if(tab==='k')bindCalc()});
+function setTab(t){var b=document.querySelector('#tabs button[data-t="'+t+'"]');if(!b)return;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x===b)});tab=t;shown=24;render();if(tab==='k')bindCalc()}
+out.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){var q=document.getElementById('q');q.value='';term='';setTab(g.dataset.go);return}
+  var sb=e.target.closest('[data-sim]');if(sb){var box=document.getElementById('simbox');box.innerHTML='<iframe src="fpv-simulyator.html?rejim='+sb.dataset.sim+'" title="FPV simulyator" allow="fullscreen; gamepad" style="width:100%;height:72vh;min-height:480px;border:1px solid var(--line);border-radius:16px;margin:0 0 16px;background:#000"></iframe>';box.scrollIntoView({behavior:'smooth',block:'start'})}});
+out.addEventListener('click',function(e){var im=e.target.closest('.im');if(!im||e.target.closest('a'))return;var d=im.__d;if(!d)return;
+  var i=im.querySelector('img');document.getElementById('lbi').innerHTML=(i?'<img src="'+i.src+'" alt="">':'')+'<div style="background:#0a1030">'+drawOf(d)+'</div>';
+  document.getElementById('lbc').textContent='№'+d.n+' '+d.name+(i?' — foto (Wikimedia Commons) va chizma':' — chizma');document.getElementById('lb').classList.add('on')});
+document.getElementById('lb').addEventListener('click',function(){this.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('on')});
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var q=document.getElementById('q');if(term){q.value='';term=''}setTab(b.dataset.t)});
 document.getElementById('q').addEventListener('input',function(){term=this.value.trim().toLowerCase();shown=24;render();if(tab==='k')bindCalc()});
-render();
-if(tab==='k')bindCalc();
+function fromHash(){try{var h=decodeURIComponent(location.hash.slice(1)),m=/(?:^|&)t=(\w)/.exec(h),qq=/(?:^|&)q=([^&]+)/.exec(h)||/[?&]q=([^&]+)/.exec(location.search);
+  if(m&&document.querySelector('#tabs button[data-t="'+m[1]+'"]'))tab=m[1];if(qq){term=decodeURIComponent(qq[1]).toLowerCase();document.getElementById('q').value=decodeURIComponent(qq[1])}}catch(e){}}
+fromHash();setTab(tab);
+window.addEventListener('hashchange',function(){term='';document.getElementById('q').value='';fromHash();setTab(tab);document.getElementById('tabs').scrollIntoView({behavior:'smooth'})});
+/* Kuvi AI uchun sahifa bilimi (ka-kuvi-fab.js o'qiydi) */
+window.KUVI_KONTEKST=function(){
+  var t=['Sahifa: Dron elektronikasi (kuvonch.uz/dron.html). Bo\'limlar: '+Object.keys(TN).map(function(k){return TN[k]}).join(', ')+'.',
+    'Hozir ochiq bo\'lim: '+(TN[tab]||tab)+(term?'; qidiruv: '+term:'')+'.',
+    'ISHLASH LOGIKASI: '+B.logic.map(function(x){return x[0]+' — '+x[1]}).join(' '),
+    'ULANISHLAR: '+B.conn.map(function(x){return x[0]+' → '+x[1]+' ('+x[3]+')'}).join('; '),
+    'JARAYONLAR: '+B.process.map(function(st){return st.b+': '+st.s.map(function(x){return x[0]}).join(', ')}).join(' | '),
+    'UCHISH REJIMLARI: '+B.modes.map(function(m){return m.n+' — '+m.d+' Datchik: '+m.sen}).join(' '),
+    'ATAMALAR: '+GLOSS.map(function(r){return r[0]+': '+r[1]}).join('; '),
+    'MIKROSXEMALAR: '+D.chips.map(function(d){return d.name+' ('+pkgOf(d.name)[pkgOf(d.name).length-1]+'; '+d.p+')'}).join('; '),
+    'MIKROPLATALAR: '+D.boards.map(function(d){return d.name}).join(', '),
+    'ALOQA: '+D.comm.map(function(d){return d.name}).join(', '),
+    'Loyiha: F405 + ELRS 915 (Matek F405-WTE, GEPRC M10 GPS, BetaFPV ELRS Nano 915 RX, Radiomaster Pocket + Ranger Nano 900, 2S LiPo); DW2631R2-GPS-7.4 zavod platasi o\'rniga.',
+    'Saytda FPV simulyator bor: fpv-simulyator.html (Angle/Acro rejimlari).'];
+  return t.join('\n')};
 
 /* ---------- 3D dron ---------- */
 var cv=document.getElementById('cv'),info=document.getElementById('part');

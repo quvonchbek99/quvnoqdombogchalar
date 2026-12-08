@@ -414,6 +414,8 @@ if (MODES[Q.get("rejim")]) C.mode = Q.get("rejim");
 if (Q.get("sinf") && SINF.some(function (s) { return s[0] === Q.get("sinf"); })) C.sinf = Q.get("sinf");
 if (!MODES[C.mode]) C.mode = "free";
 var TOPIC = String(Q.get("mavzu") || "").slice(0, 120);
+// sahifa bilimi: Kuvi tugmasi bosilgan sahifa o'z mazmunini sessionStorage'ga qo'yadi (ka-kuvi-fab.js)
+var PAGE_CTX = ""; try { if (Q.get("embed")) { var pcx = JSON.parse(sessionStorage.getItem("ka.kuvi.ctx") || "null"); if (pcx && pcx.t) PAGE_CTX = String(pcx.t).slice(0, 14000); } } catch (e) {}
 var EMBED = Q.get("embed") === "1";
 if (EMBED) document.documentElement.classList.add("embed");
 function saveCfg() { lsSet(LS_CFG, C); }
@@ -1193,12 +1195,15 @@ async function groqChat(msgs, deep, onPart, chuqur) {
 async function viaGroq(h, onPart, xo) {
   xo = xo || {};
   if (xo.img) throw new Error("rasm Gemini'da");
-  var msgs = [{ role: "system", content: sysPrompt(xo) }];
+  // server har bir xabarni 8000 belgigacha qisqartiradi — sahifa bilimi alohida tizim xabarida boradi
+  var msgs = [{ role: "system", content: sysPrompt(Object.assign({}, xo, { noCtx: 1 })) }];
+  if (PAGE_CTX) msgs.push({ role: "system", content: "SAHIFA BILIMI — o'quvchi ochib turgan sahifaning mazmuni. Shu sahifaga oid savolga avvalo shu ma'lumotga tayanib aniq va to'liq javob ber, kerak bo'lsa o'z bilimingdan to'ldir; sahifaning qaysi bo'limida ko'rish mumkinligini ham ayt:\n" + PAGE_CTX.slice(0, 7600) });
   h.slice(-14).forEach(function (x) {
     var role = x.r === "u" ? "user" : "assistant", t = x.r === "a" ? "[" + (x.m || "neutral") + "] " + x.t : x.t, L = msgs[msgs.length - 1];
     if (L.role === role) L.content += "\n" + t; else msgs.push({ role: role, content: t });
   });
-  if (msgs.length > 1 && msgs[1].role === "assistant") msgs.splice(1, 0, { role: "user", content: "(Suhbat boshlandi)" });
+  var fi = PAGE_CTX ? 2 : 1;
+  if (msgs.length > fi && msgs[fi].role === "assistant") msgs.splice(fi, 0, { role: "user", content: "(Suhbat boshlandi)" });
   return groqChat(msgs, xo.deep ? xo.lvl || 1 : 0, onPart, xo.chuqur);
 }
 function aiCfg() { return lsGet(LS_AI, {}) || {}; }
@@ -1478,6 +1483,7 @@ function sysPrompt(xo) {
     base.push("SUHBAT BOSHI (o'quvchining " + uN + "-xabari). Qiziqishini aytsa — ALBATTA [qiziqish:…] tegini qo'y. O'quvchi savol bersa yoki biror narsa so'rasa — darhol to'liq javob ber, tanishuvni keyinga qoldir. Faqat shunchaki salomlashsa yoki gaplashmoqchi bo'lsa — do'stdek iliq javob ber" + (C.name ? "" : " va mos joyda ismini so'ra") + "; so'roqqa tutma — ko'pi bilan bitta yengil savol. O'quvchi so'ramasa, o'zing test yoki topshiriq berma." + (C.mode === "en" || C.mode === "ielts" ? " Bu suhbatni oddiy inglizcha ham olib bor (qo'sh tirnoqda). O'quvchining inglizcha gapida xato bo'lsa, muloyim tuzatib, to'g'ri variantini ayt." : C.mode === "ru" ? " Bu suhbatni oddiy ruscha ham olib bor (tirnoqda). O'quvchining ruscha gapida xato bo'lsa (masalan, «играть футбол» o'rniga «играть в футбол»), muloyim tuzatib, to'g'ri variantini ayt." : ""));
   else if (!xo.img) base.push((c0.st && c0.st.go && !cq ? "O'quvchi darsni boshlashni so'radi — endi darhol darsga o't: " + g + " darajasiga mos, iloji bo'lsa qiziqishlariga bog'langan bitta qisqa mashq yoki savol ber. " : "") + "Suhbat ritmi: o'quvchi nimani so'rasa — o'sha haqida chuqur gaplash; misollarni iloji bo'lsa uning qiziqishlariga bog'la. Mashq yoki test faqat o'quvchi so'rasa yoki darsni boshlashni xohlasa beriladi.");
   if (C.likes && C.likes.length) base.push("O'quvchining qiziqishlari (oldingi suhbatlardan): " + C.likes.join(", ") + ". Misol va savollarni ba'zan shularga bog'la, ba'zan ular haqida so'rab qo'y.");
+  if (PAGE_CTX && !xo.noCtx) base.push("SAHIFA BILIMI — o'quvchi ochib turgan sahifaning mazmuni. Shu sahifaga oid savolga avvalo shu ma'lumotga tayanib aniq va to'liq javob ber, kerak bo'lsa o'z bilimingdan to'ldir; sahifada qayerda (qaysi bo'limda) ko'rish mumkinligini ham ayt:\n" + PAGE_CTX);
   if (TOPIC) base.push("O'quvchi saytdagi «" + TOPIC + "» sahifasidan kirgan. Savoli shu mavzuga oid bo'lsa — shu kontekstda javob ber; boshqa narsa so'rasa — erkin va to'liq javob ber, mavzuga majburan qaytarma.");
   if (C.mode === "math" && C.mt) base.push("Tanlangan matematika mavzusi: " + C.mt.n + (C.mt.d ? " — " + C.mt.d : "") + ". Tushuntirish va misollarni shu mavzu bo'yicha ber; o'quvchi boshqa narsa so'rasa — erkin javob ber. Saytda shu mavzudan savollar bazasi bor — o'quvchi «savol ber» yoki «keyingi» desa, sayt o'zi savol beradi.");
   return base.concat(M[C.mode]).filter(Boolean).join("\n");

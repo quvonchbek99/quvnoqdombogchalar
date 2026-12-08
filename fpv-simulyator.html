@@ -1010,7 +1010,7 @@ var up=new THREE.Vector3(),fwd=new THREE.Vector3(),v3=new THREE.Vector3();
 var camTilt=new THREE.Quaternion();
 function setTilt(){camTilt.setFromEuler(new THREE.Euler([15,25,35,45][cfg.tiltI]*PI/180,0,0));rig.quaternion.copy(camTilt).invert();}
 setTilt();
-var acro=false,chase=false,running=false,paused=false,frozen=0,crashT=0,grounded=false,simT=0;
+var acro=/[?&]rejim=acro/.test(location.search),chase=false,running=false,paused=false,frozen=0,crashT=0,grounded=false,simT=0;
 var thrAct=0,batt={used:0,cap:2200},battDead=false,failsafe=false,lowT=0,lq=100,noiseLvl=0,airSpd=0,windNow=0;
 var M=null,st={cpI:0,t:0,started:false,done:false,crashes:0,pen:0,score:0,hold:0},pilot={x:0,z:0};
 

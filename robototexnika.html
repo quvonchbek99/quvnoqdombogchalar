@@ -684,6 +684,7 @@ function showDron(on) {
     lsSet("mode", "dron");
   }
 }
+window.KUVI_KONTEKST = function () { try { if (!$("dron-wrap").hidden) { var w = $("dron-fr").contentWindow; if (w && w.KUVI_KONTEKST) return "Robototexnika sahifasining «Dronlar» bo'limi ochiq.\n" + w.KUVI_KONTEKST(); } } catch (e) {} return ""; };
 function pickTab(k) { if (k === "dron") { showDron(true); return; } var was = !$("dron-wrap").hidden; showDron(false); setMode(k); if (was) { resize(); dgDraw(); } }
 document.querySelector(".tabs").addEventListener("click", function (e) { var t = e.target.closest(".tab"); if (t) pickTab(t.getAttribute("data-mode")); });
 document.querySelector(".tabs").addEventListener("keydown", function (e) {

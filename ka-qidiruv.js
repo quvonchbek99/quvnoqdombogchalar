@@ -55,7 +55,7 @@
     while (i < la && j < lb) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
     return d + (la - i) + (lb - j) <= 1;
   }
-  var TUR = { b: ["🧭", "Bo'limlar va vositalar"], m: ["📘", "Mavzular (mashq va testlar)"], k: ["📖", "Elektron kitob 1–11-sinf"], n: ["π", "Noldan π gacha"], g: ["🎮", "O'yinlar"] };
+  var TUR = { b: ["🧭", "Bo'limlar va vositalar"], m: ["📘", "Mavzular (mashq va testlar)"], k: ["📖", "Elektron kitob 1–11-sinf"], n: ["π", "Noldan π gacha"], g: ["🎮", "O'yinlar"], d: ["🚁", "Dron va robototexnika"] };
   var DOCS = null, idxP = null;
   function mk(t, nom, url, iz, kw, ic) { var nn = nz(nom), xx = nz((iz || "") + " " + (kw || "")); return { t: t, nom: nom, url: url, iz: iz || "", ic: ic, nn: nn, xx: xx, ww: (nn + " " + xx).split(" ") }; }
   function buildDocs() {
@@ -71,7 +71,7 @@
   function loadIdx() {
     if (window.KA_MAT_INDEKS) return Promise.resolve();
     if (!idxP) idxP = new Promise(function (ok) {
-      var sc = document.createElement("script"); sc.src = "ka-mat-indeks.js?v=20261205"; sc.async = true;
+      var sc = document.createElement("script"); sc.src = "ka-mat-indeks.js?v=20261208"; sc.async = true;
       sc.onload = sc.onerror = function () { DOCS = null; ok(); }; document.head.appendChild(sc);
     });
     return idxP;
