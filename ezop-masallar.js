@@ -2197,6 +2197,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Birinchi sandiqda", "Ikkinchi sandiqda", "Uchinchi sandiqda"],
     javob: 2,
     izoh: "Har bir variantni sinab ko'ramiz. Oltin birinchi yoki ikkinchi sandiqda bo'lsa, kamida ikkita yozuv rost chiqadi, bu shartga zid. Oltin uchinchi sandiqda bo'lsa, ilon birinchi sandiqda bo'ladi va faqat ikkinchi yozuv rost bo'ladi, shartga mos keladi."
+  },
+  {
+    id: "ez-267", mavzu: "mantiq", sarlavha: "Uch qush poygasi",
+    matn: "Uch qush poygada qatnashdi: qaldirg'och, kaptar va bulbul. Qaldirg'och birinchi o'rinni ololmadi. Bulbul na ikkinchi, na oxirgi bo'lib keldi. Kaptar ikkinchi o'rinda kelmadi.",
+    savol: "Poygada kim birinchi keldi?",
+    variantlar: ["Qaldirg'och", "Kaptar", "Bulbul"],
+    javob: 2,
+    izoh: "Bulbul na ikkinchi, na oxirgi bo'lgani uchun faqat birinchi o'rin qoladi. Shunda kaptar uchinchi, qaldirg'och ikkinchi o'rinda bo'ladi. Har bir shartni tekshirib, yagona javobga kelamiz."
   }
 ];
 
