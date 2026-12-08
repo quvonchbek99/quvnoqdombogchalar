@@ -2213,5 +2213,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Aziz va Bobur", "Bobur va Komil", "Aziz va Komil"],
     javob: 1,
     izoh: "Aziz faqat Bobur bilan o'tishga rozi, lekin unda Komil guruhda qolmaydi. Demak, Aziz birinchi guruhga kirmaydi. Komil albatta o'tishi kerak, shuning uchun juft Bobur va Komil bo'ladi."
+  },
+  {
+    id: "ez-269", mavzu: "mantiq", sarlavha: "Uch quyon va sabzi",
+    matn: "Uchta quyon — Kulrang, Dumaloq va Jigarrang — bog'dan sabzi terib keldi: biri sariq, biri to'q qizil, biri oq edi. Kulrang quyon sariq sabzi olmadi. Dumaloq quyon oq sabzi olmadi. Jigarrang quyon ham oq sabzi olmadi.",
+    savol: "Kulrang quyon qaysi sabzini oldi?",
+    variantlar: ["Sariq sabzi", "To'q qizil sabzi", "Oq sabzi"],
+    javob: 2,
+    izoh: "Kulrang sariq olmagani uchun, u qizil yoki oq sabzi olgan bo'lishi mumkin. Agar u qizil olsa, Dumaloq oq ololmagani uchun sariqni oladi va oq sabzi Jigarrangga qoladi, bu esa shartga zid. Demak, Kulrang oq sabzi olgan."
   }
 ];
