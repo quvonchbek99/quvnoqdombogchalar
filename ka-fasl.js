@@ -227,6 +227,10 @@
     "html.ka-t-q .knav a[aria-current=page]{background:linear-gradient(135deg,#ffcb45,#ff8a3d)!important;color:#2a1200!important;box-shadow:0 8px 20px -10px #ff8a3d}" +
     "html.ka-t-q .tile{border-radius:20px;box-shadow:0 14px 34px -22px rgba(0,0,0,.7)}html.ka-t-q .tile:hover{border-color:#ffab2e;box-shadow:0 18px 40px -18px rgba(255,171,46,.55)}" +
     "html.ka-t-q .tile.hot{background:linear-gradient(160deg,rgba(255,171,46,.20),rgba(90,162,255,.14) 60%,var(--card))}" +
+    "html.ka-t-q .btn.primary,html.ka-t-q .btn.pri,html.ka-t-q .btn-primary,html.ka-t-q .btn.solid{background:linear-gradient(135deg,#ffcb45,#ff8a3d)!important;color:#2a1200!important;border-color:transparent!important;box-shadow:0 10px 24px -12px #ff8a3d}" +
+    "html.ka-t-q .kicker{color:#ffcb45!important;border-color:rgba(255,203,69,.45)!important;background:rgba(255,203,69,.10)!important}" +
+    "html.ka-t-q .card{box-shadow:0 16px 36px -24px rgba(0,0,0,.75)}" +
+    "html.ka-t-q .card h2 .num{background:linear-gradient(135deg,#ffcb45,#ff7a59)!important;color:#2a1200!important}" +
     "html.ka-t-q a:focus-visible,html.ka-t-q button:focus-visible{outline-color:#ffcb45!important}" +
     "@media (hover:hover){html.ka-t-q ::-webkit-scrollbar-thumb{background:#5b49c4!important;background-clip:padding-box!important}html.ka-t-q ::-webkit-scrollbar-thumb:hover{background:#ff9d3d!important;background-clip:padding-box!important}}" +
     "@media print{html.ka-t-q body{background:#fff!important}}";
