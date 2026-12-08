@@ -67,6 +67,12 @@ th{background:var(--night-2);color:var(--teal)}
 .note{color:var(--haze);font-size:13px;margin:12px 0}
 @media(max-width:820px){.hero{grid-template-columns:1fr}#cv{height:300px}}
 </style>
+<style>
+html.embed .knav-head{display:none}
+html.embed .wrap{padding-top:10px}
+.pin td:first-child{white-space:nowrap}
+</style>
+<script>try{if(/[?&]embed=1/.test(location.search)||window.self!==window.top)document.documentElement.classList.add('embed')}catch(e){document.documentElement.classList.add('embed')}</script>
 <script async src="statistika.js"></script>
 </head>
 <body>
@@ -104,6 +110,7 @@ th{background:var(--night-2);color:var(--teal)}
 <button data-t="y">🛠 Yig'ish</button>
 <button data-t="h">🔗 Gibridlar</button>
 <button data-t="g">📖 Lug'at</button>
+<button data-t="p">🧰 F405 + ELRS 915 loyihasi</button>
 <input id="q" type="search" placeholder="Qidirish: STM32, ELRS, GPS...">
 </div>
 <div id="out"></div>
@@ -166,9 +173,18 @@ function bindCalc(){
 function steps(){
   var S=[['Maqsadni tanlang','FPV poyga, suratga olish yoki GPS bilan avtonom. Hamma narsa shunga bog\'liq.','—'],['Ramka va propeller','5" ramka (FPV) yoki F450 (boshlovchi). Propeller o\'lchami ramkaga mos.','Ramka, propellerlar'],['Motorlar','Ramka o\'lchamiga mos KV li cho\'tkasiz motorlar (4 ta).','Motor ×4'],['ESC','4-in-1 ESC (BLHeli_S/Bluejay), motor tokiga mos.','4-in-1 ESC'],['Uchish kontrolleri','STM32F405/F722 FC, ICM-42688 IMU bilan. Stack ko\'rinishida ESC ustiga o\'rnatiladi.','FC'],['Lehim va ulash','Motor simlari → ESC, ESC → FC (DShot), batareya → ESC. Qutblarni tekshiring!','Lehim, sim'],['Qabul qilgich','ELRS qabul qilgichni FC UART ga ulang (TX↔RX), 5 V va GND.','ELRS RX'],['GPS (ixtiyoriy)','GPS+kompas modulini FC UART va I2C ga ulang; ochiq joyda sinang.','GPS'],['Video (ixtiyoriy)','Kamera → VTX → FC (OSD). Antennani mahkamlang.','Kamera, VTX'],['Dasturlash','Betaflight yoki ArduPilot: motor yo\'nalishi, pult, rejimlar, failsafe.','Kompyuter, USB'],['Propellersiz sinov','Propellerni TAKMANG: motor yo\'nalishi va pult javobini tekshiring.','—'],['Birinchi uchish','Ochiq joyda, past balandlikda uching. Batareyani 3.5 V/yacheykadan pasaytirmang.','Batareya, zaryadlagich']];
   return '<div class="grid">'+S.map(function(x,i){return '<article class="dev"><div class="bd"><h3><small>Qadam '+(i+1)+'</small><br>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><p><i>Kerak:</i> '+esc(x[2])+'</p></div></article>'}).join('')+'</div><p class="note">Xavfsizlik: LiPo batareyani qarovsiz zaryadlamang; propellerli dronni yaqin odamlar atrofida sinamang.</p>'}
+function project(){
+  var P=[['Parvoz kontrolleri','Matek F405-WTE (2–6S)','~$40–45','INAV dasturi (bepul); 2S ni qo\'llashi shart'],['GPS + kompas','GEPRC M10-25Q (QMC5883L)','~$15–20','Eski GPS ishlamasa'],['Qabul qilgich','BetaFPV ELRS Nano 915 MHz','~$12–15','CRSF, UART'],['Pult','Radiomaster Pocket','~$60','Ichki radio faqat 2.4 GHz'],['915 MHz TX modul','Radiomaster Ranger Nano 900 / BetaFPV Nano TX 915','~$35','Pocket\'ning Nano uyasiga'],['Batareya','2S 7.4 V LiPo, XT30','~$10–15','Hozirgisi ham bo\'ladi'],['Mayda qismlar','Sim 26–28 AWG, termousadka, prokladka, USB-C kabel','~$6','Lehim uchun']];
+  var Q=[['B+ / B−','Batareya kirishi, 7.4 V (2S)'],['M1–M4 (V+, V−, L−, P)','V+/V− — qanotga quvvat; P1–P4 — motor signali (ESC qanotda); L− — chiroq'],['GPS (SDA, SCL, GND, +5V, RXD)','GPS ma\'lumoti (RXD) va kompas (I2C)'],['WIFI (TX, RX, V−, V+)','Wi-Fi kamera ulanadi'],['LED (L+ / L−)','Chiroqlar'],['SERVO, BZ','Servo chiqishi va zummer (buzzer)'],['SWCLK, SWDAT, 3V3, GND','SWD dasturlash kontaktlari (ARM mikrokontroller)'],['Tugma','Yoqish va pult bilan juftlash'],['16 MHz kvars','Asosiy mikrokontroller takti']];
+  return '<h3 style="margin:8px 0">🧰 Dron: F405 + ELRS 915 — to\'liq ro\'yxat</h3><p class="note">DW2631R2 zavod platasi o\'rniga ochiq kontroller. Jami taxminan $170–200. Narxlar taxminiy.</p>'+
+  '<div class="tw"><table><tr><th>Qism</th><th>Model</th><th>Narx</th><th>Izoh</th></tr>'+P.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td></tr>'}).join('')+'</table></div>'+
+  '<h3 style="margin:18px 0 8px">🔌 Ulanish tartibi</h3><ol style="color:var(--chalk);line-height:1.7"><li>Batareya (7.4 V) → F405 BAT kirishi.</li><li>M1–M4 ulagichlarining P simlari → S1–S4; V+ / V− → batareyaga to\'g\'ridan-to\'g\'ri.</li><li>GPS → UART (TX/RX) + SDA/SCL (kompas).</li><li>ELRS 915 qabul qilgich → boshqa UART, CRSF protokoli.</li><li>INAV\'da motor tartibi, GPS va failsafe (uyga qaytish) sozlanadi.</li></ol>'+
+  '<h3 style="margin:18px 0 8px">🟩 DW2631R2-GPS-7.4 plata kontaktlari</h3><div class="tw"><table class="pin"><tr><th>Kontakt</th><th>Vazifasi</th></tr>'+Q.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>'+
+  '<p class="note">⚠️ Qanotdagi ESC\'lar oddiy PWM signalini qabul qilmasa, 2S uchun 4-in-1 ESC kerak bo\'ladi (~$25–35). 915 MHz chastotadan foydalanish va dron uchirish qoidalarini oldindan aniqlang.</p>'}
 function render(){
   var h='';
-  if(tab==='w'){h=wiring()}
+  if(tab==='p'){h=project()}
+  else if(tab==='w'){h=wiring()}
   else if(tab==='k'){h=calc()}
   else if(tab==='y'){h=steps()}
   else if(tab==='g'){

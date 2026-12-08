@@ -59,6 +59,11 @@ h1 span{background:linear-gradient(100deg,var(--teal),var(--violet));-webkit-bac
 .hero-stat span{font:600 12px/1 var(--body);color:var(--chalk);background:rgba(6,10,26,.78);border:1px solid #2c3b72;border-radius:999px;padding:6px 10px}
 
 .labsec{padding:14px 0 10px}
+.labsec [hidden]{display:none!important}
+#dron-wrap{margin:0 0 12px}
+.dron-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin:0 0 8px;color:var(--haze);font-size:14px}
+.dron-bar a{color:#5ee6c7;font-weight:700;text-decoration:none}
+#dron-fr{display:block;width:100%;height:82vh;min-height:620px;border:1px solid var(--line);border-radius:16px;background:#070b1d}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .tab{min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#0c1330;color:var(--haze);font:600 14px/1.1 var(--body);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .tab:hover{color:var(--chalk);border-color:#2c3b72}
@@ -245,6 +250,11 @@ footer a:hover{text-decoration:underline}
 <button class="tab" role="tab" data-mode="arena" aria-selected="false">🧩 Dasturlash maydoni</button>
 <button class="tab" role="tab" data-mode="arm" aria-selected="false">🦾 Robot qo'li</button>
 <button class="tab" role="tab" data-mode="sens" aria-selected="false">📡 Datchiklar</button>
+<button class="tab" role="tab" data-mode="dron" aria-selected="false">🚁 Dronlar</button>
+</div>
+<div id="dron-wrap" hidden>
+<div class="dron-bar"><span>🚁 Dronlar: 3D model, 300 qurilma, sxema, hisoblagich, yig'ish va F405 + ELRS 915 loyihasi</span><a href="dron.html" target="_blank" rel="noopener">↗ To'liq ekranda ochish</a></div>
+<iframe id="dron-fr" title="Dronlar bo'limi" loading="lazy"></iframe>
 </div>
 <div class="explain" id="explain">
 <div class="ex-text" id="ex-text"></div>
@@ -665,11 +675,21 @@ function setMode(k) {
   dgT = 0; dgDraw(); dgWake();
   lsSet("mode", k);
 }
-document.querySelector(".tabs").addEventListener("click", function (e) { var t = e.target.closest(".tab"); if (t) setMode(t.getAttribute("data-mode")); });
+function showDron(on) {
+  var w = $("dron-wrap"); w.hidden = !on; $("explain").hidden = on; labEl.hidden = on;
+  if (on) {
+    var f = $("dron-fr"); if (!f.getAttribute("src")) f.setAttribute("src", "dron.html?embed=1");
+    if (cur && cur.leave) cur.leave();
+    document.querySelectorAll(".tab").forEach(function (t) { var a = t.getAttribute("data-mode") === "dron"; t.setAttribute("aria-selected", a ? "true" : "false"); t.tabIndex = a ? 0 : -1; });
+    lsSet("mode", "dron");
+  }
+}
+function pickTab(k) { if (k === "dron") { showDron(true); return; } var was = !$("dron-wrap").hidden; showDron(false); setMode(k); if (was) { resize(); dgDraw(); } }
+document.querySelector(".tabs").addEventListener("click", function (e) { var t = e.target.closest(".tab"); if (t) pickTab(t.getAttribute("data-mode")); });
 document.querySelector(".tabs").addEventListener("keydown", function (e) {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
   var ts = Array.prototype.slice.call(document.querySelectorAll(".tab")), i = ts.indexOf(document.activeElement); if (i < 0) return;
-  var n = ts[(i + (e.key === "ArrowRight" ? 1 : ts.length - 1)) % ts.length]; n.focus(); setMode(n.getAttribute("data-mode")); e.preventDefault();
+  var n = ts[(i + (e.key === "ArrowRight" ? 1 : ts.length - 1)) % ts.length]; n.focus(); pickTab(n.getAttribute("data-mode")); e.preventDefault();
 });
 var rzT = 0, lastW = 0; window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { if (cur) { resize(); dgDraw(); heroSize(); } }, 90); });
 
@@ -2241,8 +2261,9 @@ window.kaRobot = {
   tick: function (dt, n) { for (var i = 0; i < (n || 1); i++) { if (cur.update) cur.update(dt); } if (needUI) { needUI = false; renderPanel(); } },
   size: function () { return { W: W, H: H, SC: SC }; }, panelText: function () { return panel.textContent; }, set3D: set3D
 };
-var start = lsGet("mode"); try { var hh = (location.hash || "").replace("#", ""); if (modes[hh]) start = hh; } catch (e) {}
+var start = lsGet("mode"); try { var hh = (location.hash || "").replace("#", ""); if (modes[hh] || hh === "dron") start = hh; } catch (e) {}
 setMode(modes[start] ? start : "wheel");
+if (start === "dron") showDron(true);
 heroWake();
 var yEl = $("year"); if (yEl) yEl.textContent = String(new Date().getFullYear());
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (cur) { resize(); dgDraw(); } }).catch(function () {});
