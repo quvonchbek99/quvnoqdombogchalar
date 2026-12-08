@@ -136,9 +136,9 @@
     "@keyframes ktq{0%,100%{transform:translateX(0)}12%{transform:translateX(-7px) rotate(-8deg)}24%{transform:translateX(0)}36%{transform:translateX(-5px) rotate(6deg)}48%{transform:translateX(0)}}" +
     "@media (prefers-reduced-motion:reduce){.kt-tab.yangi{animation:none}}" +
     ".kt-chip{position:fixed;z-index:961;border:0;border-radius:999px;background:linear-gradient(135deg,#ffcb45,#ff8a3d);color:#2a1200;font:700 14px/1 \"Golos Text\",system-ui,sans-serif;padding:10px 14px;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.6)}" +
-    ".kt-ort{position:fixed;inset:0;z-index:959;background:rgba(10,5,40,.5);opacity:0;transition:opacity .25s}.kt-ort.on{opacity:1}" +
+    ".kt-ort{position:fixed;inset:0;z-index:959;background:rgba(10,5,40,.5);opacity:0;pointer-events:none;transition:opacity .25s}.kt-ort.on{opacity:1;pointer-events:auto}" +
     ".kt-p{position:fixed;z-index:960;right:0;top:0;bottom:0;width:min(440px,100vw);display:flex;flex-direction:column;background:#1c1158;color:#fdfbff;font:400 15px/1.5 \"Golos Text\",-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;box-shadow:-18px 0 60px rgba(0,0,0,.5);transform:translateX(104%);transition:transform .3s cubic-bezier(.2,.8,.2,1);border-left:1px solid #4a3aa6}" +
-    ".kt-p.on{transform:none}.kt-p *{box-sizing:border-box}" +
+    ".kt-p{visibility:hidden}.kt-p.on{transform:none;visibility:visible}.kt-p *{box-sizing:border-box}" +
     "@media (max-width:640px){.kt-p{top:auto;left:0;width:100%;height:86vh;height:86dvh;border-left:0;border-radius:22px 22px 0 0;transform:translateY(104%);box-shadow:0 -18px 60px rgba(0,0,0,.55)}}" +
     "@media (prefers-reduced-motion:reduce){.kt-p,.kt-ort{transition:none}}" +
     ".kt-h{flex:none;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:linear-gradient(120deg,#ff8a3d,#ff5fa8 55%,#8f6bff);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;color:#fff}" +
@@ -174,6 +174,9 @@
     ".kt-f{flex:none;display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #3a2c8c;background:#231666}" +
     ".kt-f textarea{flex:1;min-width:0;resize:none;min-height:44px;max-height:120px;border-radius:14px;border:1px solid #4a3aa6;background:#170d47;color:#fdfbff;font:400 16px/1.35 inherit;font-family:inherit;padding:10px 12px;outline:none}.kt-f textarea:focus{border-color:#ffab2e}" +
     ".kt-f textarea::placeholder{color:#9d95d6}.kt-f button{flex:none;width:46px;height:44px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffcb45,#ff8a3d);color:#2a1200;font-size:19px;font-weight:800;cursor:pointer}.kt-f button:disabled{opacity:.5}" +
+    ".kt-f button.cam{background:#170d47;border:1px solid #4a3aa6;color:#fff;font-weight:400}.kt-f button.cam:hover{border-color:#ffab2e}" +
+    ".kt-rs{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#231666;border-top:1px solid #3a2c8c;font-size:13px;color:#e6e1ff}.kt-rs[hidden]{display:none}.kt-rs img{width:46px;height:46px;object-fit:cover;border-radius:10px;border:1px solid #4a3aa6}.kt-rs span{flex:1}" +
+    ".kt-rs button{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:#3f2f96;color:#fff;cursor:pointer}.kt-m.u img{display:block;max-width:180px;max-height:180px;border-radius:10px;margin:0 0 6px}" +
     ".kt-p button:focus-visible,.kt-p select:focus-visible,.kt-p a:focus-visible{outline:3px solid #ffcb45;outline-offset:2px}" +
     "html.ka-yorug .kt-p,html.ka-yorug .kt-tab,html.ka-yorug .kt-chip{filter:invert(1) hue-rotate(180deg)}" +
     "@media print{.kt-tab,.kt-chip,.kt-p,.kt-ort{display:none!important}}";
@@ -193,7 +196,7 @@
   }
 
   /* ---------- panel ---------- */
-  var P = null, ORT = null, B = null, TA = null, YB = null, AM = null, CTX = { mavzu: "", matn: "" }, TANLOV = "", HIST = [], band = false, ctrl = null, oldFokus = null;
+  var P = null, ORT = null, B = null, TA = null, YB = null, AM = null, CTX = { mavzu: "", matn: "" }, TANLOV = "", HIST = [], band = false, ctrl = null, oldFokus = null, RASM = null;
   function el(tag, cls, html) { var e = D.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function past() { if (B) B.scrollTop = B.scrollHeight; }
   function qur() {
@@ -207,7 +210,8 @@
       '<div class="kt-s"><div class="kt-rol" role="group" aria-label="Kim uchun"><button type="button" data-r="oq">🎒 O\'quvchi</button><button type="button" data-r="us">🧑‍🏫 O\'qituvchi</button></div>' +
       '<select id="ktSinf" aria-label="Sinf">' + SINFLAR.map(function (s) { return '<option value="' + s + '">' + sinfYozuv(s) + "</option>"; }).join("") + "</select></div>" +
       '<div class="kt-b" id="ktB" aria-live="polite"></div>' +
-      '<form class="kt-f"><textarea id="ktTa" rows="1" placeholder="Savolingizni yozing…" aria-label="Savolingiz" enterkeyhint="send"></textarea><button type="submit" id="ktYb" aria-label="Yuborish">➤</button></form>';
+      '<div class="kt-rs" id="ktRs" hidden><img alt="Tanlangan rasm"><span>📷 Rasm tayyor — savol yozing yoki ➤ ni bosing</span><button type="button" aria-label="Rasmni olib tashlash">✕</button></div>' +
+      '<form class="kt-f"><input type="file" id="ktFile" accept="image/*" hidden><button type="button" class="cam" id="ktCam" title="Masalani rasmga oling" aria-label="Masalani rasmga olish yoki rasm tanlash">📷</button><textarea id="ktTa" rows="1" placeholder="Savolingizni yozing…" aria-label="Savolingiz" enterkeyhint="send"></textarea><button type="submit" id="ktYb" aria-label="Yuborish">➤</button></form>';
     D.body.appendChild(ORT); D.body.appendChild(P);
     B = P.querySelector("#ktB"); TA = P.querySelector("#ktTa"); YB = P.querySelector("#ktYb");
     P.querySelector(".kt-h").addEventListener("click", function (e) {
@@ -221,7 +225,16 @@
     P.querySelector("#ktSinf").addEventListener("change", function () {
       var m = xo(); m.sinf = this.value; xoSaqla(m); try { localStorage.setItem("ka.sinf", this.value); } catch (e) {}
     });
-    P.querySelector(".kt-f").addEventListener("submit", function (e) { e.preventDefault(); var t = toza(TA.value); if (!t || band) return; TA.value = ""; TA.style.height = ""; sora(t); });
+    P.querySelector(".kt-f").addEventListener("submit", function (e) { e.preventDefault(); var t = toza(TA.value); if ((!t && !RASM) || band) return; TA.value = ""; TA.style.height = "";
+      if (RASM) sora(t || "Rasmdagi masalani o'qi va qadam-baqadam, sodda tilda yechib ber. Rasmda bir nechta masala bo'lsa — birinchisini yech va qolganlarini sanab o't.", t || "📷 Rasmdagi masalani yech"); else sora(t); });
+    var FI = P.querySelector("#ktFile"), RS = P.querySelector("#ktRs");
+    P.querySelector("#ktCam").addEventListener("click", function () { if (!band) FI.click(); });
+    FI.addEventListener("change", function () {
+      var f = FI.files && FI.files[0]; FI.value = ""; if (!f) return;
+      ai().then(function (K) { return K.rasmOl(f); }).then(function (r) { RASM = r; RS.querySelector("img").src = r.url; RS.hidden = false; TA.focus(); },
+        function (e) { xabar("k", '<span class="kt-x">😕 ' + esc((e && e.message) || "Rasm ochilmadi") + "</span>"); });
+    });
+    RS.querySelector("button").addEventListener("click", function () { RASM = null; RS.hidden = true; });
     TA.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); YB.click(); } });
     TA.addEventListener("input", function () { TA.style.height = "auto"; TA.style.height = Math.min(120, TA.scrollHeight) + "px"; });
     B.addEventListener("click", function (e) {
@@ -305,8 +318,10 @@
   }
   function sora(matn, yorliq) {
     if (band) return;
-    xabar("u").textContent = yorliq || matn;
-    var d = xabar("k", '<span class="kt-yoz" aria-label="Kuvi yozmoqda"><i></i><i></i><i></i></span>');
+    var rs = RASM, ub = xabar("u"); RASM = null; if (P.querySelector("#ktRs")) P.querySelector("#ktRs").hidden = true;
+    if (rs) { var im = D.createElement("img"); im.src = rs.url; im.alt = "Yuborilgan rasm"; ub.appendChild(im); }
+    ub.appendChild(D.createTextNode(yorliq || matn));
+    var d = xabar("k", '<span class="kt-yoz" aria-label="Kuvi yozmoqda"><i></i><i></i><i></i></span>' + (rs ? ' <span style="opacity:.8">Kuvi rasmni o\'qimoqda…</span>' : ""));
     bandQil(true);
     xoMavzu(CTX.mavzu || sarlavha());
     HIST.push({ role: "user", content: matn });
@@ -316,7 +331,7 @@
       return K.bilim().then(function (Bm) {
         var tz = K.tizim(Bm, { agent: "tushun", qosh: holat() });
         return K.sora({
-          tizim: tz, xabarlar: HIST.slice(-8), max: m.rol === "us" ? 2600 : 1500, signal: ctrl ? ctrl.signal : undefined,
+          tizim: tz, xabarlar: HIST.slice(-8), max: rs ? 2600 : m.rol === "us" ? 2600 : 1500, signal: ctrl ? ctrl.signal : undefined, rasm: rs ? { mime: rs.mime, b64: rs.b64 } : undefined,
           onJavob: function (j) {
             if (tugadi) return; var n = Date.now(); if (n - oxirgi < 120) return; oxirgi = n;
             var yaqin = B.scrollHeight - B.scrollTop - B.clientHeight < 80;
