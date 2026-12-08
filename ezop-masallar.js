@@ -2205,6 +2205,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Qaldirg'och", "Kaptar", "Bulbul"],
     javob: 2,
     izoh: "Bulbul na ikkinchi, na oxirgi bo'lgani uchun faqat birinchi o'rin qoladi. Shunda kaptar uchinchi, qaldirg'och ikkinchi o'rinda bo'ladi. Har bir shartni tekshirib, yagona javobga kelamiz."
+  },
+  {
+    id: "ez-268", mavzu: "mantiq", sarlavha: "Ko'prik va uch yo'lovchi",
+    matn: "Uch yo'lovchi — Aziz, Bobur va Komil — tor ko'prikdan o'tishi kerak edi. Ko'prikda bir vaqtning o'zida faqat ikki kishi yurishi mumkin edi. Aziz faqat Bobur bilan birga o'tishga rozi bo'ldi. Komil esa birinchi guruhda albatta bo'lishi kerak edi.",
+    savol: "Birinchi bo'lib kimlar o'tishi kerak?",
+    variantlar: ["Aziz va Bobur", "Bobur va Komil", "Aziz va Komil"],
+    javob: 1,
+    izoh: "Aziz faqat Bobur bilan o'tishga rozi, lekin unda Komil guruhda qolmaydi. Demak, Aziz birinchi guruhga kirmaydi. Komil albatta o'tishi kerak, shuning uchun juft Bobur va Komil bo'ladi."
   }
 ];
-
