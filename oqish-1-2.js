@@ -306,7 +306,7 @@ OQ1.push(
  {t:"tf",q:"Rostgo‘ylik inson ko‘rkidir.",a:true,e:"Dars shiori."},
  {t:"tf",q:"Durroj Sherning maslahati bilan yolg‘onni tashladi.",a:false,e:"Tashlamadi."}]},
 
-{id:"m47",n:"5-dars",t:"Orastalik qanday soz",b:7,
+{id:"m47",img:["../xarita-img/oqish-1-m47"],n:"5-dars",t:"Orastalik qanday soz",b:7,
  map:{c:"Orastalik",br:[
   {t:"Ozodalik",e:"🧼",k:["yuvinish","toza","sochiq"],x:"Alohida sochiq va ro‘molchadan foydalanamiz."},
   {t:"Tong mashqi",e:"🏃",k:["sahar","muzday suv","yugurish"],x:"Sahar turib yuz yuvib, yuguramiz."},
@@ -323,7 +323,7 @@ OQ1.push(
  {t:"tf",q:"Orastalik odob-axloq va yurish-turishni ham o‘z ichiga oladi.",a:true,e:"Matndagi ta’rif."},
  {t:"tf",q:"Badantarbiya orasta bolaga zarar.",a:false,e:"Foydali."}]},
 
-{id:"m48",n:"6-dars",t:"Yomon odatlardan saqlaning",b:7,
+{id:"m48",img:["../xarita-img/oqish-1-m48"],n:"6-dars",t:"Yomon odatlardan saqlaning",b:7,
  map:{c:"Fazilat va illat",br:[
   {t:"Hikoya",e:"🪙",k:["bir tiyin","yig‘lash","yo‘qotish"],x:"Bola bir tiyinini yo‘qotib yig‘ladi."},
   {t:"Rahmdillik",e:"🤲",k:["yordam","pul berish","kishi"],x:"Bir kishi unga pul berdi."},
@@ -340,7 +340,7 @@ OQ1.push(
  {t:"tf",q:"Hikoyadagi bolaning ishi ibratli.",a:false,e:"U qanoatsizlik qildi."},
  {t:"tf",q:"Yaxshi xislatlar egasi bo‘lishga intilish kerak.",a:true,e:"Darslik maslahati."}]},
 
-{id:"m49",n:"7-dars",t:"Maqtanchoq bo‘lmang",b:7,
+{id:"m49",img:["../xarita-img/oqish-1-m49"],n:"7-dars",t:"Maqtanchoq bo‘lmang",b:7,
  map:{c:"Maqtanchoq quyon",br:[
   {t:"Maqtanish",e:"🐇",k:["ola quyon","qo‘rqmayman","da’vo"],x:"Ola quyon bo‘ridan qo‘rqmasligini aytib maqtandi."},
   {t:"Bo‘ri",e:"🐺",k:["hujum","qochish","qo‘rquv"],x:"Bo‘ri kelganda u hammadan oldin qochdi."},
