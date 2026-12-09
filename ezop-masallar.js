@@ -2245,5 +2245,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Yashil olmani", "Qizil olmani", "Sariq olmani"],
     javob: 2,
     izoh: "Bobur yashil va sariqni olmagani uchun qizil olmani oldi. Komil yashilni olmagani va qizil band bo'lgani uchun sariqni oldi. Aziz esa qolgan yashil olmani oldi."
+  },
+  {
+    id: "ez-273", mavzu: "ibrat", sarlavha: "Sher va duradgorning qizi",
+    matn: "Bir sher duradgorning go'zal qiziga oshiq bo'lib qoldi va uni xotinlikka so'rab, otasining oldiga bordi. Duradgor sherdan qo'rqsa-da, aqlli yo'l topdi: \"Qizimni berish uchun tirnoqlaringiz va tishlaringizni olib tashlang\", dedi. Sher rozi bo'lib, qurollaridan ajralgach, duradgor uni tayoq bilan urib, haydab yubordi.",
+    savol: "Duradgor sherni nima uchun haydab yubora oldi?",
+    variantlar: ["Chunki duradgor sherdan kuchliroq edi", "Chunki sher qizni sevishni to'xtatgan edi", "Chunki sher tishlari va tirnoqlaridan mahrum bo'lgan edi"],
+    javob: 2,
+    izoh: "Sherning xavfi tishlari va tirnoqlarida edi. Ularni yo'qotgach, u qudratsiz bo'lib qoldi va duradgorga tahdid solmadi. Kuch ko'pincha qurol va imkoniyatdan kelishini esda tuting."
   }
 ];
