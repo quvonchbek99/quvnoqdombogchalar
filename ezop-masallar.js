@@ -2261,5 +2261,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u tulkini uzoqdan ko'rib qochib ketgan edi", "Chunki u barglar ostidagi bo'sh joyni sezib, ehtiyot bo'lgan", "Chunki tulki chuqurni ochiq qoldirgan edi"],
     javob: 1,
     izoh: "Quyon yerdagi shubhali belgilarni, ya'ni izlarni va bo'sh joyni payqab, xavfni oldindan sezdi. Ko'zga ko'rinmaydigan xavfni aniqlash uchun kuzatuvchanlik va ehtiyotkorlik kerak."
+  },
+  {
+    id: "ez-275", mavzu: "mantiq", sarlavha: "Uch do'st va uch savat",
+    matn: "Uch do'st — Ayiq, Bo'ri va Tulki — bozordan uchta savat olib qaytdi: biri olma, biri nok, biri uzum bilan to'la edi. Ayiq olmali savatni olmadi. Bo'ri nokli va uzumli savatlarni olmadi. Tulki uzumli savatni olmadi.",
+    savol: "Ayiq qaysi savatni oldi?",
+    variantlar: ["Olmali savatni", "Nokli savatni", "Uzumli savatni"],
+    javob: 2,
+    izoh: "Bo'ri nokli va uzumli savatni olmagani uchun olmali savatni oldi. Tulki uzumni olmagani va olma band bo'lgani uchun noklini oldi. Shunday qilib, Ayiqqa uzumli savat qoldi. Shartlarni birma-bir tekshirib, eng cheklangan holatdan boshlash mantiqni osonlashtiradi."
   }
 ];
