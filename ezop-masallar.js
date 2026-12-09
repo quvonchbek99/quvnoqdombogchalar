@@ -2253,5 +2253,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki duradgor sherdan kuchliroq edi", "Chunki sher qizni sevishni to'xtatgan edi", "Chunki sher tishlari va tirnoqlaridan mahrum bo'lgan edi"],
     javob: 2,
     izoh: "Sherning xavfi tishlari va tirnoqlarida edi. Ularni yo'qotgach, u qudratsiz bo'lib qoldi va duradgorga tahdid solmadi. Kuch ko'pincha qurol va imkoniyatdan kelishini esda tuting."
+  },
+  {
+    id: "ez-274", mavzu: "ehtiyotkorlik", sarlavha: "Chuqur va ehtiyotkor quyon",
+    matn: "Tulki quyonni ovlash uchun chuqur qazib, ustini shox-shabba va barglar bilan yashirdi. Quyon o'tlab yurib chuqur yoniga keldi, lekin yerda tulkining izlari chuqurga qarab ketganini payqadi. U yerni diqqat bilan hidlab ko'rdi, barglar ostidagi bo'sh joyni sezdi va orqaga qaytdi. Tulki kech kirguncha kutdi, ammo quyon boshqa yo'ldan xotirjam o'tib ketdi.",
+    savol: "Quyon nima uchun chuqurga tushmadi?",
+    variantlar: ["Chunki u tulkini uzoqdan ko'rib qochib ketgan edi", "Chunki u barglar ostidagi bo'sh joyni sezib, ehtiyot bo'lgan", "Chunki tulki chuqurni ochiq qoldirgan edi"],
+    javob: 1,
+    izoh: "Quyon yerdagi shubhali belgilarni, ya'ni izlarni va bo'sh joyni payqab, xavfni oldindan sezdi. Ko'zga ko'rinmaydigan xavfni aniqlash uchun kuzatuvchanlik va ehtiyotkorlik kerak."
   }
 ];
