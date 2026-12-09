@@ -2237,5 +2237,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Daraxtda", "Derazada", "Tomda"],
     javob: 1,
     izoh: "Ko'k na daraxtni, na derazani tanlagani uchun tomda qoldi. Qizil daraxtni tanlamagani va tom band bo'lgani uchun derazada uya qurdi. Sariq esa daraxtga qoldi."
+  },
+  {
+    id: "ez-272", mavzu: "mantiq", sarlavha: "Uch bola va uch olma",
+    matn: "Bog'bon uch bolaga — Aziz, Bobur va Komilga — bog'dan uchta olma berdi: yashil, qizil va sariq. Aziz qizil olmani olmadi, Bobur yashil va sariq olmani olmadi, Komil esa yashil olmani olmadi. Har bola bittadan olma oldi.",
+    savol: "Komil qaysi olmani oldi?",
+    variantlar: ["Yashil olmani", "Qizil olmani", "Sariq olmani"],
+    javob: 2,
+    izoh: "Bobur yashil va sariqni olmagani uchun qizil olmani oldi. Komil yashilni olmagani va qizil band bo'lgani uchun sariqni oldi. Aziz esa qolgan yashil olmani oldi."
   }
 ];
