@@ -2285,5 +2285,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ular tulkining ovozini tanimas edi", "Chunki ular tulkining oldingi xatti-harakatlarini eslab, so'ziga emas, ishiga qaradi", "Chunki ko'l ichi juda sovuq edi"],
     javob: 1,
     izoh: "Qurbaqalar tulkining avvalgi xatti-harakatlarini esladi va shu asosda qaror qildi. Odamning so'zi emas, uning amallari va o'tmishdagi ishlari ishonchni belgilaydi."
+  },
+  {
+    id: "ez-278", mavzu: "mantiq", sarlavha: "Bola va chirmovuq",
+    matn: "Bir bola bog' chetida o'ynab yurib, chirmovuqqa tegib qo'lini qichitirib oldi. Yig'lab onasining oldiga borgach, chirmovuq juda yomon o'simlik ekanini aytdi. Onasi o'sha chirmovuqni yana ko'rsatib, uni bir barmog'i bilan sekin ushlamaslikni, balki butun kaftini bilan mahkam qisib olishni o'rgatdi. Bola shunday qilganda, chirmovuqning mayda tukchalari ezilib ketib, qo'lini kuydirmadi.",
+    savol: "Bola chirmovuqni qanday ushlagani uchun qo'li kuymadi?",
+    variantlar: ["Uni bir barmog'i bilan sekin ushlagani uchun", "Uni butun kaftini bilan mahkam qisib olgani uchun", "Uni umuman ushlamay, faqat kuzatgani uchun"],
+    javob: 1,
+    izoh: "Chirmovuqning tukchalari yengil tegilganda sanchadi, mahkam siqilganda esa ezilib, zararsiz bo'ldi. Ba'zan ehtiyotkorlik emas, to'g'ri usul muhim: bir xil tegish har doim bir xil natija bermaydi."
   }
 ];
