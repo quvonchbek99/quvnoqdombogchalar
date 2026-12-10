@@ -2293,5 +2293,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Uni bir barmog'i bilan sekin ushlagani uchun", "Uni butun kaftini bilan mahkam qisib olgani uchun", "Uni umuman ushlamay, faqat kuzatgani uchun"],
     javob: 1,
     izoh: "Chirmovuqning tukchalari yengil tegilganda sanchadi, mahkam siqilganda esa ezilib, zararsiz bo'ldi. Ba'zan ehtiyotkorlik emas, to'g'ri usul muhim: bir xil tegish har doim bir xil natija bermaydi."
+  },
+
+  {
+    id: "ez-279", mavzu: "mantiq", sarlavha: "Shoshilgan yo'lovchi",
+    matn: "Ikki yo'lovchi shaharga borish uchun birga yo'lga chiqdi. Biri qisqa yo'l deb, botqoqli o'rmondan o'tishni tanladi; ikkinchisi esa uzoqroq, ammo tekis yo'ldan ketdi. Botqoqqa yetgan yo'lovchining oyoqlari loyga botib, ancha vaqt chiqa olmay qoldi. Ikkinchisi esa tinch yurib, kun botmasdan manzilga yetib keldi.",
+    savol: "Ikkinchi yo'lovchi nega o'z vaqtida manzilga yetib keldi?",
+    variantlar: ["Chunki u yo'lda hech qachon to'xtamagani uchun", "Chunki u qisqa, ammo xavfli yo'l o'rniga uzoqroq, xavfsiz yo'lni tanlagani uchun", "Chunki u botqoqning ichidan eng tez o'tgani uchun"],
+    javob: 1,
+    izoh: "Qisqa yo'l har doim eng tez yo'l emas. Xavfli joydan qochib, ehtiyotkorlik bilan uzoqroq yo'lni tanlash ko'pincha vaqtni tejaydi."
   }
 ];
