@@ -2302,5 +2302,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u yo'lda hech qachon to'xtamagani uchun", "Chunki u qisqa, ammo xavfli yo'l o'rniga uzoqroq, xavfsiz yo'lni tanlagani uchun", "Chunki u botqoqning ichidan eng tez o'tgani uchun"],
     javob: 1,
     izoh: "Qisqa yo'l har doim eng tez yo'l emas. Xavfli joydan qochib, ehtiyotkorlik bilan uzoqroq yo'lni tanlash ko'pincha vaqtni tejaydi."
+  },
+  {
+    id: "ez-280", mavzu: "topqirlik", sarlavha: "Tulki va mushuk",
+    matn: "Tulki va mushuk o'rmon chetida uchrashib qolishdi. Tulki maqtanib, unda yuzta hiyla borligini aytdi. Mushuk esa kamtarlik bilan, faqat bitta hiylasi borligini, lekin u hech qachon ishdan chiqmasligini dedi. Shu payt ov itlari hurib kelganda, tulki qochish uchun turli yo'llarni sinay boshladi, mushuk esa bir zumda baland daraxtga chiqib, o'zini xavfsiz joyga oldi.",
+    savol: "Nega mushuk itlardan qutulib qoldi, tulki esa qutula olmadi?",
+    variantlar: ["Chunki mushuk tulkidan ko'ra tezroq yugurgan edi", "Chunki u ko'p hiylani sinab o'tirmay, vaziyatga mos bitta to'g'ri yechimni tez tanladi", "Chunki itlar faqat tulkini tanigan edi"],
+    javob: 1,
+    izoh: "Ko'p hiylaga ega bo'lish o'zi yetarli emas; muhimi, vaziyatga mos to'g'ri harakatni vaqtida tanlash. Tulki ko'p usulni sinab, qimmat vaqtini yo'qotdi."
   }
 ];
