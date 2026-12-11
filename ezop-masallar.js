@@ -2334,6 +2334,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Sher, chunki u ayiqdan kuchliroq edi", "Tulki, chunki u tortishuv tugab, ikkalasi charchaganini kutgan edi", "Ayiq, chunki u sherdan oldin kiyikka yetgan edi"],
     javob: 1,
     izoh: "Sher va ayiq bir-biriga qarshi kurashib, o'zlarini charchatdi. Tulki esa ularning kuchsizlanishini kutib, o'zi hech narsa qilmasdan o'ljani qo'lga kiritdi. Kelishmovchilik ko'pincha uchinchi tomonga foyda keltiradi."
+  },
+  {
+    id: "ez-284", mavzu: "mantiq", sarlavha: "Daraxtlar va bolta dastasi",
+    matn: "Bir o'rmonga odam kelib, daraxtlardan birining shoxini so'radi, chunki bolta uchun dasta kerak edi. Daraxtlar \"Bu kichik narsa, bersak nima bo'pti?\" deb o'ylab, shoxni berib yuborishdi. Odam dastani yasab, o'sha boltani ishga soldi. Bir necha yil o'tib, u o'rmonning har bir daraxtini birin-ketin kesib tashladi, daraxtlar esa qanday qilib o'z qurolini o'zlariga qarshi ishlatilayotganini endi anglab yetdi.",
+    savol: "Daraxtlar nima uchun o'z o'rmonidan ajrab qoldi?",
+    variantlar: ["Chunki ular bergan kichik narsaning keyingi oqibatini o'ylamagan edi", "Chunki odam ularni juda yomon ko'rardi", "Chunki ular boltaga qarshi kurasha olmasdi"],
+    javob: 0,
+    izoh: "Daraxtlar o'zlariga tegishli bo'lgan \"kichik\" yordamning kelajakda qanday ishlatilishini hisobga olmadi. Xavfsiz ko'rinadigan imtiyoz ham oqibatini oldindan baholashni talab qiladi."
   }
-
 ];
