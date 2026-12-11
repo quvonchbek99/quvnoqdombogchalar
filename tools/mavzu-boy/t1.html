@@ -1,0 +1,157 @@
+<!-- 1-mavzu: Kvadrat funksiya va uning grafigi. Manba: $...$ — matnli formula, $$...$$ — alohida qatordagi formula.
+     tools/mavzu-boy/qur.js uni KaTeX bilan tayyor HTML'ga aylantirib, mashqlar.html dagi #t1 ga joylaydi. -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p>Kvadrat funksiya deb quyidagi ko'rinishdagi funksiyaga aytiladi:</p>
+  $$y = ax^2 + bx + c, \qquad a \ne 0.$$
+  <p>Bu yerda a, b, c — berilgan sonlar (koeffitsiyentlar), x — argument. Kvadrat funksiyaning grafigi parabola deb ataladi.</p>
+  <ul class="mz-list">
+    <li><b>a koeffitsiyent</b> — parabola shoxlarining yo'nalishini va kengligini belgilaydi: a &gt; 0 bo'lsa, shoxlar yuqoriga, a &lt; 0 bo'lsa, pastga qaragan. |a| qancha katta bo'lsa, parabola shuncha tor.</li>
+    <li><b>c koeffitsiyent</b> — parabola OY o'qini kesib o'tadigan nuqtani beradi: bu nuqta (0; c).</li>
+    <li><b>b koeffitsiyent</b> — a bilan birga parabola uchining o'rnini belgilaydi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-lab">
+  <h3 class="mz-h">🎛 Parabolani o'zingiz boshqaring</h3>
+  <p class="mz-note">Surgichlarni siljiting: uchi, nollari va simmetriya o'qi darhol o'zgaradi.</p>
+  <div class="mz-parlab" data-a="1" data-b="-4" data-c="3"></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Umumiy ko'rinish</span>$$y = ax^2 + bx + c$$</div>
+    <div class="mz-f"><span class="mz-fl">Parabola uchi</span>$$x_0 = -\frac{b}{2a}, \qquad y_0 = f(x_0)$$</div>
+    <div class="mz-f"><span class="mz-fl">Uchi orqali yozilishi</span>$$y = a(x - x_0)^2 + y_0$$</div>
+    <div class="mz-f"><span class="mz-fl">Diskriminant</span>$$D = b^2 - 4ac$$</div>
+    <div class="mz-f"><span class="mz-fl">Funksiyaning nollari (D ≥ 0)</span>$$x_{1,2} = \frac{-b \pm \sqrt{D}}{2a}$$</div>
+    <div class="mz-f"><span class="mz-fl">Viyet teoremasi</span>$$x_1 + x_2 = -\frac{b}{a}, \qquad x_1 x_2 = \frac{c}{a}$$</div>
+    <div class="mz-f"><span class="mz-fl">Simmetriya o'qi</span>$$x = x_0$$</div>
+    <div class="mz-f"><span class="mz-fl">OY o'qi bilan kesishish</span>$$(0;\ c)$$</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📊 Diskriminant va grafik</h3>
+  <p>a &gt; 0 bo'lgan parabolaning OX o'qiga nisbatan joylashuvi diskriminantning ishorasiga bog'liq:</p>
+  <div class="mz-trio">
+    <figure><div class="mz-plot" data-f="x*x-4*x+3" data-x="-1,5" data-y="-2,6"></div><figcaption><b>D &gt; 0</b> — ikkita nol: parabola OX o'qini ikki nuqtada kesadi.</figcaption></figure>
+    <figure><div class="mz-plot" data-f="x*x-4*x+4" data-x="-1,5" data-y="-2,6"></div><figcaption><b>D = 0</b> — bitta nol: parabola OX o'qiga uchi bilan urinadi.</figcaption></figure>
+    <figure><div class="mz-plot" data-f="x*x-4*x+6" data-x="-1,5" data-y="-2,6"></div><figcaption><b>D &lt; 0</b> — nol yo'q: parabola OX o'qini kesmaydi.</figcaption></figure>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Funksiya grafigining uchini, nollarini va OY o'qi bilan kesishish nuqtasini toping:</p>
+    $$y = x^2 - 4x + 3$$
+    <ol class="mz-steps">
+      <li><span>Koeffitsiyentlar:</span> $a = 1,\ b = -4,\ c = 3$</li>
+      <li><span>Uchining abssissasi:</span> $x_0 = -\dfrac{-4}{2\cdot 1} = 2$</li>
+      <li><span>Uchining ordinatasi:</span> $y_0 = 2^2 - 4\cdot 2 + 3 = -1$</li>
+      <li><span>Diskriminant:</span> $D = (-4)^2 - 4\cdot 1\cdot 3 = 4 > 0$</li>
+      <li><span>Nollari:</span> $x_{1,2} = \dfrac{4 \pm 2}{2}$, ya'ni $x_1 = 1,\ x_2 = 3$</li>
+      <li><span>OY o'qi bilan kesishish:</span> $(0;\ 3)$</li>
+    </ol>
+    <div class="mz-ans">Javob: uchi (2; −1), nollari 1 va 3, OY o'qini (0; 3) nuqtada kesadi. a = 1 &gt; 0 bo'lgani uchun shoxlari yuqoriga qaragan.</div>
+    <div class="mz-plot mz-plot-sm" data-f="x*x-4*x+3" data-x="-1,5" data-y="-2,6" data-pts="2,-1,b;1,0;3,0;0,3"></div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 2-misol</div>
+    <p class="mz-exq">Funksiyaning eng katta qiymatini, o'sish va kamayish oraliqlarini toping:</p>
+    $$y = -2x^2 + 8x - 6$$
+    <ol class="mz-steps">
+      <li><span>a = −2 &lt; 0, demak shoxlar pastga qaragan va uchida funksiya eng katta qiymatga erishadi.</span></li>
+      <li><span>Uchining abssissasi:</span> $x_0 = -\dfrac{8}{2\cdot(-2)} = 2$</li>
+      <li><span>Eng katta qiymat:</span> $y_0 = -2\cdot 2^2 + 8\cdot 2 - 6 = 2$</li>
+      <li><span>Uchidan chapda funksiya o'sadi, o'ngda kamayadi.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: eng katta qiymat 2 (x = 2 da); funksiya (−∞; 2] oraliqda o'sadi, [2; +∞) oraliqda kamayadi.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Parabolaning uchi (2; −1) nuqtada va u (0; 3) nuqtadan o'tadi. Parabola tenglamasini tuzing.</p>
+    <ol class="mz-steps">
+      <li><span>Uchi orqali yozamiz:</span> $y = a(x-2)^2 - 1$</li>
+      <li><span>(0; 3) nuqtani qo'yamiz:</span> $3 = a(0-2)^2 - 1 \;\Rightarrow\; 4a = 4 \;\Rightarrow\; a = 1$</li>
+      <li><span>Qavslarni ochamiz:</span> $y = (x-2)^2 - 1 = x^2 - 4x + 3$</li>
+    </ol>
+    <div class="mz-ans">Javob: y = x² − 4x + 3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 4-misol (hayotiy masala)</div>
+    <p class="mz-exq">Yuqoriga otilgan toshning balandligi (metrda) t soniyadan keyin quyidagi formula bilan topiladi. Tosh eng ko'pi bilan qanday balandlikka ko'tariladi va qachon yerga tushadi?</p>
+    $$h(t) = -5t^2 + 20t$$
+    <ol class="mz-steps">
+      <li><span>a = −5 &lt; 0, shuning uchun eng katta balandlik parabola uchida bo'ladi.</span></li>
+      <li><span>Uchining abssissasi:</span> $t_0 = -\dfrac{20}{2\cdot(-5)} = 2$ s</li>
+      <li><span>Eng katta balandlik:</span> $h(2) = -5\cdot 4 + 40 = 20$ m</li>
+      <li><span>Yerga tushish vaqti:</span> $-5t^2 + 20t = 0 \;\Rightarrow\; -5t(t - 4) = 0 \;\Rightarrow\; t = 4$ s</li>
+    </ol>
+    <div class="mz-ans">Javob: tosh 2 soniyada 20 m balandlikka ko'tariladi va 4 soniyada yerga tushadi.</div>
+    <div class="mz-plot mz-plot-sm" data-f="-5*x*x+20*x" data-x="-0.5,4.5" data-y="-3,26" data-pts="2,20;0,0;4,0" data-ax="t,h"></div>
+  </div>
+</div>
+
+<div class="mz-card mz-warn">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Ishorani yo'qotish.</b> Uchining abssissasi x₀ = −b/(2a), b/(2a) emas. Masalan, b = −4 bo'lsa, x₀ = +2.</li>
+    <li><b>Manfiy sonni kvadratga ko'tarish.</b> Agar x = −2 bo'lsa, −x² = −4 bo'ladi, +4 emas; (−2)² = 4 esa to'g'ri.</li>
+    <li><b>Uchining ordinatasini topmaslik.</b> Uchi — bu nuqta, uning ikkala koordinatasi kerak: (x₀; y₀).</li>
+    <li><b>OY o'qi bilan kesishish nuqtasini noto'g'ri yozish.</b> To'g'risi (0; c), (c; 0) emas.</li>
+    <li><b>D &lt; 0 bo'lganda «ildiz 0 ga teng» deyish.</b> To'g'risi: haqiqiy ildizlar yo'q, parabola OX o'qini kesmaydi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Grafikni tez chizish uchun: uchini toping, simmetriya o'qining ikki tomonidan bittadan qo'shni nuqta oling va OY o'qi bilan kesishish nuqtasini belgilang — 5 ta nuqta yetarli.</li>
+    <li>Nollarni topgach, tekshiring: ularning o'rta qiymati x₀ ga teng bo'lishi kerak.</li>
+    <li>Viyet teoremasi bilan og'zaki tekshirish mumkin: x² − 4x + 3 da ildizlar yig'indisi 4, ko'paytmasi 3 — demak, 1 va 3.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>$y = x^2 - 6x + 5$ funksiya grafigining uchini toping.</li>
+        <li>$y = x^2 - 7x + 12$ funksiyaning nollarini toping.</li>
+        <li>$y = 3x^2 - 2x + 7$ parabola OY o'qini qaysi nuqtada kesadi?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>$y = -x^2 + 6x - 8$ funksiyaning eng katta qiymatini toping.</li>
+        <li>$y = 2x^2 - 8x + 5$ funksiyaning kamayish oralig'ini toping.</li>
+        <li>Uchi (1; 4) nuqtada bo'lgan va (0; 3) nuqtadan o'tgan parabola tenglamasini tuzing.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>b ning qanday qiymatida $y = x^2 + bx + 9$ parabola OX o'qiga urinadi?</li>
+        <li>$y = x^2 - 2x - 3$ va $y = x + 1$ grafiklarining kesishish nuqtalarini toping.</li>
+        <li>Perimetri 40 m bo'lgan to'g'ri to'rtburchak shaklidagi yer maydonining eng katta yuzini toping.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) (3; −4); 2) 3 va 4; 3) (0; 7).</p>
+    <p><b>B:</b> 1) 1 (x = 3 da); 2) (−∞; 2]; 3) y = −x² + 2x + 3.</p>
+    <p><b>C:</b> 1) b = 6 yoki b = −6; 2) (−1; 0) va (4; 5); 3) 100 m² (tomonlari 10 m dan).</p>
+  </details>
+</div>
+
+</div>

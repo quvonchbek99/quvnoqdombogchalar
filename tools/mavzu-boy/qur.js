@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+/* Boyitilgan mavzu manbasini (tools/mavzu-boy/tN.html) KaTeX bilan tayyor HTML'ga aylantirib,
+ * mashqlar.html dagi <section id="tN"> ning </h2> va test tugmasi orasiga joylaydi.
+ * Ishlatish: NODE_PATH=<katex o'rnatilgan node_modules> node tools/mavzu-boy/qur.js t1 [t2 ...]
+ * Formulalar sahifada oldindan chizilgan bo'ladi — brauzerda faqat katex.min.css kerak. */
+const fs = require("fs"), path = require("path"), katex = require("katex");
+const ROOT = path.join(__dirname, "..", "..");
+const PAGE = path.join(ROOT, "mashqlar.html");
+
+function render(src) {
+  src = src.replace(/<!--[\s\S]*?-->/g, "");
+  src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => '<div class="mz-m">' + katex.renderToString(t.trim(), { displayMode: true, throwOnError: true, output: "html" }) + "</div>");
+  src = src.replace(/\$([^$\n]+?)\$/g, (_, t) => katex.renderToString(t.trim(), { displayMode: false, throwOnError: true, output: "html" }));
+  return src.trim();
+}
+
+let html = fs.readFileSync(PAGE, "utf8");
+for (const id of process.argv.slice(2)) {
+  const src = fs.readFileSync(path.join(__dirname, id + ".html"), "utf8");
+  const out = render(src);
+  const start = html.indexOf('<section class="topic" id="' + id + '">');
+  if (start < 0) throw new Error(id + " topilmadi");
+  const h2end = html.indexOf("</h2>", start) + 5;
+  const cta = html.indexOf('<div class="test-cta">', h2end);
+  const end = html.indexOf("</section>", start);
+  if (cta < 0 || cta > end) throw new Error(id + ": test tugmasi topilmadi");
+  html = html.slice(0, h2end) + "\n  " + out + "\n  \n  " + html.slice(cta);
+  console.log(id + ": " + out.length + " belgi");
+}
+fs.writeFileSync(PAGE, html);
