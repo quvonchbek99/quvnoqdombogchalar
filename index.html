@@ -104,6 +104,10 @@ a{color:inherit}
 .role li a{display:block;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--night) 55%,transparent);border:1px solid transparent;text-decoration:none;font-size:14.5px;transition:border-color .2s,transform .2s}
 .role li a:hover{border-color:var(--c);transform:translateX(3px)}
 .r-oq{--c:var(--teal)}.r-us{--c:var(--amber)}.r-mu{--c:var(--violet)}
+.fan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.fan-grid a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .2s,transform .2s}
+.fan-grid a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.fan-grid i{font-style:normal;font-size:20px}
 
 /* ---------- 4 eshik: har biri o'z nuri rangida ---------- */
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}
@@ -290,7 +294,6 @@ details.apk-help div{padding:8px 2px 0}
 <div class="hero-cta">
 <a class="cta cta-mat" href="matematika.html">📐 Matematikani o'rganish</a>
 <a class="cta cta-til" href="english/">🗣 Til o'rganishni boshlash</a>
-<a class="cta cta-ust" href="ustoz.html">🧑‍🏫 O'qituvchi vositalari</a>
 </div>
 <form class="live-join" action="live/" method="get" role="search" aria-label="Live: kod bilan kirish">
 <span class="lj-dot" aria-hidden="true"></span><label for="ljKod">LIVE</label>
@@ -379,44 +382,28 @@ details.apk-help div{padding:8px 2px 0}
 
 <section class="bugun" id="bugun" aria-label="Bugun: sana, yil oxiri, tengkunlik va shu kuni tug'ilgan olimlar"></section>
 
-<section class="band roles" aria-labelledby="kimga">
-<h2 id="kimga">Siz kimsiz? Shunga qarab boshlang</h2>
-<p class="sub">Har bir yo'nalishda faqat sizga kerakli bo'limlar.</p>
-<div class="role-grid">
-<div class="role r-oq">
-<h3>🎒 O'quvchi</h3>
-<p>Darslar, testlar, o'yinlar va shaxsiy natijalar.</p>
-<ul>
-<li><a href="matematika.html">📐 Matematika bo'limi: kurs, mavzular, testlar, sertifikat</a></li>
-<li><a href="darsliklar.html">📚 1–11-sinf darsliklari: barcha fanlar, PDF, modullar va testlar</a></li>
-<li><a href="oyinlar.html">Ta'limiy o'yinlar</a></li>
-<li><a href="#" data-akkaunt>Mening natijalarim</a></li>
-</ul>
-</div>
-<div class="role r-us">
-<h3>🧑‍🏫 O'qituvchi</h3>
-<p>Test yaratish, sinf viktorinasi, natijalar va hisobot.</p>
-<ul>
-<li><a href="sinf-oyinlari.html">Sinf viktorinasi (80 tagacha o'quvchi)</a></li>
-<li><a href="sinf-oyinlari.html">🎯 Yangi sinf o'yinlari: Sirli kataklar, Shoh savol, Oltin sandiq, Mol ur, Moslashtir, Omad g'ildiragi</a></li>
-<li><a href="kartalar.html">🃏 Kuvonch kartalar: telefonsiz test (qog'oz karta + kamera)</a></li>
-<li><a href="ai-slayd.html">AI slayd, test va uy vazifasi</a></li>
-<li><a href="ai-work/">AI work: sun’iy intellekt bilan o‘qitish master-klassi</a></li>
-<li><a href="ustoz.html">O'quvchilar natijalari paneli</a></li>
-</ul>
-</div>
-<div class="role r-mu">
-<h3>🌱 Mustaqil o'rganuvchi</h3>
-<p>Til kurslari, matematika yo'l xaritasi va takrorlash.</p>
-<ul>
-<li><a href="english/">Ingliz tili: 100 grammatika moduli, 3600 so'z</a></li>
-<li><a href="rus-tili/">Rus tili: A0 dan C1 gacha</a></li>
-<li><a href="matematika.html">Matematika yo'l xaritasi</a></li>
-<li><a href="sat-english.html">SAT English va IELTS</a></li>
-<li><a href="reels.html">Kuvonch Reels: qisqa videolar va Ezop masallari</a></li>
-<li><a href="avtotest/">Avtotest: haydovchilik guvohnomasi imtihoniga tayyorlov</a></li>
-</ul>
-</div>
+<section class="band fanlar" aria-labelledby="fanlarS">
+<h2 id="fanlarS">📚 Fanlar</h2>
+<p class="sub">Fanni tanlang. O'quvchi yoki o'qituvchi ekaningizni akkaunt ochishda o'zingiz belgilaysiz — kerakli vositalar profilingizda chiqadi.</p>
+<div class="fan-grid">
+<a href="matematika.html"><i aria-hidden="true">📐</i>Matematika</a>
+<a href="english/"><i aria-hidden="true">🇬🇧</i>Ingliz tili</a>
+<a href="rus-tili/"><i aria-hidden="true">🇷🇺</i>Rus tili</a>
+<a href="fizika.html"><i aria-hidden="true">⚛️</i>Fizika</a>
+<a href="viktorina.html?fan=kimyo"><i aria-hidden="true">🧪</i>Kimyo</a>
+<a href="viktorina.html?fan=biologiya"><i aria-hidden="true">🧬</i>Biologiya</a>
+<a href="viktorina.html?fan=geografiya"><i aria-hidden="true">🌍</i>Geografiya</a>
+<a href="ibrohim-tarix.html"><i aria-hidden="true">📜</i>Tarix va Tarbiya</a>
+<a href="viktorina.html?fan=informatika"><i aria-hidden="true">💻</i>Informatika</a>
+<a href="viktorina.html?fan=ona"><i aria-hidden="true">📝</i>Ona tili</a>
+<a href="viktorina.html?fan=adabiyot"><i aria-hidden="true">📖</i>Adabiyot</a>
+<a href="viktorina.html?fan=huquq"><i aria-hidden="true">⚖️</i>Huquq</a>
+<a href="viktorina.html?fan=iqtisod"><i aria-hidden="true">💰</i>Iqtisodiyot</a>
+<a href="viktorina.html?fan=astronomiya"><i aria-hidden="true">🔭</i>Astronomiya</a>
+<a href="robototexnika.html"><i aria-hidden="true">🤖</i>Robototexnika</a>
+<a href="viktorina.html?fan=mantiq"><i aria-hidden="true">🧠</i>Mantiq</a>
+<a href="darsliklar.html"><i aria-hidden="true">📚</i>1–11-sinf darsliklari</a>
+<a href="sat-english.html"><i aria-hidden="true">🎓</i>SAT va IELTS</a>
 </div>
 </section>
 
@@ -439,9 +426,8 @@ details.apk-help div{padding:8px 2px 0}
 </div>
 
 <div class="teach">
-<p><b>O'qituvchimisiz?</b> O'quvchilar natijalarini panelda kuzating.</p>
+<p><b>Telefoningizga o'rnating</b> — sayt ilova kabi ochiladi.</p>
 <div class="acts">
-<a class="btn" href="ustoz.html">🧑‍🏫 O'qituvchi paneli</a>
 <a class="btn solid" href="kuvonch-academy.apk" download id="apkBtn">📱 Android ilova</a>
 </div>
 </div>
