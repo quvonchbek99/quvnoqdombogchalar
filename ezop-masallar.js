@@ -2326,5 +2326,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Aravani eng ko'p tortgan", "Eng kam ish qilgan", "Buqalarni yo'lga boshlagan"],
     javob: 1,
     izoh: "G'ildirak eng ko'p shovqin chiqarsa-da, aravani tortmagan, faqat aylanib yurgan. Baland ovoz har doim katta ish degani emas; haqiqiy ishni ko'pincha jim, sabr bilan tortayotganlar bajaradi."
+  },
+  {
+    id: "ez-283", mavzu: "hamkorlik", sarlavha: "Sher va ayiq",
+    matn: "Sher bilan ayiq o'rmon chetida o'lik kiyikni ko'rib qolishdi. Ikkalasi ham uni o'ziniki deb hisoblab, qattiq tortisha ketishdi. Ular bir-birini tishlab, soatlab kuch sinashdi va oxiri ikkalasi ham holdan toydi. Shu payt yaqin atrofda yotgan tulki asta yurib kelib, kiyikni olib ketdi.",
+    savol: "Kiyikni oxirida kim oldi?",
+    variantlar: ["Sher, chunki u ayiqdan kuchliroq edi", "Tulki, chunki u tortishuv tugab, ikkalasi charchaganini kutgan edi", "Ayiq, chunki u sherdan oldin kiyikka yetgan edi"],
+    javob: 1,
+    izoh: "Sher va ayiq bir-biriga qarshi kurashib, o'zlarini charchatdi. Tulki esa ularning kuchsizlanishini kutib, o'zi hech narsa qilmasdan o'ljani qo'lga kiritdi. Kelishmovchilik ko'pincha uchinchi tomonga foyda keltiradi."
   }
+
 ];
