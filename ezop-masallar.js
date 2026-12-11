@@ -2318,5 +2318,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki uning barglariga ko'proq suv sepilgani uchun", "Chunki suv ildizga yetib, butun daraxtni oziqlantirgani uchun", "Chunki u boshqa nihollardan oldin ekilgani uchun"],
     javob: 1,
     izoh: "Ildiz suvni so'rib, butun daraxtga oziq yetkazadi. Barglarga sepilgan suv esa tez bug'lanib ketadi. Muammoning asl joyiga ta'sir qilish ko'pincha eng samarali yo'l."
+  },
+  {
+    id: "ez-282", mavzu: "mantiq", sarlavha: "G'ichirlagan g'ildirak",
+    matn: "Ikki buqa tog' yo'lida aravani tortib ketayotgan edi. Aravaning g'ildiragi har aylanganda qattiq g'ichirlar va butun yo'l bo'ylab shovqin solardi. Buqalar ter to'kib, bor kuchi bilan yukni tortar, g'ildirak esa faqat aylanib yurar edi. Yo'l o'rtasida aravakash shovqinni eshitib, aravani to'xtatdi va eng ko'p ovoz chiqarayotgan joyni qidirdi.",
+    savol: "Hikoyaga ko'ra, eng ko'p shovqin chiqargan g'ildirak haqiqatda nima qilgan?",
+    variantlar: ["Aravani eng ko'p tortgan", "Eng kam ish qilgan", "Buqalarni yo'lga boshlagan"],
+    javob: 1,
+    izoh: "G'ildirak eng ko'p shovqin chiqarsa-da, aravani tortmagan, faqat aylanib yurgan. Baland ovoz har doim katta ish degani emas; haqiqiy ishni ko'pincha jim, sabr bilan tortayotganlar bajaradi."
   }
 ];
