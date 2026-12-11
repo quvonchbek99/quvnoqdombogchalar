@@ -2342,5 +2342,15 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ular bergan kichik narsaning keyingi oqibatini o'ylamagan edi", "Chunki odam ularni juda yomon ko'rardi", "Chunki ular boltaga qarshi kurasha olmasdi"],
     javob: 0,
     izoh: "Daraxtlar o'zlariga tegishli bo'lgan \"kichik\" yordamning kelajakda qanday ishlatilishini hisobga olmadi. Xavfsiz ko'rinadigan imtiyoz ham oqibatini oldindan baholashni talab qiladi."
+  },
+  {
+    id: "ez-285",
+    mavzu: "mantiq",
+    sarlavha: "Dehqon va sovuq bahor",
+    matn: "Bir dehqon bahorning birinchi iliq kunida dalasiga urug' sepdi. Qo'shnilari uni ogohlantirib, sovuq hali qaytishi mumkinligini aytishdi. U esa \"Havo iliq, bu yil bahor erta keldi\" deb javob berdi. Kechasi kutilmagan qattiq sovuq tushib, yosh nihollarning hammasi qurib qoldi.",
+    savol: "Dehqonning ekinlari nima uchun nobud bo'ldi?",
+    variantlar: ["Chunki u urug'ni juda chuqur ekib qo'ygan edi", "Chunki u bir kunlik iliqlikka tayanib, ogohlantirishga quloq solmagan edi", "Chunki qo'shnilari unga urug' berishni rad etgan edi"],
+    javob: 1,
+    izoh: "Dehqon faqat bir kunlik havoga qarab qaror qildi va atrofdagilarning ogohlantirishini e'tiborsiz qoldirdi. Ish boshlashdan oldin vaziyatni keng va ehtiyotkorlik bilan tekshirish kerak."
   }
 ];
