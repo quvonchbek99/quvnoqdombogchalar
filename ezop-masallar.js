@@ -2310,5 +2310,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki mushuk tulkidan ko'ra tezroq yugurgan edi", "Chunki u ko'p hiylani sinab o'tirmay, vaziyatga mos bitta to'g'ri yechimni tez tanladi", "Chunki itlar faqat tulkini tanigan edi"],
     javob: 1,
     izoh: "Ko'p hiylaga ega bo'lish o'zi yetarli emas; muhimi, vaziyatga mos to'g'ri harakatni vaqtida tanlash. Tulki ko'p usulni sinab, qimmat vaqtini yo'qotdi."
+  },
+  {
+    id: "ez-281", mavzu: "mantiq", sarlavha: "Nihollar va ildiz",
+    matn: "Ikki bog'bon bir xil ikkita nihol ekdi. Birinchi bog'bon har kuni niholning barglariga suv sepib, ularni yuvib turdi. Ikkinchi bog'bon esa suvni ildiz atrofiga asta-sekin quyib, tuproqni ho'l saqladi. Bir yil o'tgach, birinchi nihol so'lib qoldi, ikkinchisi esa baquvvat va yashil bo'lib o'sdi.",
+    savol: "Ikkinchi nihol nega yaxshi o'sdi?",
+    variantlar: ["Chunki uning barglariga ko'proq suv sepilgani uchun", "Chunki suv ildizga yetib, butun daraxtni oziqlantirgani uchun", "Chunki u boshqa nihollardan oldin ekilgani uchun"],
+    javob: 1,
+    izoh: "Ildiz suvni so'rib, butun daraxtga oziq yetkazadi. Barglarga sepilgan suv esa tez bug'lanib ketadi. Muammoning asl joyiga ta'sir qilish ko'pincha eng samarali yo'l."
   }
 ];
