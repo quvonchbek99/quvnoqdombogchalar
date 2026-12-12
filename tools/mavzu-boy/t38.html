@@ -1,0 +1,92 @@
+<!-- 38-mavzu: Ehtimollikni hisoblashda kombinatorika formulalaridan foydalanish -->
+<div class="mz-boy">
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p>Ehtimollikni P = m/n formulasi bilan hisoblashda ko'pincha m va n ni qo'lda sanab bo'lmaydi — natijalar juda ko'p. Bunda kombinatorika formulalari yordam beradi. Asosiy savol: tanlashda tartib muhimmi?</p>
+  <ul class="mz-list">
+    <li><b>Tartib muhim</b> (navbat, kod, o'rinlar) — o'rinlashtirish Aₙᵏ yoki o'rin almashtirish Pₙ.</li>
+    <li><b>Tartib muhim emas</b> (guruh, to'plam, jamoa) — guruhlash Cₙᵏ.</li>
+  </ul>
+</div>
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Faktorial</span>$$n! = 1\cdot 2\cdot 3\cdots n, \quad 0! = 1$$</div>
+    <div class="mz-f"><span class="mz-fl">O'rin almashtirish</span>$$P_n = n!$$</div>
+    <div class="mz-f"><span class="mz-fl">O'rinlashtirish</span>$$A_n^k = \frac{n!}{(n - k)!}$$</div>
+    <div class="mz-f"><span class="mz-fl">Guruhlash</span>$$C_n^k = \frac{n!}{k!\,(n - k)!}$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'paytirish qoidasi</span>$$N = n_1\cdot n_2\cdots n_k$$</div>
+  </div>
+</div>
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">5 ta har xil kitobni tokchaga necha xil usulda terib qo'yish mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Barcha kitoblar joylashadi, tartib muhim:</span> $P_5 = 5! = 120$</li>
+    </ol>
+    <div class="mz-ans">Javob: 120 usulda.</div>
+  </div>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 2-misol</div>
+    <p class="mz-exq">Guruhdagi 25 o'quvchidan sardor va uning o'rinbosarini necha usulda tanlash mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Lavozimlar har xil — tartib muhim:</span> $A_{25}^2 = 25\cdot 24 = 600$</li>
+    </ol>
+    <div class="mz-ans">Javob: 600 usulda.</div>
+  </div>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Qutida 5 ta oq va 3 ta qora shar bor. Tasodifan 2 ta shar olindi. Ikkalasi ham oq bo'lish ehtimolligi qancha?</p>
+    <ol class="mz-steps">
+      <li><span>Barcha usullar:</span> $n = C_8^2 = 28$</li>
+      <li><span>Qulay usullar:</span> $m = C_5^2 = 10$</li>
+    </ol>
+    <div class="mz-ans">Javob: P = 10/28 = 5/14.</div>
+  </div>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 4-misol</div>
+    <p class="mz-exq">10 kishidan (6 o'g'il, 4 qiz) 3 kishilik jamoa tuziladi. Jamoada aynan 2 ta qiz bo'lish ehtimolligi qancha?</p>
+    <ol class="mz-steps">
+      <li><span>Barcha jamoalar:</span> $C_{10}^3 = 120$</li>
+      <li><span>2 qiz va 1 o'g'il:</span> $C_4^2\cdot C_6^1 = 6\cdot 6 = 36$</li>
+    </ol>
+    <div class="mz-ans">Javob: P = 36/120 = 0,3.</div>
+  </div>
+</div>
+<div class="mz-card mz-warn">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>A va C ni adashtirish.</b> Jamoa yoki shar tanlashda tartib muhim emas — C; navbat yoki lavozimda — A.</li>
+    <li><b>0! = 0 deb hisoblash.</b> To'g'risi: 0! = 1.</li>
+    <li><b>Hollarni qo'shish o'rniga ko'paytirish (yoki aksincha).</b> «va» — ko'paytirish, «yoki» — qo'shish.</li>
+  </ul>
+</div>
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Savol bering: «Ikkita tanlovni almashtirsam, yangi natija chiqadimi?» Ha — A, yo'q — C.</li>
+    <li>Cₙᵏ = Cₙⁿ⁻ᵏ — hisoblashda kichikrog'ini oling: C₁₀⁸ = C₁₀² = 45.</li>
+  </ul>
+</div>
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol><li>4! ni hisoblang.</li><li>$C_6^2$ ni hisoblang.</li><li>3 xil rangdagi bayroq polosalarini necha usulda joylash mumkin?</li></ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol><li>1, 2, 3, 4, 5 raqamlaridan takrorlanmaydigan nechta uch xonali son tuzish mumkin?</li><li>12 kishidan 3 kishilik komissiya necha usulda tuziladi?</li><li>Qutida 4 qizil va 6 ko'k shar bor. 2 ta olinganda ikkalasi qizil bo'lish ehtimolligi.</li></ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol><li>36 ta biletdan 3 tasi yutuqli. 2 ta bilet olinganda ikkalasi yutuqli bo'lish ehtimolligi.</li><li>«KITOB» so'zi harflaridan nechta har xil «so'z» tuzish mumkin?</li><li>8 kishidan (5 o'g'il, 3 qiz) 4 kishilik jamoada kamida bitta qiz bo'lish ehtimolligi.</li></ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 24; 2) 15; 3) 6.</p>
+    <p><b>B:</b> 1) 60; 2) 220; 3) 6/45 = 2/15.</p>
+    <p><b>C:</b> 1) 3/630 = 1/210; 2) 120; 3) 1 − 5/70 = 13/14.</p>
+  </details>
+</div>
+</div>
