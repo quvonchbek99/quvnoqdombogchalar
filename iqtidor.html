@@ -127,7 +127,7 @@ label.l{display:block;font-size:14px;color:var(--haze);margin:0 0 6px}
 <ol class="qad">
 <li><b>1. Bilim va mantiq</b>9 yo'nalish, 100 yoki 50 savol: matematika, mantiq, xotira, ona tili, ingliz tili, fizika, kimyo-biologiya, tarix-geografiya, informatika.</li>
 <li><b>2. Qiziqish va qobiliyat</b>14 ta qisqa savol: texnika, tadqiqot, ijod, odamlar, rahbarlik, tartib, kuch va himoya.</li>
-<li><b>3. Natija</b>Kuchli tomonlaringiz, 3 ta mos kasb, qaysi fanlarni o'qish kerakligi va qisqa tavsiya.</li>
+<li><b>3. Jismoniy qobiliyat va natija</b>Ixtiyoriy jismoniy test: kuch, tezlik, sakrash, egiluvchanlik, reaksiya. Keyin kuchli tomonlaringiz, 3 ta mos kasb, tavsiya va sertifikat.</li>
 </ol>
 <div class="card">
 <h2>Boshlashdan oldin</h2>
@@ -162,12 +162,20 @@ label.l{display:block;font-size:14px;color:var(--haze);margin:0 0 6px}
 
 <section id="s3" hidden>
 <div class="card">
-<h2>3. Tug'ilgan sana (ixtiyoriy, o'yin uchun)</h2>
-<p class="kich">Numerologiya, burj va muchal ilmiy asosga ega emas, ular faqat qiziqish uchun. Kasb tavsiyasi ularga bog'liq emas, faqat test javoblaringizdan hisoblanadi.</p>
+<h2>3. Jismoniy qobiliyatlar (ixtiyoriy)</h2>
+<p class="kich">Yosh va jins faqat jismoniy me'yorlarni tanlash uchun kerak. Bilmagan mashqingizni bo'sh qoldiring. Sinash uchun kiyimingiz qulay bo'lsin va avval qiziting.</p>
 <div class="g2">
 <div><label class="l" for="tsana">Tug'ilgan sana</label><input class="inp" id="tsana" type="date" min="1940-01-01"></div>
 <div><label class="l">Jinsingiz</label><div class="seg" id="jins"><button type="button" data-v="o" aria-pressed="false">O'g'il bola</button><button type="button" data-v="q" aria-pressed="false">Qiz bola</button></div></div>
+<div><label class="l" for="j_ot">💪 1 daqiqada yerdan ko'tarilish (otjimaniya), marta</label><input class="inp" id="j_ot" type="number" min="0" max="150" inputmode="numeric"></div>
+<div><label class="l" for="j_tr">🏋️ Turnikda tortilish, marta <span class="kich">(qizlar: past turnikda yotgan holda)</span></label><input class="inp" id="j_tr" type="number" min="0" max="60" inputmode="numeric"></div>
+<div><label class="l" for="j_60">🏃 60 metrga yugurish, soniya</label><input class="inp" id="j_60" type="number" min="5" max="20" step="0.1" inputmode="decimal"></div>
+<div><label class="l" for="j_sk">🦘 Joyidan uzunlikka sakrash, sm</label><input class="inp" id="j_sk" type="number" min="50" max="350" inputmode="numeric"></div>
+<div><label class="l" for="j_eg">🧘 O'tirgan holda oldinga egilish, sm <span class="kich">(oyoq uchidan o'tsa +, yetmasa −)</span></label><input class="inp" id="j_eg" type="number" min="-30" max="40" inputmode="numeric"></div>
+<div><label class="l">⚡ Reaksiya tezligi (shu yerda o'lchanadi)</label><button type="button" class="btn ikki" id="rk" style="width:100%">Reaksiya testini boshlash (5 urinish)</button><div class="kich" id="rkn"></div></div>
 </div>
+<div id="rkm" hidden style="margin-top:12px;min-height:150px;border-radius:16px;display:grid;place-items:center;font:700 22px/1.3 var(--body);cursor:pointer;user-select:none;text-align:center;padding:16px"></div>
+<p class="kich">Me'yorlar taxminiy: maktab jismoniy tarbiya normativlari va «Alpomish» hamda «Barchinoy» test sinovlari uslubida, yosh va jinsga moslangan.</p>
 <div class="row" style="margin-top:16px"><button class="btn" id="s3ok" type="button">Natijani ko'rish ▶</button><button class="btn ikki" id="s3skip" type="button">O'tkazib yuborish</button></div>
 </div>
 </section>
@@ -176,7 +184,8 @@ label.l{display:block;font-size:14px;color:var(--haze);margin:0 0 6px}
 <div class="card"><h2 id="rsar">Natijangiz</h2><p class="kich" id="rumumiy"></p><div class="res-bars" id="rfan"></div></div>
 <div class="card"><h2>🎯 Sizga mos kasblar</h2><div class="kasb" id="rkasb"></div></div>
 <div class="card"><h2>💡 Qisqa tavsiya</h2><ul class="tav" id="rtav"></ul></div>
-<div class="card" id="rruhbox" hidden><h2>✨ Tug'ilgan sana bo'yicha (o'yin uchun)</h2><div class="ruh" id="rruh"></div></div>
+<div class="card" id="rjisbox" hidden><h2>💪 Jismoniy qobiliyatlar</h2><p class="kich" id="rjisu"></p><div class="res-bars" id="rjis"></div></div>
+<div class="card" id="rruhbox" hidden><h2>✨ Tug'ilgan sana bo'yicha (o'yin uchun)</h2><p class="kich">Numerologiya, burj va muchal ilmiy asosga ega emas: bu qism kasb tavsiyasiga ta'sir qilmaydi.</p><div class="ruh" id="rruh"></div></div>
 <div class="card" id="sertbox"><h2>📜 Kuvonch Academy sertifikati</h2>
 <p class="kich">Natijangiz bo'yicha rasmiy sertifikat: direktor imzosi, sana, raqam va tekshirish uchun QR kod bilan. PDF qilib yuklab oling yoki chop eting.</p>
 <div class="row"><input class="inp" id="sism" maxlength="40" placeholder="Familiya va ism (sertifikat uchun)" style="max-width:360px" aria-label="Familiya va ism"><button class="btn" id="spdf" type="button">📥 Sertifikat (PDF)</button></div>
@@ -422,11 +431,12 @@ var K=[
 ["🚀","Tadbirkor, menejer",{man:2,eng:1,mat:1},{E:3,S:1},"Matematika, ingliz tili, iqtisod asoslari"],
 ["🎨","Dizayner, arxitektor",{mat:1,man:1},{A:3,R:1},"Chizmachilik, matematika, rasm"],
 ["🗣","Jurnalist, tarjimon",{ona:3,eng:3},{A:2,S:1},"Ona tili va adabiyot, chet tili"],
-["🛡","Harbiy, huquqni muhofaza qilish",{tg:2,man:1},{K:3,C:1,E:1},"Tarix, jismoniy tayyorgarlik"],
-["🏅","Sport murabbiyi, qutqaruvchi",{kb:1},{K:3,S:2},"Biologiya, jismoniy tarbiya"],
+["🛡","Harbiy, huquqni muhofaza qilish",{tg:2,man:1,jis:3},{K:3,C:1,E:1},"Tarix, jismoniy tayyorgarlik"],
+["🏅","Sportchi, sport murabbiyi",{kb:1,jis:4},{K:3,S:2},"Biologiya, jismoniy tarbiya"],
+["🚒","O't o'chiruvchi, FVV qutqaruvchisi",{fiz:1,kb:1,jis:3},{K:3,S:1,R:1},"Jismoniy tayyorgarlik, fizika, kimyo"],
 ["🔭","Olim, tadqiqotchi",{fiz:2,kb:2,mat:2},{I:3},"Matematika, fizika yoki kimyo-biologiya"],
 ["🌱","Agronom, ekolog, veterinar",{kb:3,tg:1},{R:2,I:1},"Biologiya, kimyo"],
-["✈️","Uchuvchi, dron operatori",{fiz:2,mat:2,xot:1},{R:2,K:1},"Fizika, matematika, ingliz tili"],
+["✈️","Uchuvchi, dron operatori",{fiz:2,mat:2,xot:1,jis:1},{R:2,K:1},"Fizika, matematika, ingliz tili"],
 ["📊","Buxgalter, auditor",{mat:2,xot:1},{C:3},"Matematika"],
 ["🧠","Psixolog",{kb:1,ona:1,man:1},{S:3,I:1},"Biologiya, ona tili"]
 ];
@@ -477,6 +487,28 @@ $("tsana").max=new Date().toISOString().slice(0,10);
 $("s3ok").onclick=function(){st.sana=$("tsana").value||"";natija();};
 $("s3skip").onclick=function(){st.sana="";natija();};
 
+
+/* --- Jismoniy qobiliyatlar: me'yor 16–17 yosh (E = a'lo, S = qoniqarli), yoshga qarab koeffitsiyent --- */
+var NORM={o:{ot:[45,25],tr:[13,7],s60:[8.0,9.5],sk:[235,195],eg:[13,4]},q:{ot:[20,9],tr:[18,8],s60:[9.4,11.0],sk:[195,160],eg:[18,8]}};
+function yoshK(y){return y<=10?.78:y<=13?.87:y<=15?.94:y<=29?1:y<=39?.93:.85;}
+function ball(v,E,S,kam){if(kam){return Math.max(0,Math.min(1,.5+(S-v)/(S-E)*.5));}return Math.max(0,Math.min(1,.5+(v-S)/(E-S)*.5));}
+function jbaho(b){return b>=.9?"A'lo":b>=.7?"Yaxshi":b>=.5?"Qoniqarli":"Mashq qilish kerak";}
+function son(id){var v=$(id).value.trim();return v===""?null:+v.replace(",",".");}
+function jisHisob(){var y=st.sana?new Date().getFullYear()-+st.sana.slice(0,4):16;var N=NORM[st.jins==="q"?"q":"o"],k=yoshK(y),q=[],t;
+function qo(nom,v,n,kam,birlik){if(v==null||isNaN(v))return;var E=kam?n[0]/k:n[0]*k,S=kam?n[1]/k:n[1]*k,b=ball(v,E,S,kam);q.push([nom,b,jbaho(b)+": "+v+" "+birlik+" (a'lo: "+(kam?"≤ ":"≥ ")+(Math.round(E*10)/10)+")"]);}
+qo("💪 Kuch (otjimaniya)",son("j_ot"),N.ot,0,"marta");qo("🏋️ Kuch (tortilish)",son("j_tr"),N.tr,0,"marta");qo("🏃 Tezlik (60 m)",son("j_60"),N.s60,1,"s");
+qo("🦘 Portlovchi kuch (sakrash)",son("j_sk"),N.sk,0,"sm");qo("🧘 Egiluvchanlik",son("j_eg"),N.eg,0,"sm");
+if(st.rk){t=Math.max(0,Math.min(1,(450-st.rk)/(450-200)));q.push(["⚡ Reaksiya va koordinatsiya",t,jbaho(t)+": o'rtacha "+st.rk+" ms (a'lo: ≤ 220 ms)"]);}
+if(!q.length)return null;var u=q.reduce(function(a,r){return a+r[1];},0)/q.length;return{umumiy:u,qator:q,yosh:y};}
+/* Reaksiya testi: yashil bo'lganda bosing */
+(function(){var M=$("rkm"),nat=[],hol=0,t0=0,tm=0;
+function rang(c,t){M.style.background=c;M.textContent=t;}
+function navbat(){hol=1;rang("#3a1d2b","Kuting… ekran yashil bo'lganda bosing");tm=setTimeout(function(){hol=2;t0=performance.now();rang("#1f9d6b","BOSING!");},1200+Math.random()*2300);}
+$("rk").onclick=function(){nat=[];M.hidden=false;navbat();};
+M.onclick=function(){if(hol===1){clearTimeout(tm);rang("#5a2230","Erta bosdingiz! Qaytadan…");hol=0;setTimeout(navbat,900);return;}
+if(hol!==2)return;var ms=Math.round(performance.now()-t0);nat.push(ms);hol=0;
+if(nat.length<5){rang("#13204a",ms+" ms · "+nat.length+"/5");setTimeout(navbat,800);}
+else{var s=nat.slice().sort(function(a,b){return a-b;}).slice(0,4);st.rk=Math.round(s.reduce(function(a,b){return a+b;},0)/s.length);rang("#13204a","Tayyor! O'rtacha "+st.rk+" ms");$("rkn").textContent="Reaksiya: "+st.rk+" ms";setTimeout(function(){M.hidden=true;},1500);}};})();
 /* --- Numerologiya, burj, muchal (faqat o'yin uchun) --- */
 function hayotYoli(s){var d=s.replace(/\D/g,"").split("").reduce(function(a,b){return a+ +b;},0);while(d>9&&d!==11&&d!==22)d=String(d).split("").reduce(function(a,b){return a+ +b;},0);return d;}
 var NUM={1:"Yetakchi: mustaqil, tashabbuskor",2:"Hamkor: diplomat, jamoada kuchli",3:"Ijodkor: so'zga usta, quvnoq",4:"Quruvchi: tartibli, ishonchli",5:"Sayyoh: erkin, yangilikni yaxshi ko'radi",6:"G'amxo'r: oilaparvar, yordamga tayyor",7:"Mutafakkir: chuqur o'ylaydi, tadqiqotchi",8:"Tashkilotchi: maqsadli, boshqaruvchi",9:"Insonparvar: keng qalbli, beg'araz",11:"Ilhomchi: sezgir, boshqalarni ruhlantiradi",22:"Bunyodkor: katta rejalarni amalga oshiradi"};
@@ -487,14 +519,15 @@ function muchal(y,m,d){if(m<3||(m===3&&d<21))y--;return MUCHAL[((y-4)%12+12)%12]
 
 function natija(){
 var f=Object.keys(FAN),p={};f.forEach(function(k){var j=st.jv[k]||[0,1,0,1];p[k]=j[2]/j[3];});
+var J=jisHisob();if(J)p.jis=J.umumiy;
 var qz={};Object.keys(QN).forEach(function(k){qz[k]=[0,0];});QIZ.forEach(function(q,i){qz[q[0]][0]+=st.qiz[i]||0;qz[q[0]][1]+=2;});
 var qi={};Object.keys(qz).forEach(function(k){qi[k]=qz[k][0]/qz[k][1];});
-var ks=K.map(function(k){var a=0,w=0;for(var x in k[2]){a+=p[x]*k[2][x];w+=k[2][x];}var fb=a/w;a=0;w=0;for(var y in k[3]){a+=qi[y]*k[3][y];w+=k[3][y];}var qb=a/w;return{k:k,s:fb*0.5+qb*0.5,fb:fb,qb:qb};}).sort(function(a,b){return b.s-a.s;});
+var ks=K.map(function(k){var a=0,w=0;for(var x in k[2]){if(p[x]==null)continue;a+=p[x]*k[2][x];w+=k[2][x];}var fb=a/w;a=0;w=0;for(var y in k[3]){a+=qi[y]*k[3][y];w+=k[3][y];}var qb=a/w;return{k:k,s:fb*0.5+qb*0.5,fb:fb,qb:qb};}).sort(function(a,b){return b.s-a.s;});
 var tog=0,jami=0,wt=0,wj=0;f.forEach(function(k){var j=st.jv[k]||[0,0,0,0];tog+=j[0];jami+=j[1];wt+=j[2];wj+=j[3];});var ind=Math.round(wt/wj*100),dq=Math.round((Date.now()-st.t0)/60000);
 var ism=st.ism?esc(st.ism)+", ":"";
 $("rsar").textContent=(st.ism?st.ism+", natijangiz":"Natijangiz");
 var tart=f.slice().sort(function(a,b){return p[b]-p[a];}),kuch=tart.slice(0,2),zaif=tart.filter(function(k){return p[k]<0.5;}).slice(-2).reverse();
-var tf=ks[0].k[2],ta=0,tw=0;for(var z in tf){ta+=p[z]*tf[z];tw+=tf[z];}var tay=Math.round(ta/tw*100);
+var tf=ks[0].k[2],ta=0,tw=0;for(var z in tf){if(p[z]==null||z==="jis")continue;ta+=p[z]*tf[z];tw+=tf[z];}var tay=Math.round(ta/tw*100);
 $("rumumiy").innerHTML='<span class="ind"><b>'+ind+'</b><i>Iqtidor indeksi<br>'+daraja(ind/100)+'</i></span><span class="ind"><b>'+tog+'/'+jami+'</b><i>To\'g\'ri javob<br>'+dq+' daqiqada</i></span><span class="ind"><b>'+tay+'%</b><i>1-kasb fanlariga<br>tayyorgarlik</i></span><br>Indeks qiyin savollarga ko\'proq ball berib hisoblanadi (oson 1, o\'rta 2, qiyin 3). Eng kuchli tomonlaringiz: <b>'+kuch.map(function(k){return FAN[k][0];}).join(", ")+'</b>.';
 $("rfan").innerHTML=tart.map(function(k){var v=Math.round(p[k]*100);return '<div class="rb"><span>'+FAN[k][0]+'</span><span class="t"><i style="width:'+Math.max(v,3)+'%;background:'+FAN[k][1]+'"></i></span><b>'+v+'%</b></div><div class="rbd">'+daraja(p[k])+'</div>';}).join("")+
 '<div style="height:8px"></div>'+Object.keys(QN).sort(function(a,b){return qi[b]-qi[a];}).map(function(k){var v=Math.round(qi[k]*100);return '<div class="rb"><span>'+QN[k]+'</span><span class="t"><i style="width:'+Math.max(v,3)+'%;background:#ffc23d"></i></span><b>'+v+'%</b></div>';}).join("");
@@ -506,12 +539,14 @@ T.push("Qiziqishingiz eng ko'p «"+QN[tq]+"» tomonda. Shu yo'nalishdagi kasb eg
 T.push("1-o'rindagi kasb uchun asosiy fanlar: <b>"+esc(ks[0].k[4])+"</b>. Abituriyent bo'lsangiz, shu fanlardan muntazam test yeching.");
 if(ks[0].qb>0.6&&ks[0].fb<0.5)T.push("Bu kasbga qiziqishingiz katta, ammo kerakli fanlardan bilim hali yetarli emas. Xavotir olmang: bilim o'qish bilan oshadi, qiziqish esa eng muhim boshlang'ich.");
 $("rtav").innerHTML=T.map(function(t){return "<li>"+t+"</li>";}).join("");
+$("rjisbox").hidden=!J;if(J){$("rjisu").innerHTML='Umumiy jismoniy tayyorgarlik: <b>'+Math.round(J.umumiy*100)+' / 100</b> ('+daraja(J.umumiy)+'). '+J.yosh+' yoshli '+(st.jins==="q"?"qizlar":"o\'g\'il bolalar")+' me\'yori bo\'yicha.';
+$("rjis").innerHTML=J.qator.map(function(r){var v=Math.round(r[1]*100);return '<div class="rb"><span>'+r[0]+'</span><span class="t"><i style="width:'+Math.max(v,3)+'%;background:#ff9f6b"></i></span><b>'+v+'%</b></div><div class="rbd">'+r[2]+'</div>';}).join("");}
 var R=$("rruh");R.innerHTML="";$("rruhbox").hidden=!st.sana;
 if(st.sana){var d=st.sana.split("-").map(Number),hy=hayotYoli(st.sana),bj=burj(d[1],d[2]),mc=muchal(d[0],d[1],d[2]),yosh=new Date().getFullYear()-d[0];
 var qol=17-yosh,abt=qol>0?"Abituriyentlikka taxminan "+qol+" yil bor: rejalashtirish uchun ajoyib vaqt.":(yosh<=19?"Abituriyentlik vaqtingiz: hozir eng muhim yil.":"Yangi kasb o'rganish uchun hech qachon kech emas.");
 R.innerHTML='<div><span class="m">🔢</span><b>Hayot yo\'li raqami: '+hy+'</b><span>'+NUM[hy]+'</span></div><div><span class="m">'+bj[2]+'</span><b>Burj: '+bj[3]+'</b><span>'+bj[4]+'</span></div><div><span class="m">'+mc[0]+'</span><b>Muchal: '+mc[1]+' yili</b><span>'+mc[2]+'</span></div>'+
 '<p class="kich" style="grid-column:1/-1;margin:4px 0 0">'+abt+' Bu qism faqat qiziqish uchun, ilmiy asosga ega emas.</p>';}
-st.natija={sana:new Date().toISOString().slice(0,10),foiz:ind,tog:tog,jami:jami,kasb:ks.slice(0,3).map(function(o){return o.k[1];}),kuch:kuch.map(function(k){return FAN[k][0];})};
+st.natija={sana:new Date().toISOString().slice(0,10),foiz:ind,tog:tog,jami:jami,kasb:ks.slice(0,3).map(function(o){return o.k[1];}),kuch:kuch.map(function(k){return FAN[k][0];}),jis:J?Math.round(J.umumiy*100):null};
 try{localStorage.setItem(KEY,JSON.stringify(st.natija));}catch(e){}
 kor("s4");if(!$("sism").value)$("sism").value=st.ism;sertYangila();}
 
@@ -519,9 +554,9 @@ kor("s4");if(!$("sism").value)$("sism").value=st.ism;sertYangila();}
 function b64u(o){var s=unescape(encodeURIComponent(JSON.stringify(o)));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function ub64u(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return JSON.parse(decodeURIComponent(escape(atob(t))));}
 function hsh(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return("000000"+(h>>>0).toString(36).toUpperCase()).slice(-6);}
-function sertNo(d){return "KA-IQ-"+hsh([d.n,d.f,d.t,d.j,d.k.join("|"),d.d].join("#"));}
+function sertNo(d){return "KA-IQ-"+hsh([d.n,d.f,d.t,d.j,d.k.join("|"),d.d].concat(d.p!=null?[d.p]:[]).join("#"));}
 function oyNomi(iso){var M=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],p=iso.split("-");return +p[2]+"-"+M[+p[1]-1]+", "+p[0]+"-yil";}
-function sertData(){var n=st.natija;return{n:($("sism").value.trim()||st.ism||"Ishtirokchi").slice(0,40),f:n.foiz,t:n.tog,j:n.jami,k:n.kasb,s:n.kuch,d:n.sana};}
+function sertData(){var n=st.natija;return{n:($("sism").value.trim()||st.ism||"Ishtirokchi").slice(0,40),f:n.foiz,t:n.tog,j:n.jami,k:n.kasb,s:n.kuch,d:n.sana,p:n.jis};}
 function sertUrl(d){return "https://kuvonch.uz/iqtidor.html?s="+b64u(d);}
 function sertChiz(d){var c=$("scan"),x=c.getContext("2d"),W=c.width,H=c.height,cx=W/2,no=sertNo(d);
 var G="#b8862b",N="#13204a";
@@ -538,7 +573,7 @@ var fs=84;do{x.font="700 "+fs+"px Georgia,serif";fs-=4;}while(x.measureText(d.n)
 x.fillStyle=N;x.fillText(d.n,cx,500);x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(cx-420,525);x.lineTo(cx+420,525);x.stroke();
 x.fillStyle="#2c3550";x.font="500 32px 'Golos Text',Arial,sans-serif";
 x.fillText(d.j+" savollik testda "+d.t+" ta to'g'ri javob berib, "+d.f+" ball iqtidor indeksi ("+daraja(d.f/100)+") ko'rsatganini tasdiqlaydi.",cx,585);
-x.font="600 30px 'Golos Text',Arial,sans-serif";x.fillText("Kuchli tomonlari: "+d.s.join(", ").replace(/[^\u0000-ɏ ,'’]/g,"").trim(),cx,640);
+x.font="600 30px 'Golos Text',Arial,sans-serif";x.fillText("Kuchli tomonlari: "+d.s.join(", ").replace(/[^\u0000-ɏ ,'’]/g,"").trim()+(d.p!=null?"  ·  Jismoniy tayyorgarlik: "+d.p+"/100":""),cx,640);
 x.fillStyle=G;x.font="700 28px 'Golos Text',Arial,sans-serif";x.fillText("TAVSIYA ETILGAN KASBLAR",cx,715);
 x.fillStyle=N;x.font="600 31px 'Golos Text',Arial,sans-serif";
 d.k.forEach(function(k,i){x.fillText((i+1)+". "+k,cx,765+i*46);});
@@ -566,7 +601,7 @@ if(!window.kaSertifikat){b.textContent="❌ PDF yuklanmadi";return;}var blob=kaS
 kaSertifikat.share(blob,nm).then(function(ok){if(!ok)kaSertifikat.save(blob,nm);});});};
 /* Tekshirish: ?s=... */
 (function(){var m=location.search.match(/[?&]s=([A-Za-z0-9_-]+)/);if(!m)return;var T=$("tek");T.hidden=false;
-try{var d=ub64u(m[1]),no=sertNo(d);T.innerHTML='<h2>✅ Sertifikat ma\'lumotlari</h2><p><b>'+esc(d.n)+'</b> — '+esc(oyNomi(d.d))+' kuni Kuvonch Academy iqtidor testini topshirgan.</p><p>Natija: <b>'+(+d.t)+' / '+(+d.j)+'</b> to\'g\'ri javob, iqtidor indeksi <b>'+(+d.f)+'</b> ('+daraja(d.f/100)+'). Kuchli tomonlari: '+d.s.map(esc).join(", ")+'.</p><p>Tavsiya etilgan kasblar: '+d.k.map(esc).join(", ")+'.</p><p class="kich">Sertifikat raqami: <b>'+no+'</b>. Ma\'lumot QR kodning o\'zida saqlanadi: raqam qog\'ozdagi raqam bilan bir xil bo\'lsa, matn o\'zgartirilmagan. Sayt natijalarni serverda saqlamaydi.</p><a class="btn" href="iqtidor.html">🔮 O\'zim ham topshiraman</a>';}
+try{var d=ub64u(m[1]),no=sertNo(d);T.innerHTML='<h2>✅ Sertifikat ma\'lumotlari</h2><p><b>'+esc(d.n)+'</b> — '+esc(oyNomi(d.d))+' kuni Kuvonch Academy iqtidor testini topshirgan.</p><p>Natija: <b>'+(+d.t)+' / '+(+d.j)+'</b> to\'g\'ri javob, iqtidor indeksi <b>'+(+d.f)+'</b> ('+daraja(d.f/100)+'). Kuchli tomonlari: '+d.s.map(esc).join(", ")+'.'+(d.p!=null?' Jismoniy tayyorgarlik: <b>'+(+d.p)+' / 100</b>.':'')+'</p><p>Tavsiya etilgan kasblar: '+d.k.map(esc).join(", ")+'.</p><p class="kich">Sertifikat raqami: <b>'+no+'</b>. Ma\'lumot QR kodning o\'zida saqlanadi: raqam qog\'ozdagi raqam bilan bir xil bo\'lsa, matn o\'zgartirilmagan. Sayt natijalarni serverda saqlamaydi.</p><a class="btn" href="iqtidor.html">🔮 O\'zim ham topshiraman</a>';}
 catch(e){T.innerHTML='<h2>❌ Sertifikat havolasi buzilgan</h2><p class="kich">QR kodni qaytadan skanerlang.</p>';}
 $("s0").hidden=true;})();
 
