@@ -1,0 +1,97 @@
+<!-- 27-mavzu: Ko'rsatkichli modellashtirish -->
+<div class="mz-boy">
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p>Agar kattalik har teng vaqt oralig'ida bir xil foizga o'zgarsa, u ko'rsatkichli model bilan ifodalanadi. Bank omonati, aholi soni, narxlar inflyatsiyasi, dori moddaning organizmdan chiqishi — bularning barchasi ko'rsatkichli jarayonlar.</p>
+  <ul class="mz-list">
+    <li><b>O'sish</b>: har davrda (1 + r) marta ko'payadi.</li>
+    <li><b>Kamayish</b>: har davrda (1 − r) marta kamayadi.</li>
+  </ul>
+</div>
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Ko'rsatkichli o'sish</span>$$N(t) = N_0(1 + r)^t$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'rsatkichli kamayish</span>$$N(t) = N_0(1 - r)^t$$</div>
+    <div class="mz-f"><span class="mz-fl">Yarim yemirilish (T — davr)</span>$$N(t) = N_0\left(\tfrac12\right)^{t/T}$$</div>
+    <div class="mz-f"><span class="mz-fl">Vaqtni topish</span>$$t = \log_{1 + r} \frac{N}{N_0}$$</div>
+  </div>
+</div>
+<div class="mz-card">
+  <h3 class="mz-h">📊 O'sish va kamayish</h3>
+  <div class="mz-trio">
+    <figure><div class="mz-plot" data-f="1000*1.1^x" data-x="-1,12" data-y="0,3300" data-pts="0,1000;5,1610.51;10,2593.74" data-ax="t,N"></div><figcaption><b>10 % o'sish</b> — 10 yilda deyarli 2,6 baravar.</figcaption></figure>
+    <figure><div class="mz-plot" data-f="1000*0.8^x" data-x="-1,12" data-y="0,1100" data-pts="0,1000;5,327.68" data-ax="t,N"></div><figcaption><b>20 % kamayish</b> — 5 yilda uchdan biriga tushadi.</figcaption></figure>
+  </div>
+</div>
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Bankka yillik 10 % murakkab foiz bilan 1 000 000 so'm qo'yildi. 2 yildan keyin hisobda qancha bo'ladi?</p>
+    <ol class="mz-steps">
+      <li><span>Model:</span> $N = 1\,000\,000\cdot 1{,}1^2$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1 210 000 so'm.</div>
+  </div>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 2-misol</div>
+    <p class="mz-exq">Avtomobil narxi har yili 15 % ga arzonlashadi. Yangi mashina 200 million so'm bo'lsa, 3 yildan keyin qancha turadi?</p>
+    <ol class="mz-steps">
+      <li><span>Kamayish modeli:</span> $N = 200\cdot 0{,}85^3 \approx 200\cdot 0{,}614$</li>
+    </ol>
+    <div class="mz-ans">Javob: taxminan 122,8 million so'm.</div>
+  </div>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Radioaktiv moddaning yarim yemirilish davri 8 kun. 64 g moddadan 24 kundan keyin qancha qoladi?</p>
+    <ol class="mz-steps">
+      <li><span>24 kun — 3 ta yarim yemirilish davri:</span> $64\cdot\left(\tfrac12\right)^3 = 8$</li>
+    </ol>
+    <div class="mz-ans">Javob: 8 g.</div>
+  </div>
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 4-misol</div>
+    <p class="mz-exq">Omonat yiliga 20 % o'sadi. Necha yilda u ikki baravardan oshadi?</p>
+    <ol class="mz-steps">
+      <li><span>Tengsizlik:</span> $1{,}2^t > 2 \;\Rightarrow\; t > \log_{1{,}2} 2 = \dfrac{\lg 2}{\lg 1{,}2} \approx 3{,}8$</li>
+      <li><span>Tekshirish: 1,2³ ≈ 1,73 &lt; 2, 1,2⁴ ≈ 2,07 &gt; 2.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 4 yilda.</div>
+  </div>
+</div>
+<div class="mz-card mz-warn">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Foizni oddiy qo'shish.</b> 10 % ning 2 yili 20 % emas, 21 % o'sish beradi.</li>
+    <li><b>Kamayishda (1 + r) olish.</b> 15 % arzonlashsa, ko'paytuvchi 0,85.</li>
+    <li><b>Yarim yemirilishda t ni T ga bo'lmaslik.</b> Daraja ko'rsatkichi — davrlar soni t/T.</li>
+  </ul>
+</div>
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>«72 qoidasi»: 72 ni foizga bo'lsangiz, ikki baravar o'sish uchun kerak bo'lgan taxminiy yillar soni chiqadi (72 : 20 ≈ 3,6).</li>
+    <li>Vaqtni topish kerak bo'lsa — logarifm ishlating.</li>
+  </ul>
+</div>
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol><li>500 000 so'm yillik 20 % bilan 2 yilda qancha bo'ladi?</li><li>Aholi 100 000, har yili 5 % oshadi. 1 yildan keyin qancha?</li><li>Yarim yemirilish davri 3 kun. 40 g dan 6 kunda qancha qoladi?</li></ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol><li>Telefon narxi har yili 30 % arzonlashadi. 10 mln so'mlik telefon 2 yildan keyin qancha turadi?</li><li>Bakteriyalar har 20 daqiqada ikki baravar ko'payadi. 1 soatda nechta baravar ko'payadi?</li><li>Omonat 3 yilda 1 331 000 so'm bo'ldi, foiz 10 %. Boshlang'ich summa qancha?</li></ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol><li>Omonat yiliga 10 % o'sadi. Necha yilda u ikki baravardan oshadi?</li><li>Dori organizmdan har soatda 25 % chiqib ketadi. 4 soatdan keyin necha foizi qoladi?</li><li>Aholi 10 yilda 1,5 baravar oshdi. Yillik o'sish foizini toping (taxminan).</li></ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 720 000 so'm; 2) 105 000; 3) 10 g.</p>
+    <p><b>B:</b> 1) 4,9 mln so'm; 2) 8 baravar; 3) 1 000 000 so'm.</p>
+    <p><b>C:</b> 1) 8 yilda; 2) taxminan 31,6 %; 3) taxminan 4,1 %.</p>
+  </details>
+</div>
+</div>

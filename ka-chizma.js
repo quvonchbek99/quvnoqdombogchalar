@@ -20,7 +20,7 @@
     s = s.replace(/(\d)(x|\(|sqrt|sin|cos|tg|ctg|abs|ln|lg|log)/g, "$1*$2").replace(/x\(/g, "x*(").replace(/\)(x|\(|\d)/g, ")*$1").replace(/xx/g, "x*x");
     s = s.replace(/\btg\(/g, "tan(").replace(/\bctg\(([^()]*)\)/g, "(1/tan($1))").replace(/\blg\(/g, "log10(").replace(/\bln\(/g, "log(").replace(/log₂\(/g, "log2(");
     s = s.replace(/\^/g, "**");
-    if (/[a-z]{2,}/.test(s.replace(/\b(sqrt|sin|cos|tan|abs|log10|log2|log)\b/g, ""))) return null;
+    if (/[a-z]{2,}/.test(s.replace(/\b(sqrt|asin|acos|atan|sin|cos|tan|abs|log10|log2|log)\b/g, ""))) return null;
     return s;
   }
   function compile(e) {
