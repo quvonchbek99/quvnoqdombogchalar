@@ -86,6 +86,15 @@
     s += '<defs><marker id="' + U + 'A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="kg-arr"/></marker><clipPath id="' + U + 'C"><rect x="' + P + '" y="' + P + '" width="' + (W - 2 * P) + '" height="' + (H - 2 * P) + '"/></clipPath></defs>';
     if (o.sym != null) s += '<line class="kg-sym" x1="' + X(o.sym) + '" y1="' + P + '" x2="' + X(o.sym) + '" y2="' + (H - P) + '"/>';
     var d = "", pen = false, N = 360, i, x, y;
+    if (o.g) {
+      var g2 = compile(o.g), d2 = "", pen2 = false;
+      if (g2) for (i = 0; i <= N; i++) {
+        x = x0 + (x1 - x0) * i / N; y = g2(x);
+        if (!isFinite(y) || y < y0 - (y1 - y0) * 2 || y > y1 + (y1 - y0) * 2) { pen2 = false; continue; }
+        d2 += (pen2 ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); pen2 = true;
+      }
+      s += '<path class="kg-c2" clip-path="url(#' + U + 'C)" d="' + d2 + '"/>';
+    }
     for (i = 0; i <= N; i++) {
       x = x0 + (x1 - x0) * i / N; y = f(x);
       if (!isFinite(y) || y < y0 - (y1 - y0) * 2 || y > y1 + (y1 - y0) * 2) { pen = false; continue; }
@@ -116,14 +125,14 @@
     st.textContent = ".kg{width:100%;height:auto;display:block}.kg-bg{fill:#0c1330;stroke:#2a3a6e}.kg-grid{stroke:rgba(160,180,255,.09);stroke-width:1}" +
       ".kg-ax{stroke:#9fb0d0;stroke-width:1.6}.kg-arr{fill:#9fb0d0}.kg-t{fill:#7f8fb8;font:600 10.5px system-ui,sans-serif}.kg-al{fill:#cfd8ff;font:italic 700 14px 'Times New Roman',serif}" +
       ".kg-c{fill:none;stroke:#ffb347;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,179,71,.45))}" +
-      ".kg-sh{stroke:#5ee6c7;stroke-width:7;stroke-linecap:round;opacity:.75}.kg-sym{stroke:#a78bfa;stroke-width:1.5;stroke-dasharray:6 5}.kg-p{fill:#5ee6c7;stroke:#0c1330;stroke-width:2}.kg-pl{fill:#eef2ff;font:700 12px system-ui,sans-serif;paint-order:stroke;stroke:#0c1330;stroke-width:3px}";
+      ".kg-sh{stroke:#5ee6c7;stroke-width:7;stroke-linecap:round;opacity:.75}.kg-c2{fill:none;stroke:#7c9bff;stroke-width:3;stroke-linecap:round}.kg-sym{stroke:#a78bfa;stroke-width:1.5;stroke-dasharray:6 5}.kg-p{fill:#5ee6c7;stroke:#0c1330;stroke-width:2}.kg-pl{fill:#eef2ff;font:700 12px system-ui,sans-serif;paint-order:stroke;stroke:#0c1330;stroke-width:3px}";
     document.head.appendChild(st);
   }
   function mount(el) {
     css();
     var r = function (a, d) { return (el.getAttribute(a) || d).split(",").map(Number); };
     var pts = (el.getAttribute("data-pts") || "").split(";").filter(Boolean).map(function (p) { return p.split(",").map(function (v, i) { return i < 2 ? +v : v; }); });
-    el.innerHTML = svg({ f: el.getAttribute("data-f"), x: r("data-x", "-6,6"), y: r("data-y", "-6,6"), pts: pts, ax: (el.getAttribute("data-ax") || "x,y").split(","), sh: el.getAttribute("data-sh"), w: +el.getAttribute("data-w") || 420, h: +el.getAttribute("data-h") || 300 });
+    el.innerHTML = svg({ f: el.getAttribute("data-f"), x: r("data-x", "-6,6"), y: r("data-y", "-6,6"), pts: pts, ax: (el.getAttribute("data-ax") || "x,y").split(","), sh: el.getAttribute("data-sh"), g: el.getAttribute("data-g"), w: +el.getAttribute("data-w") || 420, h: +el.getAttribute("data-h") || 300 });
   }
   window.kaChizma = { svg: function (o) { css(); return svg(o); }, fromText: fromText, compile: compile, mount: mount, num: num };
 })();
