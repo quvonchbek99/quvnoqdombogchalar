@@ -79,6 +79,9 @@ label.l{display:block;font-size:14px;color:var(--haze);margin:0 0 6px}
 .rb .t{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
 .rb .t i{display:block;height:100%;border-radius:99px}
 .rb b{text-align:right}
+.rbd{margin:-4px 0 4px 160px;font-size:12.5px;color:var(--haze)}
+.ind{display:inline-flex;align-items:center;gap:10px;margin:4px 14px 10px 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--teal) 12%,transparent);border:1px solid color-mix(in srgb,var(--teal) 40%,transparent)}.ind b{font:800 30px/1 var(--display);color:var(--teal)}.ind i{font-style:normal;font-size:13px;line-height:1.3;color:#c5cef0}
+@media (max-width:720px){.rbd{margin-left:120px}}
 .kasb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .kasb div{padding:16px;border-radius:16px;background:color-mix(in srgb,var(--night) 55%,transparent);border:1px solid var(--line);border-top:3px solid var(--amber)}
 .kasb b{display:block;font:700 17px/1.25 var(--display);margin:4px 0 6px}
@@ -134,7 +137,7 @@ label.l{display:block;font-size:14px;color:var(--haze);margin:0 0 6px}
 <div><label class="l" for="sinf">Sinf yoki bosqich</label>
 <select class="inp" id="sinf"><option value="">Tanlang</option><option>5–6-sinf</option><option>7–8-sinf</option><option>9-sinf</option><option>10–11-sinf</option><option>Texnikum / kollej</option><option>Abituriyent</option><option>Talaba yoki kattalar</option></select></div>
 </div>
-<p class="kich">Savollar xalqaro testlar uslubida tuzilgan: SAT va PISA (matematika, o'qish), Raven va IQ (mantiq), CEFR (ingliz tili), DTM abituriyent testi (fanlar). Har safar savollar aralashib, yangi tartibda chiqadi. Javobni bilmasangiz, «Bilmayman» tugmasini bosing: taxmin qilgandan ko'ra aniqroq natija beradi.</p>
+<p class="kich">Savollar xalqaro testlar uslubida tuzilgan: SAT va PISA (matematika, o'qish), Raven va IQ (mantiq), CEFR (ingliz tili), DTM abituriyent testi (fanlar). Har safar savollar aralashib, yangi tartibda chiqadi. Har bir savolga vaqt beriladi (oson 45 s, o'rta 75 s, qiyin 120 s), xuddi xalqaro testlardagidek. Javobni bilmasangiz, «Bilmayman» tugmasini bosing: taxmin qilgandan ko'ra aniqroq natija beradi.</p>
 <div class="row"><button class="btn" id="bosh" type="button">▶ Testni boshlash</button><span class="kich" id="oldin"></span></div>
 </div>
 </section>
@@ -221,13 +224,13 @@ var S=[
 ["mat","240 ning 15 foizi nechaga teng?",["36","24","30","40"]],
 ["mat","Uchburchakning ikki burchagi 50° va 60°. Uchinchi burchagi necha gradus?",["70°","80°","60°","90°"]],
 ["mat","2⁵ − 3³ nechaga teng?",["5","4","6","1"]],
-["mat","Do'kon narxni avval 20% oshirdi, keyin 20% tushirdi. Boshlang'ich narxga nisbatan narx qanday bo'ldi?",["4% arzonlashdi","O'zgarmadi","4% qimmatlashdi","2% arzonlashdi"]],
+["mat","Do'kon narxni avval 20% oshirdi, keyin 20% tushirdi. Boshlang'ich narxga nisbatan narx qanday bo'ldi?",["4% arzonlashdi","O'zgarmadi","4% qimmatlashdi","2% arzonlashdi"],3],
 ["man","Ketma-ketlikni davom ettiring: 2, 6, 12, 20, 30, ?",["42","40","36","44"]],
 ["man","Hamma mushuklar hayvon. Momiq — mushuk. Demak:",["Momiq — hayvon","Hamma hayvonlar mushuk","Momiq — it","Hech narsa aytib bo'lmaydi"]],
 ["man","Kitob : o'qish = qoshiq : ?",["yeyish","oshxona","metall","idish"]],
 ["man","Ketma-ketlikni davom ettiring: 1, 1, 2, 3, 5, 8, ?",["13","11","12","16"]],
-["man","Soat 3:00 da soat va minut millari orasidagi burchak necha gradus?",["90°","45°","180°","120°"]],
-["man","5 ta mashina 5 ta detalni 5 daqiqada yasaydi. 100 ta mashina 100 ta detalni necha daqiqada yasaydi?",["5","100","20","1"]],
+["man","Soat 3:00 da soat va minut millari orasidagi burchak necha gradus?",["90°","45°","180°","120°"],2],
+["man","5 ta mashina 5 ta detalni 5 daqiqada yasaydi. 100 ta mashina 100 ta detalni necha daqiqada yasaydi?",["5","100","20","1"],3],
 ["ona","Qaysi so'z to'g'ri yozilgan?",["mas'uliyat","masuliyat","mas'uliyyat","masyuliyat"]],
 ["ona","«Saxiy» so'zining antonimi qaysi?",["xasis","boy","mehribon","kamtar"]],
 ["ona","Qaysi birikmada «ko'z» so'zi ko'chma ma'noda kelgan?",["buloqning ko'zi","ko'zi og'riydi","ko'zini yumdi","ko'z yoshi"]],
@@ -252,6 +255,78 @@ var S=[
 ["inf","Ikkilik sanoq sistemasidagi 101 soni o'nlikda nechaga teng?",["5","101","3","6"]],
 ["inf","Robot «2 qadam oldinga, o'ngga buril» buyrug'ini 4 marta bajardi. U qayerda to'xtaydi?",["Boshlagan joyida","8 qadam oldinda","2 qadam o'ngda","4 qadam orqada"]],
 ["inf","Quyidagilardan qaysi biri dasturlash tili?",["Python","Excel","Windows","Google"]],
+["mat","log₃ 81 + log₂ 8 nechaga teng?",["7","12","5","6"],3],
+["mat","x² − 5x + 6 = 0 tenglama ildizlari yig'indisi nechaga teng?",["5","6","−5","1"],3],
+["mat","sin 30° · cos 60° nechaga teng?",["1/4","1/2","√3/4","1"],3],
+["mat","Arifmetik progressiyada a₁ = 2, d = 3. Dastlabki 10 ta hadi yig'indisi nechaga teng?",["155","150","165","145"],3],
+["mat","1 dan 100 gacha bo'lgan sonlardan nechtasi 3 ga ham, 5 ga ham bo'linadi?",["6","5","7","33"],3],
+["mat","To'g'ri burchakli uchburchak katetlari 6 va 8. Gipotenuzasi nechaga teng?",["10","14","12","9"],2],
+["mat","2ˣ = 1/8 bo'lsa, x nechaga teng?",["−3","3","−8","1/3"],3],
+["mat","Kubning qirrasi 2 marta uzaytirilsa, hajmi necha marta ortadi?",["8","2","4","6"],3],
+["mat","|x − 3| < 2 tengsizlikning nechta butun yechimi bor?",["3","4","5","2"],3],
+["mat","Ikkita tanga tashlandi. Ikkalasi ham «gerb» tushish ehtimoli qancha?",["1/4","1/2","1/3","3/4"],3],
+["mat","f(x) = x² + 1 bo'lsa, f(f(1)) nechaga teng?",["5","2","4","10"],3],
+["mat","0,(3) davriy kasrni oddiy kasrga aylantiring.",["1/3","3/10","3/9","33/100"],2],
+["mat","Geometrik progressiya: 2, 6, 18, … Uning 5-hadi nechaga teng?",["162","54","486","108"],3],
+["mat","Doiraning yuzi 16π ga teng. Radiusi nechaga teng?",["4","8","16","2"],2],
+["man","Ketma-ketlikni davom ettiring: 2, 3, 5, 9, 17, ?",["33","25","34","31"],3],
+["man","Ketma-ketlikni davom ettiring: 1, 2, 6, 24, 120, ?",["720","240","600","144"],3],
+["man","Ba'zi A lar B. Barcha B lar C. Qaysi xulosa albatta to'g'ri?",["Ba'zi A lar C","Barcha A lar C","Hech bir A C emas","Barcha C lar A"],3],
+["man","Soat 12:00 dan keyin soat va minut millari birinchi marta qachon yana ustma-ust tushadi?",["Taxminan 1:05 da","Aniq 1:00 da","Taxminan 1:10 da","12:30 da"],3],
+["man","Shifrda KITOB so'zi LJUPC deb yoziladi (har bir harf keyingisiga almashgan). DARS qanday yoziladi?",["EBST","CZQR","EBSS","FCTU"],3],
+["man","3 kishi 3 kunda 3 ta quduq qazidi. Xuddi shunday ishlasa, 9 kishi 9 kunda nechta quduq qazidi?",["27","9","81","3"],3],
+["man","Ortiqchasini toping: 121, 144, 169, 200",["200","121","144","169"],2],
+["man","Ota o'g'lidan 24 yosh katta. 6 yildan keyin ota o'g'lidan 3 marta katta bo'ladi. O'g'il hozir necha yoshda?",["6","12","8","9"],3],
+["man","Ketma-ketlikni davom ettiring: A, C, F, J, O, ?",["U","T","S","V"],3],
+["man","8 ta jamoa turnirda har biri boshqasi bilan bir martadan o'ynaydi. Jami nechta o'yin bo'ladi?",["28","56","16","64"],3],
+["ona","«Kitobni o'qib chiqdim» gapidagi «o'qib chiqdim» qanday birikma?",["ko'makchi fe'lli so'z qo'shilmasi","qo'shma so'z","juft so'z","takroriy so'z"],3],
+["ona","Qaysi qatorda faqat juft so'zlar berilgan?",["ota-ona, oldi-berdi, katta-kichik","asta-asta, ota-ona, uy-joy","sekin-sekin, oldi-berdi, katta-kichik","ota-ona, bitta-bitta, uy-joy"],3],
+["ona","Qaysi gap ergash gapli qo'shma gap?",["Qor yog'gani uchun yo'l yopildi.","Qor yog'di, yo'l yopildi.","Qor yog'di va yo'l yopildi.","Qor yog'di, ammo yo'l ochiq."],3],
+["ona","Zahiriddin Muhammad Boburning «Boburnoma» asari qaysi janrga kiradi?",["memuar","doston","g'azal","roman"],3],
+["ona","«Kecha kech qoldim» gapidagi «kecha» qaysi so'z turkumi?",["ravish","ot","sifat","fe'l"],3],
+["ona","Alisher Navoiy «Xamsa»sidagi birinchi doston qaysi?",["Hayrat ul-abror","Farhod va Shirin","Layli va Majnun","Saddi Iskandariy"],3],
+["ona","Abdulla Qodiriyning «Mehrobdan chayon» romanidagi bosh qahramon kim?",["Anvar","Otabek","Kumush","Yusufbek hoji"],3],
+["ona","Tilshunoslikning fonetika bo'limi nimani o'rganadi?",["nutq tovushlarini","so'z ma'nosini","gap qurilishini","so'z yasalishini"],2],
+["eng","By the time we arrived, the film ___ .",["had already started","has already started","already starts","was already start"],3],
+["eng","She asked me where ___ .",["I lived","did I live","do I live","I am live"],3],
+["eng","If I ___ you, I would study harder.",["were","am","will be","be"],3],
+["eng","This book ___ by millions of people.",["has been read","has read","is reading","have been read"],3],
+["eng","I'm looking forward to ___ you.",["seeing","see","saw","be seen"],3],
+["eng","He suggested ___ a taxi.",["taking","to taking","take","took"],3],
+["eng","Despite ___ tired, she finished the work.",["being","she was","be","to be"],3],
+["eng","«Reluctant» so'zining ma'nodoshi qaysi?",["unwilling","eager","happy","quick"],3],
+["fiz","Jism tinch holatdan erkin tusha boshladi (g = 10 m/s²). 2 sekundda qancha masofa bosib o'tadi?",["20 m","10 m","40 m","5 m"],3],
+["fiz","6 Om va 3 Om li rezistorlar parallel ulandi. Umumiy qarshilik qancha?",["2 Om","9 Om","4,5 Om","18 Om"],3],
+["fiz","Massasi 2 kg jism 10 m/s tezlikda harakatlanmoqda. Uning kinetik energiyasi qancha?",["100 J","200 J","20 J","50 J"],3],
+["fiz","Linzaning optik kuchi 4 dioptriya. Fokus masofasi qancha?",["25 sm","4 sm","40 sm","2,5 sm"],3],
+["fiz","100 N kuch 0,5 m² yuzaga tik ta'sir qilmoqda. Bosim qancha?",["200 Pa","50 Pa","100 Pa","500 Pa"],3],
+["fiz","Asbob 220 V kuchlanishda 2 A tok oladi. Uning quvvati qancha?",["440 W","110 W","222 W","880 W"],3],
+["fiz","To'lqin uzunligi 2 m, chastotasi 5 Hz. To'lqin tezligi qancha?",["10 m/s","2,5 m/s","7 m/s","0,4 m/s"],3],
+["fiz","Toza suvning zichligi taxminan qancha?",["1000 kg/m³","100 kg/m³","1 kg/m³","10 000 kg/m³"],2],
+["kb","1 mol suvning massasi necha gramm?",["18","16","10","20"],3],
+["kb","Mendeleyev davriy jadvalida elementlar nimaning ortib borishi bo'yicha joylashgan?",["Yadro zaryadi (tartib raqami)","Zichligi","Erish harorati","Valentligi"],3],
+["kb","Mitoz natijasida bitta hujayradan nechta va qanday hujayra hosil bo'ladi?",["2 ta, bir xil","4 ta, har xil","2 ta, har xil","4 ta, bir xil"],3],
+["kb","Gemofiliya qanday irsiylanadi?",["X xromosomaga bog'langan retsessiv","Dominant, autosomada","Faqat otadan o'g'ilga","Y xromosoma orqali"],3],
+["kb","Fotosintezda o'simlik havodan qaysi gazni yutadi?",["Karbonat angidrid (CO₂)","Kislorod","Azot","Vodorod"],2],
+["kb","NaOH qanday moddalar sinfiga kiradi?",["Asos (ishqor)","Kislota","Tuz","Oksid"],3],
+["kb","Insulin gormonini qaysi organ ishlab chiqaradi?",["Oshqozon osti bezi","Jigar","Qalqonsimon bez","Buyrak usti bezi"],3],
+["kb","Aa × Aa chatishtirishda avlodning qancha qismi retsessiv belgili (aa) bo'ladi?",["25%","50%","75%","0%"],3],
+["tg","«Ziji Ko'ragoniy» astronomik jadvallari muallifi kim?",["Mirzo Ulug'bek","Ali Qushchi","Al-Farg'oniy","Beruniy"],3],
+["tg","Buyuk ipak yo'li qaysi mintaqalarni bog'lagan?",["Xitoy va O'rta yer dengizi","Hindiston va Afrika","Rossiya va Arabiston","Yaponiya va Yevropa"],3],
+["tg","Qoraqalpog'iston Respublikasining poytaxti qaysi shahar?",["Nukus","Urganch","Xiva","Mo'ynoq"],2],
+["tg","Orol dengizi qurishining asosiy sababi nima?",["Amudaryo va Sirdaryo suvining sug'orishga olinishi","Zilzilalar","Dengiz suvi muzlagani","Yer osti suvlari ko'payishi"],3],
+["tg","Ibn Sinoning tibbiyotga oid mashhur asari qaysi?",["Tib qonunlari","Qadimgi xalqlardan qolgan yodgorliklar","Boburnoma","Al-jabr"],3],
+["tg","Amir Temur qayerda tug'ilgan?",["Kesh (Shahrisabz) yaqinida","Samarqandda","Buxoroda","Termizda"],3],
+["tg","O'zbekiston BMTga qachon a'zo bo'lgan?",["1992-yil 2-mart","1991-yil 31-avgust","1993-yil 1-yanvar","1992-yil 8-dekabr"],3],
+["tg","Ekvatordan qutblarga tomon o'rtacha yillik harorat qanday o'zgaradi?",["Pasayadi","Ortadi","O'zgarmaydi","Avval pasayib, keyin ortadi"],2],
+["inf","Ikkilik sanoq sistemasida 1101 + 11 nechaga teng?",["10000","1110","1111","10001"],3],
+["inf","O'n oltilik sanoq sistemasidagi FF soni o'nlikda nechaga teng?",["255","256","240","15"],3],
+["inf","[4, 1, 3] massivi o'sish tartibida saralansa, ikkinchi element qaysi bo'ladi?",["3","1","4","2"],2],
+["inf","Python'da print(7 // 2) nimani chiqaradi?",["3","3.5","4","1"],3],
+["inf","Python'da print(2 ** 3) nimani chiqaradi?",["8","6","9","23"],3],
+["inf","s = 0; i = 1 dan 5 gacha: s = s + i. Oxirida s nechaga teng?",["15","10","5","20"],3],
+["inf","A = 1, B = 0 bo'lsa, «A VA (EMAS B)» ifodasi nechaga teng?",["1","0","2","Aniqlab bo'lmaydi"],3],
+["inf","8 bit yordamida nechta turli qiymatni yozish mumkin?",["256","8","255","64"],3],
 ["mat","3/4 + 1/8 nechaga teng?",["7/8","4/12","1/2","5/8"]],
 ["mat","Kvadratning yuzi 49 sm². Uning perimetri qancha?",["28 sm","14 sm","49 sm","21 sm"]],
 ["mat","√144 nechaga teng?",["12","14","72","11"]],
@@ -313,8 +388,11 @@ var S=[
 ["inf","Dasturdagi «if» buyrug'i nima uchun kerak?",["Shartga qarab tanlash uchun","Takrorlash uchun","Faylni saqlash uchun","Rasm chizish uchun"]],
 ["inf","Sayt manzili https bilan boshlansa, bu nimani bildiradi?",["Ulanish shifrlangan","Sayt bepul","Sayt davlatniki","Sayt tez ishlaydi"]]
 ];
+S.forEach(function(s,i){if(!s[3])s[3]=i<35?1:2;});
 /* Rejimlar: har yo'nalishdan nechta savol (jami 50 yoki 100) */
 var REJ={50:{mat:7,man:7,xot:3,ona:5,eng:6,fiz:6,kb:5,tg:6,inf:5},100:{mat:14,man:14,xot:6,ona:11,eng:11,fiz:11,kb:11,tg:11,inf:11}};
+var DAR={1:"★ Oson",2:"★★ O'rta",3:"★★★ Qiyin"},VAQT={1:45,2:75,3:120};
+function daraja(v){return v>=.85?"Olimpiada darajasi":v>=.65?"Yuqori":v>=.4?"O'rta":"Boshlang'ich";}
 var XOT={3:[5,6,7],6:[4,5,6,7,8,9]};/* xotira: raqamlar uzunligi */
 var QIZ=[
 ["R","Narsalarni yig'ish, ta'mirlash, qo'l bilan ishlash menga yoqadi"],
@@ -361,15 +439,18 @@ function kor(id){["s0","s1","s2","s3","s4"].forEach(function(x){$(x).hidden=x!==
 
 /* Savollar tartibi: fanlar bo'yicha, xotira mantiqdan keyin */
 function tuz(n){var R=REJ[n],q=[];
-Object.keys(FAN).forEach(function(f){if(f==="xot"){q=q.concat(XOT[R.xot].map(function(x){return{f:"xot",x:x};}));return;}
-q=q.concat(aral(S.filter(function(s){return s[0]===f;})).slice(0,R[f]).map(function(s){return{f:f,q:s[1],a:s[2]};}));});return q;}
+Object.keys(FAN).forEach(function(f){if(f==="xot"){q=q.concat(XOT[R.xot].map(function(x){return{f:"xot",x:x,l:x<6?1:x<8?2:3};}));return;}
+var n=R[f],n3=Math.ceil(n*0.45),n2=Math.round(n*0.3),pool=function(l){return aral(S.filter(function(s){return s[0]===f&&s[3]===l;}));},
+P3=pool(3),P2=pool(2),P1=pool(1),tan=P3.slice(0,n3);tan=tan.concat(P2.slice(0,n2));tan=tan.concat(P1.slice(0,n-tan.length));
+if(tan.length<n)tan=tan.concat(P3.slice(n3).concat(P2.slice(n2)).slice(0,n-tan.length));
+tan.sort(function(a,b){return a[3]-b[3];});q=q.concat(tan.map(function(s){return{f:f,q:s[1],a:s[2],l:s[3]};}));});return q;}
 
 var rej=100;$("rejim").onclick=function(e){var x=e.target.closest("button");if(!x)return;this.querySelectorAll("button").forEach(function(y){y.setAttribute("aria-pressed",String(y===x));});rej=+x.dataset.v;};
 $("bosh").onclick=function(){st={ism:$("ism").value.trim(),sinf:$("sinf").value,qs:tuz(rej),i:0,jv:{},qiz:{},t0:Date.now()};savol();kor("s1");};
 
 function savol(){var Q=st.qs[st.i],n=st.qs.length;
 $("qn").textContent="Savol "+(st.i+1)+" / "+n;$("qt").textContent=FAN[Q.f][2];
-$("qb").style.width=(st.i/n*100)+"%";$("qf").textContent=FAN[Q.f][0];
+clearInterval(st.tm);$("qb").style.width=(st.i/n*100)+"%";$("qf").textContent=FAN[Q.f][0]+" · "+DAR[Q.l||1];
 var b=$("qbox");
 if(Q.f==="xot"){var r="";for(var k=0;k<Q.x;k++)r+=(k===0?1+Math.floor(Math.random()*9):Math.floor(Math.random()*10));Q.r=r;
 b.innerHTML='<p class="q">Raqamlarni eslab qoling. 4 soniyadan keyin yashiriladi.</p><div class="xot" id="xr">'+r+'</div>';
@@ -378,9 +459,11 @@ var i=$("xi");i.focus();$("xf").onsubmit=function(e){e.preventDefault();javob(i.
 var v=aral(Q.a.map(function(t,i){return{t:t,ok:i===0};}));
 b.innerHTML='<p class="q">'+esc(Q.q)+'</p><div class="opts">'+v.map(function(o,i){return '<button type="button" data-i="'+i+'">'+esc(o.t)+'</button>';}).join("")+'</div><div class="row" style="margin-top:12px"><button type="button" class="btn ikki" id="bilmay">🤷 Bilmayman</button></div>';
 b.querySelectorAll(".opts button").forEach(function(btn){btn.onclick=function(){var o=v[+btn.dataset.i];b.querySelectorAll(".opts button").forEach(function(x,i){x.disabled=true;if(v[i].ok)x.classList.add("ok");});if(!o.ok)btn.classList.add("no");setTimeout(function(){javob(o.ok);},650);};});
-$("bilmay").onclick=function(){javob(false);};}
+$("bilmay").onclick=function(){javob(false);};
+var V=VAQT[Q.l||1],t0=Date.now(),qt=$("qt");qt.textContent="⏱ "+V+" s";st.tm=setInterval(function(){var q=V-Math.floor((Date.now()-t0)/1000);qt.textContent="⏱ "+Math.max(q,0)+" s";qt.style.color=q<=10?"#ff5e8e":"";
+if(q<=0){clearInterval(st.tm);b.querySelectorAll("button").forEach(function(x){x.disabled=true;});qt.textContent="⏱ Vaqt tugadi";setTimeout(function(){javob(false);},700);}},250);}
 
-function javob(ok){var f=st.qs[st.i].f;st.jv[f]=st.jv[f]||[0,0];st.jv[f][1]++;if(ok)st.jv[f][0]++;st.i++;
+function javob(ok){clearInterval(st.tm);var Q=st.qs[st.i];if(Q.dn)return;Q.dn=1;var f=Q.f,w=Q.l||1;st.jv[f]=st.jv[f]||[0,0,0,0];st.jv[f][1]++;st.jv[f][3]+=w;if(ok){st.jv[f][0]++;st.jv[f][2]+=w;}st.i++;
 if(st.i<st.qs.length)savol();else{qiziq();kor("s2");}}
 
 function qiziq(){var b=$("scbox");b.innerHTML=QIZ.map(function(q,i){return '<div class="st"><span>'+esc(q[1])+'</span><div class="seg" data-i="'+i+'"><button type="button" data-v="0" aria-pressed="false">Yo\'q</button><button type="button" data-v="1" aria-pressed="false">Biroz</button><button type="button" data-v="2" aria-pressed="false">Ha</button></div></div>';}).join("");
@@ -403,16 +486,17 @@ var MUCHAL=[["🐭","Sichqon","epchil, tejamkor"],["🐮","Sigir","mehnatkash, s
 function muchal(y,m,d){if(m<3||(m===3&&d<21))y--;return MUCHAL[((y-4)%12+12)%12];}
 
 function natija(){
-var f=Object.keys(FAN),p={};f.forEach(function(k){var j=st.jv[k]||[0,1];p[k]=j[0]/j[1];});
+var f=Object.keys(FAN),p={};f.forEach(function(k){var j=st.jv[k]||[0,1,0,1];p[k]=j[2]/j[3];});
 var qz={};Object.keys(QN).forEach(function(k){qz[k]=[0,0];});QIZ.forEach(function(q,i){qz[q[0]][0]+=st.qiz[i]||0;qz[q[0]][1]+=2;});
 var qi={};Object.keys(qz).forEach(function(k){qi[k]=qz[k][0]/qz[k][1];});
 var ks=K.map(function(k){var a=0,w=0;for(var x in k[2]){a+=p[x]*k[2][x];w+=k[2][x];}var fb=a/w;a=0;w=0;for(var y in k[3]){a+=qi[y]*k[3][y];w+=k[3][y];}var qb=a/w;return{k:k,s:fb*0.5+qb*0.5,fb:fb,qb:qb};}).sort(function(a,b){return b.s-a.s;});
-var tog=0,jami=0;f.forEach(function(k){var j=st.jv[k]||[0,0];tog+=j[0];jami+=j[1];});
+var tog=0,jami=0,wt=0,wj=0;f.forEach(function(k){var j=st.jv[k]||[0,0,0,0];tog+=j[0];jami+=j[1];wt+=j[2];wj+=j[3];});var ind=Math.round(wt/wj*100),dq=Math.round((Date.now()-st.t0)/60000);
 var ism=st.ism?esc(st.ism)+", ":"";
 $("rsar").textContent=(st.ism?st.ism+", natijangiz":"Natijangiz");
 var tart=f.slice().sort(function(a,b){return p[b]-p[a];}),kuch=tart.slice(0,2),zaif=tart.filter(function(k){return p[k]<0.5;}).slice(-2).reverse();
-$("rumumiy").innerHTML=tog+" / "+jami+" to'g'ri javob ("+Math.round(tog/jami*100)+"%). Eng kuchli tomonlaringiz: <b>"+kuch.map(function(k){return FAN[k][0];}).join(", ")+"</b>.";
-$("rfan").innerHTML=tart.map(function(k){var v=Math.round(p[k]*100);return '<div class="rb"><span>'+FAN[k][0]+'</span><span class="t"><i style="width:'+Math.max(v,3)+'%;background:'+FAN[k][1]+'"></i></span><b>'+v+'%</b></div>';}).join("")+
+var tf=ks[0].k[2],ta=0,tw=0;for(var z in tf){ta+=p[z]*tf[z];tw+=tf[z];}var tay=Math.round(ta/tw*100);
+$("rumumiy").innerHTML='<span class="ind"><b>'+ind+'</b><i>Iqtidor indeksi<br>'+daraja(ind/100)+'</i></span><span class="ind"><b>'+tog+'/'+jami+'</b><i>To\'g\'ri javob<br>'+dq+' daqiqada</i></span><span class="ind"><b>'+tay+'%</b><i>1-kasb fanlariga<br>tayyorgarlik</i></span><br>Indeks qiyin savollarga ko\'proq ball berib hisoblanadi (oson 1, o\'rta 2, qiyin 3). Eng kuchli tomonlaringiz: <b>'+kuch.map(function(k){return FAN[k][0];}).join(", ")+'</b>.';
+$("rfan").innerHTML=tart.map(function(k){var v=Math.round(p[k]*100);return '<div class="rb"><span>'+FAN[k][0]+'</span><span class="t"><i style="width:'+Math.max(v,3)+'%;background:'+FAN[k][1]+'"></i></span><b>'+v+'%</b></div><div class="rbd">'+daraja(p[k])+'</div>';}).join("")+
 '<div style="height:8px"></div>'+Object.keys(QN).sort(function(a,b){return qi[b]-qi[a];}).map(function(k){var v=Math.round(qi[k]*100);return '<div class="rb"><span>'+QN[k]+'</span><span class="t"><i style="width:'+Math.max(v,3)+'%;background:#ffc23d"></i></span><b>'+v+'%</b></div>';}).join("");
 $("rkasb").innerHTML=ks.slice(0,3).map(function(o,i){return '<div><span class="m">'+o.k[0]+'</span><b>'+(i+1)+'. '+esc(o.k[1])+'</b><span>Moslik: '+Math.round(o.s*100)+'%</span><span>Kerakli fanlar: '+esc(o.k[4])+'</span></div>';}).join("");
 var tq=Object.keys(qi).sort(function(a,b){return qi[b]-qi[a];})[0],T=[];
@@ -427,7 +511,7 @@ if(st.sana){var d=st.sana.split("-").map(Number),hy=hayotYoli(st.sana),bj=burj(d
 var qol=17-yosh,abt=qol>0?"Abituriyentlikka taxminan "+qol+" yil bor: rejalashtirish uchun ajoyib vaqt.":(yosh<=19?"Abituriyentlik vaqtingiz: hozir eng muhim yil.":"Yangi kasb o'rganish uchun hech qachon kech emas.");
 R.innerHTML='<div><span class="m">🔢</span><b>Hayot yo\'li raqami: '+hy+'</b><span>'+NUM[hy]+'</span></div><div><span class="m">'+bj[2]+'</span><b>Burj: '+bj[3]+'</b><span>'+bj[4]+'</span></div><div><span class="m">'+mc[0]+'</span><b>Muchal: '+mc[1]+' yili</b><span>'+mc[2]+'</span></div>'+
 '<p class="kich" style="grid-column:1/-1;margin:4px 0 0">'+abt+' Bu qism faqat qiziqish uchun, ilmiy asosga ega emas.</p>';}
-st.natija={sana:new Date().toISOString().slice(0,10),foiz:Math.round(tog/jami*100),tog:tog,jami:jami,kasb:ks.slice(0,3).map(function(o){return o.k[1];}),kuch:kuch.map(function(k){return FAN[k][0];})};
+st.natija={sana:new Date().toISOString().slice(0,10),foiz:ind,tog:tog,jami:jami,kasb:ks.slice(0,3).map(function(o){return o.k[1];}),kuch:kuch.map(function(k){return FAN[k][0];})};
 try{localStorage.setItem(KEY,JSON.stringify(st.natija));}catch(e){}
 kor("s4");if(!$("sism").value)$("sism").value=st.ism;sertYangila();}
 
@@ -453,7 +537,7 @@ x.fillStyle="#44506f";x.font="italic 30px Georgia,serif";x.fillText("Ushbu serti
 var fs=84;do{x.font="700 "+fs+"px Georgia,serif";fs-=4;}while(x.measureText(d.n).width>W-360&&fs>40);
 x.fillStyle=N;x.fillText(d.n,cx,500);x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(cx-420,525);x.lineTo(cx+420,525);x.stroke();
 x.fillStyle="#2c3550";x.font="500 32px 'Golos Text',Arial,sans-serif";
-x.fillText(d.j+" savollik testda "+d.t+" ta to'g'ri javob ("+d.f+"%) natija ko'rsatganini tasdiqlaydi.",cx,585);
+x.fillText(d.j+" savollik testda "+d.t+" ta to'g'ri javob berib, "+d.f+" ball iqtidor indeksi ("+daraja(d.f/100)+") ko'rsatganini tasdiqlaydi.",cx,585);
 x.font="600 30px 'Golos Text',Arial,sans-serif";x.fillText("Kuchli tomonlari: "+d.s.join(", ").replace(/[^\u0000-ɏ ,'’]/g,"").trim(),cx,640);
 x.fillStyle=G;x.font="700 28px 'Golos Text',Arial,sans-serif";x.fillText("TAVSIYA ETILGAN KASBLAR",cx,715);
 x.fillStyle=N;x.font="600 31px 'Golos Text',Arial,sans-serif";
@@ -482,15 +566,15 @@ if(!window.kaSertifikat){b.textContent="❌ PDF yuklanmadi";return;}var blob=kaS
 kaSertifikat.share(blob,nm).then(function(ok){if(!ok)kaSertifikat.save(blob,nm);});});};
 /* Tekshirish: ?s=... */
 (function(){var m=location.search.match(/[?&]s=([A-Za-z0-9_-]+)/);if(!m)return;var T=$("tek");T.hidden=false;
-try{var d=ub64u(m[1]),no=sertNo(d);T.innerHTML='<h2>✅ Sertifikat ma\'lumotlari</h2><p><b>'+esc(d.n)+'</b> — '+esc(oyNomi(d.d))+' kuni Kuvonch Academy iqtidor testini topshirgan.</p><p>Natija: <b>'+(+d.t)+' / '+(+d.j)+'</b> to\'g\'ri javob ('+(+d.f)+'%). Kuchli tomonlari: '+d.s.map(esc).join(", ")+'.</p><p>Tavsiya etilgan kasblar: '+d.k.map(esc).join(", ")+'.</p><p class="kich">Sertifikat raqami: <b>'+no+'</b>. Ma\'lumot QR kodning o\'zida saqlanadi: raqam qog\'ozdagi raqam bilan bir xil bo\'lsa, matn o\'zgartirilmagan. Sayt natijalarni serverda saqlamaydi.</p><a class="btn" href="iqtidor.html">🔮 O\'zim ham topshiraman</a>';}
+try{var d=ub64u(m[1]),no=sertNo(d);T.innerHTML='<h2>✅ Sertifikat ma\'lumotlari</h2><p><b>'+esc(d.n)+'</b> — '+esc(oyNomi(d.d))+' kuni Kuvonch Academy iqtidor testini topshirgan.</p><p>Natija: <b>'+(+d.t)+' / '+(+d.j)+'</b> to\'g\'ri javob, iqtidor indeksi <b>'+(+d.f)+'</b> ('+daraja(d.f/100)+'). Kuchli tomonlari: '+d.s.map(esc).join(", ")+'.</p><p>Tavsiya etilgan kasblar: '+d.k.map(esc).join(", ")+'.</p><p class="kich">Sertifikat raqami: <b>'+no+'</b>. Ma\'lumot QR kodning o\'zida saqlanadi: raqam qog\'ozdagi raqam bilan bir xil bo\'lsa, matn o\'zgartirilmagan. Sayt natijalarni serverda saqlamaydi.</p><a class="btn" href="iqtidor.html">🔮 O\'zim ham topshiraman</a>';}
 catch(e){T.innerHTML='<h2>❌ Sertifikat havolasi buzilgan</h2><p class="kich">QR kodni qaytadan skanerlang.</p>';}
 $("s0").hidden=true;})();
 
 $("qayta").onclick=function(){kor("s0");};
-$("ulash").onclick=function(){if(!st||!st.natija)return;var n=st.natija,t="Kuvonch Academy iqtidor testi: "+n.foiz+"% to'g'ri. Kuchli tomonlarim: "+n.kuch.join(", ")+". Menga mos kasblar: "+n.kasb.join(", ")+". Siz ham sinab ko'ring:",u="https://kuvonch.uz/iqtidor.html";
+$("ulash").onclick=function(){if(!st||!st.natija)return;var n=st.natija,t="Kuvonch Academy iqtidor testi: indeksim "+n.foiz+" ("+daraja(n.foiz/100)+"). Kuchli tomonlarim: "+n.kuch.join(", ")+". Menga mos kasblar: "+n.kasb.join(", ")+". Siz ham sinab ko'ring:",u="https://kuvonch.uz/iqtidor.html";
 if(navigator.share)navigator.share({title:"Iqtidor testi",text:t,url:u}).catch(function(){});
 else if(navigator.clipboard)navigator.clipboard.writeText(t+" "+u).then(function(){$("ulash").textContent="✅ Nusxa olindi";});};
-try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)$("oldin").textContent="Oldingi natijangiz ("+o.sana+"): "+o.foiz+"%, "+o.kasb[0]+".";}catch(e){}
+try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)$("oldin").textContent="Oldingi natijangiz ("+o.sana+"): indeks "+o.foiz+", "+o.kasb[0]+".";}catch(e){}
 })();
 </script>
 <script src="vendor/qrcode-1.4.4.min.js"></script>
