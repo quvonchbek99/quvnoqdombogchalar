@@ -2352,5 +2352,15 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u urug'ni juda chuqur ekib qo'ygan edi", "Chunki u bir kunlik iliqlikka tayanib, ogohlantirishga quloq solmagan edi", "Chunki qo'shnilari unga urug' berishni rad etgan edi"],
     javob: 1,
     izoh: "Dehqon faqat bir kunlik havoga qarab qaror qildi va atrofdagilarning ogohlantirishini e'tiborsiz qoldirdi. Ish boshlashdan oldin vaziyatni keng va ehtiyotkorlik bilan tekshirish kerak."
+  },
+  {
+    id: "ez-286",
+    mavzu: "ahloq",
+    sarlavha: "Ilon va yo'lovchi",
+    matn: "Qish kunlarining birida yo'lovchi yo'lda sovuqdan qotib qolgan bir ilonni topdi. U ilonga achinib, uni o'z ko'ylagi ichiga solib isitdi. Ilon isinib olgach, tirilib yo'lovchining qo'liga chaqib oldi. Yo'lovchi hayron bo'lib, \"Men senga yaxshilik qildim-ku!\" deganida, ilon yelka qisib javob berdi.",
+    savol: "Ilon nima uchun yo'lovchini chaqdi?",
+    variantlar: ["Chunki yo'lovchi ilonga yaxshilik qilgani uchun uni xafa qilmoqchi bo'ldi", "Chunki ilon o'z tabiatini yaxshilik bilan o'zgartira olmagan edi", "Chunki yo'lovchi ilonni ovqatsiz qoldirgan edi"],
+    javob: 1,
+    izoh: "Ilon isitilgandan keyin ham o'zining xavfli tabiatini saqlab qoldi. Yaxshilik qilish har doim ham yomon tabiatni o'zgartirmaydi, shuning uchun odamni qilgan ishlariga qarab baholash kerak."
   }
 ];
