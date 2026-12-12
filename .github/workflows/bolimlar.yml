@@ -12,6 +12,7 @@ on:
       - "english/assets/grammar-data.js"
       - "rus-tili/assets/darslar-*.js"
       - "tools/bolimlar.js"
+      - "tools/en-indeks.js"
       - ".github/workflows/bolimlar.yml"
   workflow_dispatch:
 
@@ -33,12 +34,14 @@ jobs:
           node-version: 20
       - name: INDEX ni yangilash
         run: node tools/bolimlar.js
+      - name: Ingliz grammatikasi indeksini yangilash
+        run: node tools/en-indeks.js
       - name: O'zgargan bo'lsa saqlash
         if: always()
         run: |
-          if git diff --quiet -- ka-bolimlar.js; then echo "O'zgarish yo'q"; exit 0; fi
+          if git diff --quiet -- ka-bolimlar.js english/assets/grammar-index.js; then echo "O'zgarish yo'q"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add ka-bolimlar.js
+          git add ka-bolimlar.js english/assets/grammar-index.js
           git commit -m "Bo'limlar → viktorina: INDEX avtomatik yangilandi"
           git push

@@ -111,13 +111,13 @@
 <footer class="en"><div class="wrap"><span>Kuvonch Academy · English · © <span id="year"></span></span><a href="../">kuvonch.uz</a></div></footer>
 
 <script src="assets/en.js"></script>
-<script src="assets/grammar-data.js"></script>
+<script src="assets/grammar-index.js"></script>
 <script src="assets/words-index.js"></script>
 <script>
 (function(){
-  var M = window.EN_GRAMMAR || [], B = window.EN_BOOKS || [], E = window.EN, esc = E.esc;
+  var M = window.EN_GRAMMAR_INDEX || [], B = window.EN_BOOKS || [], E = window.EN, esc = E.esc;
   document.getElementById("cG").textContent = "📖 " + M.length + " ta modul";
-  document.getElementById("cQ").textContent = "✅ " + M.reduce(function(s,m){ return s + (m.quiz||[]).length; }, 0) + " ta test savoli";
+  document.getElementById("cQ").textContent = "✅ " + M.reduce(function(s,m){ return s + (m.q||0); }, 0) + " ta test savoli";
   document.getElementById("cW").textContent = "🧠 " + B.reduce(function(s,b){ return s + b.words; }, 0) + " ta so'z";
   var last = E.load("glast", ""), lm = M.filter(function(m){ return m.id === last; })[0];
   if (lm) { document.getElementById("cont").href = "grammatika.html#" + lm.id; document.getElementById("contP").textContent = lm.en + " — " + lm.uz; }
