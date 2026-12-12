@@ -13,6 +13,7 @@
   function toJs(s) {
     s = String(s).replace(/[−–—]/g, "-").replace(/·|×/g, "*").replace(/÷|:/g, "/").replace(/,/g, ".").replace(/\s+/g, "");
     s = s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g, function (m) { return "^(" + m.split("").map(function (c) { return SUP[c]; }).join("") + ")"; });
+    s = s.replace(/π|\bpi\b/g, "(3.141592653589793)");
     s = s.replace(/√\(/g, "sqrt(").replace(/√([0-9.]+|x)/g, "sqrt($1)");
     s = s.replace(/\|([^|]+)\|/g, "abs($1)");
     s = s.replace(/\b(sin|cos|tg|tan|ctg|ln|lg|log₂|log)x/g, "$1(x)");
