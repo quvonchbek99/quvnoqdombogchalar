@@ -2378,5 +2378,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qopda teshik bor edi va un yo'lda to'kilgan edi", "Chunki bozorda un sotilmagan edi", "Chunki qopni yo'lda boshqa odam o'g'irlagan edi"],
     javob: 0,
     izoh: "Un yo'lda to'kilgan, chunki qopda teshik bor edi. Dehqon sababni qopning yomon tikilganida deb o'ylagani bilan, haqiqiy sabab uning o'zi ko'rmagan teshik edi. Muammoning sababini topish uchun iz va natijani diqqat bilan kuzatish kerak."
+  },
+  {
+    id: "ez-289", mavzu: "mantiq", sarlavha: "Cho'pon va dengiz",
+    matn: "Bir cho'pon qo'ylarini dengiz qirg'og'ida boqib yurardi. Dengiz har kuni sokin, silliq va ko'rkam ko'rinardi. Cho'pon bir kuni: \"Dengiz shunchalik xotirjam bo'lsa, savdo qilish ham oson bo'lsa kerak\", deb o'yladi. U qo'ylarini sotib, pulga kema oldi, ammo birinchi safarida kuchli bo'ron ko'tarilib, kema suvga g'arq bo'ldi.",
+    savol: "Cho'pon nima uchun hamma narsasini yo'qotdi?",
+    variantlar: ["Chunki u dengizning tinch ko'rinishiga aldanib, uning o'zgaruvchan xavfini hisobga olmadi", "Chunki u qo'ylarini sotmasligi kerak edi", "Chunki kema juda katta edi"],
+    javob: 0,
+    izoh: "Cho'pon dengizning faqat tinch holatiga qarab qaror qabul qildi va sokinlik doimiy emasligini o'ylamadi. Muhim qaror qabul qilishdan oldin vaziyatning boshqa tomonlarini ham tekshirish kerak."
   }
 ];
