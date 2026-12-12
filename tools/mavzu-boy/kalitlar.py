@@ -16,7 +16,7 @@ with sync_playwright() as p:
         r = pg.evaluate("""(t)=>{const r=document.querySelector('#'+t+' .mz-boy');if(!r)return null;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('.katex,svg')?2:1});const o=[];let n;while(n=w.nextNode()){const s=n.data.replace(/\\s+/g,' ').trim();if(s&&/[A-Za-z]{2}/.test(s))o.push(s)}
           const bad=[...r.querySelectorAll('.mz-plot')].filter(e=>!e.querySelector('path.kg-c')||e.querySelector('path.kg-c').getAttribute('d').length<40).map(e=>e.dataset.f);return {o:[...new Set(o)],bad}}""", t)
         if r is None: print(t, 'YO\'Q'); continue
-        new = [a for a in r['o'] if a not in have and not re.fullmatch(r'(sin|cos|tg|ctg|y =|f\(x\)).*', a)]
+        new = [a for a in r['o'] if a not in have and not (len(a) < 22 and re.fullmatch(r'(sin|cos|tg|ctg|y =|f\(x\)).*', a))]
         have |= set(new); out[t] = new
         if r['bad']: print(t, 'BUZUQ GRAFIK:', r['bad'])
     b.close()
