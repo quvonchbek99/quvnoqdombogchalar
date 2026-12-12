@@ -2362,5 +2362,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki yo'lovchi ilonga yaxshilik qilgani uchun uni xafa qilmoqchi bo'ldi", "Chunki ilon o'z tabiatini yaxshilik bilan o'zgartira olmagan edi", "Chunki yo'lovchi ilonni ovqatsiz qoldirgan edi"],
     javob: 1,
     izoh: "Ilon isitilgandan keyin ham o'zining xavfli tabiatini saqlab qoldi. Yaxshilik qilish har doim ham yomon tabiatni o'zgartirmaydi, shuning uchun odamni qilgan ishlariga qarab baholash kerak."
+  },
+  {
+    id: "ez-287", mavzu: "mantiq", sarlavha: "Tulki va uya",
+    matn: "Bir tulki baland daraxt shoxidagi qushlar uyasini ko'rib, ichidagi tuxumlarga og'zi suvi kelib qoldi. U daraxtga bir necha bor sakrab ko'rdi, ammo har safar yiqilib tushdi. Oxiri u qushlarga qarab baqirdi: \"Tuxumlaringizni menga bering, aks holda sizlarni ham yeyman!\" Qushlar bir-biriga qarab kulishdi, chunki tulki daraxtga chiqa olmasligini o'zi ham bilib turardi.",
+    savol: "Tulki nima uchun qushlarning tuxumlarini ololmadi?",
+    variantlar: ["Chunki uya ko'zdan pinhona joyda edi", "Chunki u daraxtga chiqa olmasdi", "Chunki qushlar tuxumlarini boshqa joyga ko'chirib ketgan edi"],
+    javob: 1,
+    izoh: "Tulki uyaga yetolmagani uchun tahdid qildi, lekin tahdid haqiqiy imkoniyat emas edi. Muammoning asl sababini aniqlash, yolg'on yoki kuchli so'zlardan ko'ra, to'g'ri xulosaga olib boradi."
   }
 ];
