@@ -2386,5 +2386,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u dengizning tinch ko'rinishiga aldanib, uning o'zgaruvchan xavfini hisobga olmadi", "Chunki u qo'ylarini sotmasligi kerak edi", "Chunki kema juda katta edi"],
     javob: 0,
     izoh: "Cho'pon dengizning faqat tinch holatiga qarab qaror qabul qildi va sokinlik doimiy emasligini o'ylamadi. Muhim qaror qabul qilishdan oldin vaziyatning boshqa tomonlarini ham tekshirish kerak."
+  },
+  {
+    id: "ez-290", mavzu: "mantiq", sarlavha: "Tuyaqush va qum",
+    matn: "Bir tuyaqush dushman yaqinlashayotganini ko'rib qoldi. U qochish o'rniga boshini qumga tiqib, o'zini ko'rinmas deb o'yladi. Ammo uning katta tanasi qum ustida hamon ochiq turardi va ovchi uni uzoqdan osonlik bilan ko'rib oldi.",
+    savol: "Tuyaqushning rejasi nima uchun foyda bermadi?",
+    variantlar: ["Chunki boshini yashirish butun tanasini yashirmadi va u xavfdan qochmadi", "Chunki qum juda issiq edi va u kuyib qoldi", "Chunki u dushmanni ko'rib, unga hujum qilmoqchi bo'ldi"],
+    javob: 0,
+    izoh: "Tuyaqush faqat boshini yashirib, xavfni ko'rmaslikni o'yladi. Yashirinish o'zini ko'rinmas qilmaydi; haqiqiy xavfdan qochish uchun vaziyatni ko'rib, to'g'ri harakat qilish kerak."
   }
 ];
