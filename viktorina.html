@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jonli viktorina — butun sinf bilan, o'zbek tilida — Kuvonch Academy</title>
-<meta name="description" content="O'zbekcha jonli viktorina: savol katta ekranda, o'quvchilar telefondan kod bilan kirib javob beradi. 20 fan va 1–11-sinf darsliklari bo'yicha 3 500+ mavzu, hamma fandan aralash test, har safar yangi savollar, tez va to'g'ri javobga ko'p ochko, xato javobda yechim.">
+<meta name="description" content="O'zbekcha jonli viktorina: savol katta ekranda, o'quvchilar telefondan kod bilan kirib javob beradi. 20 fan va 1–11-sinf darsliklari bo'yicha 4 000+ mavzu, hamma fandan aralash test, har safar yangi savollar, tez va to'g'ri javobga ko'p ochko, xato javobda yechim.">
 <link rel="canonical" href="https://kuvonch.uz/viktorina.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kuvonch Academy">
@@ -720,7 +720,7 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 <div class="hero">
 <span class="kicker">⚡ Jonli viktorina</span>
 <h1>Viktorina <span>butun sinf bilan</span></h1>
-<p class="lead">Savol katta ekranda, o'quvchilar telefondan kod yoki QR bilan kirib javob beradi. 20 fan va 3 500+ mavzu, xohlasangiz <b>hamma fandan aralash</b>. Oxirida har bir o'quvchiga PDF sertifikat. <a href="matematika.html">📐 Matematika viktorinasi</a></p>
+<p class="lead">Savol katta ekranda, o'quvchilar telefondan kod yoki QR bilan kirib javob beradi. 20 fan va 4 000+ mavzu, xohlasangiz <b>hamma fandan aralash</b>. Oxirida har bir o'quvchiga PDF sertifikat. <a href="matematika.html">📐 Matematika viktorinasi</a></p>
 </div>
 
 <section class="card" id="cJoin">
@@ -1849,20 +1849,30 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
   function loadGens() {
     if (window.kaSavol && ["t102", "s11", "m1", "f1", "b1", "gf1", "ad1", "zk1", "dl1", "ym1"].every(function (id) { return window.kaSavol.has(id); }) && (!window.KA_BOLIM || window.KA_BOLIM.done())) return Promise.resolve();
     if (genReady) return genReady;
+    genReady = loadBase().then(function () { return window.KA_BOLIM ? window.KA_BOLIM.prep() : null; }); // 🔌 fan bo'limlari savollari
+    return genReady;
+  }
+  // faqat generator fayllari (fan bo'limlarining ~6 MB savollarisiz): sahifa bo'sh turganda shu yuklanadi
+  var baseReady = null;
+  function loadBase() {
+    if (baseReady) return baseReady;
     var mark = { "ka-savollar-fanlar.js": "m1", "ka-fan-tabiiy.js": "f1", "ka-fan-ijtimoiy.js": "b1", "ka-fan-maktab.js": "ad1", "ka-grafik.js": "gf1", "ka-fan-zakovat.js": "zk1", "ka-savol-dlk.js": "dl1", "ka-savol-muddat.js": "ym1" };
-    genReady = GEN_FILES.reduce(function (p, f) {
+    baseReady = GEN_FILES.reduce(function (p, f) {
       return p.then(function () {
         if (mark[f] && window.kaSavol && window.kaSavol.has(mark[f])) return;
         // internet sekin bo'lsa ham bitta fayl hammasini to'xtatib qo'ymasin (15 soniyadan keyin keyingisiga o'tamiz)
         return new Promise(function (res) { var s = document.createElement("script"); s.src = f + "?v=20261107b"; s.onload = res; s.onerror = res; setTimeout(res, 15000); document.head.appendChild(s); });
       });
-    }, Promise.resolve()).then(function () { return window.KA_BOLIM ? window.KA_BOLIM.prep() : null; }); // 🔌 fan bo'limlari savollari
-    return genReady;
+    }, Promise.resolve());
+    return baseReady;
   }
   // generatorlar + tanlangan fanlarning lug'at fayllari (ingliz/rus tili) — faqat kerak bo'lganda
   // "⏳ Tayyorlanmoqda…" tugmasi qotib qolmasin: 30 soniyadan keyin (yoki xato bo'lsa) bor savollar bilan davom etamiz
   function prepTopics() {
-    var work = loadGens().then(function () { return window.kaFan && window.kaFan.prep ? window.kaFan.prep(cfg.topics.concat(mixTopics(), juiceIds())) : null; });
+    // faqat tanlangan (va aralashmaga olingan) mavzularning fan bo'limlari yuklanadi — hammasi (~6 MB) emas
+    var ids = cfg.topics.concat(mixTopics(), juiceIds());
+    var work = loadBase().then(function () { return window.KA_BOLIM ? window.KA_BOLIM.prep(ids) : null; })
+      .then(function () { return window.kaFan && window.kaFan.prep ? window.kaFan.prep(ids) : null; });
     return Promise.race([work, new Promise(function (res) { setTimeout(res, 30000); })]).catch(function () {});
   }
   /* ---- aralashtirish: boshqa fanlardan qo'shimcha savollar ---- */
@@ -4778,7 +4788,7 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
     $("#setup").style.display = "none";
     $("#cJoin").insertAdjacentHTML("afterend", '<p style="text-align:center"><a href="viktorina.html">👩‍🏫 O\'qituvchimisiz? Viktorina ochish</a></p>');
     setTimeout(function () { (nm.value ? $("#jGo") : nm).focus(); }, 200);
-  } else if (window.requestIdleCallback) requestIdleCallback(function () { loadGens(); }); else setTimeout(loadGens, 1500);
+  } else if (!(navigator.connection && navigator.connection.saveData)) { if (window.requestIdleCallback) requestIdleCallback(function () { loadBase(); }); else setTimeout(loadBase, 1500); }
   if (!kodParam) { resumeBanner(); renderTests(); }
   // Jonli rejim: sahifa yopilib qolgan yoki telefon o'chib-yongan bo'lsa — o'sha viktorinaga o'zi qaytadi (90 daqiqa ichida)
   // va sinf bilan birga, hozir o'qituvchi ekranida turgan savoldan davom etadi
