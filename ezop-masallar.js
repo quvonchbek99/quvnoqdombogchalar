@@ -2426,6 +2426,15 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u sigir uzoqqa ketgan deb o'ylab, uyini tekshirmadi", "Chunki sigir uyidan qochishni yaxshi ko'rardi", "Chunki omborxonaning eshigi qulflangan edi"],
     javob: 0,
     izoh: "Dehqon sigirni uzoqdan izladi, holbuki u o'z uyida edi. Biror narsa yo'qolganda avval eng yaqin va eng ehtimolli joyni tekshirish kerak."
+  },
+  {
+    id: "ez-295", mavzu: "mantiq", sarlavha: "Ikki chumoli va don",
+    matn: "Ikki chumoli uyaga don olib qaytayotgan edi. Birinchisi eng katta donni ko'tarib oldi, ikkinchisi esa ancha kichikroq donni olib yurdi. Uyaning kirish joyi juda tor edi, katta don esa unga sig'masdan qolib ketdi.",
+    savol: "Ikki chumolidan qaysi biri donni uyaga kirita oldi?",
+    variantlar: ["Katta donni ko'targan chumoli, chunki u kuchliroq edi", "Kichik donni ko'targan chumoli, chunki don kirish joyidan o'tdi", "Ikkalasi ham kirmadi, chunki uyaning eshigi yopiq edi"],
+    javob: 1,
+    izoh: "Kirish joyi tor bo'lgani uchun yukning hajmi kuchdan ko'ra muhimroq. Kichik don o'tib ketdi, katta don esa tiqilib qoldi."
   }
 ];
+
 
