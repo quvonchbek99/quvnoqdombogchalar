@@ -703,6 +703,28 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 .kvx b{color:#5ee6c7}
 .kvb{margin-right:8px}
 .pheir{position:fixed;left:10px;bottom:10px;z-index:9200;background:#13324a;color:#9fe3ff;border:1px solid #2f86b8;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:800;pointer-events:none}
+
+/* ixcham ko'rinish (2026-12) */
+#setup .opts{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+#setup .opt{padding:8px 11px;min-height:0;border-radius:12px}
+#setup .opt b{font-size:14.5px}
+#setup .opt span{font-size:11.5px;line-height:1.3}
+#setup .lbl{margin:10px 0 5px}
+@media (max-width:560px){#cntOpts,#lvlOpts{grid-template-columns:repeat(3,1fr)}#cntOpts .opt:not(.optn) span,#lvlOpts .opt span{display:none}#cntOpts .optn{grid-column:span 3}}
+#setup .card,#cJoin{padding:16px;margin:10px 0}
+@media (min-width:720px){#tFans:not(.open){max-height:84px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}}
+.fmore{display:none;margin:-2px 0 6px;border:1px dashed var(--border);background:transparent;color:var(--text-dim);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer}
+@media (min-width:720px){.fmore{display:inline-block}}
+details.more{margin-top:4px}
+details.more>summary,details.how>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:800}
+details.more>summary::-webkit-details-marker,details.how>summary::-webkit-details-marker{display:none}
+details.more>summary{font-size:15px;padding:4px 0;color:var(--text-dim)}
+details.more>summary::after,details.how>summary::after{content:"▾";margin-left:auto;transition:transform .15s;color:var(--text-dim)}
+details.more[open]>summary::after,details.how[open]>summary::after{transform:rotate(180deg)}
+details.more[open]>summary{margin-bottom:10px}
+details.how>summary h2{margin:0}
+.sets .tog{font-size:13px;padding:8px 10px}
+@media (min-width:1000px){.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.duo>.card{margin:10px 0 0}}
 </style>
 <script async src="statistika.js"></script>
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
@@ -740,7 +762,7 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 <section class="card" id="cTopic">
 <h2><span class="num">1</span>Mavzu</h2>
 <p class="sub">Avval fanni, keyin bitta yoki bir nechta mavzuni tanlang — savollar shu mavzular generatoridan, har safar yangi chiqadi.</p>
-<div class="fans" id="tFans" role="toolbar" aria-label="Fanlar"></div>
+<div class="fans" id="tFans" role="toolbar" aria-label="Fanlar"></div><button type="button" class="fmore" id="tFansMore" aria-expanded="false">▾ Barcha fanlar</button>
 <div class="selbar"><div id="selChips" class="chips"></div><button type="button" id="selAralash" class="btn small" title="Har bir fandan bitta mavzu, 30 ta savol, osondan qiyinga">🔀 Hamma fandan aralash</button><button type="button" id="selSinf" class="btn small" title="Sinfni tanlang — shu sinf dasturidagi hamma fanlar mavzulari ulanadi">🏫 Sinf bo'yicha</button><button type="button" id="selDaraja" class="btn small" title="1–11-sinf, 100 ta savol, osondan qiyinga">🎯 Daraja testi</button><button type="button" id="selClear" class="btn small">Tozalash</button></div>
 <div class="sinfp" id="sinfP" hidden>
 <h3>🏫 Sinf bo'yicha — shu sinf dasturidagi hamma fanlar ulanadi</h3>
@@ -807,6 +829,7 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 </div>
 </section>
 
+<div class="duo">
 <section class="card" id="cRoster">
 <h2><span class="num">3</span>O'quvchilar</h2>
 <p class="sub">Guruh ro'yxatini ulasangiz, o'quvchi telefonda ismini ro'yxatdan tanlaydi va xohlasa nik (taxallus) yozadi — ekranda nik, natijada esa to'liq ismi chiqadi.</p>
@@ -831,6 +854,7 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 
 <section class="card">
 <h2><span class="num">4</span>Sozlamalar</h2>
+<details class="more" id="sMore"><summary>⚙️ Ovoz, Sirli quti, 3D va boshqa sozlamalar</summary>
 <div class="sets">
 <label class="tog"><input type="checkbox" id="sShowQ"> 📱 Savol va variantlar telefonda ham ko'rinsin</label>
 <label class="tog"><input type="checkbox" id="sSound"> 🔊 Ovoz effektlari</label>
@@ -841,12 +865,14 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 <label class="tog"><input type="checkbox" id="sFull"> ⛶ To'liq ekran (eng katta shrift)</label>
 <label class="tog"><input type="checkbox" id="sD3"> 🧊 3D rejim — chuqurlik, aylanuvchi kartalar (faqat katta ekranda; telefonlar tez ishlashi uchun oddiy)</label>
 </div>
+</details>
 </section>
+</div>
 
 <div class="startbar"><div class="in"><div class="sum" id="sum"></div><button type="button" class="go" id="go">🚪 Xona ochish</button></div></div>
 
-<section class="card how">
-<h2>📖 Qanday o'ynaladi</h2>
+<details class="card how">
+<summary><h2>📖 Qanday o'ynaladi</h2></summary>
 <ul>
 <li><b>O'qituvchi</b> fan va mavzuni tanlab xona ochadi — ekranda 5 harfli <b>kod</b> (faqat katta lotin harflari, masalan <b>KVNMT</b>) va QR kod chiqadi. O'quvchilar <b>kuvonch.uz/live</b> sahifasida shu kodni yozib kiradi. Kompyuterni proyektorga yoki aqlli doskaga ulang.</li>
 <li><b>QR kodni bosing</b> — u butun ekranga kattalashadi, orqa partadagilar ham skanerlay oladi. O'yin davomida yuqoridagi <b>«Kod 🔍»</b> tugmasi ham katta QR ni ochadi — kech qolganlar kiraveradi.</li>
@@ -877,7 +903,7 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 <li><b>Avtomatik rejim</b>: vaqt tugashi (yoki hamma javob berishi) bilan to'g'ri javob chiqadi, bir necha soniyadan keyin reyting, so'ng keyingi savol o'zi boshlanadi. <b>⏸️ Pauza</b> tugmasi bilan to'xtatib, <b>▶ Davom</b> bilan davom ettirasiz.</li>
 <li>Klaviatura: <b>Space / Enter / →</b> — keyingi bosqich, <b>S</b> — vaqtni to'xtatib javobni ko'rsatish, <b>P</b> — pauza / davom, <b>F</b> — to'liq ekran.</li>
 </ul>
-</section>
+</details>
 </main>
 
 <footer>
@@ -4805,5 +4831,14 @@ body{background:radial-gradient(1100px 620px at 8% -12%,rgba(124,155,255,.24),tr
 </script>
 <script src="akkount.js"></script>
 <script src="ka-til.js"></script>
+
+<script>
+(function(){var b=document.getElementById("tFansMore"),f=document.getElementById("tFans");if(!b||!f)return;
+function upd(){var n=f.querySelectorAll("button").length;b.textContent=f.classList.contains("open")?"▴ Kamroq ko'rsatish":"▾ Barcha fanlar ("+n+")";b.setAttribute("aria-expanded",f.classList.contains("open"));b.hidden=f.scrollHeight<=96&&!f.classList.contains("open");}
+b.onclick=function(){f.classList.toggle("open");upd();};
+new MutationObserver(upd).observe(f,{childList:true});
+f.addEventListener("click",function(e){var t=e.target.closest("button");if(t&&f.classList.contains("open")&&t.getAttribute("data-fan")){/* tanlangach ixchamlashadi, tanlangan fan boshiga chiqadi */setTimeout(function(){var on=f.querySelector('button[aria-pressed="true"]');f.classList.remove("open");if(on&&on.offsetTop>40)f.insertBefore(on,f.children[1]||null);upd();},60);}});
+window.addEventListener("resize",upd);setTimeout(upd,300);})();
+</script>
 </body>
 </html>
