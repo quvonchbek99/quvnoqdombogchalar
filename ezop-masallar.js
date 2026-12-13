@@ -2402,5 +2402,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qo'ra darvozasi ochiq qolgan edi", "Chunki qo'ylar sabzavotni juda yaxshi ko'rardi", "Chunki cho'pon ularni bog'ga o'zi haydagan edi"],
     javob: 0,
     izoh: "Darvoza ochiq qolgani uchun qo'ylar yo'l topib bog'ga kirdi. Dehqon o'z e'tiborsizligini ko'rmay, boshqalarni aybladi. Muammoning haqiqiy sababini topish uchun avval o'z harakatlarimizni tekshirish kerak."
+  },
+  {
+    id: "ez-292", mavzu: "ahloq", sarlavha: "Aldamchi savdogar",
+    matn: "Bir savdogar bozorda un sotardi, ammo tarozining pallasiga yashirin tosh qo'yib, xaridorlarni aldardi. Bir kuni xaridorlardan biri unni o'z tarozisida o'lchab ko'rdi va farq borligini sezdi. Savdogar aybni darhol tarozining eskiligiga yuklab, uni ustaga tuzatishga olib bordi. Ammo shundan keyin xaridorlar bu do'konga kelishdan qochdi.",
+    savol: "Savdogar nima uchun xaridorlarini yo'qotdi?",
+    variantlar: ["Chunki u xaridorlarni aldab, ularning ishonchini buzdi", "Chunki un juda qimmat bo'lib qoldi", "Chunki tarozi juda og'ir edi"],
+    javob: 0,
+    izoh: "Savdogar aldash orqali qisqa muddatda foyda ko'rdi, lekin haqiqiy sabab ishonchni buzgani edi. Aybni boshqa narsaga yuklash muammoni hal qilmaydi, ishonchni esa qayta tiklash qiyin."
   }
 ];
+
