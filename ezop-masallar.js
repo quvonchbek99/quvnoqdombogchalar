@@ -2394,5 +2394,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki boshini yashirish butun tanasini yashirmadi va u xavfdan qochmadi", "Chunki qum juda issiq edi va u kuyib qoldi", "Chunki u dushmanni ko'rib, unga hujum qilmoqchi bo'ldi"],
     javob: 0,
     izoh: "Tuyaqush faqat boshini yashirib, xavfni ko'rmaslikni o'yladi. Yashirinish o'zini ko'rinmas qilmaydi; haqiqiy xavfdan qochish uchun vaziyatni ko'rib, to'g'ri harakat qilish kerak."
+  },
+  {
+    id: "ez-291", mavzu: "mantiq", sarlavha: "Ochiq darvoza",
+    matn: "Dehqon qo'ra darvozasini yopmasdan uyiga ketdi. Shu orada qo'ylar ochiq yo'ldan chiqib, bog'dagi sabzavotlarni payhon qilishdi. Dehqon qaytib kelganda bog' vayron bo'lgan, qo'ylar esa allaqachon qochib ketgan edi. U o'zining xatosini ko'rmay, qo'ylarni ayblab, ularni so'kib ketdi.",
+    savol: "Qo'ylar nima uchun bog'ga kirib qoldi?",
+    variantlar: ["Chunki qo'ra darvozasi ochiq qolgan edi", "Chunki qo'ylar sabzavotni juda yaxshi ko'rardi", "Chunki cho'pon ularni bog'ga o'zi haydagan edi"],
+    javob: 0,
+    izoh: "Darvoza ochiq qolgani uchun qo'ylar yo'l topib bog'ga kirdi. Dehqon o'z e'tiborsizligini ko'rmay, boshqalarni aybladi. Muammoning haqiqiy sababini topish uchun avval o'z harakatlarimizni tekshirish kerak."
   }
 ];
