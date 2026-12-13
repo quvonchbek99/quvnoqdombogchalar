@@ -2418,6 +2418,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki bozorda don narxi tushib ketgan edi", "Chunki u xaltalarni yopmasdan ochiq qoldirgan edi", "Chunki xaltalar juda og'ir edi"],
     javob: 1,
     izoh: "Savdogar xaltalarni yopmasdan ketgani uchun yomg'ir donni namladi. Narsani qadrlaydigan kishi uni himoya qilishni ham o'z zimmasiga oladi."
+  },
+  {
+    id: "ez-294", mavzu: "mantiq", sarlavha: "Yo'qolgan sigir",
+    matn: "Bir dehqonning sigiri tongda yo'qolib qoldi. Dehqon butun qishloqni, tog' yonbag'irlarini va daryo bo'yini ikki kun davomida kezib chiqdi. Charchab qaytib kelgach, hovli darvozasini ochdi va omborxona ichidan sigirning ovozini eshitdi. Sigir kechasi o'zi omborga kirib, eshik orqasida uxlab qolgan edi.",
+    savol: "Dehqon sigirni nima uchun ikki kun davomida uzoqda qidirdi?",
+    variantlar: ["Chunki u sigir uzoqqa ketgan deb o'ylab, uyini tekshirmadi", "Chunki sigir uyidan qochishni yaxshi ko'rardi", "Chunki omborxonaning eshigi qulflangan edi"],
+    javob: 0,
+    izoh: "Dehqon sigirni uzoqdan izladi, holbuki u o'z uyida edi. Biror narsa yo'qolganda avval eng yaqin va eng ehtimolli joyni tekshirish kerak."
   }
 ];
 
