@@ -24,7 +24,8 @@ for (const id of process.argv.slice(2)) {
   const cta = html.indexOf('<div class="test-cta">', h2end);
   const end = html.indexOf("</section>", start);
   if (cta < 0 || cta > end) throw new Error(id + ": test tugmasi topilmadi");
-  html = html.slice(0, h2end) + "\n  " + out + "\n  \n  " + html.slice(cta);
+  // mavzu ichi <template class="mz-tb"> da saqlanadi (tools/mashq-qolip.py) — sahifa tez ochilishi uchun
+  html = html.slice(0, h2end) + '\n<template class="mz-tb">\n  ' + out + "\n</template>\n  " + html.slice(cta);
   console.log(id + ": " + out.length + " belgi");
 }
 fs.writeFileSync(PAGE, html);

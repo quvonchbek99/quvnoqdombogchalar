@@ -84,6 +84,7 @@
   function open(id) {
     var sec = document.getElementById(id);
     if (!sec || !sec.classList.contains("topic")) return false;
+    if (window.kaMavzuOch) window.kaMavzuOch(sec);
     if (window.kaSavol && kaSavol.ready) { try { kaSavol.ready(); } catch (e) {} }
     var D = build(sec, id), i = 0, frag = 0;
     var ov = document.createElement("div"); ov.className = "ks-ov" + (ls("ks.3d") === "0" ? "" : " d3") + (ls("ks.light") === "1" ? " light" : "");

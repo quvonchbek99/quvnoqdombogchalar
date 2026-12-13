@@ -178,15 +178,21 @@
     if (draw && draw.parentNode === body) body.insertBefore(b, draw.nextSibling);
     else body.insertBefore(b, body.firstChild);
 
+    miniBtns(t.id, body);
+  });
+  // mashqlar.html: mavzu ichi keyinroq (ochilganda) joylanadi — o'shanda ham tugmalarni qo'shamiz
+  document.addEventListener("ka:mavzu-och", function (e) { var s = e.detail; if (s && s.id) miniBtns(s.id, $(".topic-body", s) || s); });
+  function miniBtns(id, body) {
     $$(".savol", body).forEach(function (p) {
+      if (p.__kaAi) return; p.__kaAi = 1;
       var m = el("button", { class: "ai-mini", type: "button", title: "Shu misolni AI bilan tahlil qilish" }, "🤖");
       m.onclick = function () {
         var txt = clean(p.textContent.replace(/^\s*\d+\s*-\s*misol\s*:\s*/i, ""));
-        open({ topic: t.id, mode: "hint", text: txt });
+        open({ topic: id, mode: "hint", text: txt });
       };
       p.appendChild(m);
     });
-  });
+  }
 
   // Yon menyu va header'ga havola
   var dBody = $(".ka-drawer-body");

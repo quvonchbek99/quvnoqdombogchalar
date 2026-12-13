@@ -32,9 +32,13 @@
     el.addEventListener("input", function (e) { var k = e.target.getAttribute("data-k"); if (!k) return; var v = +e.target.value; if (k === "a" && v === 0) v = e.target.value = 0.5; st[k] = v; draw(); });
     draw();
   }
-  ready(function () {
+  // root ichidagi hali chizilmagan grafik/laboratoriyalarni chizadi (mashqlar.html mavzu ochilganda chaqiradi)
+  function scan(root) {
     if (!window.kaChizma) return;
-    Array.prototype.forEach.call(document.querySelectorAll(".mz-plot"), window.kaChizma.mount);
-    Array.prototype.forEach.call(document.querySelectorAll(".mz-parlab"), lab);
-  });
+    root = root || document;
+    Array.prototype.forEach.call(root.querySelectorAll(".mz-plot:not([data-mz-ok])"), function (el) { el.setAttribute("data-mz-ok", ""); window.kaChizma.mount(el); });
+    Array.prototype.forEach.call(root.querySelectorAll(".mz-parlab:not([data-mz-ok])"), function (el) { el.setAttribute("data-mz-ok", ""); lab(el); });
+  }
+  window.kaMavzuBoy = { scan: scan };
+  ready(function () { scan(document); });
 })();
