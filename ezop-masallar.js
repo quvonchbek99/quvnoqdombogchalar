@@ -2410,6 +2410,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u xaridorlarni aldab, ularning ishonchini buzdi", "Chunki un juda qimmat bo'lib qoldi", "Chunki tarozi juda og'ir edi"],
     javob: 0,
     izoh: "Savdogar aldash orqali qisqa muddatda foyda ko'rdi, lekin haqiqiy sabab ishonchni buzgani edi. Aybni boshqa narsaga yuklash muammoni hal qilmaydi, ishonchni esa qayta tiklash qiyin."
+  },
+  {
+    id: "ez-293", mavzu: "mas'uliyat", sarlavha: "Shoshqaloq savdogar",
+    matn: "Bir savdogar bozorga don olib kelgan edi, lekin tushdan keyin shoshilib boshqa ishga ketdi. U donli xaltalarni ochiq maydonda qoldirdi va ustini yopmadi. Kechqurun kuchli yomg'ir yog'di, ertalab esa xaltalardagi donning ko'pi namlanib yaroqsiz bo'lib qoldi.",
+    savol: "Savdogarning donlari nima uchun yaroqsiz bo'lib qoldi?",
+    variantlar: ["Chunki bozorda don narxi tushib ketgan edi", "Chunki u xaltalarni yopmasdan ochiq qoldirgan edi", "Chunki xaltalar juda og'ir edi"],
+    javob: 1,
+    izoh: "Savdogar xaltalarni yopmasdan ketgani uchun yomg'ir donni namladi. Narsani qadrlaydigan kishi uni himoya qilishni ham o'z zimmasiga oladi."
   }
 ];
 
