@@ -2458,7 +2458,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki quti juda og'ir edi va ular siqilib qoldi", "Chunki qutida nafas oladigan havo yetarli emas edi", "Chunki bola ularni bog'ga qaytarib yuborgan edi"],
     javob: 1,
     izoh: "Qopqoq yopiq bo'lib, havo kiradigan teshik yo'q edi, shuning uchun chigirtkalar nafas ololmadi. Jonzotni qo'lga olgan kishi uning hayoti uchun ham mas'ul bo'ladi."
+  },
+  {
+    id: "ez-299", mavzu: "ehtiyotkorlik", sarlavha: "Chol va bog' darvozasi",
+    matn: "Bir chol bog' darvozasining qulfini bahorda sindirib qo'ygan, ammo tuzatishni ertaga qoldirgan edi. Shu kecha ikki ayiq darvozadan kirib, pishgan olmalarni yedi. Ertasi kuni chol darvozaga mustahkam qulf osib, to'siqni tikanlar bilan o'rab chiqdi. Shundan keyin bog'ga hech kim kirolmadi.",
+    savol: "Bog'ga ikkinchi marta kirishning oldini nima oldi?",
+    variantlar: ["Chol darvozani sindirgan qulfni tuzatmagani", "Chol darvozaga qulf osib, to'siqni mustahkamlagani", "Ayiqlarning bog'dan ko'chib ketgani"],
+    javob: 1,
+    izoh: "Chol darvozani mustahkamlagani uchun bog'ga kirish imkonsiz bo'ldi. Muammoni vaqtida hal qilish keyingi zararlarning oldini oladi."
   }
 ];
-
-
