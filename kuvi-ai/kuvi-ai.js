@@ -21,7 +21,7 @@
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-15d";
+  var VER = "2026-12-15e";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
