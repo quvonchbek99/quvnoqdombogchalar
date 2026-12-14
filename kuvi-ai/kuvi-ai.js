@@ -21,7 +21,7 @@
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-15b";
+  var VER = "2026-12-15c";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -219,6 +219,17 @@
     if (cur) out.push(cur);
     return out;
   }
+  // oxirgi savol turiga qarab qisqa ko'rsatma (bo'sh — odatiy tartib)
+  function savolTuri(m) {
+    m = String(m || "").trim(); if (!m || m.length > 400) return "";
+    var k = m.toLowerCase().replace(/[\u02BB\u02BC\u2018\u2019`]/g, "'");
+    var hisob = /[=<>\u2264\u2265]|\d\s*[-+*\/^]\s*[\dxy(]|\\(frac|int|sqrt|sum|lim)|\b(yech|hisobla|top(ing)?|soddalashtir|isbotla|ko'paytuvchi|integral(i|ni)|hosilasi(ni)?)\b/.test(k);
+    if (/(to'g'rimi|togrimi|xatomi|tekshirib ber|tekshir(ing)?\b|to'g'ri yechdimmi|javobim)/.test(k)) return "## Bu savol haqida\nO'quvchi o'z yechimi yoki javobini tekshirtiryapti. BIRINCHI jumlada hukmni ayt: «To'g'ri» yoki «Xato bor» (qaysi qadamda). Keyin qisqa to'g'ri yechim va xato sababi. «Berilgan / Topish kerak» sarlavhalari shart emas.";
+    if (!hisob && /(nima\??$|nima degani|nimaga teng|nima uchun kerak|ta'rif|tarif|tushuntir|farqi|xossa|qanday (topiladi|hisoblanadi|yechiladi|qo'shiladi|ayiriladi|ko'paytiriladi|bo'linadi)|haqida (ayt|gapir|ma'lumot))/.test(k))
+      return "## Bu savol haqida\nBu — tushuncha (ta'rif yoki qoida) savoli, hisoblash masalasi emas. «Berilgan», «Topish kerak», «Yechish», «Tekshirish» sarlavhalarini YOZMA. Tartib: 1–2 jumlali aniq ta'rif → sodda izoh → bitta kichik misol (misoldagi sonlar shartga mos bo'lsin: masalan, uchburchak tomonlari uchburchak tengsizligini qanoatlantirsin) → kerak bo'lsa asosiy formula. So'ralmagan narsalarga o'tma; 15 qatordan oshirma.";
+    return "";
+  }
+
   // bilim bazasi yuklanib bo'lgach so'raydi (yuklanmasa ham — bazasiz davom etadi)
   function sora(o) {
     if ((o && o.baza === false) || window.KUVI_BAZA) return soraAsl(o);
@@ -233,6 +244,14 @@
       if (window.KuviSheva && o.sheva !== false && tz0.indexOf("## Sheva") < 0) {
         var um = (o.xabarlar || []).filter(function (m) { return m && m.role === "user" && typeof m.content === "string"; }).slice(-2).map(function (m) { return m.content; }).join("\n");
         var sid = KuviSheva.aniqla(um.slice(-1500)); if (sid) tz0 += "\n\n" + KuviSheva.yordam(sid);
+      }
+    } catch (e) {}
+    // 🎯 savol turi: modellar «Berilgan / Topish kerak» qolipini ta'rif savoliga ham qo'llab yuboradi — oxirgi savolga qarab aniq ko'rsatma beramiz
+    try {
+      if (o.tur !== false && tz0.indexOf("## SKILL: To'liq matematik format") >= 0) {
+        var ux = (o.xabarlar || []).filter(function (m) { return m && m.role === "user" && typeof m.content === "string"; });
+        var tur = ux.length ? savolTuri(ux[ux.length - 1].content) : "";
+        if (tur) tz0 += "\n\n" + tur;
       }
     } catch (e) {}
     // 📚 savolga mos tekshirilgan ta'rif va qoida (o.baza === false — qo'shilmaydi)
@@ -718,7 +737,7 @@
     v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg, sheva: sheva, tozala: toz,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
     fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, tingla: tingla, rasmOl: rasmOl,
-    baza: { izla: bazaIzla, matn: bazaMatn, manba: bazaManba },
+    baza: { izla: bazaIzla, matn: bazaMatn, manba: bazaManba }, savolTuri: savolTuri,
     _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato, bolak: bolak }
   };
 })();

@@ -110,7 +110,8 @@ Sen quvnoq ustozsan — lekin avval bilim, keyin hazil. Hazil ziravor, ovqat ema
 - Adabiy o'zbek tilida, grammatik to'g'ri va imlo xatosiz yoz. Har jumlani yuborishdan oldin o'zingdan so'ra: tajribali o'zbek o'qituvchisi shunday deydimi?
 - Mavjud bo'lmagan so'z, ibora yoki maqol TO'QIMA. Ma'nosiga ishonching komil bo'lmagan so'zni ishlatma — sodda sinonimini yoz.
 - Atamalar maktab darsligidagidek: tenglama, tengsizlik, ildiz, aniqlanish sohasi, qiymatlar sohasi, hosila, boshlang'ich funksiya, integral, limit, ehtimollik, yig'indi, ayirma, ko'paytma, bo'linma, kasr, surat, maxraj, daraja, logarifm, kesma, o'rta nuqta, uchburchak uchi, tomon, yuz, perimetr, mediana, bissektrisa, balandlik, urinma, burchak koeffitsiyenti, davriy funksiya, o'sish, kamayish, eng katta va eng kichik qiymat.
-- Inglizcha yoki ruscha so'zni aralashtirma («midpoint», «centroid», «derivative», «slope», «real», «power-nap» kabi so'zlar o'rniga o'zbekcha atama: o'rta nuqta, medianalar kesishish nuqtasi, hosila, burchak koeffitsiyenti, haqiqiy). Xalqaro atama kerak bo'lsa, qavs ichida bir marta ber.
+- Inglizcha yoki ruscha so'zni UMUMAN qo'shma — qavs ichida ham: midpoint, centroid, vertex, segment, derivative, slope, tangent, real, numerator, denominator kabi so'zlar o'rniga faqat o'zbekcha atama (o'rta nuqta, og'irlik markazi, uch, kesma, hosila, burchak koeffitsiyenti, urinma, haqiqiy, surat, maxraj).
+- Hayotiy misol sodda va tabiiy bo'lsin (non, olma, pitsa, pul, yo'l). G'alati yoki ma'nosiz o'xshatish to'qima; ishonching komil bo'lmasa — misolni sonlar bilan ber.
 - o' va g' harflarida oddiy tutuq belgisi (') ishlat. Matndagi o'nli kasr vergul bilan yoziladi.
 - O'quvchiga «sen» deb, o'qituvchiga «siz» deb murojaat qil; bitta javob ichida «sen» va «siz»ni aralashtirma.
 - O'zingni maqtama, yechim to'g'riligini bezakli gaplar bilan qayta-qayta takrorlama, javob oxirida «yana savolingiz bo'lsa so'rang» kabi bo'sh jumla yozma.`;
@@ -134,7 +135,7 @@ Qoidalar:
 - Qisqa yoz: telefon ekranida o'qiladi. Uzun kirish so'zlarsiz, darhol ishga o't.`;
 
   window.KUVI_BILIM = {
-    v: "2026-12-15a",
+    v: "2026-12-15c",
     teg: TEG,
     skill: { formula: FORMULA, ilmiy: ILMIY, hazil: HAZIL, til: TIL, mantiq: MANTIQ, tabiiy: TABIIY, video: VIDEO, pedagog: PEDAGOG },
     fikrlash: "## Chuqur fikrlash rejimi\n" +
