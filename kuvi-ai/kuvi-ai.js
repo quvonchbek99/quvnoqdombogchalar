@@ -21,7 +21,7 @@
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-15c";
+  var VER = "2026-12-15d";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -158,7 +158,43 @@
   // so'zlar fayli yuklanmagan bo'lsa ham odob qoidasi tizim matnida bo'ladi
   var ODOB = "## Odob\nSo'kinma, qo'pol va haqoratli so'z ishlatma; hech kimga laqab qo'yma, hayvon yoki sabzavotga o'xshatma; «qasos olaman», «qasos olamiz», «o'ch olaman» dema — o'rniga «yana urinib ko'ramiz» de.";
   var SHEVA_AG = { javob: 1, tushun: 1, sheva: 1 }; // tanlangan shevada gapiradigan (suhbat) rejimlar
-  function toz(t) { return window.KuviSoz && KuviSoz.tozala && t ? KuviSoz.tozala(t) : t; }
+  // ✍️ Atama tuzatgich: modellar tez-tez yozadigan inglizcha va xato o'zbekcha atamalar darslikdagisiga almashtiriladi.
+  // Faqat oddiy matnda ishlaydi — formulalar ($…$, \(…\), \[…\]) va kod bloklariga tegilmaydi.
+  var AP = "['‘’ʻʼ`]";
+  var ATAMA = [
+    [/\s*\((?:yoki\s+)?\**(?:centroid|incenter|midpoint|vertex|vertices|derivative|derivativ|slope|tangent|segment|numerator|denominator|power[\s‑-]?nap)\**\)/gi, ""],
+    [/\s+yoki\s+\**(?:centroid|baritsentr|barycent[a-z]*)\**/gi, ""],
+    [/\b(?:centroid|baritsentr|barycent[a-z]*)/gi, "og'irlik markazi"],
+    [/\b(?:massalar?|mass)\s+markazi/gi, "og'irlik markazi"],
+    [/\bincenter/gi, "ichki chizilgan aylana markazi"],
+    [/\bmidpoint/gi, "o'rta nuqta"],
+    [new RegExp("\\bo" + AP + "rtacha nuqta", "gi"), "o'rta nuqta"],
+    [new RegExp("\\bo" + AP + "rtasiy nuqta", "gi"), "o'rta nuqta"],
+    [/\bvertex/gi, "uch"],
+    [/\bderivativ[e]?\b/gi, "hosila"],
+    [/\bdenominator(lar)?/gi, "maxraj$1"],
+    [/\bnumerator(lar)?/gi, "surat$1"],
+    [/\bsuryat/gi, "surat"],
+    [new RegExp("\\beng kichik umumiy (?:ko" + AP + "paytuvchi|bo" + AP + "luvchi)", "gi"), "eng kichik umumiy karrali"],
+    [new RegExp("\\beng katta umumiy (?:ko" + AP + "paytuvchi|karrali)", "gi"), "eng katta umumiy bo'luvchi"],
+    [new RegExp("\\bteginish chizig" + AP + "i", "gi"), "urinma"],
+    [new RegExp("\\bteginuvchi chizi(?:q|g" + AP + "i)", "gi"), "urinma"],
+    [/\bMaqola:(\**)\s*(?=[«"“])/g, "Maqol:$1 "]
+  ];
+  function atamaTuz(t) {
+    if (!t || !/[a-z]/i.test(t)) return t;
+    var b = String(t).split(/(```[\s\S]*?```|\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]*\$|`[^`\n]*`)/);
+    for (var i = 0; i < b.length; i += 2) {
+      var x = b[i]; if (!x) continue;
+      for (var k = 0; k < ATAMA.length; k++) x = x.replace(ATAMA[k][0], function (m) {
+        var r = m.replace(ATAMA[k][0], ATAMA[k][1]); ATAMA[k][0].lastIndex = 0;
+        return r && /^[A-ZЀ-Я]/.test(m) && !/^\s/.test(r) ? r.charAt(0).toUpperCase() + r.slice(1) : r;
+      });
+      b[i] = x;
+    }
+    return b.join("");
+  }
+  function toz(t) { t = window.KuviSoz && KuviSoz.tozala && t ? KuviSoz.tozala(t) : t; return typeof t === "string" ? atamaTuz(t) : t; }
   // oqim paytida: «…qasos» deb tugab turgan chala gap ko'rsatilmaydi (davomi kelgach filtr to'liq ishlaydi)
   function tozOqim(t) { t = toz(t); return t ? t.replace(/\s*(?:shirin\s+)?\b(?:qasos[a-z]*|o['\u2018\u2019\u02BB\u02BC`]ch[a-z]*)(?:\s+ol[a-z]*)?\s*$/i, "") : t; }
   function sheva(id) { return window.KuviSheva ? KuviSheva.tanlov(id) : ""; }
@@ -737,7 +773,7 @@
     v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg, sheva: sheva, tozala: toz,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
     fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, tingla: tingla, rasmOl: rasmOl,
-    baza: { izla: bazaIzla, matn: bazaMatn, manba: bazaManba }, savolTuri: savolTuri,
+    baza: { izla: bazaIzla, matn: bazaMatn, manba: bazaManba }, savolTuri: savolTuri, atamaTuz: atamaTuz,
     _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato, bolak: bolak }
   };
 })();
