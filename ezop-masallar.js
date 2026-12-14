@@ -2442,6 +2442,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki duradgor yashil yog'ochni quritmasdan ishlatgan", "Chunki stol juda og'ir bo'lgan", "Chunki qo'shnisi stolga tegib yuborgan"],
     javob: 0,
     izoh: "Yashil yog'och hali namligi bor edi, shu sababli qurigach torayib yorildi. Sabab taxtaning o'zida edi, duradgor esa xatoni boshqa narsaga ag'darmasligi kerak edi."
+  },
+  {
+    id: "ez-297", mavzu: "mas'uliyat", sarlavha: "Ko'prikning sinik taxtasi",
+    matn: "Ariqning ikki tomonida ikki qo'shni yashardi, ularni yog'och ko'prik bog'lab turardi. Ko'prikning bir taxtasi sinib qolgan edi. Birinchi qo'shni buni hech qachon e'tiborga olmadi, ikkinchisi esa sinik taxtani darhol yangisiga almashtirdi. Bahorda suv ko'tarilib, ko'prikning sinik joyi qulab tushdi.",
+    savol: "Suv ko'tarilgandan keyin ariq ustidan kim xavfsiz o'tib ketdi?",
+    variantlar: ["Birinchi qo'shni, chunki u ko'prikka umuman chiqmagan", "Ikkinchi qo'shni, chunki u sinik taxtani vaqtida tuzatgan", "Ikkalasi ham, chunki suv ko'prikdan past edi"],
+    javob: 1,
+    izoh: "Sinik taxtani vaqtida tuzatgan qo'shni ko'prikdan xavfsiz o'tdi. Kichik nuqsonni e'tiborsiz qoldirish keyinroq katta falokatga olib kelishi mumkin."
   }
 ];
 
