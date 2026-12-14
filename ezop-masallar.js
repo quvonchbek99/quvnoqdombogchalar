@@ -2466,5 +2466,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chol darvozani sindirgan qulfni tuzatmagani", "Chol darvozaga qulf osib, to'siqni mustahkamlagani", "Ayiqlarning bog'dan ko'chib ketgani"],
     javob: 1,
     izoh: "Chol darvozani mustahkamlagani uchun bog'ga kirish imkonsiz bo'ldi. Muammoni vaqtida hal qilish keyingi zararlarning oldini oladi."
+  },
+  {
+    id: "ez-300", mavzu: "ehtiyotkorlik", sarlavha: "Yo'lbars va chumolilar",
+    matn: "Yo'lbars o'rmonda o'zini hech kimdan qo'rqmaydigan eng kuchli jonzot deb hisoblardi. Bir kuni u katta daraxt soyasida uxlab yotganida, bir to'da chumoli uning qulog'iga kirib oldi. Yo'lbars chumolilarni haydash uchun yerga urildi, shoxlarga tashlandi, ammo ular qulog'ini tark etmadi. Oxiri kuchli yo'lbars kichik jonzotlar sababli bir necha kun tinchini yo'qotib, qiynalib yurdi.",
+    savol: "Kuchli yo'lbars nima uchun tinchini yo'qotdi?",
+    variantlar: ["Chunki u juda kuchsiz va kasal edi", "Chunki kichik chumolilar uning qulog'iga kirib olgan edi", "Chunki o'rmonda juda ko'p shovqin bor edi"],
+    javob: 1,
+    izoh: "Kuch hamma narsani yengmaydi. Kichik, lekin zarar yetkazadigan narsa katta kuchga ega jonzotni ham qiynashi mumkin, shuning uchun kichik xavfni e'tiborsiz qoldirmaslik kerak."
   }
 ];
