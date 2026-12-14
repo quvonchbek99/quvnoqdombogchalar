@@ -999,6 +999,8 @@ details.how>summary h2{margin:0}
   var FANS = [["all", "🌐 Hammasi", null], ["mat", "📐 Matematika", [31, 32, 19, 0, 1, 2, 3, 4, 5, 6, 7, 8]], ["mantiq", "🧠 Mantiq", [9]], ["zakovat", "🦉 Zakovat", [30]], ["ingliz", "🇬🇧 Ingliz tili", [10]], ["rus", "🇷🇺 Rus tili", [11]], ["fizika", "⚛️ Fizika", [12, 5]], ["kimyo", "🧪 Kimyo", [13]], ["biologiya", "🧬 Biologiya", [14]], ["geografiya", "🌍 Geografiya", [15]], ["tarix", "📜 Tarix", [16]], ["informatika", "💻 Informatika", [17]], ["ona", "📝 Ona tili", [18]], ["adabiyot", "📖 Adabiyot", [21]], ["huquq", "⚖️ Huquq", [22]], ["iqtisod", "💰 Iqtisodiyot", [23]], ["astronomiya", "🔭 Astronomiya", [24]], ["chizma", "✏️ Chizmachilik", [25]], ["ekologiya", "🌱 Ekologiya", [26]], ["tarbiya", "🤝 Tarbiya", [27]], ["chqbt", "🎖️ ChQBT", [28]], ["sport", "🏃 Jismoniy tarbiya", [29]], ["avto", "🚗 Avtotest", [20]]];
   // 🔌 saytdagi alohida fan bo'limlari (Ibrohim tarix, 10-sinf tarbiya, Umida huquq …) — ka-bolimlar.js MANIFEST dan o'zi qo'shiladi
   if (window.KA_BOLIM) window.KA_BOLIM.apply(TOPICS, GROUPS, FANS);
+  // 📜 Ibrohim tarix — asosiy fanlar qatorida, «Tarix» dan keyin
+  (function () { var i = -1, j = -1; FANS.forEach(function (f, k) { if (f[0] === "ibrohim") i = k; if (f[0] === "tarix") j = k; }); if (i > -1 && j > -1 && i !== j + 1) FANS.splice(j + 1, 0, FANS.splice(i, 1)[0]); })();
   var fanParam = ((/[?&]fan=([a-z]+)/i.exec(location.search) || [])[1] || "").toLowerCase();
   var ALLT = TOPICS, ALLF = FANS;
   var TITLE = {}; ALLT.forEach(function (t) { TITLE[t[0]] = t[1]; });
