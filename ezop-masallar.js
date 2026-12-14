@@ -2434,6 +2434,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Katta donni ko'targan chumoli, chunki u kuchliroq edi", "Kichik donni ko'targan chumoli, chunki don kirish joyidan o'tdi", "Ikkalasi ham kirmadi, chunki uyaning eshigi yopiq edi"],
     javob: 1,
     izoh: "Kirish joyi tor bo'lgani uchun yukning hajmi kuchdan ko'ra muhimroq. Kichik don o'tib ketdi, katta don esa tiqilib qoldi."
+  },
+  {
+    id: "ez-296", mavzu: "sabab", sarlavha: "Duradgor va yashil yog'och",
+    matn: "Bir duradgor stol yasash uchun ikki xil taxta tayyorladi: birini uzoq vaqt quritgan, ikkinchisini esa yangi kesib olgan edi. Stol tayyor bo'lib, xonaga qo'yilgach, bir necha kun o'tmay yashil taxtalar qurib torayib, stolda yoriqlar paydo bo'ldi. Qo'shnisi kelib, nima uchun bunday bo'lganini so'radi. Duradgor esa \"Ishimda xato yo'q, taxta o'zi shunday bo'ldi\", deb javob berdi.",
+    savol: "Stol nima uchun yorilib ketdi?",
+    variantlar: ["Chunki duradgor yashil yog'ochni quritmasdan ishlatgan", "Chunki stol juda og'ir bo'lgan", "Chunki qo'shnisi stolga tegib yuborgan"],
+    javob: 0,
+    izoh: "Yashil yog'och hali namligi bor edi, shu sababli qurigach torayib yorildi. Sabab taxtaning o'zida edi, duradgor esa xatoni boshqa narsaga ag'darmasligi kerak edi."
   }
 ];
 
