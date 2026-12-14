@@ -46,6 +46,8 @@
  *        BOT_SECRET     — Telegram agent bot (Apps Script) uchun maxfiy kalit, kamida 24 belgi. Apps Script'da ham
  *                         Skript xossasi KUVI_BOT_KALIT = shu qiymat bo'lishi kerak. Qo'yilmasa bot yo'li yopiq.
  *        Model nomini almashtirish (ixtiyoriy, vergul bilan): CLAUDE_MODEL, OPENAI_MODEL, DEEPSEEK_MODEL, GEMINI_MODEL, OR_MODELS
+ *        BIRINCHI (ixtiyoriy, oddiy o'zgaruvchi) — hamma uchun birinchi sinaladigan miya: gemini, deepseek, claude, openai, groq …
+ *                  Masalan BIRINCHI=gemini: o'zbek tili sifati yuqoriroq; band bo'lsa odatiy tartib (Groq → Cloudflare …) davom etadi.
  *        AGENT_URL — Telegram agent bot (Apps Script web app …/exec); bo'lmasa pastdagi AGENT_URL ishlatiladi
  *   3) Worker manzilini (https://kuvi-ovoz.<...>.workers.dev) sayt sozlamasiga yozamiz.
  * Azure'da «Free F0» tarifini tanlang: oyiga 500 000 belgi bepul, limitdan oshsa pul yechilmaydi — shunchaki to'xtaydi.
@@ -53,7 +55,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-12-04"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-15"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -272,7 +274,7 @@ async function chat(req, env, cors) {
   // effort: low | medium | high — sayt so'ragan fikrlash kuchi; max — javob (o'ylash bilan birga) uchun token chegarasi
   // fikr: true — model qanday o'ylagani ham qaytadi («Fikrlash» qismi); bo'lmasa o'ylash matni yashirin qoladi
   const o = { deep, stream, fikr: !!b.fikr || chuqur, effort: ["low", "medium", "high"].includes(b.effort) ? b.effort : deep ? "medium" : "low", maxT: Math.max(300, Math.min(8000, +b.max || (deep ? 4000 : 1000))),
-    vaqt: +b.vaqt > 0 ? Math.max(15000, Math.min(120000, +b.vaqt)) : 0, miya: PROV[b.miya] ? b.miya : "" };
+    vaqt: +b.vaqt > 0 ? Math.max(15000, Math.min(120000, +b.vaqt)) : 0, miya: PROV[b.miya] ? b.miya : PROV[env.BIRINCHI] ? env.BIRINCHI : "" }; // BIRINCHI — sayt egasi tanlagan «birinchi miya» (hamma uchun)
   // rasmdagi masala: oxirgi foydalanuvchi xabariga rasm qo'shiladi (rasm o'qiy oladigan miya kerak)
   if (b.rasm && b.rasm.b64) {
     const mime = /^image\/(png|jpe?g|webp|gif)$/.test(b.rasm.mime) ? b.rasm.mime : "image/jpeg", b64 = String(b.rasm.b64);
