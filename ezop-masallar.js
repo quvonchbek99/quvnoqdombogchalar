@@ -2450,6 +2450,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Birinchi qo'shni, chunki u ko'prikka umuman chiqmagan", "Ikkinchi qo'shni, chunki u sinik taxtani vaqtida tuzatgan", "Ikkalasi ham, chunki suv ko'prikdan past edi"],
     javob: 1,
     izoh: "Sinik taxtani vaqtida tuzatgan qo'shni ko'prikdan xavfsiz o'tdi. Kichik nuqsonni e'tiborsiz qoldirish keyinroq katta falokatga olib kelishi mumkin."
+  },
+  {
+    id: "ez-298", mavzu: "mas'uliyat", sarlavha: "Chigirtkalarni tutgan bola",
+    matn: "Yoz kunlarining birida bir bola bog' chetida chigirtkalarni tutib, kichkina qutiga solardi. Chigirtkalar uchib ketmasligi uchun u qutining qopqog'ini mahkam yopdi, ammo ichiga hech qanday teshik qilmadi. Bir soatdan keyin qutidan sakrash tovushlari to'xtadi. Bola qutini ochganida, chigirtkalar harakatsiz yotgan edi.",
+    savol: "Chigirtkalar nima uchun harakatsiz qolib ketdi?",
+    variantlar: ["Chunki quti juda og'ir edi va ular siqilib qoldi", "Chunki qutida nafas oladigan havo yetarli emas edi", "Chunki bola ularni bog'ga qaytarib yuborgan edi"],
+    javob: 1,
+    izoh: "Qopqoq yopiq bo'lib, havo kiradigan teshik yo'q edi, shuning uchun chigirtkalar nafas ololmadi. Jonzotni qo'lga olgan kishi uning hayoti uchun ham mas'ul bo'ladi."
   }
 ];
 
