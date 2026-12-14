@@ -21,7 +21,7 @@
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-15a";
+  var VER = "2026-12-15b";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -51,7 +51,92 @@
   }
   function sozlar() { return qoshimcha("sozlar", function () { return !!window.KuviSoz; }); }
   function shevalar() { return qoshimcha("shevalar", function () { return !!window.KuviSheva; }); }
-  sozlar(); shevalar();
+  function bazaYuk() { return qoshimcha("baza", function () { return !!window.KUVI_BAZA; }); }
+  sozlar(); shevalar(); setTimeout(function () { bazaYuk(); }, 1200);
+
+  /* ---------- 📚 Bilim bazasi: savolga mos ta'rif va qoida (elektron kitob + ta'riflar lug'ati) ----------
+   * AI modellarining o'zbekcha atamalari va ta'riflari ko'pincha noaniq — shuning uchun savolga aloqador
+   * tekshirilgan matn tizim xabariga «ishonchli ma'lumot» sifatida qo'shiladi. Baza: kuvi-ai/baza.js (node tools/kuvi-baza.js). */
+  var BZ = null;
+  var BZ_STOP = " nima nimaga nega qanday qanaqa qaysi qancha necha uchun bilan ham lekin yoki agar bolsa bo'lsa bo'ladi boladi shu bu u men menga sen siz biz iltimos kerak bor yo'q yoq deb degani deganda haqida qilib qil qiling ber bering ayt ayting aytib tushuntir tushuntiring tushuntirib sodda oson misol misollar bitta ikkita toping top topish yeching yech yechish yechib hisoblang hisobla isbotla isbotlang korsat ko'rsat ta'rif ta'rifi ta'rifini tarif tarifi qoida qoidasi xossa xossasi xossalari formula formulasi va ni ning ga da dan the what how bugun umuman juda matematika matematikani charchadim tushunmayapman tushunmadim to'g'ri to'g'rimi xato xatomi chiqdi yechdim hisoblayman hisoblash hisoblanadi topaman topiladi yechiladi yechaman salom rahmat yaxshi yozib dastlabki berilgan teng tomonlari ";
+  function bzNorm(t) { return String(t || "").toLowerCase().replace(/[\u02BB\u02BC\u2018\u2019`\u00B4]/g, "'").replace(/\$[^$]*\$/g, " ").replace(/[^a-z\u0400-\u04FF0-9' ]+/g, " "); }
+  // o'zbek tili qo'shimchali — avval kelishik va egalik qo'shimchalarini olib, so'z o'zagi bo'yicha solishtiramiz
+  var BZ_QOSH = ["larining", "larini", "lariga", "larida", "laridan", "larning", "larni", "larga", "larda", "lardan", "lari", "lar", "sining", "sini", "siga", "sida", "sidan", "ining", "ning", "dagi", "idan", "ini", "iga", "ida", "dan", "ni", "ga", "da", "si", "i"];
+  function bzOz(w) {
+    for (var r = 0; r < 2; r++) for (var i = 0; i < BZ_QOSH.length; i++) { var q = BZ_QOSH[i]; if (w.length - q.length >= 4 && w.slice(-q.length) === q) { w = w.slice(0, -q.length); break; } }
+    return w.length > 7 ? w.slice(0, 7) : w;
+  }
+  function bzSoz(t) {
+    var out = [], ko = {};
+    bzNorm(t).split(/\s+/).forEach(function (w) {
+      w = w.replace(/^'+|'+$/g, ""); if (w.length < 3 || /^\d+$/.test(w) || BZ_STOP.indexOf(" " + w + " ") >= 0) return;
+      var o = bzOz(w); if (!ko[o]) { ko[o] = 1; out.push(o); }
+    });
+    return out;
+  }
+  function bzTayyor() {
+    if (BZ) return BZ; var D = window.KUVI_BAZA; if (!D) return null;
+    var el = [], df = {};
+    function qosh(tur, sarl, kalit, matn, ex) {
+      var st = bzSoz(sarl), sk = bzSoz(kalit || ""), sb = bzSoz(matn), e = { tur: tur, sarl: sarl, matn: matn, st: st, s1: {}, s2: {}, s3: {}, ex: ex };
+      st.forEach(function (x) { e.s1[x] = 1; }); sk.forEach(function (x) { if (!e.s1[x]) e.s2[x] = 1; }); sb.forEach(function (x) { if (!e.s1[x] && !e.s2[x]) e.s3[x] = 1; });
+      var k; for (k in e.s1) df[k] = (df[k] || 0) + 1; for (k in e.s2) df[k] = (df[k] || 0) + 1;
+      el.push(e);
+    }
+    (D.a || []).forEach(function (x) { qosh("a", x[0], x[1], x[2]); });
+    (D.k || []).forEach(function (x) { qosh("k", x[2], "", x[3], { sinf: x[0], id: x[1] }); });
+    BZ = { el: el, df: df, n: el.length }; return BZ;
+  }
+  // savol matniga eng mos yozuvlar: [{tur: "a" | "k", sarl, matn, ball, sinf, id}]
+  function bazaIzla(matn, soni) {
+    var Z = bzTayyor(); if (!Z) return [];
+    var xom = String(matn || "").slice(-600), qosh = "";
+    // formuladagi belgilar ham mavzuni bildiradi
+    if (/\blog|\bln\b|\blg\b/i.test(xom)) qosh += " logarifm logarifmik";
+    if (/\b(sin|cos|tg|ctg|tan)\b/i.test(xom)) qosh += " trigonometrik sinus";
+    if (/x\s*(\^\s*\{?2|\u00B2)/i.test(xom)) qosh += " kvadrat";
+    if (/\u221A|sqrt/i.test(xom)) qosh += " ildiz";
+    if (/\u222B|\\int/.test(xom)) qosh += " integral boshlang'ich";
+    if (/\|[^|]+\|/.test(xom)) qosh += " modul";
+    var q = bzSoz(xom + qosh); if (!q.length) return [];
+    var nat = [];
+    Z.el.forEach(function (e) {
+      var b = 0, t = 0;
+      q.forEach(function (w) {
+        var idf = Math.log(1 + Z.n / (1 + (Z.df[w] || 0)));
+        if (e.s1[w]) { b += 3 * idf; t++; } else if (e.s2[w]) { b += 1.6 * idf; t += 0.5; } else if (e.s3[w]) b += 0.35 * idf;
+      });
+      if (!t) return;
+      var qam = t / Math.max(1, e.st.length); // sarlavhaning qancha qismi savolda bor
+      b *= 0.55 + 0.45 * Math.min(1, qam);
+      if (e.tur === "a") b *= 1.25;
+      if (e.tur === "k" && qam < 0.3) return;
+      if (b >= 4.2) nat.push({ tur: e.tur, sarl: e.sarl, matn: e.matn, ball: Math.round(b * 10) / 10, sinf: e.ex && e.ex.sinf, id: e.ex && e.ex.id, qam: qam });
+    });
+    nat.sort(function (x, y) { return y.ball - x.ball; });
+    var out = [], na = 0, nk = 0; soni = soni || 4;
+    for (var i = 0; i < nat.length && out.length < soni; i++) {
+      var x = nat[i]; if (x.ball < nat[0].ball * 0.55) break;
+      if (x.tur === "a") { if (na >= 3) continue; na++; } else { if (nk >= 2) continue; nk++; }
+      out.push(x);
+    }
+    return out;
+  }
+  // tizim xabariga qo'shiladigan matn (topilmasa — bo'sh)
+  function bazaMatn(top) {
+    if (!top || !top.length) return "";
+    var p = ["## Ishonchli ma'lumot (Kuvonch Academy darsligi va ta'riflar lug'ati)\nQuyidagi ta'rif, atama va formulalar tekshirilgan. Savolga aloqador bo'lsa — ta'rif, atama va formulalarni AYNAN shu yerdagidek ishlat, ularga zid gap yozma va atamalarni boshqa tilga o'girma; o'z so'zing bilan sodda izoh va misol qo'sh. Savolga aloqasi bo'lmasa — e'tiborga olma. Bu bo'lim borligini foydalanuvchiga aytma."], jami = 0;
+    top.forEach(function (x) {
+      var m = x.matn.length > 760 ? x.matn.slice(0, 760).replace(/\s+\S*$/, "") + "…" : x.matn;
+      if (jami + m.length > 2300) return; jami += m.length;
+      p.push("- " + (x.tur === "k" ? "[" + x.sinf + "-sinf] " : "") + x.sarl.charAt(0).toUpperCase() + x.sarl.slice(1) + ": " + m);
+    });
+    return p.length > 1 ? p.join("\n") : "";
+  }
+  // javob ostida ko'rsatiladigan kitob havolalari: [{nom, havola}]
+  function bazaManba(top) {
+    return (top || []).filter(function (x) { return x.tur === "k" && x.qam >= 0.5; }).slice(0, 2).map(function (x) { return { nom: x.sinf + "-sinf · " + x.sarl, havola: "kitob.html?sinf=" + x.sinf + "#" + x.id }; });
+  }
   var MIYALAR = ["claude", "openai", "deepseek", "gemini", "groq", "orouter"];
   function miya(n) {
     if (n !== undefined) { n = MIYALAR.indexOf(n) >= 0 ? n : ""; try { localStorage.setItem("kuvi-ai.miya", n); } catch (e) {} return n; }
@@ -59,7 +144,7 @@
     return MIYALAR.indexOf(v) >= 0 ? v : "";
   }
   // agentlar + so'zlar (odob filtri) + shevalar tayyor bo'lgach javob beradi
-  function bilim() { return Promise.all([agentlar(), sozlar(), shevalar()]).then(function (a) { return a[0]; }); }
+  function bilim() { return Promise.all([agentlar(), sozlar(), shevalar(), bazaYuk()["catch"](function () {})]).then(function (a) { return a[0]; }); }
   function agentlar() {
     if (window.KUVI_BILIM) return Promise.resolve(window.KUVI_BILIM);
     if (!bilimP) bilimP = new Promise(function (res, rej) {
@@ -134,7 +219,12 @@
     if (cur) out.push(cur);
     return out;
   }
+  // bilim bazasi yuklanib bo'lgach so'raydi (yuklanmasa ham — bazasiz davom etadi)
   function sora(o) {
+    if ((o && o.baza === false) || window.KUVI_BAZA) return soraAsl(o);
+    return bazaYuk().then(function () { return soraAsl(o); }, function () { return soraAsl(o); });
+  }
+  function soraAsl(o) {
     o = o || {};
     var t0 = Date.now(), lv = +o.fikrlash || 0;
     var tz0 = String(o.tizim || "");
@@ -143,6 +233,17 @@
       if (window.KuviSheva && o.sheva !== false && tz0.indexOf("## Sheva") < 0) {
         var um = (o.xabarlar || []).filter(function (m) { return m && m.role === "user" && typeof m.content === "string"; }).slice(-2).map(function (m) { return m.content; }).join("\n");
         var sid = KuviSheva.aniqla(um.slice(-1500)); if (sid) tz0 += "\n\n" + KuviSheva.yordam(sid);
+      }
+    } catch (e) {}
+    // 📚 savolga mos tekshirilgan ta'rif va qoida (o.baza === false — qo'shilmaydi)
+    var manba = [];
+    try {
+      if (o.baza !== false && tz0.indexOf("## Ishonchli ma'lumot") < 0) {
+        var us = (o.xabarlar || []).filter(function (m) { return m && m.role === "user" && typeof m.content === "string"; });
+        var top = us.length ? bazaIzla(us[us.length - 1].content, 4) : [];
+        var davom = !top.length;
+        if (davom && us.length > 1) top = bazaIzla(us[us.length - 2].content, 3); // «yana misol ber» kabi davom savollari — oldingi savol mavzusi bo'yicha
+        if (top.length) { tz0 += "\n\n" + bazaMatn(top); if (!davom) manba = bazaManba(top); }
       }
     } catch (e) {}
     var asl = o;
@@ -163,7 +264,7 @@
       .then(function (r) {
         if (!r.ok) return r.json()["catch"](function () { return {}; }).then(function (j) { var e = new Error(xato(r.status, j.error)); e.status = r.status; throw e; });
         var model = r.headers.get("X-Kuvi-Model") || "", ct = r.headers.get("Content-Type") || "";
-        var done = function (x) { x.model = x.model || model; x.ms = Date.now() - t0; x.javob = toz(x.javob); x.fikr = toz(x.fikr); if (asl.onJavob && x.javob) asl.onJavob(x.javob); return x; };
+        var done = function (x) { x.model = x.model || model; x.ms = Date.now() - t0; x.manba = manba; x.javob = toz(x.javob); x.fikr = toz(x.fikr); if (asl.onJavob && x.javob) asl.onJavob(x.javob); return x; };
         if (!r.body || !r.body.getReader || !/event-stream/.test(ct)) {
           return r.json().then(function (j) {
             var s = ajrat(String(j.text || "")), f = String(j.fikr || "") + s.f;
@@ -617,6 +718,7 @@
     v: VER, base: BASE, server: server, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg, sheva: sheva, tozala: toz,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
     fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, tingla: tingla, rasmOl: rasmOl,
+    baza: { izla: bazaIzla, matn: bazaMatn, manba: bazaManba },
     _t: { mathAjrat: mathAjrat, ajrat: ajrat, blok: blok, xato: xato, bolak: bolak }
   };
 })();

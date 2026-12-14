@@ -66,7 +66,8 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 .bar .sp{flex:1}
 .ib{font:inherit;font-size:17px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:12px;min-width:40px;height:40px;cursor:pointer}
 .ib.on{background:var(--bad);color:var(--bg);border-color:var(--bad)}
-.ilova{display:flex;align-items:center;gap:8px;margin:2px 6px 6px;font-size:13px;color:var(--text-dim)}.ilova[hidden]{display:none}.ilova img{max-height:64px;border-radius:8px}
+.ilova{display:flex;align-items:center;gap:8px;margin:2px 6px 6px;font-size:13px;color:var(--text-dim)}.ilova[hidden]{display:none}
+.kv-manba{font-size:13px;margin-top:8px;color:var(--text-dim)}.kv-manba a{color:var(--accent,#ffb020);text-decoration:underline;text-underline-offset:2px}.ilova img{max-height:64px;border-radius:8px}
 .ilova button{font:inherit;border:0;background:none;color:var(--text-dim);cursor:pointer;text-decoration:underline}
 .msg.u img{display:block;max-width:220px;border-radius:10px;margin-bottom:6px}
 .send{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--accent);color:var(--bg);min-width:46px;height:40px;padding:0 12px;cursor:pointer}
@@ -149,12 +150,12 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
   </form>
 </div>
 
-<script src="ka-kuvi.js?v=20261215a"></script>
+<script src="ka-kuvi.js?v=20261215b"></script>
 <script src="ka-ai.js?v=20261208"></script>
-<script src="kuvi-ai/agentlar.js?v=20261215a"></script>
-<script src="kuvi-ai/sozlar.js?v=20261215a"></script>
+<script src="kuvi-ai/agentlar.js?v=20261215b"></script>
+<script src="kuvi-ai/sozlar.js?v=20261215b"></script>
 <script src="kuvi-ai/shevalar.js?v=20261208"></script>
-<script src="kuvi-ai/kuvi-ai.js?v=20261215a"></script>
+<script src="kuvi-ai/kuvi-ai.js?v=20261215b"></script>
 <script>
 (function () {
   "use strict";
@@ -205,7 +206,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
       if (x.r === "u") { userBubble(x.t); return; }
       var d = kuviBubble();
       if (x.fikr) { var p = K.fikrPanel(d.querySelector(".fk")); p.tugadi(x.fikr); p.el.querySelector("summary").textContent = "Kuvi qanday fikrladi"; }
-      K.chiz(d.querySelector(".ans"), x.t); K.amallar(d, x.t, { sarlavha: "" }); modelTeg(d, x.model, x.ms);
+      K.chiz(d.querySelector(".ans"), x.t); K.amallar(d, x.t, { sarlavha: "" }); manbaTeg(d, x.manba); modelTeg(d, x.model, x.ms);
     });
     setFace(H.length ? (H[H.length - 1].m || "neutral") : "happy");
     scrollEnd();
@@ -227,6 +228,12 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
       onXato: function (e) { b.textContent = "🎤"; K.toast("Ovoz: " + ((e && e.message) || e)); }
     }).then(function (m) { mik = m; b.classList.add("on"); b.textContent = "■"; K.toast("Gapiring… tugatgach yana bosing"); }, function (e) { K.toast("Mikrofon: " + ((e && e.message) || e)); });
   });
+  // 📖 javob ostida — shu mavzuning elektron kitobdagi sahifasi (Kuvi bilim bazasidan)
+  function manbaTeg(d, mb) {
+    if (!mb || !mb.length) return; var s = document.createElement("div"); s.className = "kv-manba"; s.appendChild(document.createTextNode("📖 Kitobda: "));
+    mb.forEach(function (x, i) { if (i) s.appendChild(document.createTextNode(" · ")); var a = document.createElement("a"); a.href = x.havola; a.textContent = x.nom; s.appendChild(a); });
+    d.appendChild(s);
+  }
   function modelTeg(d, m, ms) { if (!m && !ms) return; var s = document.createElement("div"); s.className = "kv-model"; s.textContent = (m ? "miya: " + m : "") + (ms ? " · " + Math.round(ms / 1000) + " s" : ""); d.appendChild(s); }
   function scrollEnd() { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }
 
@@ -254,7 +261,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
       onJavob: function (j) { var x = K.teg(j); if (x.mood && x.mood !== mood) { mood = x.mood; setFace(mood); } oxirgi = x.t; if (panel && x.t) panel.yigil(); K.chiz(ans, x.t || " "); }
     }).then(function (r) {
       var x = K.teg(r.javob); if (!x.t.trim()) throw new Error("bo‘sh javob keldi");
-      return { t: x.t.trim(), m: x.mood || mood, fikr: r.fikr, model: r.model, ms: r.ms };
+      return { t: x.t.trim(), m: x.mood || mood, fikr: r.fikr, model: r.model, ms: r.ms, manba: r.manba || [] };
     })["catch"](function (e) {
       if (e && e.name === "AbortError") return { t: (oxirgi || "") + "\n\n_(to‘xtatildi)_", m: "neutral", stop: 1 };
       // zaxira: Gemini (Firebase, App Check) — server band yoki ochiq bo'lmasa
@@ -268,8 +275,8 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
       throw e;
     }).then(function (r) {
       if (panel) panel.tugadi(r.fikr || "");
-      K.chiz(ans, r.t); K.amallar(d, r.t, { sarlavha: "" }); modelTeg(d, r.model, r.ms);
-      var H2 = hist(); H2.push({ r: "k", t: r.t, m: r.m, fikr: r.fikr || "", model: r.model || "", ms: r.ms || 0 }); ls(key(), H2.slice(-30));
+      K.chiz(ans, r.t); K.amallar(d, r.t, { sarlavha: "" }); manbaTeg(d, r.manba); modelTeg(d, r.model, r.ms);
+      var H2 = hist(); H2.push({ r: "k", t: r.t, m: r.m, fikr: r.fikr || "", model: r.model || "", ms: r.ms || 0, manba: r.manba || [] }); ls(key(), H2.slice(-30));
       setFace(r.m || "happy");
     }, function (e) {
       if (panel) panel.tugadi(""); d.classList.add("err");

@@ -70,3 +70,16 @@ masala yechimi «Berilgan → Yechish → Tekshirish → Javob (\boxed)» tuzilm
   `tushun()` har doim tizim matnida; `gapir(id)` — foydalanuvchi tanlagan sheva (`localStorage["kuvi-ai.sheva"]`, faqat javob/tushun/sheva agentlarida);
   `yordam(id)` — `sora()` o'quvchi yozuvida sheva belgilarini topsa (`aniqla`). `tizim({sheva:false})` — test va hujjatlar shevasiz.
   Lug'atga faqat manbada tasdiqlangan so'z qo'shiladi (fayl boshidagi manbalar ro'yxati).
+
+## Bilim bazasi va til sifati (2026-12-15)
+
+- Bepul modellarning o'zbekchasi noaniq (to'qima atama, inglizcha so'z, xato ta'rif). Shuning uchun `sora()` savolga mos TEKSHIRILGAN matnni
+  tizim xabariga «## Ishonchli ma'lumot» bo'limi qilib qo'shadi: `kuvi-ai/baza.js` (`window.KUVI_BAZA`: `k` — elektron kitobning 212 mavzusi qoidalari,
+  `a` — ta'riflar lug'ati). Baza avtomatik yasaladi: **`node tools/kuvi-baza.js`** (manbalar: `kitob-data/sinf-*.js`, `tools/kuvi-atamalar.txt`).
+  Kitob yoki lug'at o'zgarsa — generatorni qayta ishga tushir va `VER` ni yangila. Yangi ta'rif — faqat `tools/kuvi-atamalar.txt` ga (darslikka mos, tekshirilgan).
+- Qidiruv: `KuviAI.baza.izla(matn, n)` (o'zak bo'yicha, qo'shimchalar olib tashlanadi), `baza.matn(top)`, `baza.manba(top)`; javobda `x.manba = [{nom, havola}]`
+  — kuvi-ai.html javob ostida «📖 Kitobda: …» havolasini chizadi. `sora({baza:false})` — bazasiz. Sinov: `node` bilan `KuviAI.baza.izla("…")`.
+- `agentlar.js`: `til` skilli (savodli o'zbek tili, darslik atamalari, sen/siz), `hazil` — me'yorida (masala ichida hazil yo'q), `formula` — javob shakli
+  savol turiga qarab (masala / ta'rif / tekshirish / suhbat). Modelga misol ibora bersang — u har javobda so'zma-so'z takrorlaydi; misollarni kam yoz.
+- Sifatni jonli tekshirish: kuvonch.uz/kuvi-ai.html konsolida `KuviAI.sora({tizim, xabarlar})` — javobda `.model` bor. Ko'p ketma-ket so'rov Groq limitini
+  tugatadi (model 1–10 daqiqa «soviydi», zaifroq modelga o'tadi) — sinovlarni oz-ozdan qil.
