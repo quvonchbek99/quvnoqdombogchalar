@@ -2498,6 +2498,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Maqtagan bola, chunki u olmaning rangini yaxshi ko'rgan edi", "Tatib ko'rgan bola, chunki u olmani o'zi sinab bilgan edi", "Ikkala bola ham bir xil bilgan, chunki olmalar bir bog'dan edi"],
     javob: 1,
     izoh: "Faqat tashqi ko'rinishga qarab hukm chiqarish xato bo'lishi mumkin. Ishonchli bilim ko'pincha o'zi sinab ko'rishdan keladi."
+  },
+  {
+    id: "ez-304", mavzu: "mantiq", sarlavha: "Uchta do'st va sindirilgan ko'za",
+    matn: "Uy ichidagi sopol ko'za sinib yotardi. Uchta do'st — Akbar, Bahrom va Sami — bir-biriga qaradi. Akbar: \"Ko'zani Bahrom sindirdi\", dedi. Bahrom: \"Men sindirmadim\", dedi. Sami esa: \"Akbar yolg'on gapiryapti\", dedi. Keyinroq ma'lum bo'ldiki, uchalasidan faqat bittasi rost gapirgan.",
+    savol: "Agar uchalasidan faqat bittasi rost gapirgani aniq bo'lsa, ko'zani kim sindirgan?",
+    variantlar: ["Akbar", "Bahrom", "Sami"],
+    javob: 1,
+    izoh: "Agar Akbar sindirgan bo'lsa, Bahrom va Sami rost gapirgan bo'lardi — ikkita rost. Agar Sami sindirgan bo'lsa, yana ikkita rost gap chiqadi. Faqat Bahrom sindirgan bo'lsa, rost gap bittagina qoladi: Akbarniki."
   }
 ];
-
