@@ -2506,5 +2506,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Akbar", "Bahrom", "Sami"],
     javob: 1,
     izoh: "Agar Akbar sindirgan bo'lsa, Bahrom va Sami rost gapirgan bo'lardi — ikkita rost. Agar Sami sindirgan bo'lsa, yana ikkita rost gap chiqadi. Faqat Bahrom sindirgan bo'lsa, rost gap bittagina qoladi: Akbarniki."
+  },
+  {
+    id: "ez-305", mavzu: "mantiq", sarlavha: "Ko'zi ojiz va chiroq",
+    matn: "Ko'zi ojiz bir kishi har kecha qo'lida yoqilgan chiroq ko'tarib yurardi. Do'stlari hayron bo'lib: \"Sen-ku ko'rmaysan, chiroq senga nima kerak?\" deb so'rashdi. Ko'zi ojiz kulib javob berdi: \"Chiroq menga emas, sizlarga kerak. Qorong'ida sizlar meni ko'rmasangiz, urilib ketishingiz mumkin.\"",
+    savol: "Ko'zi ojiz kishi nima uchun chiroq ko'tarib yurardi?",
+    variantlar: ["Chunki u o'z yo'lini ko'rish uchun emas, boshqalar uni ko'rib, urilib ketmasligi uchun", "Chunki u qorong'ida qo'rqardi va yorug'likka intilardi", "Chunki chiroq uning qo'lida chiroyli ko'rinardi"],
+    javob: 0,
+    izoh: "Ko'zi ojiz kishi chiroqni o'zi uchun emas, boshqalar uchun ko'tarardi. Chiroq uni boshqalarga ko'rinadigan qilib, to'qnashuvning oldini olardi."
   }
 ];
