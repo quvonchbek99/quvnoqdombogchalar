@@ -2474,5 +2474,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u juda kuchsiz va kasal edi", "Chunki kichik chumolilar uning qulog'iga kirib olgan edi", "Chunki o'rmonda juda ko'p shovqin bor edi"],
     javob: 1,
     izoh: "Kuch hamma narsani yengmaydi. Kichik, lekin zarar yetkazadigan narsa katta kuchga ega jonzotni ham qiynashi mumkin, shuning uchun kichik xavfni e'tiborsiz qoldirmaslik kerak."
+  },
+  {
+    id: "ez-301", mavzu: "sabab", sarlavha: "Xo'roz va quyosh",
+    matn: "Xo'roz har kuni tong otishidan oldin baland ovozda qichqirar va o'zini quyoshni chaqiradigan kuch deb hisoblardi. Shu tufayli u har kuni ertalab hamma uyg'onishini kutib, o'zini juda muhim sezardi. Bir kuni tunda xo'rozning tomog'i og'rib, ovozi chiqmay qoldi. Ammo ertasi kuni ham tong otdi va quyosh o'z vaqtida chiqdi.",
+    savol: "Xo'roz qichqirmaganda quyosh nima uchun baribir chiqdi?",
+    variantlar: ["Chunki quyosh xo'rozning ovozidan qo'rqardi", "Chunki boshqa xo'roz quyoshni chaqirib qichqirdi", "Chunki quyosh xo'rozning ovozidan qat'i nazar o'z tartibi bilan chiqadi"],
+    javob: 2,
+    izoh: "Xo'roz qichqirishi quyosh chiqishidan oldin sodir bo'lgan, lekin uning sababi emas edi. Ketma-ket sodir bo'lgan ikki voqea bir-biriga sabab bo'lmasligi mumkin."
   }
 ];
