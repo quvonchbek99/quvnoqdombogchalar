@@ -2482,5 +2482,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki quyosh xo'rozning ovozidan qo'rqardi", "Chunki boshqa xo'roz quyoshni chaqirib qichqirdi", "Chunki quyosh xo'rozning ovozidan qat'i nazar o'z tartibi bilan chiqadi"],
     javob: 2,
     izoh: "Xo'roz qichqirishi quyosh chiqishidan oldin sodir bo'lgan, lekin uning sababi emas edi. Ketma-ket sodir bo'lgan ikki voqea bir-biriga sabab bo'lmasligi mumkin."
+  },
+  {
+    id: "ez-302", mavzu: "mantiq", sarlavha: "Tulki va ovchi",
+    matn: "Ovchi tulkini izlab o'rmonga kirdi. Tulki oldida ikki yo'l turardi: biri yumshoq qumli yo'l, ikkinchisi qattiq toshli tog' yo'li edi. Tulki tog' yo'lini tanladi, chunki bu yerda ovchi uning izini ko'ra olmasdi.",
+    savol: "Tulki nima uchun tog' yo'lini tanladi?",
+    variantlar: ["Tog' yo'lida ko'proq oziq bor edi", "Qumda qadam izlari qolib, ovchi uni topishi mumkin edi", "Tog' yo'li o'rmon yo'lidan qisqa edi"],
+    javob: 1,
+    izoh: "Qumli yerda qadam izlari aniq qoladi, toshli yerda esa deyarli qolmaydi. Shuning uchun tulki izini yashirish uchun tog' yo'lini tanladi."
   }
 ];
