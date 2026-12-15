@@ -2490,5 +2490,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["Tog' yo'lida ko'proq oziq bor edi", "Qumda qadam izlari qolib, ovchi uni topishi mumkin edi", "Tog' yo'li o'rmon yo'lidan qisqa edi"],
     javob: 1,
     izoh: "Qumli yerda qadam izlari aniq qoladi, toshli yerda esa deyarli qolmaydi. Shuning uchun tulki izini yashirish uchun tog' yo'lini tanladi."
+  },
+  {
+    id: "ez-303", mavzu: "mantiq", sarlavha: "Nordon olma",
+    matn: "Ikki bola bog'dan bir xil ko'rinishdagi olma terib keldi. Birinchi bola olmaning qizil rangiga qarab, uni shirin deb maqtadi, lekin tatib ko'rmadi. Ikkinchi bola esa olmadan bir tishlam olib, uning nordonligini bildi.",
+    savol: "Olma haqida to'g'ri bilimni qaysi bola egalladi?",
+    variantlar: ["Maqtagan bola, chunki u olmaning rangini yaxshi ko'rgan edi", "Tatib ko'rgan bola, chunki u olmani o'zi sinab bilgan edi", "Ikkala bola ham bir xil bilgan, chunki olmalar bir bog'dan edi"],
+    javob: 1,
+    izoh: "Faqat tashqi ko'rinishga qarab hukm chiqarish xato bo'lishi mumkin. Ishonchli bilim ko'pincha o'zi sinab ko'rishdan keladi."
   }
 ];
+
