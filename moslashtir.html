@@ -121,9 +121,10 @@
 </div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
-<script src="ka-sinf-oyin.js?v=20261202m"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-sinf-oyin.js?v=20261216a"></script>
 <script src="ka-tarmoq.js?v=20261116a"></script>
 <script>
 (function () {
@@ -285,8 +286,8 @@
       set: set, color: function () { return G.teams.length > 1 ? G.teams[G.turn].color : "#36d399"; },
       onPair: function (ok) {
         var t = G.teams[G.turn];
-        if (ok) { G.ok++; t.score++; drawTeams(t.i); }
-        else { G.no++; if (G.teams.length > 1) G.turn = (G.turn + 1) % G.teams.length; drawTeams(); }
+        if (ok) { G.ok++; t.score++; K.lead(G.teams); drawTeams(t.i); }
+        else { G.no++; if (G.teams.length > 1) { G.turn = (G.turn + 1) % G.teams.length; K.ev("turn", { team: G.teams[G.turn].name }); } drawTeams(); }
       },
       onDone: function () {
         G.set++;
@@ -300,7 +301,7 @@
     clearInterval(G.tick);
     var sec = Math.round((Date.now() - G.t0) / 1000);
     if (G.teams.length < 2) {
-      K.snd("win"); K.confetti();
+      K.snd("win", "win"); K.confetti();
       K.notice("🏆", "Barakalla!", "⏱ " + K.mmss(sec) + " · ✅ " + G.ok + " to'g'ri juft · ❌ " + G.no + " xato", function () {
         K.choose("Yana o'ynaymizmi?", [{ label: "🔁 Yana o'ynash", color: "#5ee6c7" }, { label: "⚙️ Sozlamalar", color: "#7c9bff" }], function (i) { if (i === 0) restart(); else back(); });
       }, "good");

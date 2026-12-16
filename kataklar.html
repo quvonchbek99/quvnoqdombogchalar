@@ -104,9 +104,10 @@
 </div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
-<script src="ka-sinf-oyin.js?v=20261202m"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-sinf-oyin.js?v=20261216a"></script>
 <script src="ka-tarmoq.js?v=20261116a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
 <script>
@@ -176,11 +177,12 @@
     drawTeams(); turnMsg();
   }
   function drawTeams(bump) {
+    K.lead(G.teams);
     $("#tb").innerHTML = G.teams.map(function (t) {
       return '<div class="ks-team' + (t.i === G.turn ? " turn" : "") + (bump && bump.indexOf(t.i) > -1 ? " bump" : "") + '" style="--tc:' + t.color + '" data-t="' + t.i + '"><span class="e">' + t.emoji + '</span><span class="n">' + esc(t.name) + (t.range ? '<span class="rg">kartalar ' + t.range + "</span>" : "") + '</span><span class="s">' + t.score + "</span></div>";
     }).join("");
   }
-  function turnMsg() { var t = G.teams[G.turn]; $("#turn").innerHTML = '<span style="color:' + t.color + '">' + t.emoji + " " + esc(t.name) + "</span> navbati — katak tanlang"; }
+  function turnMsg() { var t = G.teams[G.turn]; $("#turn").innerHTML = '<span style="color:' + t.color + '">' + t.emoji + " " + esc(t.name) + "</span> navbati — katak tanlang"; if (G.left > 0) K.ev("turn", { team: t.name }); }
   function next(stay) {
     if (!stay) G.turn = (G.turn + 1) % G.teams.length;
     drawTeams(); turnMsg();
@@ -203,7 +205,7 @@
     var q = K.ask(G.ids, t.L, G.seen, G.cls ? { needOpts: true } : null);
     if (!q) { K.toast("Savol topilmadi — boshqa katak"); return next(true); }
     K.askModal({
-      q: q, title: team.emoji + " " + team.name, color: team.color, value: t.v + " ball", time: cfg.time,
+      q: q, team: team.name, title: team.emoji + " " + team.name, color: team.color, value: t.v + " ball", time: cfg.time,
       cards: G.cls ? { teams: G.teams, cls: G.cls, teamOf: G.teamOf } : null, cardsTitle: "Sirli kataklar",
       onReveal: function (r) { return gainHtml(cardGain(r, t.v)); },
       onAnswer: function (r) {
@@ -224,7 +226,7 @@
   function gainHtml(g) { return '<div class="ks-tstat">' + G.teams.map(function (t, i) { return '<span style="--tc:' + t.color + '">' + t.emoji + " +" + g[i] + "</span>"; }).join("") + "</div>"; }
   function surprise(s, team) {
     var good = { gift: 1, x2: 1, all: 1, again: 1, steal: 1 }[s.k];
-    K.snd(s.k === "bomb" ? "boom" : s.k === "steal" ? "steal" : s.k === "swap" ? "swap" : good ? "coin" : "bad");
+    K.snd(s.k === "bomb" ? "boom" : s.k === "steal" ? "steal" : s.k === "swap" ? "swap" : good ? "coin" : "bad", s.k === "bomb" || good || s.k === "swap" ? null : "lose", { team: team.name });
     K.notice(s.i, s.t, esc(team.emoji + " " + team.name) + ": " + esc(s.d), function () {
       if (s.k === "bomb") { team.score = Math.floor(team.score / 2); next(); }
       else if (s.k === "gift") { team.score += 15; drawTeams([team.i]); next(); }
@@ -232,9 +234,9 @@
       else if (s.k === "all") { G.teams.forEach(function (t) { t.score += 10; }); drawTeams(G.teams.map(function (t) { return t.i; })); next(); }
       else if (s.k === "again") next(true);
       else if (s.k === "skip") next();
-      else if (s.k === "steal") pickTeam("🦊 Kimdan o'g'irlaysiz?", "Tanlangan jamoadan 15 ball sizga o'tadi", function (v) { var x = Math.min(15, Math.max(0, v.score)); v.score -= x; team.score += x; K.snd("steal"); drawTeams([team.i, v.i]); next(); });
-      else if (s.k === "hit") pickTeam("⬇️ Kimga zarba berasiz?", "Tanlangan jamoadan 15 ball ayiriladi", function (v) { v.score -= 15; K.snd("whack"); drawTeams([v.i]); next(); });
-      else if (s.k === "swap") pickTeam("🔄 Kim bilan almashasiz?", "Ikki jamoaning ballari almashadi", function (v) { var x = v.score; v.score = team.score; team.score = x; K.snd("swap"); drawTeams([team.i, v.i]); next(); });
+      else if (s.k === "steal") pickTeam("🦊 Kimdan o'g'irlaysiz?", "Tanlangan jamoadan 15 ball sizga o'tadi", function (v) { var x = Math.min(15, Math.max(0, v.score)); v.score -= x; team.score += x; K.snd("steal", false); drawTeams([team.i, v.i]); next(); });
+      else if (s.k === "hit") pickTeam("⬇️ Kimga zarba berasiz?", "Tanlangan jamoadan 15 ball ayiriladi", function (v) { v.score -= 15; K.snd("whack", "steal"); drawTeams([v.i]); next(); });
+      else if (s.k === "swap") pickTeam("🔄 Kim bilan almashasiz?", "Ikki jamoaning ballari almashadi", function (v) { var x = v.score; v.score = team.score; team.score = x; K.snd("swap", false); drawTeams([team.i, v.i]); next(); });
     }, good ? "good" : "bad");
   }
 

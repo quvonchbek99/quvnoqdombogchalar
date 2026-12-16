@@ -114,9 +114,10 @@
 </div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
-<script src="ka-sinf-oyin.js?v=20261202m"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-sinf-oyin.js?v=20261216a"></script>
 <script src="ka-tarmoq.js?v=20261116a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
 <script>
@@ -179,13 +180,14 @@
     b.innerHTML = h;
   }
   function drawTeams(bump) {
+    K.lead(G.teams);
     $("#tb").innerHTML = G.teams.map(function (t) {
       return '<div class="ks-team' + (t.i === G.turn ? " turn" : "") + (bump && bump.indexOf(t.i) > -1 ? " bump" : "") + '" style="--tc:' + t.color + '"><span class="e">' + t.emoji + '</span><span class="n">' + esc(t.name) + (t.range ? '<span class="rg">kartalar ' + t.range + "</span>" : "") + '</span><span class="s">' + t.score + "</span></div>";
     }).join("");
   }
-  function turnMsg() { var t = G.teams[G.turn]; $("#turn").innerHTML = '<span style="color:' + t.color + '">' + t.emoji + " " + esc(t.name) + "</span> navbati — mavzu va narxni tanlang"; }
+  function turnMsg() { var t = G.teams[G.turn]; $("#turn").innerHTML = '<span style="color:' + t.color + '">' + t.emoji + " " + esc(t.name) + "</span> navbati — mavzu va narxni tanlang"; K.ev("turn", { team: t.name }); }
   function next() {
-    G.turn = (G.turn + 1) % G.teams.length; drawTeams(); turnMsg();
+    G.turn = (G.turn + 1) % G.teams.length; drawTeams(); if (G.left > 0) turnMsg();
     if (G.left <= 0) setTimeout(function () { if (cfg.fin) finalRound(); else finish(); }, 500);
   }
 
@@ -222,7 +224,7 @@
     var others = G.teams.filter(function (t) { return t.i !== team.i && !(x.tried || []).some(function (j) { return j === t.i; }); });
     x.tried = (x.tried || []).concat([team.i]);
     K.askModal({
-      q: q, title: team.emoji + " " + team.name, color: team.color, value: val + " ball" + (x.dd ? " ⚡" : ""), time: cfg.time, disabled: dis,
+      q: q, team: team.name, title: team.emoji + " " + team.name, color: team.color, value: val + " ball" + (x.dd ? " ⚡" : ""), time: cfg.time, disabled: dis,
       onAnswer: function (r) {
         if (r.ok) { team.score += val; team.ok++; x.mark = "✅ " + team.emoji; }
         else { team.no++; if (cfg.neg && !dis.length) team.score -= val; x.mark = "❌"; }
@@ -282,7 +284,7 @@
           var ok = marks[t.i] === CI, d = ok ? t.wager : -t.wager; t.score += d;
           return '<li style="color:' + t.color + '"><b>' + t.emoji + " " + esc(t.name) + "</b>: " + (marks[t.i] == null ? "javob yo'q" : LB[marks[t.i]]) + " — " + (ok ? "✅ +" : "❌ ") + d + "</li>";
         }).join("");
-        K.snd("win");
+        K.snd("win", false);
         K.notice("🏁", q.open ? "Final natijalari" : "To'g'ri javob: " + "ABCD"[q.ci] + ") " + K.plain(q.a), '<ul style="text-align:left;display:inline-block;margin:6px 0">' + res + "</ul>", finish, "good");
       }
     };

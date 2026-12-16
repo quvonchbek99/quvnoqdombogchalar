@@ -108,9 +108,10 @@
 </div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
-<script src="ka-sinf-oyin.js?v=20261202m"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-sinf-oyin.js?v=20261216a"></script>
 <script>
 (function () {
   "use strict";
@@ -200,7 +201,7 @@
   function done() {
     G.spinning = false; $("#spin").disabled = false;
     var who = segs()[current()];
-    K.snd("win"); K.confetti(1800);
+    K.snd("win", "pick"); K.confetti(1800);
     var el = K.notice("🎉", "", '<div class="og-who">' + esc(who) + "</div>", function () {
       if (G.ids) {
         var q = K.ask(G.ids, cfg.lvl, G.seen);

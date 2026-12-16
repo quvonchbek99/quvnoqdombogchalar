@@ -247,11 +247,12 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
 <div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
 <script src="ka-tarmoq.js?v=20261122a"></script>
 <script src="ka-kirish.js?v=20261122a"></script>
 <script src="ka-bulut.js"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
 <script>
 (function () {
   "use strict";
@@ -632,6 +633,8 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
 
   /* ===================== SESSIYA DVIGATELI (yakka telefon yoki proyektor kompyuteri) ===================== */
   var E = null;
+  // 🎵 musiqa va 🤖 Kuvi — faqat proyektor ekranida (telefon-skanerda va «shu telefonda» rejimida emas)
+  function oyin(fn, a, b, c) { if (E && E.where === "proj" && window.kaOyin) kaOyin[fn](a, b, c); }
   function newCur() { return { ans: {}, bc: {}, corr: null, unk: {} }; }
   function studentOf(card) {
     var o = zOwnerOf(E.z, card); if (o > -1) return o < E.n ? o : -1;
@@ -705,7 +708,11 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
     if (c === "scan") return thinkEnd();
     if (c === "more") { if (E.ph === "q" && !E.cur.scan) { E.cur.thinkEnd = Math.max(E.cur.thinkEnd || Date.now(), Date.now()) + 30000; thinkStart(); changed(); } return; }
     if (c !== "cor" && c !== "zax" && c !== "unzax" && c !== "ign" && c !== "clr") autoStop();
-    if (c === "rev" && E.ph === "q") E.ph = "rev";
+    if (c === "rev" && E.ph === "q") {
+      E.ph = "rev";
+      var cj = corrNow(), nj = 0, oj = 0; for (var sj in E.cur.ans) { nj++; if (E.cur.ans[sj] === cj) oj++; }
+      if (cj && nj) oyin("ev", oj * 2 >= nj ? "ok" : "bad");
+    }
     else if (c === "back" && E.ph === "rev") E.ph = "q";
     else if (c === "cor" && E.man) E.cur.corr = L4.indexOf(m.v) > -1 ? m.v : null;
     else if (c === "next") { finishQ(); if (!E.man && E.qi >= E.qs.length) return endSession(); }
@@ -773,6 +780,7 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
     show("vSess"); keepAwake(true);
     if (E.ph === "q") thinkStart();
     if (E.where === "proj") hostRoom(); else camUI();
+    oyin("tugma", $(".sbar"), null, { cls: "btn small" }); oyin("start");
     changed();
     toast("▶ Test davom etmoqda — javoblar saqlangan");
   }
@@ -793,6 +801,7 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
     var go = function () {
       E = base; show("vSess"); keepAwake(true); thinkStart();
       if (where === "proj") hostRoom(); else camUI();
+      oyin("tugma", $(".sbar"), null, { cls: "btn small" }); oyin("start");
       changed();
     };
     if (base.man) return go();
@@ -1149,6 +1158,7 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
   }
   function endSession() {
     if (!E) return;
+    if (E.hist.length) { oyin("ev", "win", {}); if (E.where === "proj") setTimeout(function () { if (window.kaOyin && !$("#vEnd").hidden) kaOyin.stop(); }, 9000); } else oyin("stop");
     camStop(); keepAwake(false);
     var J = lsGet(LS_J, {})[E.rkey] || {}, total = E.hist.length, rows = [];
     for (var i = 0; i < E.n; i++) {
@@ -1180,7 +1190,7 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
     if (E.api) { try { E.api.broadcast({ type: "st", ph: "end", qi: E.qi, qn: 0, man: true, n: 0, names: [], z: {}, a: {}, bc: {}, unk: {}, corr: null, qt: "Test tugadi" }); } catch (e) {} setTimeout(function () { try { E.api.close(); } catch (e) {} }, 800); }
     show("vEnd");
   }
-  $("#eNew").onclick = function () { E = null; clearSess(); renderResume(); show("vSetup"); $("#sJoin").hidden = true; $("#sCode").hidden = true; $("#sCam").hidden = true; renderRoster(); renderZax(); renderAcc(); };
+  $("#eNew").onclick = function () { if (window.kaOyin) kaOyin.stop(); E = null; clearSess(); renderResume(); show("vSetup"); $("#sJoin").hidden = true; $("#sCode").hidden = true; $("#sCam").hidden = true; renderRoster(); renderZax(); renderAcc(); };
   $("#eXls").onclick = function () {
     if (!E || !E.rows) return;
     var head = ["№", "O'quvchi", "Karta", "To'g'ri", "Savollar", "Reyting (0–100)", "Baho", "Ball", "Jami ball"];

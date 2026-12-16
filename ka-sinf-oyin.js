@@ -9,6 +9,7 @@
  *  KSO.ask(ids, lvl, seen, o)      — {q, a, opts[], ci, steps[], tid, L, r} — har safar yangi savol
  *  KSO.askModal(o)                 — savol oynasi: 4 variant, taymer, yechim qadamlari
  *  KSO.teamsUI / podium / confetti / snd / toast / fit / full
+ *  KSO.ev(k, d) / lead(teams)       — 🎵 musiqa va 🤖 Kuvi sharhlari (ka-oyin-ai.js; u ulanmagan bo'lsa — hech narsa qilmaydi)
  *  KSO.room                        — telefon rejimi: xona (kod + QR), o'quvchilar ro'yxati, telefon tomoni
  * Savollar: ka-savollar.js (kaSavol) + fan generatorlari. ES5 — eski telefonlarda ham ishlaydi.
  */
@@ -74,13 +75,36 @@
       if (on && navigator.wakeLock && !wakeLock) navigator.wakeLock.request("screen").then(function (w) { wakeLock = w; w.addEventListener("release", function () { wakeLock = null; }); }).catch(function () {});
       if (!on && wakeLock) { wakeLock.release(); wakeLock = null; }
     } catch (e) {}
+    playing = !!on; STR = {}; ai(on ? "start" : "stop");
   }
+
+  /* ---------------- 🎵 musiqa va 🤖 Kuvi sharhlari: ka-oyin-ai.js ---------------- */
+  var playing = false, STR = {}; // STR — jamoaning ketma-ket to'g'ri javoblari
+  function ai(fn, a, b) { try { if (window.kaOyin && !$(".ks-phone")) return window.kaOyin[fn](a, b); } catch (e) {} }
+  // k: voqea (ok, bad, turn …), d: {team, streak …}. Ovoz o'chirilgan bo'lsa — jim
+  function ev(k, d) { if (soundOn && playing) ai("ev", k, d); }
+  function streak(team, ok) { if (!team) return 0; STR[team] = ok ? (STR[team] || 0) + 1 : 0; return STR[team]; }
+  // yetakchi almashganini kuzatadi (drawTeams ichidan chaqiriladi). key — ball maydoni
+  function lead(teams, key) {
+    if (!teams || teams.length < 2) return; key = key || "score";
+    var s = teams.slice().sort(function (a, b) { return b[key] - a[key]; }), t = s[0];
+    if (!(t[key] > 0)) { teams._lead = null; return; }
+    if (t[key] === s[1][key]) return;
+    if (teams._lead && teams._lead !== t) ev("lead", { team: t.name });
+    teams._lead = t;
+  }
+  function aiBtns(el) { $$(".ks-top", el).forEach(function (t) { var b = $("button", t); if (b) ai("tugma", t, b); }); }
+  function aiInit() { if (!window.kaOyin || codeParam()) return; // o'quvchi telefoni (?kod=…) — jim
+    ai("mute", !soundOn); aiBtns(document); }
 
   /* ---------------- ovozlar ---------------- */
   var AC = null, soundOn = true;
   try { soundOn = localStorage.getItem("ka.kso.sound") !== "0"; } catch (e) {}
-  function snd(kind) {
+  // Kuvi uchun tovush → voqea. snd(kind, e, d): e — boshqa voqea nomi yoki false (sharh kerak emas), d — {team, streak}
+  var SND_EV = { ok: "ok", bad: "bad", boom: "boom", steal: "steal", swap: "swap", coin: "coin", whack: "bad", win: "fin" };
+  function snd(kind, e, d) {
     if (!soundOn) return;
+    if (e !== false && (e || SND_EV[kind])) ev(e || SND_EV[kind], d);
     try {
       AC = AC || new (window.AudioContext || window.webkitAudioContext)();
       if (AC.state === "suspended") AC.resume();
@@ -98,7 +122,7 @@
       });
     } catch (e) {}
   }
-  function setSound(on) { soundOn = !!on; try { localStorage.setItem("ka.kso.sound", on ? "1" : "0"); } catch (e) {} }
+  function setSound(on) { soundOn = !!on; ai("mute", !on); try { localStorage.setItem("ka.kso.sound", on ? "1" : "0"); } catch (e) {} }
 
   /* ---------------- generatorlar: ka-mavzular.js ---------------- */
   function prep(ids) { return M.prep(ids); }
@@ -298,7 +322,7 @@
   // o: {q, title, color, value, time (s, 0 — cheksiz), disabled:[idx], onDone({ok, idx, timeout}), extra:[{t, cls, fn}] (natijadan keyin), steal: bool}
   var LET = ["A", "B", "C", "D", "E", "F"];
   var modal = null;
-  function closeModal() { sink = null; if (KC && modal && modal.cards) KC.min(true); if (modal) { clearInterval(modal.timer); document.removeEventListener("keydown", modal.key); modal.el.remove(); modal = null; } }
+  function closeModal() { ai("jim"); sink = null; if (KC && modal && modal.cards) KC.min(true); if (modal) { clearInterval(modal.timer); document.removeEventListener("keydown", modal.key); modal.el.remove(); modal = null; } }
   function askModal(o) {
     closeModal();
     var q = o.q, el = document.createElement("div");
@@ -323,7 +347,7 @@
     function finishOpen(ok) {
       if (m.done) return; m.done = true; clearInterval(m.timer);
       var jd = $(".ks-judge", el); if (jd) jd.remove();
-      snd(ok ? "ok" : "bad"); vib(ok ? 30 : [60, 40, 60]);
+      snd(ok ? "ok" : "bad", null, { team: o.team, streak: streak(o.team, ok) }); vib(ok ? 30 : [60, 40, 60]);
       var res = { ok: ok, idx: ok ? 0 : 1, open: true };
       var h = '<div class="ks-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "✅ To'g'ri!" : "❌ Noto'g'ri") + '</div><div class="ks-qbtns">';
       (o.extra || []).forEach(function (x, i) { if (!x.when || x.when === (ok ? "ok" : "no")) h += '<button type="button" class="ks-btn ' + (x.cls || "") + '" data-x="' + i + '">' + esc(x.t) + "</button>"; });
@@ -340,16 +364,19 @@
       if (m.done) return; m.done = true; clearInterval(m.timer);
       var ok = idx === q.ci;
       $$(".ks-opt", el).forEach(function (b, i) { b.disabled = true; if (i === q.ci) b.classList.add("right"); else if (i === idx) b.classList.add("wrong"); else b.classList.add("dim"); });
-      snd(ok ? "ok" : "bad"); vib(ok ? 30 : [60, 40, 60]);
+      snd(ok ? "ok" : "bad", timeout ? "timeout" : null, { team: o.team, streak: streak(o.team, ok) }); vib(ok ? 30 : [60, 40, 60]);
       var h = '<div class="ks-verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "✅ To'g'ri!" : timeout ? "⏰ Vaqt tugadi" : "❌ Noto'g'ri") + (ok ? "" : ' — to\'g\'ri javob: <b>' + safe(q.a) + "</b>") + "</div>";
       if (!ok && q.steps.length) h += '<details class="ks-steps" open><summary>💡 Yechim</summary><ol>' + q.steps.slice(0, 6).map(function (s) { return "<li>" + safe(s) + "</li>"; }).join("") + "</ol></details>";
-      h += '<div class="ks-qbtns">';
+      var canAi = !ok && q.a && window.kaOyin && window.kaOyin.tushuntir && !$(".ks-phone");
+      if (canAi) h += '<div class="ks-aibox" hidden></div>';
+      h += '<div class="ks-qbtns">' + (canAi ? '<button type="button" class="ks-btn" data-ai="1">🤖 Kuvi tushuntirsin</button>' : "");
       (o.extra || []).forEach(function (x, i) { if (!x.when || x.when === (ok ? "ok" : "no")) h += '<button type="button" class="ks-btn ' + (x.cls || "") + '" data-x="' + i + '">' + esc(x.t) + "</button>"; });
       h += '<button type="button" class="ks-btn primary" data-go="1">Davom ▶</button></div>';
       foot.innerHTML = h;
       var res = { ok: ok, idx: idx, timeout: !!timeout };
       foot.onclick = function (e) {
         var b = e.target.closest && e.target.closest("button"); if (!b) return;
+        if (b.dataset.ai) { var bx = $(".ks-aibox", foot); b.disabled = true; bx.hidden = false; ai("tushuntir", bx, { q: q.q, a: q.a, steps: q.steps, chosen: idx > -1 ? q.opts[idx] : "" }); try { bx.scrollIntoView({ block: "nearest" }); } catch (x2) {} return; }
         if (b.dataset.go) { closeModal(); if (o.onDone) o.onDone(res); }
         else if (b.dataset.x != null) { var x = o.extra[+b.dataset.x]; closeModal(); if (x.fn) x.fn(res); }
       };
@@ -477,7 +504,8 @@
       '<div class="ks-qbtns">' + (btns || []).map(function (b, i) { return '<button type="button" class="ks-btn ' + (b.cls || "") + '" data-b="' + i + '">' + esc(b.t) + "</button>"; }).join("") + "</div></div>";
     document.body.appendChild(el);
     el.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-b]"); if (b) { var x = btns[+b.dataset.b]; if (!x.keep) el.remove(); if (x.fn) x.fn(); } });
-    snd("win"); confetti();
+    // Kuvi g'olibni e'lon qiladi (tovushdan alohida voqea bermaymiz — ikki marta aytilmasin)
+    snd("win", false); if (L.length) ev(L.length > 1 && L[0].score === L[1].score ? "draw" : "win", { team: L.length > 1 ? L[0].name : "" }); confetti();
     return el;
   }
 
@@ -602,7 +630,7 @@
     el.innerHTML = '<div class="ks-top"><span class="ks-title">' + esc(o.title) + ' · telefonlar</span><span class="ks-dim lv-code"></span><button type="button" class="ks-btn lv-full" aria-label="To\'liq ekran">⛶</button><button type="button" class="ks-btn lv-end">⏹ Tugatish</button></div>' +
       '<div class="lv-lobby" style="flex:1;min-height:0;overflow:auto"></div>' +
       '<div class="lv-play" hidden style="flex:1;min-height:0;overflow:auto"><div style="display:flex;align-items:baseline;gap:12px;margin-bottom:8px"><span class="lv-clock" style="font:900 clamp(30px,5vw,56px)/1 ui-monospace,monospace;color:var(--gold)">0:00</span><span class="ks-dim lv-stat"></span></div><div class="ks-board lv-board"></div></div>';
-    document.body.appendChild(el); full(); wake(true);
+    document.body.appendChild(el); full(); wake(true); aiBtns(el);
     var S = { ph: "wait", end: 0, R: null, timer: 0 };
     function q(s) { return $(s, el); }
     function exit() { clearInterval(S.timer); try { if (S.R) S.R.close(); } catch (e) {} el.remove(); full(false); wake(false); if (o.onExit) o.onExit(); }
@@ -626,7 +654,7 @@
       q(".lv-lobby").hidden = true; q(".lv-play").hidden = false;
       q(".lv-code").textContent = "Kod: " + S.R.code + " · kech qolganlar ham kira oladi";
       S.R.list().forEach(st); redraw();
-      S.timer = setInterval(function () { var s = (S.end - Date.now()) / 1000; q(".lv-clock").textContent = mmss(s); if (s <= 0) finish(); }, 500);
+      S.timer = setInterval(function () { var s = (S.end - Date.now()) / 1000; q(".lv-clock").textContent = mmss(s); if (s <= 30 && !S.l30 && o.min > .5) { S.l30 = 1; ev("last30"); } if (s <= 0) finish(); }, 500);
     }
     function finish() {
       if (S.ph === "end" || !S.R) return;
@@ -692,9 +720,10 @@
   window.KSO = {
     TOPICS: TOPICS, GROUPS: GROUPS, FANS: FANS, TITLE: TITLE, TEAMS: TEAMS, COLORS: COLORS,
     $: $, $$: $$, esc: esc, safe: safe, plain: plain, rnd: rnd, pick: pick, shuffle: shuffle, mmss: mmss, vib: vib, load: load, save: save,
-    toast: toast, fit: fit, full: full, wake: wake, snd: snd, setSound: setSound, sound: function () { return soundOn; },
+    toast: toast, fit: fit, full: full, wake: wake, snd: snd, ev: ev, lead: lead, setSound: setSound, sound: function () { return soundOn; },
     prep: prep, ask: ask, qHtml: qHtml, picker: picker, urlTopics: urlTopics, teamsUI: teamsUI, makeTeams: makeTeams, opts: opts,
     askModal: askModal, closeModal: closeModal, cardsUI: cardsUI, cardClass: cardClass, cardTeams: cardTeams, cardsOpen: cardsOpen, cardsClose: cardsClose, podium: podium, confetti: confetti, choose: choose, notice: notice,
     room: { host: roomHost, join: roomJoin, code: codeParam, board: board, qrSvg: qrSvg, loadQr: loadQr, liveHost: liveHost, livePhone: livePhone }, csv: csv
   };
+  aiInit(); if (!window.kaOyin) document.addEventListener("DOMContentLoaded", aiInit);
 })();

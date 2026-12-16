@@ -121,9 +121,10 @@
 </div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
-<script src="ka-sinf-oyin.js?v=20261202m"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-sinf-oyin.js?v=20261216a"></script>
 <script src="ka-tarmoq.js?v=20261116a"></script>
 <script>
 (function () {
@@ -174,7 +175,7 @@
       clearTimeout(h.t); h.el.classList.add("hit");
       if (h.right) {
         S.combo++; var add = 10 + Math.min(10, (S.combo - 1) * 2); S.score += add; S.ok++;
-        h.el.classList.add("good"); K.snd("ok"); K.vib(25);
+        h.el.classList.add("good"); K.snd("ok", null, { streak: S.combo, team: o.team }); K.vib(25);
         S.log.push({ q: S.q, ok: true });
         qEl.classList.remove("flash"); void qEl.offsetWidth; qEl.classList.add("flash");
         setTimeout(newQ, 280);
@@ -195,7 +196,7 @@
     S.endT = Date.now() + (o.sec || 60) * 1000;
     newQ(); hud();
     S.spawnT = setInterval(spawn, sp[0]); setTimeout(spawn, 200);
-    S.tickT = setInterval(function () { var s = left(); tmEl.textContent = K.mmss(s); tmEl.classList.toggle("low", s <= 10); if (s <= 0) stop(); }, 250);
+    S.tickT = setInterval(function () { var s = left(); tmEl.textContent = K.mmss(s); tmEl.classList.toggle("low", s <= 10); if (s <= 30 && s > 0 && !S.l30 && !o.left && (o.sec || 60) > 30) { S.l30 = 1; K.ev("last30"); } if (s <= 0) stop(); }, 250);
     return { stop: stop, state: S };
   }
   function logHtml(S) {
@@ -266,6 +267,7 @@
     $("#stage").innerHTML = '<div class="mr-ready">' + (G.teams.length > 1 ? '<div style="font-size:80px;line-height:1">' + t.emoji + '</div><h2 style="margin:0;font-size:clamp(26px,4vw,44px);color:' + t.color + '">' + esc(t.name) + " navbati</h2>" : '<h2 style="margin:0;font-size:clamp(26px,4vw,44px)">Tayyormisiz?</h2>') +
       '<p class="ks-dim">' + cfg.sec + ' soniya · faqat to\'g\'ri javobli molni uring!</p><button type="button" class="ks-btn gold big" id="rGo">▶ Boshlash</button></div>';
     $("#rGo").onclick = countdown;
+    if (G.teams.length > 1) K.ev("turn", { team: t.name });
   }
   function countdown() {
     var n = 3;
@@ -277,7 +279,7 @@
   }
   function play() {
     var t = G.teams[G.turn];
-    M = Mole($("#stage"), { ids: G.ids, lvl: cfg.lvl, spd: cfg.spd, holes: cfg.holes, sec: cfg.sec, onEnd: function (S) {
+    M = Mole($("#stage"), { ids: G.ids, lvl: cfg.lvl, spd: cfg.spd, holes: cfg.holes, sec: cfg.sec, team: G.teams.length > 1 ? t.name : "", onEnd: function (S) {
       t.score = S.score; t.ok = S.ok; t.no = S.no; M = null; drawTeams(); K.snd("win");
       var last = G.turn === G.teams.length - 1;
       $("#stage").innerHTML = '<div class="mr-ready"><h2 style="margin:0">' + (G.teams.length > 1 ? t.emoji + " " + esc(t.name) + ": " : "") + "⭐ " + S.score + ' ball</h2><p class="ks-dim">✅ ' + S.ok + " to'g'ri · ❌ " + S.no + ' xato</p>' + logHtml(S) +

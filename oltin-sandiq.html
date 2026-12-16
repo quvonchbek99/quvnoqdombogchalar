@@ -153,9 +153,10 @@
 <div id="phone" hidden></div>
 
 <script src="ka-savollar.js?v=20261030c"></script>
-<script src="ka-bolimlar.js?v=20261202m"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
-<script src="ka-sinf-oyin.js?v=20261202m"></script>
+<script src="ka-oyin-ai.js?v=20261216a"></script>
+<script src="ka-sinf-oyin.js?v=20261216a"></script>
 <script src="ka-tarmoq.js?v=20261116a"></script>
 <script src="ka-karta.js?v=20261117b"></script>
 <script>
@@ -260,6 +261,7 @@
     drawTeams(); turnView();
   }
   function drawTeams(bump, pickable, cb) {
+    K.lead(G.teams, "gold");
     var tb = $("#tb");
     tb.innerHTML = G.teams.map(function (t) {
       var pk = pickable && pickable.indexOf(t.i) > -1;
@@ -272,13 +274,14 @@
     $("#round").textContent = "Savol " + Math.min(G.done + 1, G.total) + " / " + G.total;
     $("#stage").innerHTML = '<div style="font-size:clamp(50px,10vw,110px);line-height:1">' + t.emoji + '</div><h2 style="margin:0;font-size:clamp(26px,4vw,44px);color:' + t.color + '">' + esc(t.name) + ' navbati</h2>' +
       '<p class="ks-dim" style="margin:0">💰 ' + t.gold + " oltin " + badges(t) + '</p><div class="os-turn"><button type="button" class="ks-btn gold big" id="pQ">❓ Savolni ochish</button><button type="button" class="ks-btn big" id="pShop">🛒 Do\'kon</button></div>';
+    K.ev("turn", { team: t.name });
     $("#pQ").onclick = askTeam; $("#pShop").onclick = function () { shop(t, function () { drawTeams(); turnView(); }); };
   }
   function askTeam() {
     var t = G.teams[G.turn], q = K.ask(G.ids, cfg.lvl, G.seen);
     if (!q) { K.toast("Savol topilmadi"); return; }
     K.askModal({
-      q: q, title: t.emoji + " " + t.name, color: t.color, value: "💰 " + t.gold, time: cfg.time,
+      q: q, team: t.name, title: t.emoji + " " + t.name, color: t.color, value: "💰 " + t.gold, time: cfg.time,
       onAnswer: function (r) { if (r.ok) t.ok++; else t.no++; },
       onDone: function (r) { t.asked++; G.done++; if (r.ok) chests(t); else nextTurn(); }
     });
@@ -293,7 +296,7 @@
       var mi = +b.dataset.i, c = picks[mi], wasLuck = t.lk;
       $$(".os-chest", el).forEach(function (x, i) { x.disabled = true; x.innerHTML = '<span class="ic">' + picks[i].i + '</span><span class="tx">' + chestText(picks[i], t) + "</span>"; if (i === mi) x.classList.add("mine"); });
       t.lk = false;
-      K.snd(c.bad ? "bad" : c.k === "steal" ? "steal" : c.k === "swap" ? "swap" : "coin");
+      K.snd(c.bad ? "bad" : c.k === "steal" ? "steal" : c.k === "swap" ? "swap" : "coin", c.bad ? "lose" : null);
       var others = G.teams.filter(function (x) { return x.i !== t.i; });
       var foot = $(".ks-qbtns", el); foot.hidden = false;
       $("button", foot).onclick = function () {
@@ -325,7 +328,7 @@
     el.onclick = function (e) {
       var b = e.target.closest && e.target.closest("button"); if (!b) return;
       if (b.dataset.c) { el.remove(); if (cb) cb(); return; }
-      if (b.dataset.it && !b.disabled) { var r = buy(p, b.dataset.it); if (r === true) { K.snd("coin"); draw(); } else K.toast(r); }
+      if (b.dataset.it && !b.disabled) { var r = buy(p, b.dataset.it); if (r === true) { K.snd("coin", false); draw(); } else K.toast(r); }
     };
   }
   function projFinish() {
@@ -373,7 +376,7 @@
             else ev.push(swap(p, v) ? "🔄 <b>" + esc(p.name) + "</b> ↔ " + esc(v.name) : "🛡️ " + esc(v.name) + " qalqoni almashtirishdan himoya qildi");
           } else { var d = applySelf(c, p); ev.push(c.i + " <b>" + esc(p.name) + "</b> " + (c.k === "shield" ? "qalqon oldi" : c.k === "none" ? "bo'sh sandiq" : d > 0 ? "+" + d : d < 0 ? "−" + (-d) : "hech narsa yo'qotmadi")); }
         });
-        K.snd(open ? "coin" : "bad");
+        K.snd(open ? "coin" : "bad", false); // sharhni «javob ochildi» voqeasi beradi
         G.feed = ev.concat(G.feed).slice(0, 30);
         return '<div class="ks-dim" style="text-align:center">🎁 ' + open + " ta sandiq ochildi</div>" + (ev.length ? '<div class="os-feed" style="max-height:26vh;overflow:auto;margin-top:6px">' + ev.slice(0, 12).map(function (x) { return "<div>" + x + "</div>"; }).join("") + "</div>" : "");
       },
@@ -472,6 +475,7 @@
     redraw();
     L.timer = setInterval(function () {
       var s = (L.end - Date.now()) / 1000; $("#lClock").textContent = K.mmss(s);
+      if (s <= 30 && L && !L.l30 && cfg.min > .5) { L.l30 = 1; K.ev("last30"); }
       if (s <= 0) liveFinish();
     }, 500);
   }
