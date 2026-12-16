@@ -74,15 +74,23 @@
 <script src="ka-savollar-8.js"></script>
 <script src="ka-savollar-9.js"></script>
 <script src="ka-savollar-10.js"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
+<script src="ka-mavzular.js?v=20261217b"></script>
 <script>
+// boshqa fayldagi mavzular (97–102, sinflar, daraja-logarifm, muddatlar…) katalog orqali yuklanadi
 (function(){
+  var id0=new URLSearchParams(location.search).get("mavzu")||"t1", st=document.getElementById("start");
+  if(window.kaSavol.has(id0)||!window.KA_MAVZU) return boshla();
+  st.disabled=true; document.getElementById("ttl").textContent="⏳ Savollar yuklanmoqda…";
+  KA_MAVZU.prep([id0]).then(function(){st.disabled=false;boshla();},boshla);
+function boshla(){
   var qp=new URLSearchParams(location.search);
   var id=qp.get("mavzu")||"t1", lvl=+(qp.get("daraja")||0);
   var S=window.kaSavol;
-  var title=S.title(id);
+  var title=S.has(id)?S.title(id):((window.KA_MAVZU&&KA_MAVZU.TITLE[id])||"Mavzu o'yini");
   document.getElementById("ttl").textContent="🎮 "+title;
   document.title=title+" — kamerali o'yin | Kuvonch Academy";
-  if(!S.has(id)){document.getElementById("noq").style.display="block";document.getElementById("start").disabled=true;return;}
+  if(!S.has(id)){document.getElementById("noq").style.display="block";document.getElementById("start").disabled=true;document.getElementById("start").style.opacity=.45;return;}
 
   var LV=[[0,"Aralash"],[1,"Oson"],[2,"O'rta"],[3,"Murakkab"]];
   var MK=[["pufak","🫧 Pufaklar","zarra"],["yomgir","🌧 Yomg'ir","neon"],["orbita","🪐 Orbita","galaktika"],["nishon","🎯 Nishon","olov"],["pianino","⌨️ Terminal","terminal"]];
@@ -130,6 +138,7 @@
     var s=document.createElement("script");s.src="ka-virtual.js";document.body.appendChild(s);
     var s2=document.createElement("script");s2.src="akkount.js";s2.defer=true;document.body.appendChild(s2);
   };
+}
 })();
 </script>
 <script src="ka-til.js"></script>

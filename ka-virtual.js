@@ -226,7 +226,7 @@
       if (t === "b") { x = R(2, 12); a = R(2, 9); return Qz("x : " + a + " = " + x, a * x, [x + a, x, a * x + a, a * x - a], "x = " + x + " × " + a + " = " + (a * x)); }
       if (t === "kb" || t === "kb2") { x = R(2, 15); a = R(2, 9); b = R(1, 30); var minus = t === "kb2"; c = minus ? a * x - b : a * x + b; if (minus && c <= 0) { b = R(1, a * x - 1); c = a * x - b; } return Qz(a + "x " + (minus ? "− " : "+ ") + b + " = " + c, x, [minus ? (c - b) / a : (c + b) / a, Math.round(c / a), x + 1, x - 1, (minus ? c + b : c - b)], a + "x = " + c + (minus ? " + " : " − ") + b + " = " + (a * x) + "  →  x = " + (a * x) + " : " + a + " = " + x); }
       if (t === "qavs") { x = R(1, 12); b = R(1, 9); a = R(2, 7); c = a * (x + b); return Qz(a + "(x + " + b + ") = " + c, x, [c / a + b, (c - b) / a, x + 1, c - a - b], "x + " + b + " = " + c + " : " + a + " = " + (x + b) + "  →  x = " + (x + b) + " − " + b + " = " + x); }
-      if (t === "ikki") { x = R(2, 12); a = R(4, 9); var cc = R(1, a - 1); b = R(1, 20); var d = (a - cc) * x + b; return Qz(a + "x + " + b + " = " + cc + "x + " + d, x, [(d - b) / (a + cc), x + 1, x - 1, d - b], a + "x − " + cc + "x = " + d + " − " + b + "  →  " + (a - cc === 1 ? "" : a - cc) + "x = " + (d - b) + (a - cc === 1 ? "" : "  →  x = " + x)); }
+      if (t === "ikki") { x = R(2, 12); a = R(4, 9); var cc = R(1, a - 1); b = R(1, 20); var d = (a - cc) * x + b; var cx = cc === 1 ? "x" : cc + "x"; return Qz(a + "x + " + b + " = " + cx + " + " + d, x, [(d - b) / (a + cc), x + 1, x - 1, d - b], a + "x − " + cx + " = " + d + " − " + b + "  →  " + (a - cc === 1 ? "" : a - cc) + "x = " + (d - b) + (a - cc === 1 ? "" : "  →  x = " + x)); }
       if (t === "neg") { x = -R(2, 12); a = R(2, 7); b = R(1, 15); c = a * x + b; return Qz(a + "x + " + b + " = " + mstr(c), x, [-x, (c + b) / a, x + 1, x - 1], a + "x = " + mstr(c) + " − " + b + " = " + mstr(a * x) + "  →  x = " + mstr(a * x) + " : " + a + " = " + mstr(x)); }
       if (t === "frac") { x = R(2, 12) * (a = R(2, 6)); b = R(1, 9); c = x / a + b; return Qz("x/" + a + " + " + b + " = " + c, x, [(c - b) / a, (c + b) * a, c * a, x + a], "x/" + a + " = " + c + " − " + b + " = " + (c - b) + "  →  x = " + (c - b) + " · " + a + " = " + x); }
       x = R(3, 15); a = R(2, 6); b = R(2, 20); c = a * x + b;
@@ -261,7 +261,7 @@
     kasr: { n: "Kasrlar", g: 5, q: function (l) {
       l = lv(l); var a, b, c, d, k, t = typ(l, { 1: ["red"], 2: ["red", "red", "sum"], 3: ["sum", "red", "dif"], 4: ["add", "sub", "red"], 5: ["mul", "div", "add", "sub"] });
       function P(n) { var q = R(2, n), p = R(1, q - 1); while (gcd(p, q) !== 1) p = R(1, q - 1); return [p, q]; }
-      if (t === "red") { var pq = P(l === 1 ? 5 : 9); k = l === 1 ? pick([2, 3]) : R(2, 9); a = pq[0] * k; b = pq[1] * k; var hk = k % 2 === 0 && k > 2 ? (a / 2) + "/" + (b / 2) : k % 3 === 0 && k > 3 ? (a / 3) + "/" + (b / 3) : null; return Qz(a + "/" + b + " = ?", fr(a, b), [hk, fr(pq[1], pq[0]), (pq[0] + 1) + "/" + pq[1], pq[0] + "/" + (pq[1] + 1)], a + "/" + b + " = (" + a + ":" + k + ")/(" + b + ":" + k + ") = " + fr(a, b) + "   (surat va maxraj " + k + " ga bo'lindi)"); }
+      if (t === "red") { var pq = P(l === 1 ? 5 : 9); k = l === 1 ? pick([2, 3]) : R(2, 9); a = pq[0] * k; b = pq[1] * k; var hk = k % 2 === 0 && k > 2 ? (a / 2) + "/" + (b / 2) : k % 3 === 0 && k > 3 ? (a / 3) + "/" + (b / 3) : null; return Qz(a + "/" + b + " = ? (oxirigacha qisqartiring)", fr(a, b), [hk, fr(pq[1], pq[0]), (pq[0] + 1) + "/" + pq[1], pq[0] + "/" + (pq[1] + 1)], a + "/" + b + " = (" + a + ":" + k + ")/(" + b + ":" + k + ") = " + fr(a, b) + "   (surat va maxraj " + k + " ga bo'lindi)"); }
       if (t === "sum" || t === "dif") { b = R(4, 12); a = R(1, b - 2); c = R(1, b - 1 - a); if (t === "dif") { a = R(3, b - 1); c = R(1, a - 1); } var nn = t === "sum" ? a + c : a - c; return Qz(a + "/" + b + (t === "sum" ? " + " : " − ") + c + "/" + b, fr(nn, b), [nn + "/" + (2 * b), fr(nn, b) === nn + "/" + b ? fr(nn + 1, b) : nn + "/" + b, fr(a * c, b)], "Maxrajlar bir xil → suratlar " + (t === "sum" ? "qo'shiladi: " : "ayiriladi: ") + a + (t === "sum" ? " + " : " − ") + c + " = " + nn + " → " + nn + "/" + b + (fr(nn, b) === nn + "/" + b ? "" : " = " + fr(nn, b))); }
       var x = P(6), y = P(8); a = x[0]; b = x[1]; c = y[0]; d = y[1];
       if (b === d) d = d + 1 > 9 ? d - 1 : d + 1, c = Math.min(c, d - 1);
@@ -302,7 +302,7 @@
     yaxlitlash: { n: "Yaxlitlash", g: 4, q: function (l) {
       l = lv(l); var n, v, t = typ(l, { 1: ["10"], 2: ["10", "100"], 3: ["100", "1", "10"], 4: ["01", "1", "1000"], 5: ["01", "1000", "9s", "100"] });
       if (t === "1") { var N1 = R(100, 9990); if (N1 % 10 === 0) N1 += 3; n = N1 / 10; v = Math.round(N1 / 10); var fd = N1 % 10; return Qz(dec(n, 1) + " → butungacha", v, [Math.floor(N1 / 10) === v ? v + 1 : Math.floor(N1 / 10), v + 10, Math.round(N1 / 100) * 10], dec(n, 1) + ": o'ndan biri " + fd + (fd >= 5 ? " ≥ 5 → yuqoriga: " : " < 5 → pastga: ") + v); }
-      if (t === "01") { var N2 = R(101, 999); if (N2 % 10 === 0) N2 += 3; n = N2 / 100; var v10 = Math.round(N2 / 10), fl = Math.floor(N2 / 10), hd = N2 % 10; var f1 = function (x) { return (x / 10).toFixed(1).replace(".", ","); }; return Qz(dec(n, 2) + " → o'ndan birgacha", f1(v10), [f1(fl === v10 ? fl + 1 : fl), String(Math.round(N2 / 100)), f1(v10 + 1), f1(v10 - 1)], dec(n, 2) + ": yuzdan biri " + hd + (hd >= 5 ? " ≥ 5 → yuqoriga: " : " < 5 → pastga: ") + f1(v10)); }
+      if (t === "01") { var N2 = R(101, 999); if (N2 % 10 === 0) N2 += 3; n = N2 / 100; var v10 = Math.round(N2 / 10), fl = Math.floor(N2 / 10), hd = N2 % 10; var f1 = function (x) { return (x / 10).toFixed(1).replace(".", ","); }; return Qz(dec(n, 2) + " → o'ndan birgacha", f1(v10), [f1(fl === v10 ? fl + 1 : fl), v10 % 10 ? String(Math.round(N2 / 100)) : null, f1(v10 + 1), f1(v10 - 1)], dec(n, 2) + ": yuzdan biri " + hd + (hd >= 5 ? " ≥ 5 → yuqoriga: " : " < 5 → pastga: ") + f1(v10)); }
       if (t === "9s") { n = pick([R(1, 9) * 1000 + 950 + R(0, 49), R(1, 9) * 100 + 95 + R(0, 4)]); var big = n >= 1000; v = big ? Math.round(n / 100) * 100 : Math.round(n / 10) * 10; return Qz(n + " → " + (big ? "yuzliklargacha" : "o'nliklargacha"), v, [big ? Math.floor(n / 100) * 100 : Math.floor(n / 10) * 10, big ? Math.floor(n / 100) * 100 + 90 : v - 10, v + (big ? 100 : 10)], n + " → " + v + "   (9 + 1 = 10 → keyingi xonaga o'tadi)"); }
       var st = t === "10" ? 10 : t === "100" ? 100 : 1000;
       n = st === 10 ? R(11, l === 1 ? 99 : 989) : st === 100 ? R(111, 9899) : R(1111, 98999);
@@ -547,7 +547,7 @@
         p = R(1, 6); q = R(2, 9); while (q === p || gcd(p, q) !== 1) { p = R(1, 6); q = R(2, 9); }
         m1 = R(1, 4); m2 = R(2, 6); while (m2 === m1) m2 = R(2, 6);
         if (t === "x4") { x = p * m1; b = q * m1; c = p * m2; d = q * m2; return Qz("x : " + b + " = " + c + " : " + d + ".  x = ?", x, [isInt(b * d / c) ? b * d / c : null, c - d + b > 0 ? c - d + b : null, c, x + 1], "x · " + d + " = " + b + " · " + c + " → x = " + (b * c) + " : " + d + " = " + x + "   (chetki hadlar ko'paytmasi = o'rta hadlar ko'paytmasi)"); }
-        if (t === "simp") { var k = R(2, 9); return Qz((p * k) + " : " + (q * k) + " nisbatni qisqartiring", p + " : " + q, [q + " : " + p, (p * 2) + " : " + (q * 2) === (p * k) + " : " + (q * k) ? (p * 3) + " : " + (q * 3) : (p * 2) + " : " + (q * 2), (p + 1) + " : " + (q + 1), "1 : " + q], "Ikkala hadni " + k + " ga bo'lamiz: " + (p * k) + " : " + k + " = " + p + ",  " + (q * k) + " : " + k + " = " + q); }
+        if (t === "simp") { var k = R(2, 9); return Qz((p * k) + " : " + (q * k) + " nisbatni oxirigacha qisqartiring", p + " : " + q, [q + " : " + p, (p * 2) + " : " + (q * 2) === (p * k) + " : " + (q * k) ? (p * 3) + " : " + (q * 3) : (p * 2) + " : " + (q * 2), (p + 1) + " : " + (q + 1), "1 : " + q], "Ikkala hadni " + k + " ga bo'lamiz: " + (p * k) + " : " + k + " = " + p + ",  " + (q * k) + " : " + k + " = " + q); }
         if (t === "frac") { var M = R(2, 6); d = q * M; x = p * M; return Qz(p + "/" + q + " = x/" + d + ".  x = ?", x, [d - q + p, M, p * q, x + p], "Maxraj " + q + " → " + d + " (" + M + " marta) → surat ham " + M + " marta: " + p + " · " + M + " = " + x); }
         if (t === "rev") { var M2 = R(2, 6); x = q * M2; return Qz(p + " : " + q + " = " + (p * M2) + " : x.  x = ?", x, [p * M2 + (q - p), p * M2 * p / q === Math.round(p * M2 * p / q) ? p * M2 * p / q : null, q + M2, x + q], p + " · " + M2 + " = " + (p * M2) + " → x = " + q + " · " + M2 + " = " + x); }
         if (t === "dir") { var nar = pick([["kg olma", "ming so'm"], ["daftar", "ming so'm"], ["litr benzin", "ming so'm"], ["metr mato", "ming so'm"]]), pr = R(4, 15), k1 = R(2, 6), k2 = R(k1 + 1, 12); return Qz(k1 + " " + nar[0] + " — " + (pr * k1) + " " + nar[1] + ". " + k2 + " " + nar[0] + " — necha " + nar[1] + "?", pr * k2, [pr * k1 + (k2 - k1), pr * k1 * k2, pr * k2 + pr, pr * (k2 - 1)], "Bittasi: " + (pr * k1) + " : " + k1 + " = " + pr + " → " + pr + " · " + k2 + " = " + (pr * k2) + "   (to'g'ri proporsiya)"); }
@@ -558,7 +558,7 @@
           return Qz(w1 + " ishchi ishni " + d1 + " kunda tugatadi. " + w2 + " ishchi necha kunda tugatadi?", d2, [isInt(d1 * w2 / w1) ? d1 * w2 / w1 : null, d1 + (w1 - w2) > 0 ? d1 + (w1 - w2) : null, d1, d2 + 1], "Teskari proporsiya: ishchi × kun o'zgarmas = " + w1 + " · " + d1 + " = " + W + " → " + W + " : " + w2 + " = " + d2 + " kun");
         }
         if (t === "bol") { var mm = R(3, 15), S = (p + q) * mm; return Qz(S + " ni " + p + " : " + q + " nisbatda bo'ling. Katta qismi?", Math.max(p, q) * mm, [isInt(S / 2) ? S / 2 : null, Math.min(p, q) * mm, S - Math.max(p, q), Math.max(p, q) * mm + mm], "Jami " + (p + q) + " ulush: " + S + " : " + (p + q) + " = " + mm + " → katta qism " + Math.max(p, q) + " · " + mm + " = " + (Math.max(p, q) * mm)); }
-        if (t === "mass") { var sc = pick([50000, 100000, 200000, 500000]), cm = sc === 50000 ? 2 * R(1, 9) : R(2, 12), km = cm * sc / 100000; return Qz("Masshtab 1 : " + grp(sc) + ". Xaritada " + cm + " cm. Haqiqiy masofa (km)?", km, [km * 10, cm * sc / 100, isInt(km / 10) ? km / 10 : null, cm * sc / 1000], "1 cm → " + grp(sc) + " cm = " + (sc / 100000) + " km → " + cm + " · " + (sc / 100000) + " = " + km + " km"); }
+        if (t === "mass") { var sc = pick([50000, 100000, 200000, 500000]), cm = sc === 50000 ? 2 * R(1, 9) : R(2, 12), km = cm * sc / 100000; return Qz("Masshtab 1 : " + grp(sc) + ". Xaritada " + cm + " cm. Haqiqiy masofa (km)?", km, [km * 10, cm * sc / 100, isInt(km / 10) ? km / 10 : null, cm * sc / 1000], "1 cm → " + grp(sc) + " cm = " + dec(sc / 100000, 1) + " km → " + cm + " · " + dec(sc / 100000, 1) + " = " + km + " km"); }
         if (t === "uch") { var r = R(2, 6), mu = R(2, 9), sm = p + q + r, Tt = sm * mu; return Qz("a : b : c = " + p + " : " + q + " : " + r + ",  a + b + c = " + Tt + ".  c = ?", r * mu, [p * mu, q * mu === r * mu ? null : q * mu, Tt - r, r * mu + mu], "Jami " + sm + " ulush: " + Tt + " : " + sm + " = " + mu + " → c = " + r + " · " + mu + " = " + (r * mu)); }
         var v1, t1, v2, cands, tr = 0;
         do { v1 = R(4, 9) * 10; t1 = R(2, 6); cands = []; for (var vv = 30; vv <= 120; vv += 10) if (vv !== v1 && (v1 * t1) % vv === 0) cands.push(vv); } while (!cands.length && tr++ < 50);
@@ -990,8 +990,9 @@
     ".kv-q{position:fixed;top:54px;left:50%;transform:translateX(-50%);max-width:94vw;text-align:center;font-weight:800;font-size:clamp(22px,4.6vw,44px);color:#fff;text-shadow:0 0 18px " + TH.acc + ",0 0 4px " + TH.acc + ";pointer-events:none;z-index:5;line-height:1.2;transition:transform .15s}",
     ".kv-q.bump{transform:translateX(-50%) scale(1.12)}",
     ".kv-sub{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);font-size:13px;color:#cfd8ef;opacity:.8;pointer-events:none;z-index:5;text-align:center;max-width:94vw}",
-    ".kv-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%," + TH.acc + "22,rgba(0,0,0,.92) 70%);padding:16px;overflow:auto}",
-    ".kv-card{width:min(560px,100%);background:rgba(10,14,26,.92);border:1px solid " + TH.acc + "66;border-radius:22px;padding:22px 20px;box-shadow:0 0 40px " + TH.acc + "33;text-align:center}",
+    "html.kv-oyinda .kvfab,html.kv-oyinda .kvtip,html.kv-oyinda .kvdot,html.kv-oyinda .ka-mv,html.kv-oyinda .kd-pill,html.kv-oyinda .kd-toast,html.kv-oyinda #ka-til-box,html.kv-oyinda .ka-qtugma{display:none!important}.kvtip{display:none!important}" + // o'yin paytida yordamchi tugmalar javoblarni yopmasin
+    ".kv-ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;background:radial-gradient(circle at 50% 30%," + TH.acc + "22,rgba(0,0,0,.92) 70%);padding:16px;overflow:auto}",
+    ".kv-card{margin:auto;width:min(560px,100%);background:rgba(10,14,26,.92);border:1px solid " + TH.acc + "66;border-radius:22px;padding:22px 20px;box-shadow:0 0 40px " + TH.acc + "33;text-align:center}",
     ".kv-card h1{margin:4px 0 6px;font-size:clamp(22px,5vw,30px);color:#fff;text-shadow:0 0 14px " + TH.acc + "}",
     ".kv-tag{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:" + TH.acc + ";border:1px solid " + TH.acc + "66;border-radius:999px;padding:3px 10px;margin:2px}",
     ".kv-card p{color:#c8d3ee;line-height:1.5;margin:10px 0}",
@@ -1090,7 +1091,7 @@
     } catch (e) {}
   }
   var sGood = function () { beep(660, 0.1, "triangle"); setTimeout(function () { beep(990, 0.16, "triangle"); }, 80); };
-  var sBad = function () { beep(180, 0.25, "sawtooth", 0.08); setTimeout(function () { beep(140, 0.3, "sawtooth", 0.07); }, 120); };
+  var sBad = function () { beep(523, 0.18, "sine", 0.12); setTimeout(function () { beep(440, 0.32, "sine", 0.1); }, 130); };
   var sTick = function (f) { beep(f || 520, 0.06, "square", 0.05); };
   function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; } }
   // f0→f1 chastota siljishi bilan ton
@@ -2942,7 +2943,7 @@
   }
   function begin() {
     if (mech && mech.stop) mech.stop();
-    ov.style.display = "none"; parts = [];
+    ov.style.display = "none"; parts = []; document.documentElement.classList.add("kv-oyinda");
     S.score = [0, 0]; S.ok = 0; S.bad = 0; S.streak = 0; S.best = 0; S.left = CFG.time; S.run = false; S.cd = 3.2; S.pause = 0; S.miss = []; S.retry = []; S.since = 0;
     S.lv = startLevel(); S.maxLv = S.lv; S.up = 0; S.dn = 0; S.qn = 0; S.bosses = 0; S.freeze = 0; S.fifty = 0; S.fast = 0; S.qT = 0; S.curQ = null; S.base = 0; S.nb = []; S.cam = !mouseMode; S.recent = []; bq = [];
     musicStart();
@@ -2952,7 +2953,7 @@
     beep(440, 0.1); setTimeout(function () { beep(440, 0.1); }, 1000); setTimeout(function () { beep(440, 0.1); }, 2000); setTimeout(function () { beep(880, 0.3); }, 3000);
   }
   function endGame() {
-    S.run = false; if (mech && mech.stop) mech.stop(); musicStop(); teachEl.className = "kv-teach"; syncAnsBar();
+    document.documentElement.classList.remove("kv-oyinda"); S.run = false; if (mech && mech.stop) mech.stop(); musicStop(); teachEl.className = "kv-teach"; syncAnsBar();
     if (recOn) { recOn = false; try { rec.stop(); } catch (e) {} micBtn.classList.remove("on"); } var tot = S.score.reduce(function (a, b) { return a + b; }, 0), b = best(), rec = false;
     var my = CFG.duel ? Math.max(S.score[0], S.score[1]) : S.score[0];
     if (my > b) { rec = true; try { localStorage.setItem(LS_BEST, my); } catch (e) {} }

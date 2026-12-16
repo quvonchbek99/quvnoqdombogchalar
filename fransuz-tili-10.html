@@ -111,6 +111,7 @@ label.lb{color:var(--dim);font-size:13px;font-weight:700;min-width:110px}
 .grade{display:none;gap:8px;justify-content:center;flex-wrap:wrap}
 .grade.on{display:flex}
 .sim{display:grid;gap:12px;grid-template-columns:repeat(var(--n),1fr)}
+@media(max-width:700px){.sim{grid-template-columns:minmax(0,1fr)}.scol{min-width:0}}
 .scol{border-radius:18px;padding:10px;border:3px solid var(--tc);background:color-mix(in srgb,var(--tc) 14%,#08201a);display:flex;flex-direction:column;gap:8px}
 .scol .sh{display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(17px,1.8vw,26px)}
 .scol .sh .st2{margin-left:auto;font-size:.8em;color:var(--gold)}
@@ -176,7 +177,7 @@ body.simm .qimg img{max-height:20vh}body.simm .qt{font-size:clamp(20px,2.4vw,38p
 <!-- ===== DARS (AQLIY XARITA) ===== -->
 <section class="scr" id="sLes">
  <div class="top">
-  <button class="btn sm" onclick="show('sSet')">⟵ Orqaga</button>
+  <button class="btn sm" onclick="lesBack()">⟵ Orqaga</button>
   <div><div class="sub" id="lN"></div><div style="font-weight:900;font-size:clamp(20px,2.4vw,34px)" id="lT"></div></div>
   <span class="sp"></span>
   <div class="lbar">
@@ -202,7 +203,7 @@ body.simm .qimg img{max-height:20vh}body.simm .qt{font-size:clamp(20px,2.4vw,38p
   <button class="btn sm" onclick="if(window._q){endGame()}else{window._q=1;toast('Tugatish uchun yana bir marta bosing');setTimeout(function(){window._q=0},2500)}">✕</button>
   <span class="badge" id="gProg"></span><span class="badge" id="gTopic"></span><span class="badge" id="gType"></span>
   <span class="sp"></span>
-  <button class="btn sm" id="bMap" onclick="openLes(curQ.topic.id)">🧠 Xarita</button>
+  <button class="btn sm" id="bMap" onclick="gameMap()">🧠 Xarita</button>
   <button class="btn sm" onclick="fs()">⛶</button>
  </div>
  <div class="qwrap">
@@ -245,7 +246,7 @@ function save(){try{localStorage.setItem("frk_set",JSON.stringify({n:S.n,per:S.p
 /* ---------- AUDIO ---------- */
 var AC=null;function beep(f,d,tp,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=tp||"sine";o.frequency.value=f;g.gain.value=v||.15;o.connect(g);g.connect(AC.destination);var t=AC.currentTime;g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
 function sOk(){beep(660,.15);setTimeout(function(){beep(880,.15)},120);setTimeout(function(){beep(1320,.3)},240)}
-function sBad(){beep(220,.35,"sawtooth",.12);setTimeout(function(){beep(160,.4,"sawtooth",.12)},180)}
+function sBad(){beep(523,.16,"sine",.13);setTimeout(function(){beep(440,.3,"sine",.11)},130)}
 function sTick(){beep(1000,.05,"square",.05)}
 
 /* ---------- SOZLASH ---------- */
@@ -296,7 +297,11 @@ function openLes(id){var d=D.find(function(x){return x.id===id});if(!d)return;LS
 function zoomI(src){$("zoomI").src=src;$("zoom").style.display="grid"}
 function lesGo(i){LS.k=i;var n=LS.d.map.br.length;for(var j=0;j<n;j++){var e=$("st"+j);if(e)e.classList.toggle("op",j===i)}drawMap(LS.d,$("map"))}
 function lesStep(dl){var n=LS.d.map.br.length;LS.k=Math.max(-1,Math.min(n-1,LS.k+dl));if(LS.k<0){drawMap(LS.d,$("map"));return}lesGo(LS.k)}
-function playOne(){S.sel={};S.sel[LS.d.id]=1;renderTopics();save();startGame()}
+// o‘yin ichidan ochilgan dars: «Orqaga» o‘yinga qaytaradi, qolgan vaqt davom etadi
+var GM=null;
+function gameMap(){if(!G||!curQ)return;GM={run:!!TM};openLes(curQ.topic.id)}
+function lesBack(){if(GM&&G&&curQ){var g=GM;GM=null;show("sGame");if(g.run&&!G.done&&G.left>0)runTimer();return}GM=null;show("sSet")}
+function playOne(){GM=null;S.sel={};S.sel[LS.d.id]=1;renderTopics();save();startGame()}
 
 /* ---------- O‘YIN ---------- */
 var G=null,curQ=null,TM=null;
@@ -313,7 +318,7 @@ var TL={m:"Test",tf:"To‘g‘ri / Noto‘g‘ri",o:"Tartiblash",f:"🧠 Fikr sa
 function drawBoard(){$("gBoard").innerHTML=G.teams.map(function(t,i){return '<div class="chip'+(i===G.turn&&!G.stealing&&S.mode!=="sim"?" cur":"")+'" style="border-left:8px solid '+t.c+'"><span class="em">'+t.em+'</span>'+esc(t.name)+' <span class="sc">'+t.sc+'</span><span class="jk"><button title="50/50" '+(t.j50&&i===G.turn&&S.mode!=="sim"&&curQ&&curQ.q.t==="m"&&!G.done?"":"disabled")+' onclick="j50('+i+')">✂️</button><button title="+15 soniya" '+(t.jt&&(i===G.turn||S.mode==="sim")&&!G.done?"":"disabled")+' onclick="jtime('+i+')">⏱</button></span></div>'}).join("")}
 function nextQ(first){if(!first)G.i++;if(G.i>=G.list.length){endGame();return}
  if(!first)G.turn=(G.turn+1)%G.teams.length;
- curQ=G.list[G.i];var q=curQ.q,t=G.teams[G.turn];G.done=false;G.stealing=false;G.tried={};
+ curQ=G.list[G.i];var q=curQ.q,t=G.teams[G.turn];G.done=false;G.stealing=false;G.stealer=null;G.tried={};
  $("gProg").textContent=(G.i+1)+" / "+G.list.length;$("gTopic").textContent=curQ.topic.n+" "+curQ.topic.t;$("gType").textContent=q.kw?"🔑 Kalit so‘z":TL[q.t];
  $("gTurn").innerHTML='<span class="em">'+t.em+'</span> Navbat: <span style="color:'+t.c+';filter:brightness(1.6)">'+esc(t.name)+'</span>';
  $("gQ").textContent=q.t==="tf"?"To‘g‘rimi? — "+q.q:q.q;
@@ -348,23 +353,24 @@ function simReveal(){if(G.done)return;G.done=true;stopTimer();var right=curQ.opt
  showExp(winners.length>0,winners.length?("✅ To‘g‘ri javob: "+curQ.opts[right].t+". "):("❌ Hech kim topmadi. To‘g‘ri javob: "+curQ.opts[right].t+". "));
  $("gCtrl").innerHTML='<button class="btn go" onclick="nextQ()">Keyingi savol ⏎</button>';drawBoard()}
 function mkOp(k,txt,fn){var b=document.createElement("button");b.className="op c"+(k%4);b.innerHTML='<span class="L">'+"ABCD"[k%4]+'</span><span>'+esc(txt)+'</span>';b.onclick=fn;return b}
-function startTimer(sec){stopTimer();if(!S.time){$("tb").style.width="100%";return}G.left=sec;G.full=sec;tick();TM=setInterval(function(){G.left-=.25;if(G.left<=5&&Math.abs(G.left-Math.round(G.left))<.01&&G.left>0)sTick();tick();if(G.left<=0){stopTimer();timeUp()}},250)}
+function startTimer(sec){stopTimer();if(!S.time){$("tb").style.width="100%";return}G.left=sec;G.full=sec;tick();runTimer()}
+function runTimer(){stopTimer();TM=setInterval(function(){G.left-=.25;if(G.left<=5&&Math.abs(G.left-Math.round(G.left))<.01&&G.left>0)sTick();tick();if(G.left<=0){stopTimer();timeUp()}},250)}
 function tick(){$("tb").style.width=Math.max(0,G.left/G.full*100)+"%"}
 function stopTimer(){if(TM){clearInterval(TM);TM=null}}
-function timeUp(){if(G.done)return;if(S.mode==="sim"){sBad();toast("⏰ Vaqt tugadi!");simReveal();return}sBad();toast("⏰ Vaqt tugadi!");if(curQ.q.t==="f"){return}if(curQ.q.t==="o"){ordCheck(true);return}fail()}
+function timeUp(){if(G.done)return;if(S.mode==="sim"){sBad();toast("⏰ Vaqt tugadi!");simReveal();return}sBad();toast("⏰ Vaqt tugadi!");if(curQ.q.t==="f"){return}if(curQ.q.t==="o"){ordCheck(true);return}if(G.stealing){revealRight();finish(false);return}fail()}
 function award(i,pts){G.teams[i].sc+=pts;if(pts>0)G.teams[i].ok++;drawBoard()}
-function answer(k){if(G.done||G.tried[k])return;var o=curQ.opts[k],btn=$("gOps").children[k];var who=G.stealing?G.stealer:G.turn;
+function answer(k){if(G.done||G.tried[k])return;if(G.stealing&&G.stealer==null){toast("Avval qaysi jamoa javob berishini tanlang");return}var o=curQ.opts[k],btn=$("gOps").children[k];var who=G.stealing?G.stealer:G.turn;
  if(o.ok){stopTimer();btn.classList.add("right");award(who,G.stealing?50:100+(S.time&&!G.stealing?Math.round(G.left/G.full*20):0));sOk();confetti(40);finish(true)}
  else{G.tried[k]=1;btn.classList.add("wrong");sBad();if(G.stealing){revealRight();finish(false)}else fail()}}
 function fail(){stopTimer();var others=G.teams.map(function(t,i){return i}).filter(function(i){return i!==G.turn});var left=curQ.opts?curQ.opts.filter(function(o,k){return!G.tried[k]}).length:0;
- if(curQ.q.t==="m"&&left>1&&others.length){G.stealing=true;drawBoard();$("gStealBtns").innerHTML=others.map(function(i){var t=G.teams[i];return '<button class="chip" style="border-left:8px solid '+t.c+'" onclick="steal('+i+')"><span class="em">'+t.em+'</span>'+esc(t.name)+'</button>'}).join("")+'<button class="btn" onclick="noSteal()">Hech kim</button>';$("gSteal").classList.add("on")}
+ if(curQ.q.t==="m"&&left>1&&others.length){G.stealing=true;G.stealer=null;drawBoard();$("gStealBtns").innerHTML=others.map(function(i){var t=G.teams[i];return '<button class="chip" style="border-left:8px solid '+t.c+'" onclick="steal('+i+')"><span class="em">'+t.em+'</span>'+esc(t.name)+'</button>'}).join("")+'<button class="btn" onclick="noSteal()">Hech kim</button>';$("gSteal").classList.add("on")}
  else{revealRight();finish(false)}}
 function steal(i){G.stealer=i;$("gSteal").classList.remove("on");$("gTurn").innerHTML='<span class="em">🦊</span> O‘g‘irlayapti: '+esc(G.teams[i].name);startTimer(Math.min(15,S.time||15))}
 function noSteal(){$("gSteal").classList.remove("on");revealRight();finish(false)}
 function revealRight(){if(!curQ.opts)return;curQ.opts.forEach(function(o,k){var b=$("gOps").children[k];if(o.ok)b.classList.add("right");else if(!b.classList.contains("wrong"))b.classList.add("dim")})}
 function finish(ok){G.done=true;stopTimer();$("gSteal").classList.remove("on");$("gOps").querySelectorAll(".op").forEach(function(b){if(!b.classList.contains("right"))b.classList.add("dim")});showExp(ok);
  $("gCtrl").innerHTML=(curQ.topic?'':'')+'<button class="btn go" onclick="nextQ()">Keyingi savol ⏎</button>';drawBoard()}
-function showExp(ok,pre){var e=$("gExp"),q=curQ.q;var head=pre||(ok?"✅ To‘g‘ri! ":"❌ ");if(q.t==="tf"&&!pre)head+=(q.a?"Bu gap TO‘G‘RI. ":"Bu gap NOTO‘G‘RI. ");e.innerHTML="<b>"+head+"💡 Nega?</b> "+esc(q.e||"");e.className="exp on"+(ok?"":(pre?"":" bad"))}
+function showExp(ok,pre){var e=$("gExp"),q=curQ.q;var head=pre||(ok?"✅ To‘g‘ri! ":"❌ ");if(q.t==="tf"&&!pre)head+=(q.a?"Bu gap TO‘G‘RI. ":"Bu gap NOTO‘G‘RI. ");e.innerHTML=q.e?"<b>"+head+"💡 Nega?</b> "+esc(q.e):"<b>"+head+"</b>"+(q.t==="m"&&!pre?" To‘g‘ri javob: "+esc(q.a[0])+".":"");e.className="exp on"+(ok?"":(pre?"":" bad"))}
 function j50(i){var t=G.teams[i];if(!t.j50||curQ.q.t!=="m")return;t.j50=0;var wr=curQ.opts.map(function(o,k){return k}).filter(function(k){return!curQ.opts[k].ok&&!G.tried[k]});shuf(wr).slice(0,2).forEach(function(k){G.tried[k]=1;$("gOps").children[k].classList.add("gone")});drawBoard()}
 function jtime(i){var t=G.teams[i];if(!t.jt||!TM)return;t.jt=0;G.left+=15;G.full+=15;drawBoard();toast("⏱ +15 soniya")}
 function grade(v){if(G.done)return;award(G.turn,v);if(v>=100){sOk();confetti(30)}else if(!v)sBad();$("gGrade").classList.remove("on");showExp(v>=100,"🧠 Baholandi: +"+v+". Mezon: ");finish2()}

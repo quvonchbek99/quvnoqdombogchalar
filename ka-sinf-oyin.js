@@ -109,14 +109,14 @@
       AC = AC || new (window.AudioContext || window.webkitAudioContext)();
       if (AC.state === "suspended") AC.resume();
       var seq = {
-        ok: [[660, .09], [880, .13]], bad: [[220, .18], [160, .22]], win: [[523, .12], [659, .12], [784, .12], [1046, .32]],
+        ok: [[660, .09], [880, .13]], bad: [[523, .14], [440, .28]], win: [[523, .12], [659, .12], [784, .12], [1046, .32]],
         tick: [[1000, .03]], coin: [[988, .06], [1319, .16]], boom: [[120, .1], [80, .25]], pop: [[520, .05]], open: [[392, .07], [523, .07], [659, .12]],
         whack: [[300, .04], [180, .06]], swap: [[440, .08], [330, .08], [440, .08]], steal: [[700, .06], [500, .06], [300, .1]], click: [[800, .025]]
       }[kind] || [];
-      var t = AC.currentTime, saw = kind === "bad" || kind === "boom" || kind === "whack";
+      var t = AC.currentTime, saw = kind === "boom" || kind === "whack";
       seq.forEach(function (s) {
         var o = AC.createOscillator(), g = AC.createGain();
-        o.type = saw ? "sawtooth" : kind === "coin" ? "square" : "triangle"; o.frequency.value = s[0];
+        o.type = saw ? "sawtooth" : kind === "bad" ? "sine" : kind === "coin" ? "square" : "triangle"; o.frequency.value = s[0];
         g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(kind === "coin" ? .08 : .16, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + s[1]);
         o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + s[1] + .02); t += s[1] * .9;
       });

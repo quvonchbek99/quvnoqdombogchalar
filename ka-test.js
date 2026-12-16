@@ -264,7 +264,7 @@
     return {
       on: on, set: set,
       ok: function () { if (!on()) return; tone(660, 0, 0.12); tone(880, 0.12, 0.16); tone(1320, 0.28, 0.22); },
-      bad: function () { if (!on()) return; tone(220, 0, 0.22, "square", 0.12); tone(160, 0.2, 0.3, "square", 0.12); },
+      bad: function () { if (!on()) return; tone(523, 0, 0.18, "sine", 0.16); tone(440, 0.13, 0.34, "sine", 0.14); },
       tick: function () { if (!on()) return; tone(1000, 0, 0.05, "sine", 0.08); },
       done: function () { if (!on()) return; [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.13, 0.25); }); },
       unlock: ac
