@@ -83,3 +83,10 @@ masala yechimi «Berilgan → Yechish → Tekshirish → Javob (\boxed)» tuzilm
   savol turiga qarab (masala / ta'rif / tekshirish / suhbat). Modelga misol ibora bersang — u har javobda so'zma-so'z takrorlaydi; misollarni kam yoz.
 - Sifatni jonli tekshirish: kuvonch.uz/kuvi-ai.html konsolida `KuviAI.sora({tizim, xabarlar})` — javobda `.model` bor. Ko'p ketma-ket so'rov Groq limitini
   tugatadi (model 1–10 daqiqa «soviydi», zaifroq modelga o'tadi) — sinovlarni oz-ozdan qil.
+
+## Jonli suhbat va nutq (2026-12-17)
+
+- `kuvi-ai/suhbat.js` — `KuviSuhbat.och({yubor})`: tinglaydi → o'ylaydi → gapiradi → yana tinglaydi. Ko'rsatmasi alohida va qisqa (`tizim()`): yozma LaTeX qoidalari qo'shilmaydi.
+- Nutq → matn: `KuviAI.tani(blob, til)` avval Azure `/stt` (WAV 16 kHz), xato bo'lsa Groq `/gstt`. O'zbekchani Groq Whisper yomon yozadi.
+- `KuviAI.ovozchi()` — uzun matnni bo'lib, navbat bilan o'qiydi (`/tts` bitta so'rovda 600 belgigacha o'qiydi).
+- Groq'da gpt-oss-120b kunlik limiti tugasa server qwen3.8-27b ga o'tadi — u o'ylamasdan javob berib, hisobda adashadi. Suhbat shuning uchun `KuviSuhbat.sora` orqali avval gpt-oss modellarini (Groq, Cloudflare) sinaydi.

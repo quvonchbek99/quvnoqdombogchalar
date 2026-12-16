@@ -971,6 +971,9 @@ function transcribe(b64) {
     if (azOn()) return kaAI.azSTT(u8, micLang()).then(function (t) { if (t) return t; throw new Error("bo'sh"); })["catch"](function (e) { if (!/bo'sh/.test(String(e && e.message))) kaAI.azFail(e); return gTranscribe(b64); });
     return gTranscribe(b64);
   }
+  // o'zbekcha: avval Azure — Groq'dan ancha aniq yozadi; band yoki oylik limiti tugasa pastdagi tartib ishlaydi
+  if (azOn() && /^uz/i.test(micLang()) && !(C.mic === "auto" && /^(en|ielts|ru)$/.test(C.mode)) && !(window.__azSttT > Date.now()))
+    return kaAI.azSTT(u8, "uz-UZ").then(function (t) { if (t) return t; throw new Error("bo'sh"); })["catch"](function (e) { if (!/bo'sh/.test(String(e && e.message))) window.__azSttT = Date.now() + 600000; return gqOn() ? gqSTT(u8, micLang())["catch"](function (x) { gqFail(x); return gTranscribe(b64); }) : gTranscribe(b64); });
   // 1) Groq Whisper — bepul, kuniga ~8 soat ovoz (Azure limitini tejaydi)
   if (gqOn()) return gqSTT(u8, micLang(), C.mic === "auto" && /^(en|ielts|ru)$/.test(C.mode)).then(function (t) { if (t) return t; throw new Error("bo'sh"); })["catch"](function (e) { if (!/bo'sh/.test(String(e && e.message))) gqFail(e); return viaAz(); });
   return viaAz();
