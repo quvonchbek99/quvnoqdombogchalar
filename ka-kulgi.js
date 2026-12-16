@@ -1,5 +1,6 @@
 /* 😂 Kulgi — Kuvi'ning hazillari va zal kulgisi (askiya ruhida, hammasini o'zimiz yozganmiz; hech kimga taqlid emas, laqab va haqorat yo'q).
  * window.kaKulgi: hazil() — navbatdagi hazil + zal kulgisi; zal() — faqat kulgi (g'alabada); toxta(); tugma(btn) — tugmani ulaydi.
+ * Zal kulgisi haqiqiy: ovoz/kulgi/z1–z7.mp3 — «Sitcom Laughter 9x, Small Audience», Kinoton, freesound.org/s/383207, litsenziya CC0.
  * Yangi hazil: tools/ovoz-kutubxona/kulgi.json ga yozing, gen-kulgi.py ni ishga tushiring va H ro'yxatini yangilang (tartibi bir xil bo'lsin). */
 (function () {
   "use strict";
@@ -60,9 +61,11 @@
     if (W.kaOyin && kaOyin.duck) off = kaOyin.duck();
     function tugat(ms) { if (my === seq) tm = setTimeout(function () { if (my === seq) toxta(); }, ms); }
     if (W.kaOyin && kaOyin.muted && kaOyin.muted()) { tugat(7000); return; }
-    chal("h" + (n < 9 ? "0" : "") + (n + 1), my).then(function () { return my === seq ? chal("zal", my, .9).then(function () { tugat(700); }) : 0; })["catch"](function () { tugat(7000); });
+    chal("h" + (n < 9 ? "0" : "") + (n + 1), my).then(function () { return my === seq ? chal(zalNom(), my, .9).then(function () { tugat(700); }) : 0; })["catch"](function () { tugat(7000); });
   }
-  function zal() { if (cur || (W.kaOyin && kaOyin.muted && kaOyin.muted())) return; chal("zal", seq, .35)["catch"](function () {}); }
+  var oz = 0;
+  function zalNom() { var n; do { n = 1 + Math.floor(Math.random() * 7); } while (n === oz); oz = n; return "z" + n; }
+  function zal() { if (cur || (W.kaOyin && kaOyin.muted && kaOyin.muted())) return; chal(zalNom(), seq, .35)["catch"](function () {}); }
   function tugma(b) { if (!b || b.kaKulgi) return b; b.kaKulgi = 1; b.title = "Hazil ayt"; b.setAttribute("aria-label", "Kuvi hazil aytsin"); b.addEventListener("click", function (e) { e.stopPropagation(); ctx(); hazil(); try { b.blur(); } catch (x) {} }); return b; }
   W.kaKulgi = { hazil: hazil, zal: zal, toxta: toxta, tugma: tugma, H: H };
 })();

@@ -1,5 +1,6 @@
-# 😂 Kulgi to'plami: hazillar o'zimiz yozgan, ovoz — Edge neyron ovozlari (hech kimga taqlid emas). Ishga tushirish: python3 tools/ovoz-kutubxona/gen-kulgi.py
-import os, json, asyncio, subprocess, tempfile, random, certifi
+# Zal kulgisi (z1–z7.mp3) bu yerda yasalmaydi: freesound.org/s/383207, CC0.
+# 😂 Hazillar: hazillar o'zimiz yozgan, ovoz — Edge neyron ovozlari (hech kimga taqlid emas). Ishga tushirish: python3 tools/ovoz-kutubxona/gen-kulgi.py
+import os, json, asyncio, subprocess, tempfile, certifi
 CA = os.path.expanduser('~/.ccr/ca-bundle.crt')
 if os.path.exists(CA): certifi.where = lambda: CA
 import edge_tts
@@ -19,16 +20,4 @@ async def main():
     for i, t in enumerate(H):
         f = os.path.join(tmp, 'h.mp3'); await say(t, 'mf'[i % 2], f, '+6%', '+6Hz')
         ff('-i', f, '-af', 'loudnorm=I=-18:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '48k', os.path.join(OUT, 'h%02d.mp3' % (i + 1)))
-    L = [('Ha-ha-ha-ha-ha!', 'm', '+25%', '-12Hz'), ('Hi-hi-hi-hi-hi!', 'f', '+35%', '+45Hz'), ('Xa-xa-xa-xa!', 'm', '+30%', '+20Hz'), ('Ha-ha-ha-ha-ha-ha!', 'f', '+30%', '+15Hz'), ('Xo-xo-xo-xo!', 'm', '+10%', '-30Hz'), ('Hi-hi-hi! Ha-ha-ha!', 'm', '+35%', '+50Hz')]
-    fs = []
-    for i, (t, v, r, p) in enumerate(L):
-        f = os.path.join(tmp, 'k%d.mp3' % i); await say(t, v, f, r, p); fs.append(f)
-        ff('-i', f, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,loudnorm=I=-18:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '48k', os.path.join(OUT, 'k%d.mp3' % (i + 1)))
-    # zal kulgisi: 18 ta kulgi turli tezlik va kechikish bilan ustma-ust
-    random.seed(7); a = []; fl = []
-    for j in range(18):
-        a += ['-i', fs[j % 6]]; s = random.uniform(.82, 1.28)
-        fl.append('[%d]aresample=24000,asetrate=%d,aresample=24000,adelay=%d,volume=%.2f[a%d]' % (j, 24000 * s, random.randint(0, 1300), random.uniform(.35, 1), j))
-    fl.append(''.join('[a%d]' % j for j in range(18)) + 'amix=inputs=18:normalize=0,aecho=0.7:0.5:45|90:0.25|0.15,atrim=0:3.6,afade=t=in:d=0.15,afade=t=out:st=2.5:d=1.1,loudnorm=I=-18:TP=-2[o]')
-    ff(*a, '-filter_complex', ';'.join(fl), '-map', '[o]', '-ar', '24000', '-ac', '1', '-b:a', '64k', os.path.join(OUT, 'zal.mp3'))
 asyncio.run(main())
