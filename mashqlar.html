@@ -275,7 +275,8 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
 <!-- xlsx faqat admin Excel yuklaganda yuklanadi -->
 <script async src="statistika.js"></script>
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="katex/katex.min.css?v=0.16.11">
+<link rel="stylesheet" href="ka-mavzu-logo.css?v=1">
 <link rel="stylesheet" href="ka-mavzu-boy.css?v=2">
 </head>
 <body>
@@ -11330,8 +11331,11 @@ function renderQuestion() {
   document.getElementById('tm-qtext').textContent = q.q;
   const wrap = document.getElementById('tm-options');
   wrap.innerHTML = '';
-  q.options.forEach((opt, i) => {
-    const id = 'tm-opt-' + i;
+  const tartib = q.options.map((_, i) => i);
+  for (let k = tartib.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [tartib[k], tartib[r]] = [tartib[r], tartib[k]]; }
+  tartib.forEach((i, pos) => {
+    const opt = q.options[i];
+    const id = 'tm-opt-' + pos;
     const label = document.createElement('label');
     label.className = 'tm-opt';
     label.setAttribute('for', id);
@@ -11626,7 +11630,7 @@ if ('serviceWorker' in navigator) {
     }
     ric(qadam, { timeout: 2000 });
   }
-  if (document.readyState === 'complete') setTimeout(bosh, 1500); else window.addEventListener('load', function () { setTimeout(bosh, 1500); });
+  /* 2026-12-17: hamma mavzuni fonda ochish o'chirildi — DOM 70 000 elementga yetib, telefonlarda sahifa qotardi. Mavzu faqat bosilganda ochiladi. */
 
   function initAccordion() {
     var topics = document.querySelectorAll('main section.topic');
@@ -11767,6 +11771,7 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 <script src="kuvonch-menyu.js?v=20261202"></script>
+<script src="ka-mavzu-logo.js?v=1" defer></script>
 <script src="ka-qidiruv.js?v=20261205a" defer></script>
 <script src="ai-yordamchi.js?v=20261213a" defer></script>
 <script src="mashq-generator.js" defer></script>

@@ -4552,7 +4552,7 @@
   var DATA = {}, loading = {}, regd = {}, chain = Promise.resolve();
   function addJs(src) {
     return new Promise(function (ok) {
-      var s = document.createElement("script"); s.src = BASE + src + V;
+      var s = document.createElement("script"); s.async = false; s.src = BASE + src + V; // tartib saqlanadi, yuklash parallel
       s.onload = ok; s.onerror = ok; setTimeout(ok, 15000); document.head.appendChild(s);
     });
   }
@@ -4563,7 +4563,7 @@
     var m = SEC[k];
     return (loading[k] = chain = chain.then(function () {
       var prev = window[m.g]; window[m.g] = [];
-      return m.f.reduce(function (p, f) { return p.then(function () { return addJs(f); }); }, Promise.resolve()).then(function () {
+      return Promise.all(m.f.map(addJs)).then(function () { // 2026-12-17: bo'lim fayllari parallel yuklanadi
         DATA[k] = norm(m, window[m.g], window);
         if (prev === undefined) { try { delete window[m.g]; } catch (e) { window[m.g] = undefined; } } else window[m.g] = prev;
       });
