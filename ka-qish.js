@@ -217,7 +217,7 @@
   // ~30 kadr/s: keyingi kadr taymer bilan so'raladi — brauzer sahifani sekundiga 60 marta yangilamaydi
   function kadr(t) {
     raf = 0;
-    if (sinfBor("ka-oyinda")) { oldingi = 0; tm = setTimeout(navbat, 1500); return; } // to'liq ekranli o'yin ustida qor chizilmaydi (kompyuter qotmasin)
+    if (sinfBor("ka-oyinda") || sinfBor("kv-oyinda")) { oldingi = 0; tm = setTimeout(navbat, 1500); return; } // to'liq ekranli o'yin ustida qor chizilmaydi (kompyuter qotmasin)
     var dt = oldingi ? Math.min((t - oldingi) / 1000, .1) : 0; oldingi = t;
     chiz(dt);
     tm = setTimeout(navbat, 24);
