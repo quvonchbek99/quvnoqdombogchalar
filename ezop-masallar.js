@@ -2522,5 +2522,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Asal", "Suv", "Sut"],
     javob: 1,
     izoh: "\"Asal\" yozilgan xumchada sut bor, demak asal va suv qolgan ikki xumchada. \"Suv\" yozilgan xumcha suv bo'la olmaydi, shuning uchun unda asal bor. Qolgan xumcha, ya'ni \"Sut\" yozilgani, suv bilan to'la."
+  },
+  {
+    id: "ez-307", mavzu: "mantiq", sarlavha: "Qo'ylar sanog'i",
+    matn: "Cho'pon o'n ikki qo'yini tog' yonbag'rida boqardi. Bir kuni bo'ri ulardan uchtasini olib ketdi. Qolgan qo'ylardan ikkitasi o't izlab adashib ketdi, ammo kech kirganda ular o'zlari qo'raga qaytib kelishdi.",
+    savol: "Kechqurun qo'raga nechta qo'y kirdi?",
+    variantlar: ["Yetti", "To'qqiz", "O'n bitta"],
+    javob: 1,
+    izoh: "O'n ikkitadan bo'ri olib ketgan uchtasini ayirsak, to'qqiz qo'y qoladi. Adashgan ikki qo'y qaytib kelgani uchun ular ham shu to'qqiz tarkibida, demak qo'rada to'qqizta qo'y bor."
   }
 ];
