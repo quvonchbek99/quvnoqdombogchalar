@@ -316,7 +316,7 @@
       ["ita3","Ibrohim tarix · 10-sinf At.1 Ikki jahon urushi davri: fashizm, NATO, Marshall (10-sinf)",9],
       ["ita4","Ibrohim tarix · 10-sinf At.2 Mafkura va jamiyat: liberalizm, konservatizm, shovinizm (10-sinf)",8],
       ["ita5","Ibrohim tarix · 11-sinf At. Globallashuv va XXI asr atamalar (11-sinf)",9],
-      ["itb1","Ibrohim tarix · ★ Davlat bayroqlari",246],
+      ["itb1","Ibrohim tarix · ★ Davlat bayroqlari",264],
       ["itb2","Ibrohim tarix · ★ Poytaxtlar",306],
       ["itb3","Ibrohim tarix · ★ Pul birliklari",201],
       ["itb4","Ibrohim tarix · ★ O‘simliklar vatani",66],
