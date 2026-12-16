@@ -123,6 +123,59 @@ C.forEach(function(c,i){if(i%2===0)capQ.push(mc("«"+c[0]+"» qaysi qit‘ada jo
 flagQ.push({t:"m",q:"Qaysi davlat bayrog‘i to‘rtburchak emas (ikki uchburchakdan iborat)?",a:["Nepal","Shveytsariya","Yaponiya","Kanada"],e:"Nepal bayrog‘i — dunyodagi yagona to‘rtburchak bo‘lmagan davlat bayrog‘i."});
 flagQ.push({t:"m",q:"Qaysi davlat bayroqlari kvadrat shaklida?",a:["Shveytsariya va Vatikan","Fransiya va Italiya","Xitoy va Yaponiya","AQSh va Kanada"],e:"Shveytsariya va Vatikan bayroqlari — kvadrat."});
 flagQ.push({t:"m",q:"O‘zbekiston bayrog‘ida nechta yulduz bor?",a:["12","7","10","15"],e:"12 yulduz — 12 oy (yil) va ma’naviy-tarixiy ramz; yangi oy — mustaqillik ramzi."});
+/* 2026-12-17: tarixiy davlatlar bayroqlari (rasmlar saytda: it-img/bayroq-tarix/, o‘zimiz chizgan SVG) va hudud/tashkilot bayroqlari (flagcdn) */
+var HB=[["SSSR (Sovet Ittifoqi)","sssr","1922–1991","Qizil bayroq, o‘roq-bolg‘a va yulduz. 1991-yilda 15 mustaqil davlatga bo‘lindi, jumladan O‘zbekiston."],
+["O‘zbekiston SSR","uzbekiston-ssr","bayroq 1952–1991","Qizil bayroq o‘rtasida oq hoshiyali ko‘k yo‘l. 1991-yil 18-noyabrda hozirgi O‘zbekiston bayrog‘i qabul qilindi."],
+["Usmonli imperiyasi","usmonli","1299–1922 (bayroq 1844-yildan)","Qizil fonda oq yarim oy va yulduz. Bugungi Turkiya bayrog‘i shundan meros."],
+["Rossiya imperiyasi","rossiya-imperiyasi","bayroq 1858–1883","Qora-sariq-oq imperiya bayrog‘i. 1883-yildan oq-ko‘k-qizil bayroq asosiy bo‘ldi."],
+["Germaniya imperiyasi","germaniya-imperiyasi","1871–1918","Qora-oq-qizil. Hozirgi Germaniya bayrog‘i — qora-qizil-sariq."],
+["Avstriya imperiyasi","avstriya-imperiyasi","1804–1867","Gabsburglarning qora-sariq bayrog‘i. 1867-yildan Avstriya-Vengriya."],
+["Yugoslaviya (SFRYu)","yugoslaviya","1945–1992","Ko‘k-oq-qizil, o‘rtada sariq hoshiyali qizil yulduz. Serbiya, Xorvatiya, Sloveniya, Bosniya, Chernogoriya va Shimoliy Makedoniyaga bo‘lindi."],
+["Chexoslovakiya","chexoslovakiya","1918–1992","1993-yilda Chexiya va Slovakiyaga bo‘lindi; bu bayroqni Chexiya saqlab qoldi."],
+["Janubiy Vyetnam","janubiy-vyetnam","1955–1975","Sariq fonda uchta qizil yo‘l. 1976-yilda Vyetnam birlashdi."],
+["Birlashgan Arab Respublikasi","birlashgan-arab-respublikasi","1958–1971","Misr va Suriya ittifoqi (1958–1961). Shu bayroq keyin Suriyada uzoq ishlatildi."],
+["Liviya Jamahiriyasi","liviya-jamahiriya","1977–2011","Dunyodagi yagona bir rangli (butunlay yashil) davlat bayrog‘i edi."],
+["Texas Respublikasi","texas-respublikasi","1836–1845","«Yolg‘iz yulduz» bayrog‘i. 1845-yilda AQShga qo‘shildi; bugun Texas shtati bayrog‘i."],
+["Misr qirolligi","misr-qirolligi","1922–1953","Yashil fonda oq yarim oy va uchta yulduz."],
+["Tanganika","tanganika","1961–1964","1964-yilda Zanzibar bilan birlashib, Tanzaniya bo‘ldi."],
+["Kongo Ozod davlati","kongo-ozod-davlati","1885–1908","Belgiya qiroli Leopold II ning shaxsiy mulki edi; keyin Belgiya Kongosi, bugun KDR."],
+["Shimoliy Yaman (YAR)","shimoliy-yaman","1962–1990","1990-yilda Janubiy Yaman bilan birlashib, Yaman Respublikasi bo‘ldi."],
+["Janubiy Yaman (YXDR)","janubiy-yaman","1967–1990","1990-yilda Shimoliy Yaman bilan birlashdi."],
+["Gavayi qirolligi","gavayi-qirolligi","1795–1893","Burchagida Britaniya bayrog‘i, 8 ta yo‘l — 8 ta orol. Bugun AQShning Gavayi shtati bayrog‘i."]];
+var HBN=HB.map(function(x){return x[0]});
+HB.forEach(function(h){var q=mc("🏛️ Bu qaysi tarixiy davlatning bayrog‘i?",h[0],HBN,h[0]+" ("+h[2]+"). "+h[3]);q.img="it-img/bayroq-tarix/"+h[1]+".svg";flagQ.push(q)});
+var HD=[["Yevropa Ittifoqi","eu","Ko‘k fonda 12 ta oltin yulduz — birlik va mukammallik ramzi (a’zolar soni emas)."],
+["Birlashgan Millatlar Tashkiloti (BMT)","un","Zaytun novdalari orasida dunyo xaritasi — tinchlik ramzi. 1945-yildan."],
+["Angliya","gb-eng","Avliyo Georgiy xochi. Buyuk Britaniya tarkibidagi mamlakat."],
+["Shotlandiya","gb-sct","Avliyo Andrey xochi (ko‘k fonda oq X). Buyuk Britaniya tarkibida."],
+["Uels","gb-wls","Qizil ajdaho. Buyuk Britaniya tarkibida."],
+["Grenlandiya","gl","Dunyodagi eng katta orol; Daniya tarkibidagi avtonom hudud."],
+["Puerto-Riko","pr","AQShga qarashli orol hudud (Karib dengizi)."],
+["Gonkong","hk","Xitoyning maxsus ma’muriy hududi; oq baugin guli."],
+["Makao","mo","Xitoyning maxsus ma’muriy hududi; lotos guli."],
+["Farer orollari","fo","Daniya tarkibidagi avtonom orollar (Shimoliy Atlantika)."],
+["Aland orollari","ax","Finlyandiyaning avtonom orollari (shved tilida so‘zlashadi)."],
+["Bermud orollari","bm","Britaniyaning dengizorti hududi (Atlantika okeani)."],
+["Kayman orollari","ky","Britaniyaning dengizorti hududi (Karib dengizi)."],
+["Gibraltar","gi","Ispaniya janubidagi Britaniya hududi; qal’a va kalit tasviri."],
+["Aruba","aw","Niderlandiya Qirolligi tarkibidagi orol (Karib dengizi)."],
+["Kyurasao","cw","Niderlandiya Qirolligi tarkibidagi orol (Karib dengizi)."],
+["Fransuz Polineziyasi","pf","Fransiyaning Tinch okeanidagi dengizorti hududi (Taiti)."],
+["Kuk orollari","ck","Yangi Zelandiya bilan erkin assotsiatsiyadagi orollar."],
+["Guam","gu","AQShga qarashli orol (Tinch okeani)."],
+["Amerika Samoasi","as","AQShga qarashli orollar (Tinch okeani); burgut tasviri."],
+["AQSh Virgin orollari","vi","AQShga qarashli orollar (Karib dengizi)."],
+["Montserrat","ms","Britaniyaning Karib dengizidagi hududi; vulqonli orol."]];
+var HDN=HD.map(function(x){return x[0]});
+HD.forEach(function(h){var q=mc("🗺️ Bu qaysi hudud yoki tashkilotning bayrog‘i?",h[0],HDN,h[0]+". "+h[2]);q.img="https://flagcdn.com/w320/"+h[1]+".png";flagQ.push(q)});
+flagQ.push({t:"m",q:"SSSR bayrog‘idagi o‘roq va bolg‘a nimani bildirgan?",a:["Dehqonlar va ishchilar birligini","Dengiz va quruqlikni","Fan va san’atni","Urush va tinchlikni"],e:"O‘roq — dehqonlar, bolg‘a — ishchilar; yulduz — kommunistik partiya ramzi."});
+flagQ.push({t:"m",q:"Chexoslovakiya bo‘lingach, uning bayrog‘ini qaysi davlat saqlab qoldi?",a:["Chexiya","Slovakiya","Polsha","Avstriya"],e:"1993-yildan Chexiya o‘sha bayroqni ishlatadi; Slovakiya yangi bayroq qabul qildi."});
+flagQ.push({t:"m",q:"Bugungi Turkiya bayrog‘i qaysi davlat bayrog‘idan meros qolgan?",a:["Usmonli imperiyasi","Vizantiya","Saljuqiylar","Misr qirolligi"],e:"Qizil fon, oq yarim oy va yulduz — Usmonli imperiyasining 1844-yildagi bayrog‘i."});
+flagQ.push({t:"m",q:"Germaniya imperiyasi (1871–1918) bayrog‘i qaysi ranglardan iborat edi?",a:["Qora, oq, qizil","Qora, qizil, sariq","Oq, ko‘k, qizil","Qora, sariq, oq"],e:"Qora-oq-qizil. Bugungi Germaniya — qora-qizil-sariq."});
+flagQ.push({t:"m",q:"Gavayi qirolligining bayrog‘i bugun nima sifatida ishlatiladi?",a:["AQShning Gavayi shtati bayrog‘i","Yangi Zelandiya bayrog‘i","Fiji bayrog‘i","Buyuk Britaniya bayrog‘i"],e:"Gavayi 1898-yilda AQShga qo‘shilgan, eski qirollik bayrog‘i shtat bayrog‘i bo‘lib qoldi."});
+flagQ.push({t:"m",q:"Yevropa Ittifoqi bayrog‘ida nechta yulduz bor?",a:["12","27","15","10"],e:"Doim 12 ta — bu a’zolar soni emas, birlik va mukammallik ramzi."});
+flagQ.push({t:"tf",q:"Liviya 1977–2011-yillarda butunlay yashil, hech qanday belgisiz bayroqqa ega edi.",a:true,e:"To‘g‘ri — dunyodagi yagona bir rangli davlat bayrog‘i edi."});
+flagQ.push({t:"tf",q:"O‘zbekiston SSR bayrog‘i ham butunlay qizil, hech qanday yo‘lsiz edi.",a:false,e:"Yo‘q: qizil bayroq o‘rtasida oq hoshiyali ko‘k yo‘l bor edi (1952–1991)."});
 curQ.push({t:"m",q:"«KFA franki» qaysi qit‘a davlatlarida ishlatiladi?",a:["Afrika","Osiyo","Janubiy Amerika","Okeaniya"],e:"G‘arbiy va Markaziy Afrikaning 14 davlatida."});
 curQ.push({t:"m",q:"Qaysi davlat o‘z puli o‘rniga AQSh dollaridan foydalanadi?",a:["Ekvador","Meksika","Braziliya","Kanada"],e:"Ekvador, Salvador, Panama (balboa bilan birga), Sharqiy Timor, Palau va boshqalar."});
 
