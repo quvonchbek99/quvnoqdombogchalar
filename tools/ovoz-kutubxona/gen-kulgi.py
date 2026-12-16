@@ -18,6 +18,7 @@ def ff(*a): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=Tru
 async def main():
     tmp = tempfile.mkdtemp()
     for i, t in enumerate(H):
+        if os.path.exists(os.path.join(OUT, 'h%02d.mp3' % (i + 1))): continue  # matni o'zgarsa — eski faylni o'chiring
         f = os.path.join(tmp, 'h.mp3'); await say(t, 'mf'[i % 2], f, '+6%', '+6Hz')
         ff('-i', f, '-af', 'loudnorm=I=-18:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '48k', os.path.join(OUT, 'h%02d.mp3' % (i + 1)))
 asyncio.run(main())

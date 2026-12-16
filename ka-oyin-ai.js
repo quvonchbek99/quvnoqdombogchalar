@@ -311,7 +311,7 @@
       var kb = D.createElement("button"); kb.type = "button"; kb.className = cls; kb.setAttribute("data-kuch", "1"); kb.textContent = "📢"; kb.style.cssText = "width:auto;min-width:44px;padding-left:9px;padding-right:9px;white-space:nowrap"; el.insertBefore(kb, before);
       kuvi().then(function () { if (W.kaAI && kaAI.kuchTugma) kaAI.kuchTugma(kb); else kb.remove(); });
       var hb = D.createElement("button"); hb.type = "button"; hb.className = cls; hb.setAttribute("data-hazil", "1"); hb.textContent = "😂"; el.insertBefore(hb, before);
-      js("ka-kulgi.js?v=20261217b").then(function () { kaKulgi.tugma(hb); }, function () { hb.remove(); });
+      js("ka-kulgi.js?v=20261217c").then(function () { kaKulgi.tugma(hb); }, function () { hb.remove(); });
     }
     draw();
   }
