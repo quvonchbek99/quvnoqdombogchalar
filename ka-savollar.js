@@ -197,7 +197,9 @@
     var A = String(p.a), AK = eqKey(A), seen = {}, out = [];
     seen[AK] = 1;
     (p.w || []).forEach(function (w) {
-      var s = typeof w === "number" && isFinite(w) && Math.round(w) !== w ? String(Math.round(w * 100) / 100) : String(w), k = eqKey(s);
+      var s = typeof w === "number" && isFinite(w) && Math.round(w) !== w ? String(Math.round(w * 100) / 100) : String(w);
+      s = s.replace(/\d+\.\d{4,}/g, function (x) { return String(+(+x).toPrecision(3)); }); // 0.14285714… → 0.143
+      var k = eqKey(s);
       if (s === A || s === "" || s === "NaN" || s === "undefined" || seen[k]) return;
       seen[k] = 1; out.push(s);
     });
