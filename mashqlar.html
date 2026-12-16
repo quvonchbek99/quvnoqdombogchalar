@@ -277,6 +277,18 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="stylesheet" href="katex/katex.min.css?v=0.16.11">
 <link rel="stylesheet" href="ka-mavzu-logo.css?v=1">
+<style>
+/* formulalar: sarlavhada a, b, x katta harfga aylanmasin; uzun formula surilishi ko'rinib tursin */
+.mz-fl{text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;font-weight:700!important}
+.mz-m.mz-sur{text-align:left;padding-bottom:8px;scrollbar-width:thin;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.formula{overflow-wrap:break-word}.fm-k{line-height:2.15}.fm{white-space:nowrap;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:1px 2px}.fm .katex{font-size:1.1em}
+.picker-card .ka-subtab[aria-selected="true"]{background:#5b3fe0!important;color:#fff!important;border-color:#5b3fe0!important}.hero .lead{text-wrap:balance}
+.ka-hub .picker-wrap{max-height:none!important}.ka-compact .topic-chip .tc-name{-webkit-line-clamp:unset!important;display:block!important}.ka-hub a.topic-chip.kml-chip{flex-wrap:nowrap!important}.ka-hub a.topic-chip.kml-chip .kml-cat{display:none}.topic-toolbar{flex-wrap:wrap;gap:8px}.topic-toolbar button{margin-left:0!important}
+@media(max-width:560px){.ka-hub .ka-compact ul.topic-grid,.ka-hub .ka-compact ul.topic-grid.ka-numlist{grid-template-columns:1fr!important}#hammasiBtn{flex:1 1 100%}}
+/* ro'yxat sahifasi ixcham: yopiq mavzular takrorlanmaydi — ular yuqoridagi ro'yxatdan ochiladi */
+html:not(.hammasi):not(.bitta) main section.topic.collapsed{display:none}
+.topic.collapsed{contain-intrinsic-size:auto 60px!important}.topic.collapsed:not(:hover){content-visibility:auto}
+</style>
 <link rel="stylesheet" href="ka-mavzu-boy.css?v=2">
 </head>
 <body>
@@ -290,8 +302,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
     <nav>
       <a href="index.html">Bosh sahifa</a>
       <a href="matematika.html" style="color:#5ee6c7;font-weight:700">📐 Matematika</a>
-      <a href="#toc">📘 Mavzular 1–50</a>
-      <a href="#grp-qoshimcha" style="color:#a78bfa;font-weight:700">➕ Qo'shimcha 51–102</a>
+      <a href="#grp-qoshimcha">📘 Mavzular 1–102</a>
       <a href="#game">🎮 O'yinlar</a>
       <a href="sertifikat.html" style="color:#ffd479">🎓 Sertifikat · SAT</a>
       <a href="donat.html">☕ Donat</a>
@@ -302,18 +313,15 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
   <div class="hero">
     <span class="kicker">11-sinf / texnikum dasturi</span>
     <h1>Mavzular, xossalar <span>va misollar</span></h1>
-    <p class="lead">
-      50 ta mavzu bo'yicha asosiy ta'riflar, xossalar, teoremalar va qoidalar, har biri uchun namunaviy yechim va mustaqil ishlash uchun misollar. Bundan tashqari, asosiy arifmetik amallar (qo'shish, ayirish, ko'paytirish, bo'lish, foiz, darajaga ko'tarish, karra jadvali) bo'yicha alohida mashqlar ham qo'shildi. Milliy sertifikat imtihoniga tayyorlanish uchun darslikning barcha 15 bobidan tanlangan 20 ta qo'shimcha mavzu ham alohida «Milliy sertifikat» bo'limida, boblarga ajratilgan holda joylashtirildi.
-    </p>
-    <button class="lead-more" type="button" onclick="var l=this.previousElementSibling,o=l.classList.toggle('open');this.textContent=o?'Yopish ↑':'Batafsil ↓'">Batafsil ↓</button>
+    <p class="lead">102 ta mavzu: ta'rif, formula, yechilgan misol va test. Natijangiz mavzu yonida chiqadi.</p>
   </div>
 
   <div id="ka-qidiruv" data-base="mashqlar.html" style="max-width:720px;margin:6px auto 14px;padding:0 4px"></div>
 
-  <div class="picker-wrap" id="toc" data-tab="📘 Mavzular (1–50)">
+  <div class="picker-wrap" id="toc" data-group="qoshimcha" data-group-label="📘 Mavzular (1–102)" data-subtab="🏫 Texnikum dasturi (1–50)">
     <div class="picker-card">
       <h2>📘 Mavzular va mashqlar</h2>
-      <p class="sub">Mavzuni tanlang va o'qishni boshlang — 50 ta mavzu</p>
+      <p class="sub">Mavzuni tanlang va o'qishni boshlang — texnikum dasturidagi 50 ta mavzu</p>
       <ul class="topic-grid">
         <li><a class="topic-chip" href="#t1"><span class="ico">📈</span><span class="tc-name">1. Kvadrat funksiya va grafigi</span></a></li>
         <li><a class="topic-chip" href="#t2"><span class="ico">📉</span><span class="tc-name">2. Kvadrat tengsizlik</span></a></li>
@@ -370,7 +378,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
   </div>
 
 
-  <div class="picker-wrap" id="toc4" data-group="qoshimcha" data-group-label="➕ Qo'shimcha mavzular (51–102)" data-subtab="🎓 Algebra · Milliy sertifikat (51–70)">
+  <div class="picker-wrap" id="toc4" data-group="qoshimcha" data-group-label="📘 Mavzular (1–102)" data-subtab="🎓 Algebra · Milliy sertifikat (51–70)">
     <div class="picker-card">
       <h2>🎓 Milliy sertifikat</h2>
       <p class="sub">Milliy sertifikat imtihoniga tayyorgarlik uchun barcha 15 bobdan tanlangan 20 ta qo'shimcha mavzu — boblarga ajratilgan, ta'rif va xossalar, namunaviy yechimlar va testlar bilan</p>
@@ -488,7 +496,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
   </div>
 
 
-  <div class="picker-wrap" id="toc5" data-group="qoshimcha" data-group-label="➕ Qo'shimcha mavzular (51–102)" data-subtab="📐 Geometriya (71–88)">
+  <div class="picker-wrap" id="toc5" data-group="qoshimcha" data-group-label="📘 Mavzular (1–102)" data-subtab="📐 Geometriya (71–88)">
     <div class="picker-card">
       <h2>📐 Geometriya: shakllar va jismlar</h2>
       <p class="sub">Har bir shakl va jism uchun xossalar, formulalar, chizmalar va namunaviy yechimlar</p>
@@ -533,7 +541,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
     </div>
   </div>
 
-  <div class="picker-wrap" id="toc6" data-group="qoshimcha" data-group-label="➕ Qo'shimcha mavzular (51–102)" data-subtab="🎲 Kombinatorika va ehtimollik (89–96)">
+  <div class="picker-wrap" id="toc6" data-group="qoshimcha" data-group-label="📘 Mavzular (1–102)" data-subtab="🎲 Kombinatorika va ehtimollik (89–96)">
     <div class="picker-card">
       <h2>🎲 Kombinatorika, ehtimollik va to'plamlar</h2>
       <p class="sub">Faktorial, sanash qoidalari, ehtimollik, to'plamlar va binom — xossalar, formulalar va mashqlar</p>
@@ -563,7 +571,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
     </div>
   </div>
 
-    <div class="picker-wrap" id="toc7" data-group="qoshimcha" data-group-label="➕ Qo'shimcha mavzular (51–102)" data-subtab="⚛️ Fizika uchun matematika (97–98)">
+    <div class="picker-wrap" id="toc7" data-group="qoshimcha" data-group-label="📘 Mavzular (1–102)" data-subtab="⚛️ Fizika uchun matematika (97–98)">
     <div class="picker-card">
       <h2>⚛️ Fizika uchun matematika</h2>
       <p class="sub">Fizika formulalari bilan ishlash asosan ko'paytirish, bo'lish va o'lchov birliklarini o'tkazishdan iborat. Ikki mavzu va kamera bilan o'ynaladigan 10 ta fizika o'yini.</p>
@@ -573,7 +581,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
       </ul>
     </div>
   </div>
-    <div class="picker-wrap" id="toc8" data-group="qoshimcha" data-group-label="➕ Qo'shimcha mavzular (51–102)" data-subtab="📊 SAT statistika (99–102)">
+    <div class="picker-wrap" id="toc8" data-group="qoshimcha" data-group-label="📘 Mavzular (1–102)" data-subtab="📊 SAT statistika (99–102)">
     <div class="picker-card">
       <h2>📊 SAT: statistika va kompleks sonlar</h2>
       <p class="sub">Digital SAT "Problem-Solving & Data Analysis" bo'limining saytda yo'q bo'lgan mavzulari. <a href="sat-dars.html">SAT darslari (37 mavzu)</a> · <a href="sertifikat.html#sat">SAT testlari</a> · <a href="desmos.html">Desmos darslari</a>.</p>
@@ -590,7 +598,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
 <div class="picker-wrap" id="toc2" data-tab="🧮 Asosiy amallar">
     <div class="picker-card">
       <h2>🧮 Asosiy amallar bo'yicha mashqlar</h2>
-      <p class="sub">50 ta asosiy mavzudan tashqari — bu mashqlar hisoblash malakasini mustahkamlash uchun</p>
+      <p class="sub">102 ta mavzudan tashqari — bu mashqlar hisoblash malakasini mustahkamlash uchun</p>
       <ul class="topic-grid">
         <li><a class="topic-chip" href="javascript:void(0)" onclick="openTest('a1', 'Qo\'shish amali')"><span class="ico">➕</span><span class="tc-name">Qo'shish (+)</span></a></li>
         <li><a class="topic-chip" href="javascript:void(0)" onclick="openTest('a2', 'Ayirish amali')"><span class="ico">➖</span><span class="tc-name">Ayirish (-)</span></a></li>
@@ -629,7 +637,7 @@ html.bitta .topic>h2{cursor:default;}html.bitta .topic>h2::after{content:none;}
         <a href="virtual-57.html" class="test-start-btn" style="text-decoration:none;background:linear-gradient(135deg,#64748b,#94a3b8);">🧱 Bosim p = F/S</a>
         <a href="virtual-58.html" class="test-start-btn" style="text-decoration:none;background:linear-gradient(135deg,#ef4444,#f97316);">🪨 Og'irlik P = m·g</a>
         <a href="virtual-59.html" class="test-start-btn" style="text-decoration:none;background:linear-gradient(135deg,#f43f5e,#fb7185);">🔥 Issiqlik Q = cmΔt</a>
-        <a href="virtual.html" class="test-start-btn" style="text-decoration:none;background:linear-gradient(135deg,#3fbf7f,#5ee6c7);">🖐 Barcha 56 ta virtual o'yin</a>
+        <a href="virtual.html?fan=fizika" class="test-start-btn" style="text-decoration:none;background:linear-gradient(135deg,#3fbf7f,#5ee6c7);">🖐 Barcha fizika o'yinlari (11 ta)</a>
       </div>
     </div>
     <div class="picker-card" style="background:#151a24;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;">
@@ -11673,9 +11681,15 @@ if ('serviceWorker' in navigator) {
       toolbar.className = 'topic-toolbar';
       toolbar.id = 'topicToolbar';
       toolbar.innerHTML =
+        '<button type="button" id="hammasiBtn" style="margin-right:auto" aria-pressed="false">📜 Barcha mavzularni shu sahifada ko\'rsatish</button>' +
         '<button type="button" id="expandAllBtn">Hammasini yoyish</button>' +
         '<button type="button" id="collapseAllBtn" style="margin-left:8px;">Hammasini yig\'ish</button>';
       main.insertBefore(toolbar, main.firstChild);
+      document.getElementById('hammasiBtn').addEventListener('click', function () {
+        var on = document.documentElement.classList.toggle('hammasi');
+        this.setAttribute('aria-pressed', on ? 'true' : 'false');
+        this.textContent = on ? "📜 Ro'yxatni yashirish" : "📜 Barcha mavzularni shu sahifada ko'rsatish";
+      });
       document.getElementById('expandAllBtn').addEventListener('click', function () {
         document.querySelectorAll('main section.topic').forEach(function (s) {
           s.classList.remove('collapsed');
@@ -11770,6 +11784,7 @@ if ('serviceWorker' in navigator) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
+<script src="ka-mavzu-royxat.js?v=20261217a"></script>
 <script src="kuvonch-menyu.js?v=20261202"></script>
 <script src="ka-mavzu-logo.js?v=1" defer></script>
 <script src="ka-qidiruv.js?v=20261217e" defer></script>

@@ -85,6 +85,7 @@ h1 span{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit
 .grow{padding:10px 0;border-top:1px solid var(--border)}.grow:first-child{border-top:0}
 .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.gl a{padding:7px 11px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}.gl a:hover{background:#ffd479;color:#2b1d00}
 .q,.op,.fc p{font-family:inherit!important}.q.big{font-size:clamp(24px,3.4vw,38px)}
+.md>summary{display:flex;align-items:center;cursor:pointer;list-style:none;min-height:34px}.md>summary::-webkit-details-marker{display:none}.md>summary h2{margin:0;flex:1}.md>summary::after{content:"▾";font-size:20px;color:var(--accent)}.md[open]>summary::after{transform:rotate(180deg)}.md[open]>summary{margin-bottom:8px}.mk summary{cursor:pointer;font-size:14px;color:var(--accent);min-height:28px}.hero .lead{text-wrap:balance}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--text-dim);font-size:14px;padding:20px 0;border-top:1px solid var(--border);margin-top:20px}
 </style>
 <script async src="statistika.js"></script>
@@ -109,41 +110,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
 <div class="hero">
 <span class="kicker">📅 Hayotiy matematika · 5–11-sinf · texnikum</span>
 <h1><span>Mahsulot muddatlari</span></h1>
-<p class="lead">Yaroqlilik muddati bo'yicha hayotiy masalalar toifalarga bo'lingan: sut mahsulotlari, non, go'sht, konserva, dori va kosmetika. Sana, kun, oy, foiz va chegirmani hisoblashni o'rganing. Testlar oson masalalardan boshlanadi, umumiy natija 50% dan oshsa qiyinlashadi.</p>
-<div class="jump"><a href="#toifa">🗂 Toifalar</a><a href="#qoida">📘 Qoidalar</a><a href="#topish">🧮 Muddat kalkulyatori</a><a href="#test">📝 Avtomatik test</a><a href="#sinf">🎯 Sinf o'yini</a><a href="#oyinlar">🎮 Barcha o'yinlar</a></div>
+<p class="lead">Sana, kun, oy, foiz va chegirmaga oid hayotiy masalalar. Toifani tanlang, test darhol boshlanadi.</p>
+
 </div>
 
 <!-- ============ TOIFALAR ============ -->
 <section class="card" id="toifa">
 <h2>🗂 Toifalar</h2>
-<p class="sub">Toifani bosing — test shu toifa bo'yicha boshlanadi. Raqamlar — taxminiy, odatiy yaroqlilik muddatlari (har doim qadoqdagi yozuvga qarang).</p>
+<p class="sub">Muddatlar taxminiy: har doim qadoqdagi yozuvga qarang.</p>
 <div class="fgrid" id="tGrid"></div>
-</section>
-
-<!-- ============ QOIDALAR ============ -->
-<section class="card" id="qoida">
-<h2>📘 Qanday hisoblanadi?</h2>
-<div class="fgrid">
-<div class="fc c1"><h3>Oxirgi kun</h3><p>Oxirgi kun = ishlab chiqarilgan sana + muddat</p><p>3-mart + 7 kun = <b>10-mart</b></p><p>Qadoqda: «… gacha yaroqli» yoki «Yaroqlilik muddati: … kun»</p></div>
-<div class="fc c2"><h3>Oy almashganda</h3><p>Oydagi kunlar: 31 / 30 / 28 (kabisa yilida 29)</p><p>28-aprel + 5 kun: aprelda 30 kun → 2 kun aprelda, 3 kun mayda = <b>3-may</b></p><p>Oylar bilan: 15.11.2026 + 24 oy = <b>15.11.2028</b></p></div>
-<div class="fc c3"><h3>Necha kun qoldi, necha foiz o'tdi</h3><p>Qoldi = oxirgi kun − bugun</p><p>O'tgan foiz = o'tgan kunlar / muddat · 100%</p><p>20 kundan 5 kuni o'tdi → <b>25%</b></p></div>
-<div class="fc c4"><h3>Chegirma</h3><p>Yangi narx = narx · (100% − chegirma%)</p><p>12 000 so'm, 25% chegirma → 12 000 · 0,75 = <b>9 000 so'm</b></p></div>
-<div class="fc c5"><h3>Ochilgandan keyin</h3><p>Ochilgan mahsulotning muddati qisqaradi (masalan, sut — 3 kun, ko'z tomchisi — 28 kun)</p><p>Ikki muddatdan <b>qaysi biri oldin</b> tugasa — o'sha hisoblanadi</p></div>
-</div>
-</section>
-
-<!-- ============ TOPISH (KALKULYATOR) ============ -->
-<section class="card" id="topish">
-<h2>🧮 Muddat kalkulyatori</h2>
-<p class="sub">Ishlab chiqarilgan sanani va muddatni kiriting — oxirgi kun, qolgan kunlar va o'tgan foiz chiqadi.</p>
-<div class="crow">
-<label>Ishlab chiqarilgan sana<input id="c1" class="field" type="date"></label>
-<label>Muddat<input id="c2" class="field" inputmode="numeric" value="7" style="width:100px"></label>
-<label>Birlik<select id="c3" class="field" style="width:120px"><option value="kun">kun</option><option value="oy">oy</option><option value="yil">yil</option></select></label>
-<label>Tekshiriladigan kun<input id="c4" class="field" type="date"></label>
-<button class="btn go" id="cgo">Hisoblash</button>
-</div>
-<div class="cres" id="cres"></div>
 </section>
 
 <!-- ============ AVTOMATIK TEST ============ -->
@@ -156,9 +131,35 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
 <div id="tBox"></div>
 </section>
 
+<!-- ============ QOIDALAR ============ -->
+<details class="card md" id="qoida">
+<summary><h2>📘 Qanday hisoblanadi?</h2></summary>
+<div class="fgrid">
+<div class="fc c1"><h3>Oxirgi kun</h3><p>Oxirgi kun = ishlab chiqarilgan sana + muddat</p><p>3-mart + 7 kun = <b>10-mart</b></p><p>Qadoqda: «… gacha yaroqli» yoki «Yaroqlilik muddati: … kun»</p></div>
+<div class="fc c2"><h3>Oy almashganda</h3><p>Oydagi kunlar: 31 / 30 / 28 (kabisa yilida 29)</p><p>28-aprel + 5 kun: aprelda 30 kun → 2 kun aprelda, 3 kun mayda = <b>3-may</b></p><p>Oylar bilan: 15.11.2026 + 24 oy = <b>15.11.2028</b></p></div>
+<div class="fc c3"><h3>Necha kun qoldi, necha foiz o'tdi</h3><p>Qoldi = oxirgi kun − bugun</p><p>O'tgan foiz = o'tgan kunlar / muddat · 100%</p><p>20 kundan 5 kuni o'tdi → <b>25%</b></p></div>
+<div class="fc c4"><h3>Chegirma</h3><p>Yangi narx = narx · (100% − chegirma%)</p><p>12 000 so'm, 25% chegirma → 12 000 · 0,75 = <b>9 000 so'm</b></p></div>
+<div class="fc c5"><h3>Ochilgandan keyin</h3><p>Ochilgan mahsulotning muddati qisqaradi (masalan, sut — 3 kun, ko'z tomchisi — 28 kun)</p><p>Ikki muddatdan <b>qaysi biri oldin</b> tugasa — o'sha hisoblanadi</p></div>
+</div>
+</details>
+
+<!-- ============ TOPISH (KALKULYATOR) ============ -->
+<details class="card md" id="topish">
+<summary><h2>🧮 Muddat kalkulyatori</h2></summary>
+<p class="sub">Ishlab chiqarilgan sanani va muddatni kiriting — oxirgi kun, qolgan kunlar va o'tgan foiz chiqadi.</p>
+<div class="crow">
+<label>Ishlab chiqarilgan sana<input id="c1" class="field" type="date"></label>
+<label>Muddat<input id="c2" class="field" inputmode="numeric" value="7" style="width:100px"></label>
+<label>Birlik<select id="c3" class="field" style="width:120px"><option value="kun">kun</option><option value="oy">oy</option><option value="yil">yil</option></select></label>
+<label>Tekshiriladigan kun<input id="c4" class="field" type="date"></label>
+<button class="btn go" id="cgo">Hisoblash</button>
+</div>
+<div class="cres" id="cres"></div>
+</details>
+
 <!-- ============ SINF O'YINI ============ -->
-<section class="card" id="sinf">
-<h2>🎯 Sinf o'yini — jamoalar bellashuvi (proyektor)</h2>
+<details class="card md" id="sinf">
+<summary><h2>🎯 Sinf o'yini — jamoalar bellashuvi (proyektor)</h2></summary>
 <p class="sub">O'qituvchi ekranni doskaga chiqaradi. Jamoalar navbat bilan javob beradi. O'yin oson masalalardan boshlanadi. Butun sinfning umumiy natijasi 50% dan oshsa daraja ko'tariladi, ballar ham ko'payadi (1-daraja 1 ball, 2-daraja 2 ball, 3-daraja 3 ball). Har bir savolni 🤖 Kuvi AI tushuntirib beradi.</p>
 <div class="opt"><b>Mavzu:</b><div class="chips" id="sTopic"></div></div>
 <div class="opt"><b>Jamoalar:</b><div class="chips" id="sT"><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
@@ -166,14 +167,19 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
 <div class="opt"><b>Vaqt:</b><div class="chips" id="sV"><button data-v="0">cheksiz</button><button data-v="30" class="on">30 s</button><button data-v="60">60 s</button></div></div>
 <button class="btn go" id="sStart">🎯 O'yinni boshlash</button>
 <div id="sBox"></div>
-</section>
+</details>
 
 <!-- ============ BARCHA O'YINLAR ============ -->
-<section class="card" id="oyinlar">
-<h2>🎮 Shu mavzular barcha sinf o'yinlarida</h2>
+<details class="card md" id="oyinlar">
+<summary><h2>🎮 Shu mavzular barcha sinf o'yinlarida</h2></summary>
 <p class="sub">Savollar avtomatik tuziladi va oson → qiyin tartibida keladi. Mavzuni va o'yinni tanlang:</p>
 <div id="gList"></div>
-</section>
+</details>
+
+
+
+
+
 
 <footer>
 <div>&copy; <span id="year"></span> Kuvonch Academy</div>
@@ -182,7 +188,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
 </div>
 
 <script src="ka-savollar.js?v=20261217d"></script>
-<script src="ka-savol-muddat.js?v=20261207a"></script>
+<script src="ka-savol-muddat.js?v=20261217a"></script>
 <script>
 (function () {
   "use strict";
@@ -306,12 +312,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
   var MT = window.KA_MUDDAT ? window.KA_MUDDAT.T : {}, CL = { ym1: "c1", ym2: "c5", ym3: "c3", ym4: "c2", ym5: "c4" };
   $("tGrid").innerHTML = TOP.slice(1).map(function (t) {
     var c = MT[t[0]]; if (!c) return "";
-    return '<div class="fc ' + CL[t[0]] + '"><h3>' + esc(t[1]) + "</h3>" + c.p.map(function (x) { return "<p>" + esc(x[0]) + " — <b>" + x[1] + " " + x[2] + "</b></p>"; }).join("") +
+    return '<div class="fc ' + CL[t[0]] + '"><h3>' + esc(t[1]) + "</h3>" + "<p>" + c.p.slice(0, 3).map(function (x) { return esc(x[0]) + " — <b>" + x[1] + " " + x[2] + "</b>"; }).join(", ") + '</p><details class="mk"><summary>yana ' + (c.p.length - 3) + " ta mahsulot</summary><p>" + c.p.slice(3).map(function (x) { return esc(x[0]) + " — <b>" + x[1] + " " + x[2] + "</b>"; }).join(", ") + "</p></details>" +
       '<div class="acts"><button class="btn go" data-ym="' + t[0] + '">📝 Test</button><button class="btn fs" data-sy="' + t[0] + '">🎯 Sinfda</button></div></div>';
   }).join("");
   $("tGrid").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; var id = b.getAttribute("data-ym") || b.getAttribute("data-sy"), box = b.getAttribute("data-ym") ? "tTopic" : "sTopic";
     Array.prototype.forEach.call($(box).children, function (c) { c.classList.toggle("on", c.getAttribute("data-v") === id); });
+    if (box === "sTopic") $("sinf").open = true;
     $(box === "tTopic" ? "tStart" : "sStart").click();
   });
 
@@ -342,6 +349,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:
   }
   $("cgo").onclick = calc; ["c1", "c2", "c3", "c4"].forEach(function (id) { $(id).onchange = calc; });
   calc();
+  function och() { var e = location.hash && document.getElementById(location.hash.slice(1)); if (e && e.tagName === "DETAILS") { e.open = true; e.scrollIntoView(); } }
+  window.addEventListener("hashchange", och); och();
 })();
 </script>
 <script src="akkount.js"></script>
