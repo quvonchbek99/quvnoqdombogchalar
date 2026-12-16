@@ -2530,5 +2530,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Yetti", "To'qqiz", "O'n bitta"],
     javob: 1,
     izoh: "O'n ikkitadan bo'ri olib ketgan uchtasini ayirsak, to'qqiz qo'y qoladi. Adashgan ikki qo'y qaytib kelgani uchun ular ham shu to'qqiz tarkibida, demak qo'rada to'qqizta qo'y bor."
+  },
+  {
+    id: "ez-308", mavzu: "mantiq", sarlavha: "Ovchi va uch qush",
+    matn: "Daraxt shoxida uch qush o'tirib, quyoshdan bahramand bo'lardi. Bir ovchi ularni ko'rib, miltiqni nishonga oldi va qushlardan biriga qarab otdi. O'q nishonga tegmadi, ammo otish ovozidan uchala qush ham qanot qoqib uchib ketdi.",
+    savol: "Ovchi otgandan keyin shoxda nechta qush qoldi?",
+    variantlar: ["Ikkitasi", "Hech biri", "Bittasi"],
+    javob: 1,
+    izoh: "O'q tegmagan bo'lsa ham, otish ovozi uchala qushni qo'rqitib yubordi va hammasi uchib ketdi. Shoxda ikkita qush qoldi deb o'ylash xato, chunki qolganlar ham qochib ketgan. Mantiqan shoxda hech qush qolmadi."
   }
 ];
