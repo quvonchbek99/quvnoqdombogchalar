@@ -27,7 +27,7 @@ window.KUVI_SOZLAR = {
   undov: ["Voy!", "Voy-bo'y!", "Ha-ha!", "Hay-hay!", "Ey!", "Ana!", "Qarang-a!", "Ie!", "Oho!"],
   gaplar: ["Bu savol sizni yengdi... hozircha! Keyingisida albatta uddalaymiz.", "Xato — bilimning birinchi qadami, qani, yana bir urinib ko'ramiz!"],
   taqiq: ["qasos", "o'ch olamiz", "o'ch olaman", "o'ch olish", "jazolayman", "uraman", "o'ldiraman", "yo'q qilaman",
-    "ahmoq", "jinni", "nodon", "befarosat", "la'nat", "tentak", "xumpar", "eshakvoy", "qovoq kalla", "tarvuz kalla", "qovun kalla", "oshqovoq kalla", "qovunjon",
+    "ahmoq", "jinni", "nodon", "befarosat", "la'nat", "tentak", "xumpar", "eshakvoy", "eshshakvoy", "eshshak", "eshak voy", "qovoq kalla", "tarvuz kalla", "qovun kalla", "oshqovoq kalla", "qovunjon",
     "laqma", "landovur", "mijg'ov", "uyquchi", "galvars", "kallavaram", "aqlsiz", "ovsar",
     "silly goose", "pumpkin head", "noodle brain", "sleepyhead", "тыковка", "растеряшка", "голова садовая", "дурак", "идиот"]
 };
@@ -54,17 +54,20 @@ window.KUVI_SOZLAR = {
   var QASOS_R = new RegExp(OLD + "(?:я\\s+|мы\\s+)?(?:отомщу|отомстим)" + SON, "gi");                                  // отомщу, отомстим
   var QASOS_E = /\b(?:(?:get|take|have|taking|getting)\s+(?:my|our|your|sweet|some)?\s*revenge|revenge\s+time)\b/gi;
   // 2) har doim haqorat bo'ladigan laqablar — qayerda uchrasa ham olib tashlanadi
-  var LAQAB = ["qovoq\\s*kalla", "tarvuz\\s*kalla", "qovun\\s*kalla", "oshqovoq\\s*kalla", "sho'rva\\s*kalla", "bo'sh\\s*kalla", "kalla\\s*qovoq", "eshak\\s*miya", "tovuq\\s*miya",
-    "eshakvoy", "tentakvoy", "ahmoqvoy", "xumparvoy", "xumpar", "qovunjon", "oshqovoqcha", "oshqovoqvoy", "laqmajon", "laqmavoy", "mijg'ovvoy", "landovurvoy", "uyquchivoy",
+  // «eshak»ning barcha yozilishi: eshak, eshshak, eshhak, eshaak…
+  var ESH = "e(?:s+h+)+a+k+";
+  var LAQAB = ["qovoq\\s*kalla", "tarvuz\\s*kalla", "qovun\\s*kalla", "oshqovoq\\s*kalla", "sho'rva\\s*kalla", "bo'sh\\s*kalla", "kalla\\s*qovoq", ESH + "\\s*miya", "tovuq\\s*miya",
+    ESH + "\\s*-?\\s*(?:voy|boy|toy|vachcha|jon)", "tentakvoy", "ahmoqvoy", "xumparvoy", "xumpar", "qovunjon", "oshqovoqcha", "oshqovoqvoy", "laqmajon", "laqmavoy", "mijg'ovvoy", "landovurvoy", "uyquchivoy",
     "galvars", "kallavaram", "kaltafahm", "esipast", "pandavaqi", "ovsar"];
   var LAQAB_RX = rx("\\b(?:" + LAQAB.join("|") + ")(lar)?(?:jon|voy|cha)?(?:im|ing|ingiz|imiz|ginam)?(?:jon)?(?:im)?" + KEYIN);
   var LAQAB_X = /\b(?:silly\s+goose|pumpkin\s*head|noodle\s*brain|sleepy\s*head|dumb\s*head|bird\s*brain)s?\b/gi;
   var LAQAB_R = new RegExp(OLD + "(?:тыковка|голова\\s+садовая|растеряшка|балда|балбес|тупица|бестолочь)" + SON, "gi"); // тыковка, голова садовая, растеряшка, балда, балбес, тупица, бестолочь
+  var LAQAB_K = new RegExp(OLD + "(?:эш+ак\\s*-?\\s*(?:вой|бой|той|вачча|жон)[" + KR + "]*)" + SON, "gi"); // эшаквой, эшшаквой
   // 3) oddiy ma'nosi ham bor so'zlar (eshak — hayvon, qovun — poliz ekini, ahmoq — ertakdagi sifat): faqat ODAMGA QARATILGANDA olib tashlanadi
-  var HAYVON = "eshak|ho'kiz|mol|cho'chqa|to'ng'iz|maymun|it|tuya|qovun|tarvuz|oshqovoq|qovoq|sholg'om|turp";
+  var HAYVON = ESH + "|ho'kiz|mol|cho'chqa|to'ng'iz|maymun|it|tuya|qovun|tarvuz|oshqovoq|qovoq|sholg'om|turp";
   var SIFAT = "ahmoq|jinni|tentak|nodon|befarosat|laqma|landovur|mijg'ov|uyquchi|dangasa|yalqov|anqov|bekorchi|aqlsiz";
   var QAR = HAYVON + "|" + SIFAT;
-  var UNDOV = "ey|hoy|voy|hay|eh|ie|obbo";
+  var UNDOV = "he+y|ey|hoy|voy|hay|eh|ie|obbo";
   var QOSH = "(lar)?(?:jon|voy|cha)?(?:im|ing|ginam)?(?:jon)?(?:im)?";
   var EY = "-\\s*(?:ey|a|ku|da|yu)" + KEYIN;
   var OXIR = "(?=\\s*(?:" + EY + "|[,!?.\\u2026;:\\)]|$))", QATTIQ = "(?=\\s*(?:" + EY + "|[!?]|$))";
@@ -102,6 +105,7 @@ window.KUVI_SOZLAR = {
     t = t.replace(SOKISH, "…").replace(SOKISH_R, function (m, a) { return a + "…"; });
     t = t.replace(LAQAB_RX, function (m, kop) { return bosh(m, dost(kop)); })
       .replace(LAQAB_X, function (m) { return bosh(m, "my friend"); })
+      .replace(LAQAB_K, function (m, a) { return a + "дўстим"; })
       .replace(LAQAB_R, function (m, a) { return a + "дружок"; });
     t = t.replace(QAR1, function (m, u, b, kop) { return u + b + dost(kop); })
       .replace(QAR4a, function (m, s, kop) { return s + " " + dost(kop); })
@@ -113,6 +117,7 @@ window.KUVI_SOZLAR = {
       .replace(QAR5, function (m, a, kop) { return a + bosh(m.slice(a.length), dost(kop)); })
       .replace(QAR_E, function (m) { return bosh(m, "you can do it"); })
       .replace(QAR_R, function (m, a, ty) { return a + ty + (/^в/i.test(ty) ? " справитесь" : " справишься"); });
+    t = t.replace(/(^|[^a-z])he+y[,!]?\s+(do.?stim|do.?stlarim)/gi, function (m, a, d) { return a + d.charAt(0).toUpperCase() + d.slice(1); });
     return t;
   }
   // matnda filtr olib tashlaydigan narsa bormi (tayyor gaplarni saralash uchun)

@@ -21,7 +21,7 @@
 (function () {
   "use strict";
   if (window.KuviAI) return;
-  var VER = "2026-12-15e";
+  var VER = "2026-12-17a";
   var SRC = (document.currentScript && document.currentScript.src) || "https://kuvonch.uz/kuvi-ai/kuvi-ai.js";
   var BASE = SRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
   var SERVER = "https://kuvi-ovoz.quvonchmash12.workers.dev";
@@ -705,11 +705,12 @@
   /* ---------- 🔊 Ovoz: javobni o'qib berish va 🎤 gapirib so'rash (Kuvi serveri: /tts, /gstt) ---------- */
   var audio = null;
   function oqib(t, o) {
-    o = o || {};
+    o = o || {}; if (window.KuviSoz && KuviSoz.tozala && t) t = KuviSoz.tozala(t);
     if (audio) { try { audio.pause(); } catch (e) {} var eski = audio; audio = null; if (eski.kvMatn === t) return Promise.resolve("stop"); }
     return fetch(server() + "/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: String(t).slice(0, 4000), md: true, lang: o.til || "uz", g: o.g || "f", mood: o.mood || "neutral" }) })
       .then(function (r) { if (!r.ok) throw new Error(xato(r.status)); return r.blob(); })
-      .then(function (b) { var a = new Audio(URL.createObjectURL(b)); a.kvMatn = t; audio = a; a.onended = function () { if (audio === a) audio = null; }; return a.play(); });
+      .then(function (b) { var a = new Audio(URL.createObjectURL(b)); a.kvMatn = t; audio = a; try { var kA = window.kaAI, kc = kA && kA.chiqish && kA.actx(); if (kc && kc.state === "running") kc.createMediaElementSource(a).connect(kA.chiqish(kc)); } catch (e) {} // 📢 kuchaytirgich
+         a.onended = function () { if (audio === a) audio = null; }; return a.play(); });
   }
   // mikrofon: tingla() → {toxtat: fn}; toxtatilganda onMatn(matn) chaqiriladi
   function tingla(o) {

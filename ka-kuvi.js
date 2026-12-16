@@ -16,7 +16,7 @@
   var KSRC = (document.currentScript && document.currentScript.src) || "";
   function sozYukla() {
     if (window.KuviSoz) { sozOl(); return; }
-    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261215a"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
+    try { var sc = document.createElement("script"); sc.src = KSRC.replace(/[?#].*$/, "").replace(/[^\/]*$/, "") + "kuvi-ai/sozlar.js?v=20261217a"; sc.async = true; sc.onload = sozOl; (document.head || document.documentElement).appendChild(sc); } catch (e) {}
   }
 
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -487,6 +487,7 @@
   // u ham bo'lmasa — turkcha yoki ruscha qurilma ovozi bilan
   var lastCancel = 0;
   function say(text, mood, pref, onend) {
+    if (text && window.KuviSoz && KuviSoz.tozala) text = KuviSoz.tozala(text); // laqab va haqorat hech qachon aytilmaydi
     if (!text) { if (onend) onend(); return; }
     var src = vsrc(), sy = window.speechSynthesis, pr0 = pros(mood, pref);
     // gap to'liq Kuvi ovoz kutubxonasida bo'lsa — Azure'siz, saytning o'zidan (limit va internet tezligiga bog'liq emas)

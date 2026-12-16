@@ -93,10 +93,12 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+  <header class="top" style="flex-wrap:wrap">
     <a class="back" href="./">← kuvonch.uz</a>
     <div class="face" id="face" aria-hidden="true"></div>
     <h1>Kuvi AI <small>To‘liq matematik · formulalar · chuqur fikrlash</small></h1>
+    <button type="button" id="ovozKuch" style="margin-left:auto;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer;white-space:nowrap">📢</button>
+    <button type="button" id="hazilT" style="min-height:44px;padding:0 12px;border-radius:12px;border:1px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer">😂</button>
   </header>
 
   <div class="agents" role="tablist" aria-label="Kuvi rejimi" id="agents"></div>
@@ -150,12 +152,15 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
   </form>
 </div>
 
-<script src="ka-kuvi.js?v=20261215e"></script>
-<script src="ka-ai.js?v=20261216a"></script>
+<script src="ka-kuvi.js?v=20261217a"></script>
+<script src="ka-ai.js?v=20261217a"></script>
+<script>if (window.kaAI && kaAI.kuchTugma) kaAI.kuchTugma(document.getElementById("ovozKuch"));</script>
+<script src="ka-kulgi.js?v=20261217a"></script>
+<script>if (window.kaKulgi) kaKulgi.tugma(document.getElementById("hazilT"));</script>
 <script src="kuvi-ai/agentlar.js?v=20261215e"></script>
-<script src="kuvi-ai/sozlar.js?v=20261215e"></script>
+<script src="kuvi-ai/sozlar.js?v=20261217a"></script>
 <script src="kuvi-ai/shevalar.js?v=20261208"></script>
-<script src="kuvi-ai/kuvi-ai.js?v=20261215e"></script>
+<script src="kuvi-ai/kuvi-ai.js?v=20261217a"></script>
 <script>
 (function () {
   "use strict";

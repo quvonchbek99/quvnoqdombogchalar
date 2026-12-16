@@ -341,6 +341,7 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
   <label class="opt"><input type="radio" name="vsrc" value="cloud"><span><b>Doim bulut ovozi (Gemini)</b><small>Eng tabiiy, odamnikiga yaqin ovoz; internet kerak, biroz kechikishi mumkin</small></span></label>
   <label class="opt"><input type="radio" name="vsrc" value="device"><span><b>Faqat qurilma ovozi</b><small>Tez va internetsiz, lekin robotga o'xshashi mumkin</small></span></label>
   <div class="row"><label for="cRate">Tezlik</label><input type="range" id="cRate" min="0.7" max="1.4" step="0.05"><span id="cRateV"></span></div>
+  <div class="row"><label for="cKuch">📢 Ovoz kuchi</label><input type="range" id="cKuch" min="1" max="3" step="0.25"><span id="cKuchV"></span></div>
   <div class="row"><label><input type="checkbox" id="cAuto"> Kuvi gapirib bo'lgach, o'zi tinglay boshlasin</label></div>
   <h3>Fe'l-atvor</h3>
   <div class="row"><label><input type="checkbox" id="cTease"> 😄 Hazil va kinoya — xato qilsa quvnoq hazil va maqol bilan dalda beradi (laqabsiz, haqoratsiz)</label></div>
@@ -388,11 +389,11 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="kuvi-ai/sozlar.js?v=20261215a"></script>
+<script src="kuvi-ai/sozlar.js?v=20261217a"></script>
 <script src="kuvi-ai/shevalar.js?v=20261208"></script>
-<script src="ka-kuvi.js?v=20261215a"></script>
+<script src="ka-kuvi.js?v=20261217a"></script>
 <script src="ka-xato.js?v=20261110a"></script>
-<script src="ka-ai.js?v=20261216a"></script>
+<script src="ka-ai.js?v=20261217a"></script>
 <script src="ka-ustoz-bilim.js?v=20261208"></script>
 <script>
 (function () {
@@ -809,7 +810,7 @@ var STYLE = { neutral: "warm, friendly and gentle", happy: "cheerful and excited
 var tts = { mi: Math.min(+lsGet("ka.ustoz.ttsm", 0) || 0, TTS_MODELS.length - 1), off: +lsGet("ka.tts.off", 0) || 0, cache: {}, err: "" };
 var AC = null, curSrc = null, anal = null, abuf = null;
 function actx() {
-  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); anal = AC.createAnalyser(); anal.fftSize = 512; anal.connect(AC.destination); abuf = new Uint8Array(anal.fftSize); } catch (e) { AC = null; } }
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); anal = AC.createAnalyser(); anal.fftSize = 512; anal.connect(window.kaAI && kaAI.chiqish ? kaAI.chiqish(AC) : AC.destination); abuf = new Uint8Array(anal.fftSize); } catch (e) { AC = null; } }
   if (AC && AC.state !== "running" && AC.state !== "closed") { try { var rp = AC.resume(); if (rp && rp["catch"]) rp["catch"](function () {}); } catch (e) {} }
   if (window.kaAI && kaAI.unmute) kaAI.unmute(); // iPhone: jim rejim tugmasi yoqiq bo'lsa ham ovoz chiqsin
   return AC;
@@ -1798,6 +1799,7 @@ $("#pLogin").addEventListener("click", async function () {
   catch (e) { toast("Puter ulanmadi: " + String(e && e.message || e).slice(0, 60)); }
 });
 $("#cVoice").addEventListener("change", function () { C.voice = this.checked; saveCfg(); if (!C.voice) stopSpeak(); });
+(function () { var k = $("#cKuch"); function y() { $("#cKuchV").textContent = "×" + (+k.value).toFixed(2); } if (!window.kaAI || !kaAI.kuchQoy) { k.parentNode.hidden = true; return; } k.value = kaAI.kuch(); y(); k.addEventListener("input", function () { kaAI.kuchQoy(+k.value); y(); }); })();
 $("#cRate").addEventListener("input", function () { C.rate = +this.value; $("#cRateV").textContent = "×" + C.rate.toFixed(2); saveCfg(); });
 $$("input[name=stt]").forEach(function (r) { r.addEventListener("change", function () { C.stt = r.value; if (r.value === "browser") lsSet("ka.ustoz.sttg", 0); saveCfg(); drawHint(); toast(r.value === "gemini" ? "Endi Gemini tinglaydi" : r.value === "browser" ? "Endi brauzer tinglaydi" : "Avto"); }); });
 $("#cAuto").addEventListener("change", function () { C.auto = this.checked; saveCfg(); });
