@@ -208,7 +208,7 @@
       if (!isNaN(base) && /^-?\d+(\.\d+)?$/.test(A)) {
         nearW(base, 6).forEach(function (v) {
           if (base > 0 && v <= 0) return; // musbat kattalik uchun manfiy variant bermaymiz
-          var s = String(v), k = eqKey(s); if (out.length >= 5 || s === A || seen[k]) return; seen[k] = 1; out.push(s);
+          v = Math.round(v * 10000) / 10000; var s = String(v), k = eqKey(s); if (out.length >= 5 || s === A || seen[k]) return; seen[k] = 1; out.push(s);
         });
       }
     }
