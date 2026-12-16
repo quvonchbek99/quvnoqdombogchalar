@@ -101,6 +101,8 @@ label.lb{color:var(--dim);font-size:13px;font-weight:700;min-width:110px}
 .grade{display:none;gap:8px;justify-content:center;flex-wrap:wrap}
 .grade.on{display:flex}
 .sim{display:grid;gap:12px;grid-template-columns:repeat(var(--n),1fr)}
+/* telefonda ustunlar ekranga sig‘masdi — jamoalar ustma-ust turadi */
+@media(max-width:700px){.sim{grid-template-columns:minmax(0,1fr)}.scol{min-width:0}}
 .scol{border-radius:18px;padding:10px;border:3px solid var(--tc);background:color-mix(in srgb,var(--tc) 14%,#1a1208);display:flex;flex-direction:column;gap:8px}
 .scol .sh{display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(17px,1.8vw,26px)}
 .scol .sh .st2{margin-left:auto;font-size:.8em;color:var(--gold)}
