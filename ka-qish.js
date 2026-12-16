@@ -523,4 +523,10 @@
   }
   // sahifa tayyor bo'lgach: o'z uslubi qo'llangan fonni o'qib, keyin bezaymiz
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boshla); else boshla();
+  // 2026-12-17: dekabr–yanvarda Yangi yil bezagi (gulchambar, nurlar, tekstura, 🎵 kuylar) — ka-yangi-yil.js
+  if (oy === 12 || oy === 1) {
+    var yyS = D.querySelector('script[src*="ka-qish.js"]'), yy = D.createElement("script");
+    yy.src = (yyS ? yyS.getAttribute("src").replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-yangi-yil.js?v=1"; yy.async = true;
+    D.head.appendChild(yy);
+  }
 })();
