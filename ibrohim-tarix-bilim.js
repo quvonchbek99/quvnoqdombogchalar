@@ -141,7 +141,24 @@ var HB=[["SSSR (Sovet Ittifoqi)","sssr","1922–1991","Qizil bayroq, o‘roq-bol
 ["Kongo Ozod davlati","kongo-ozod-davlati","1885–1908","Belgiya qiroli Leopold II ning shaxsiy mulki edi; keyin Belgiya Kongosi, bugun KDR."],
 ["Shimoliy Yaman (YAR)","shimoliy-yaman","1962–1990","1990-yilda Janubiy Yaman bilan birlashib, Yaman Respublikasi bo‘ldi."],
 ["Janubiy Yaman (YXDR)","janubiy-yaman","1967–1990","1990-yilda Shimoliy Yaman bilan birlashdi."],
-["Gavayi qirolligi","gavayi-qirolligi","1795–1893","Burchagida Britaniya bayrog‘i, 8 ta yo‘l — 8 ta orol. Bugun AQShning Gavayi shtati bayrog‘i."]];
+["Gavayi qirolligi","gavayi-qirolligi","1795–1893","Burchagida Britaniya bayrog‘i, 8 ta yo‘l — 8 ta orol. Bugun AQShning Gavayi shtati bayrog‘i."],
+/* gerbli bayroqlar — Wikimedia Commons (ochiq litsenziya), saytda: it-img/bayroq-tarix/ */
+["Sin (Qing) imperiyasi","qing-imperiyasi","bayroq 1889–1912","Sariq fonda ko‘k ajdaho va qizil marvarid. 1912-yilda Xitoy Respublikasi tuzildi."],
+["Avstriya-Vengriya","avstriya-vengriya","1867–1918","Avstriya va Vengriya bayroqlari birga. Birinchi jahon urushidan keyin bir nechta davlatga bo‘lindi."],
+["GDR (Sharqiy Germaniya)","gdr","1949–1990","Qora-qizil-sariq, o‘rtada bolg‘a, sirkul va bug‘doy boshoqli gerb (1959-yildan). 1990-yilda Germaniya birlashdi."],
+["Buxoro Xalq Sovet Respublikasi","buxoro-xsr","1920–1924","Bayroqda «БНСР» harflari, yarim oy va yulduz. 1924-yilda hududining katta qismi O‘zbekiston SSR tarkibiga kirdi."],
+["Buxoro amirligi","buxoro-amirligi","1785–1920","Tarixiy tasvirlar asosida tiklangan bayroq: yashil fonda yarim oy va qo‘l. 1920-yilda amirlik tugatildi."],
+["Afg‘oniston qirolligi","afgoniston-qirolligi","bayroq 1931–1973","Qora-qizil-yashil, o‘rtada masjid tasvirli gerb. 1973-yilda respublika e’lon qilindi."],
+["Birma (Myanma)","birma","bayroq 1974–2010","Qizil fon, ko‘k burchakda tishli g‘ildirak, sholi boshog‘i va 14 yulduz. 2010-yilda yangi bayroq qabul qilindi."],
+["Zair","zair","1971–1997","Yashil fonda sariq doira ichida mash’al ushlagan qo‘l. Bugun Kongo Demokratik Respublikasi."],
+["Italiya qirolligi","italiya-qirolligi","1861–1946","Yashil-oq-qizil, o‘rtada Savoyya sulolasi qalqoni. 1946-yildan Italiya respublika."],
+["Mo‘g‘uliston Xalq Respublikasi","mongoliya-xr","bayroq 1945–1992","Soyombo ramzi ustida yulduz. 1992-yilda yulduz olib tashlandi."],
+["Qozog‘iston SSR","qozogiston-ssr","bayroq 1953–1991","Qizil bayroq pastida ko‘k yo‘l. 1991-yildan mustaqil Qozog‘iston."],
+["Qirg‘iziston SSR","qirgiziston-ssr","bayroq 1952–1991","Qizil bayroq o‘rtasida oq hoshiyali ko‘k yo‘l. 1991-yildan mustaqil Qirg‘iziston."],
+["Tojikiston SSR","tojikiston-ssr","bayroq 1953–1991","Qizil bayroq o‘rtasida oq va yashil yo‘llar. 1991-yildan mustaqil Tojikiston."],
+["Turkmaniston SSR","turkmaniston-ssr","bayroq 1953–1991","Qizil bayroq o‘rtasida ikkita ko‘k yo‘l. 1991-yildan mustaqil Turkmaniston."],
+["RSFSR (Rossiya Sovet Respublikasi)","rsfsr","bayroq 1954–1991","Qizil bayroq, dastasi tomonda ko‘k yo‘l. Bugun Rossiya Federatsiyasi."],
+["Siam (Tailand)","siam","1855–1916","Qizil fonda oq fil. 1917-yildan bugungi Tailand bayrog‘i."]];
 var HBN=HB.map(function(x){return x[0]});
 HB.forEach(function(h){var q=mc("🏛️ Bu qaysi tarixiy davlatning bayrog‘i?",h[0],HBN,h[0]+" ("+h[2]+"). "+h[3]);q.img="it-img/bayroq-tarix/"+h[1]+".svg";flagQ.push(q)});
 var HD=[["Yevropa Ittifoqi","eu","Ko‘k fonda 12 ta oltin yulduz — birlik va mukammallik ramzi (a’zolar soni emas)."],
@@ -176,6 +193,8 @@ flagQ.push({t:"m",q:"Gavayi qirolligining bayrog‘i bugun nima sifatida ishlati
 flagQ.push({t:"m",q:"Yevropa Ittifoqi bayrog‘ida nechta yulduz bor?",a:["12","27","15","10"],e:"Doim 12 ta — bu a’zolar soni emas, birlik va mukammallik ramzi."});
 flagQ.push({t:"tf",q:"Liviya 1977–2011-yillarda butunlay yashil, hech qanday belgisiz bayroqqa ega edi.",a:true,e:"To‘g‘ri — dunyodagi yagona bir rangli davlat bayrog‘i edi."});
 flagQ.push({t:"tf",q:"O‘zbekiston SSR bayrog‘i ham butunlay qizil, hech qanday yo‘lsiz edi.",a:false,e:"Yo‘q: qizil bayroq o‘rtasida oq hoshiyali ko‘k yo‘l bor edi (1952–1991)."});
+flagQ.push({t:"m",q:"Qaysi sovet respublikasi bayrog‘ida qizil fonning pastida ko‘k yo‘l bo‘lgan?",a:["Qozog‘iston SSR","Tojikiston SSR","Turkmaniston SSR","O‘zbekiston SSR"],e:"Qozog‘iston SSR (1953–1991). O‘zbekiston SSR da ko‘k yo‘l o‘rtada, oq hoshiyali edi."});
+flagQ.push({t:"m",q:"Buxoro Xalq Sovet Respublikasi qaysi yillarda mavjud bo‘lgan?",a:["1920–1924","1785–1920","1924–1991","1917–1922"],e:"1920-yilda amirlik tugatilib BXSR tuzildi; 1924-yilgi milliy chegaralanishda hududi O‘zbekiston, Tojikiston va Turkmaniston SSR lariga bo‘lindi."});
 curQ.push({t:"m",q:"«KFA franki» qaysi qit‘a davlatlarida ishlatiladi?",a:["Afrika","Osiyo","Janubiy Amerika","Okeaniya"],e:"G‘arbiy va Markaziy Afrikaning 14 davlatida."});
 curQ.push({t:"m",q:"Qaysi davlat o‘z puli o‘rniga AQSh dollaridan foydalanadi?",a:["Ekvador","Meksika","Braziliya","Kanada"],e:"Ekvador, Salvador, Panama (balboa bilan birga), Sharqiy Timor, Palau va boshqalar."});
 
