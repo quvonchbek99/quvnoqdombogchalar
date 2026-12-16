@@ -2514,5 +2514,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u o'z yo'lini ko'rish uchun emas, boshqalar uni ko'rib, urilib ketmasligi uchun", "Chunki u qorong'ida qo'rqardi va yorug'likka intilardi", "Chunki chiroq uning qo'lida chiroyli ko'rinardi"],
     javob: 0,
     izoh: "Ko'zi ojiz kishi chiroqni o'zi uchun emas, boshqalar uchun ko'tarardi. Chiroq uni boshqalarga ko'rinadigan qilib, to'qnashuvning oldini olardi."
+  },
+  {
+    id: "ez-306", mavzu: "mantiq", sarlavha: "Uchta xumcha",
+    matn: "Omborda uchta xumcha turardi: biri asal, biri sut, biri suv bilan to'la edi. Xo'jayin ularga yorliq yopishtirdi: birinchisiga \"Asal\", ikkinchisiga \"Sut\", uchinchisiga \"Suv\" deb yozdi. Keyin ma'lum bo'ldiki, uchala yorliq ham noto'g'ri ekan. Bola \"Asal\" yozilgan xumchadan bir qultum ichib ko'rdi va u sut ekanini bildi.",
+    savol: "Endi \"Sut\" yozilgan xumchada nima bor?",
+    variantlar: ["Asal", "Suv", "Sut"],
+    javob: 1,
+    izoh: "\"Asal\" yozilgan xumchada sut bor, demak asal va suv qolgan ikki xumchada. \"Suv\" yozilgan xumcha suv bo'la olmaydi, shuning uchun unda asal bor. Qolgan xumcha, ya'ni \"Sut\" yozilgani, suv bilan to'la."
   }
 ];
