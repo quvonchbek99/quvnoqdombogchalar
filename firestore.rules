@@ -148,7 +148,9 @@ service cloud.firestore {
         && request.resource.data.total <= 200
         && request.resource.data.at == request.time;
       // o'qituvchi Pro: faqat admin bergan guruhlari natijalari
-      allow read: if isAdmin() || (isTeacherPro() && resource.data.group in teacherGroups());
+      allow read: if isAdmin() || (isTeacherPro() && resource.data.group in teacherGroups())
+        // «Avtotest online» kursi: tasdiqlangan har bir o'qituvchi shu kurs natijalarini ko'radi
+        || (isTeacher() && resource.data.topic >= 'avtotestonline:' && resource.data.topic < 'avtotestonline:\uf8ff');
       allow delete: if isAdmin();
     }
 
