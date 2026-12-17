@@ -258,6 +258,13 @@
 
   window.kaCloud = {
     ready: function () { return load().then(function () { return true; }, function () { return false; }); },
+    // Onlayn kurs: o'qituvchi darsga kirgan o'quvchining profilini tekshiradi (qoidalar faqat o'qituvchi va adminga ruxsat beradi)
+    profil: async function (uid) {
+      var c = await load(); await c.auth.authStateReady();
+      if (!/^[A-Za-z0-9]{1,128}$/.test(String(uid))) return null;
+      var s = await c.F.getDoc(c.F.doc(c.db, "users", String(uid)));
+      return s.exists() ? { name: s.data().name || "", group: s.data().group || "" } : null;
+    },
     ochOquvchi: ochOquvchi,   // {name, group, pw, av, jins} -> {uid, holat: "yangi"|"bor"}
     ballOquvchi: ballOquvchi, // ({name, group, pw}, {coins, correct, answered, total, topic})
     uzError: uzError,
