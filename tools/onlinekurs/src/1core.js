@@ -18,7 +18,7 @@ const busy=async(t,f)=>{toast(t);try{await f()}catch(e){console.error(e);toast(e
 const THEMES=[{n:'Kuvonch',bg:'#ffffff',ink:'#1c1440',a:'#3a1fb8',b:'#ff7a1a'},{n:'Doska',bg:'#174d3c',ink:'#ffffff',a:'#ffd84d',b:'#8fe3c0'},{n:'Osmon',bg:'#e4f1ff',ink:'#0b2545',a:'#1f6dff',b:'#ffb703'},{n:'Tun',bg:'#17123a',ink:'#ffffff',a:'#8ab4ff',b:'#ff8f4a'},{n:'Anor',bg:'#fff5f3',ink:'#3b0a14',a:'#c1121f',b:'#2a9d8f'},{n:'Oq-qora',bg:'#ffffff',ink:'#000000',a:'#333333',b:'#777777'}];
 const newPage=bg=>({id:uid(),bg:bg||'#ffffff',grid:'',objs:[]});
 function fresh(){return{topic:'',view:'cam',board:{pages:[{...newPage(),grid:'katak'}],cur:0},slides:{pages:[newPage()],cur:0,theme:0},doc:'',sheet:{cells:{},fmt:{}},yt:null,chat:[],assets:{},poll:null,polls:[]}}
-let state=fresh(),me={name:lsg('name',''),cid:ssg('cid')||uid(),role:null,perm:false,hand:false};sss('cid',me.cid);
+let state=fresh(),me={group:'',name:'',cid:ssg('cid')||uid(),role:null,perm:false,hand:false};sss('cid',me.cid);
 const isHost=()=>me.role==='host';
 /* saqlash */
 const idb=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('kuvonch-dars',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onerror=()=>no(r.error);r.onsuccess=()=>{const t=r.result.transaction('d',m),q=f(t.objectStore('d'));t.oncomplete=()=>{ok(q.result);r.result.close()};t.onerror=()=>no(t.error)}});

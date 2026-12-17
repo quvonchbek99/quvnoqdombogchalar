@@ -24,13 +24,13 @@ const LK={on:!!KD_CONFIG.big?.api,room:null,pg:0,per:+lsg('per',0)||(innerWidth>
  async again(){LK.live=false;LK.wait(true,'Aloqa uzildi. Qayta ulanmoqda…');while(!Net.quit){await new Promise(r=>setTimeout(r,3000+Math.random()*3000));if(Net.quit)break;try{if(isHost())await LK.host(Net.code);else snap(await LK.stu(Net.code));LK.wait(false);LK.pubs=null;await LK.media();LK.draw();return}catch(e){console.warn(e.message);if(/parol|topilmadi|qulflangan|chiqargan/i.test(e.message)&&!/Xona/.test(e.message)){return leave(e.message)}}}},
  /* ustoz */
  async host(code){await LK.connect(code,LK.pass);sss('host',code);for(const id of[...Net.P.keys()])if(!LK.room.remoteParticipants.has(id))drop(id,true);LK.tx({t:'who'})},
- hello(id,m){const p=LK.room.remoteParticipants.get(id);if(!p)return;const old=Net.P.get(id);if(old){LK.snapTo(id);return}onConn({peer:id,open:true,metadata:{name:p.name,cid:m.cid},send:x=>LK.tx(x,[id]),close(){},on(e,f){if(e==='open')f()}})},
+ hello(id,m){const p=LK.room.remoteParticipants.get(id);if(!p)return;const old=Net.P.get(id);if(old){LK.snapTo(id);return}onConn({peer:id,open:true,metadata:{name:p.name,cid:m.cid,g:m.g},send:x=>LK.tx(x,[id]),close(){},on(e,f){if(e==='open')f()}})},
  /* bir vaqtda kirganlarga holat bitta paketda ketadi */
  snapTo(id){(LK.sn??=new Set).add(id);LK.snT??=setTimeout(()=>{const to=[...LK.sn].filter(i=>Net.P.has(i));LK.sn=LK.snT=null;if(to.length)LK.tx({...snapMsg(),stage:LK.stage},to)},500)},
  asset(id,from){const s=LK.need.get(id);if(s){s.add(from);return}LK.need.set(id,new Set([from]));setTimeout(()=>{const to=[...LK.need.get(id)];LK.need.delete(id);LK.tx({t:'asset',id,u:state.assets[id]},to)},350)},
  kick(id){LK.api('/kick',{room:Net.code,id,host:LK.pass}).catch(e=>console.warn(e.message))},
  /* o'quvchi */
- hi(){LK.tx({t:'hello',cid:me.cid},['host'])},
+ hi(){LK.tx({t:'hello',cid:me.cid,g:me.group},['host'])},
  stu(code){return new Promise((ok,no)=>{let done=false;const fail=m=>{if(done)return;done=true;LK.live=false;const r=LK.room;LK.room=null;r?.disconnect();no(Error(m))};LK.onHost=m=>{if(m.t==='no'){Net.quit=true;return me.in?leave(m.m):fail(m.m)}if(m.t==='who')return LK.hi();if(m.t==='stage'){LK.stage=m.s;return LK.paint()}if(m.t==='snap'){LK.wait(false);LK.stage=m.stage||null;if(!done){done=true;return ok(m)}snap(m);return LK.paint()}if(done)onHost(m)};LK.connect(code).then(()=>{LK.hi();setTimeout(()=>done||LK.hi(),6000);setTimeout(()=>fail('Ustoz javob bermadi. Birozdan keyin qayta urinib ko‘ring.'),20000)},e=>fail(e.message))})},
  /* o'z kamera va mikrofonini uzatish */
  media(){return LK.mq=(LK.mq||Promise.resolve()).then(async()=>{const lp=LK.room?.localParticipant;if(!lp)return;const P=LK.pubs??={};

@@ -34,3 +34,8 @@ Maxfiy kalitlarni (API Secret, ustoz paroli) hech qachon sahifa ichiga yoki GitH
 - O'quvchilar mikrofoni o'chiq tursin; gapiradigan kishi yoqadi.
 - Telefonda bir sahifada 4–6 kishi, kompyuterda 25 kishi qoldiring.
 - Ustoz kabelli internetdan kirsin.
+
+## Login
+- Kirish kuvonch.uz hisobi (`akkount.js`, Firebase) orqali. Parolsiz mahalliy hisob qabul qilinmaydi.
+- Darsni faqat `teachers/{uid}` yoki `admins/{uid}` da bor odam ochadi (`src/6login.js`).
+- Tekshiruv brauzerda bajariladi; 200 kishilik rejimda ustozdan qo'shimcha HOST_PASS so'raladi.
