@@ -2578,5 +2578,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u qisqa yo'lda loyga botib qolgan edi", "Chunki u uzun yo'lni tanlagan edi", "Chunki shahar haqiqatan ham juda uzoq edi"],
     javob: 0,
     izoh: "Qisqa yo'l tezroq ko'rinsa ham, unda to'siq va xavf bor edi. Yo'l tanlashda faqat masofani emas, yo'ldagi to'siqlarni ham hisobga olish kerak."
+  },
+  {
+    id: "ez-314", mavzu: "idrok", sarlavha: "Yulduzlarga qaragan olim",
+    matn: "Bir olim kechasi yulduzlarni kuzatish uchun boshini ko'tarib, osmonga tikilib yurardi. U yo'lga qaramay ketayotib, ochiq turgan quduqqa tushib ketdi. Qichqirig'ini eshitib kelgan bir ayol uni quduqdan tortib chiqardi.",
+    savol: "Olim nega quduqqa tushib ketdi?",
+    variantlar: ["Chunki u yo'lga emas, faqat osmonga qarab yurgan edi", "Chunki uni ayol itarib yuborgan edi", "Chunki u quduqni ataylab qidirgan edi"],
+    javob: 0,
+    izoh: "Olim diqqatini faqat uzoqdagi narsalarga qaratgani uchun yonidagi xavfni sezmadi. Uzoqqa intilish yaxshi, lekin oyoq ostidagi yo'lga ham e'tibor berish kerak."
   }
 ];
