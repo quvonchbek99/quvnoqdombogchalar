@@ -143,6 +143,7 @@
     return facts(l);
   }
   function video(v) {
+    if (v.drive) return '<div class="vid"><iframe src="https://drive.google.com/file/d/' + esc(v.drive) + '/preview" title="Video dars" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
     if (v.yt) return '<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.yt) + '?rel=0" title="Video dars" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
     return '<div class="vid"><video controls preload="metadata" playsinline src="' + esc(v.src) + '"></video></div>';
   }
