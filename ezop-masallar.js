@@ -2562,5 +2562,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["To'r ularni tutish uchun juda katta katakli edi", "Daryoda mayda baliqlar umuman yo'q edi", "Baliqchi kichik baliqlarga ehtiyoj sezmasdi"],
     javob: 0,
     izoh: "Mayda baliqlar to'rning katakchalaridan o'tib ketgan. Demak, sabab to'rning o'lchami edi, daryoda baliq yo'qligi emas. Natijani noto'g'ri sababga bog'lash xatodir."
+  },
+  {
+    id: "ez-312", mavzu: "hushyorlik", sarlavha: "Ayiq va ikki sayohatchi",
+    matn: "Ikki sayohatchi do'st bo'lib, o'rmon yo'li bilan birga ketayotgan edi. To'satdan ularning oldiga katta ayiq chiqib qoldi. Birinchi sayohatchi tezda yugurib borib, baland daraxtga chiqib yashirindi. Ikkinchisi esa qochishga ulgurmay, yerga yiqilib, o'likdek jim yotdi. Ayiq uning yonida ancha hidlab turdi-da, o'lik odamga tegmasligini eshitgani uchun o'rmonga qaytib ketdi.",
+    savol: "Ayiq ketgach, ikkinchi sayohatchi omon qolish uchun nima qildi?",
+    variantlar: ["U ayiqqa qarshi jang qildi", "U o'zini o'likdek tutib, jim yotdi", "U ayiqni chaqirib, daraxt tomon qochdi"],
+    javob: 1,
+    izoh: "Ikkinchi sayohatchi harakatsiz yotib, ayiqning e'tiborini o'ziga tortmadi. Katta xavf oldida ahvolni o'ylab, sokin qolish ba'zan kuch ishlatishdan foydaliroq bo'ladi."
   }
 ];
