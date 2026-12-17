@@ -394,7 +394,9 @@
       '<div class="acc-alt"><span class="dim">yoki tez kirish:</span><div class="acc-btns">' +
       '<button class="acc-btn" type="button" data-a="google">🔵 Gmail</button>' +
       '<button class="acc-btn" type="button" data-a="email">✉️ Email</button>' +
-      '<button class="acc-btn" type="button" data-a="tg">✈️ Telegram</button></div></div>' +
+      '<button class="acc-btn" type="button" data-a="tg">✈️ Telegram</button>' +
+      '<button class="acc-btn" type="button" data-a="tel">📞 Telefon</button>' +
+      '<button class="acc-btn" type="button" data-a="fb">📘 Facebook</button></div></div>' +
       '<div class="acc-btns"><button class="acc-btn" type="button" data-a="skip">👤 Loginsiz davom etish</button></div>' +
       '<div class="acc-btns"><button type="button" class="acc-link" data-a="forgot">🔑 Parolni unutdingizmi? Tiklash</button></div>' +
       (memOnly ? '<div class="acc-banner">Brauzer ma\'lumot saqlashga ruxsat bermayapti (maxfiy oyna?). Akkount sahifa yopilguncha ishlaydi.</div>' : "") +
@@ -405,6 +407,14 @@
     var sk = $('[data-a="skip"]', card); if (sk) sk.onclick = function () { if (gate) skipGate(); else { close(); toast("👤 Loginsiz rejim: natijalar faqat shu qurilmada saqlanadi"); } };
     $('[data-a="email"]', card).onclick = function () { showEmail(); };
     $('[data-a="tg"]', card).onclick = function () { showTelegram(); };
+    $('[data-a="tel"]', card).onclick = function () { showPhone(); };
+    $('[data-a="fb"]', card).onclick = function () {
+      var b = this, t0 = b.textContent, say = function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-btns", card).before(m); } m.innerHTML = t; };
+      b.disabled = true; b.textContent = "Facebook oynasi…";
+      cloud().then(function (K) { if (!K) throw { code: "auth/network-request-failed" }; return K.facebookStart(); })
+        .then(function (info) { if (info.data) return login(adoptCloud(info.uid, info.data.name, info.data.group, info.data)); showGoogleNew(info); },
+          function (er) { b.disabled = false; b.textContent = t0; say(errHTML(er).replace("Google oynasi", "Facebook oynasi").replace("Gmail bilan kirish", "Facebook bilan kirish")); });
+    };
     $('[data-a="google"]', card).onclick = function () { googleFlow(this, "login", function (t) { var m = $(".acc-msg", card); if (!m) { m = el("div", { class: "acc-msg" }); $(".acc-btns", card).before(m); } m.innerHTML = t; }); };
     $('[data-a="forgot"]', card).onclick = function () { showRecover(); };
     $$(".acc-user", card).forEach(function (b) { b.onclick = function () { askPin(b.getAttribute("data-id")); }; });
@@ -671,8 +681,48 @@
     open();
   }
 
-  function provL(info) { return info && info.prov === "email" ? "✉️ Email" : info && info.prov === "telegram" ? "✈️ Telegram" : "🔵 Gmail"; }
-  function provN(info) { return info && info.prov === "email" ? "email" : info && info.prov === "telegram" ? "Telegram" : "Gmail"; }
+  var PROV = { email: ["✉️ Email", "email"], telegram: ["✈️ Telegram", "Telegram"], phone: ["📞 Telefon", "Telefon"], facebook: ["📘 Facebook", "Facebook"] };
+  function provL(info) { var p = info && PROV[info.prov]; return p ? p[0] : "🔵 Gmail"; }
+  function provN(info) { var p = info && PROV[info.prov]; return p ? p[1] : "Gmail"; }
+
+  // 📞 Telefon raqami orqali kirish: raqam → SMS kod
+  function showPhone() {
+    card.innerHTML = COVER +
+      '<div class="acc-body" style="padding-top:18px"><h3 style="margin:0;font-size:22px">📞 Telefon orqali kirish</h3>' +
+      '<div class="acc-banner">Telefon raqamingizni yozing — SMS orqali 6 xonali kod keladi. Parol kerak emas.</div>' +
+      '<form class="acc-form"><label>Telefon raqami<input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required value="+998 "></label>' +
+      '<label class="acc-kod" hidden>SMS kod<input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label>' +
+      '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">Kod yuborish</button>' +
+      '<button class="acc-btn" type="button" data-a="again" hidden>Raqamni o\'zgartirish</button><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div>' +
+      '<div class="acc-rc"></div></form></div>';
+    var f = $("form", card), msg = $(".acc-msg", f), kodL = $(".acc-kod", f), go = $('[type="submit"]', f), again = $('[data-a="again"]', f), sent = false;
+    bindX();
+    $('[data-a="back"]', card).onclick = function () { showLogin(); };
+    again.onclick = function () { showPhone(); };
+    function fmt(v) { var d = String(v).replace(/\D/g, ""); if (d.length === 9) d = "998" + d; return d.length >= 10 && d.length <= 15 ? "+" + d : ""; }
+    f.onsubmit = async function (e) {
+      e.preventDefault(); go.disabled = true;
+      try {
+        var K = await cloud(); if (!K) throw { code: "auth/network-request-failed" };
+        if (!sent) {
+          var tel = fmt(f.tel.value); if (!tel) throw { code: "auth/invalid-phone-number" };
+          msg.className = "acc-msg ok"; msg.textContent = "SMS yuborilmoqda…";
+          var box = $(".acc-rc", f); box.innerHTML = "<div></div>";
+          await K.phoneSend(tel, box.firstChild);
+          sent = true; f.tel.readOnly = true; kodL.hidden = false; again.hidden = false; go.textContent = "Tasdiqlash";
+          msg.textContent = tel + " raqamiga kod yuborildi."; f.kod.required = true; f.kod.focus();
+        } else {
+          msg.className = "acc-msg ok"; msg.textContent = "Tekshirilmoqda…";
+          var info = await K.phoneConfirm(f.kod.value);
+          if (info.data) return login(adoptCloud(info.uid, info.data.name, info.data.group, info.data));
+          showGoogleNew(info);
+        }
+      } catch (er) { msg.className = "acc-msg"; msg.innerHTML = errHTML(er); }
+      go.disabled = false;
+    };
+    setTimeout(function () { f.tel.focus(); f.tel.setSelectionRange(9, 9); }, 50);
+    open();
+  }
   function showGoogleChoice(info, note) {
     if (info && info.prov && info.prov !== "google") return showGoogleNew(info);
     card.innerHTML = COVER +
