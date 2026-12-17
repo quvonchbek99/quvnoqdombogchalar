@@ -7,7 +7,7 @@
   var V = document.getElementById('v'), VID = window.ATO_VIDEO || {};
   var KURS = 'avtotestonline', USTOZ = 'Axmad ustoz';
   if (!D || !B) { V.innerHTML = '<div class="card c"><h3>Kurs maʼlumotlari yuklanmadi</h3><p class="mut">Internetni tekshirib, sahifani yangilang.</p><button class="btn p" onclick="location.reload()">Qayta yuklash</button></div>'; return; }
-  if (window.YHQScene) window.YHQScene.setBase(T1 + 'avtotest/');
+  if (window.YHQScene) window.YHQScene.setBase(T1 + 'avtotest/img/signs/');
 
   /* ---------- yordamchilar ---------- */
   var cyr = false; try { cyr = localStorage.getItem('ato.cyr') === '1'; } catch (e) {}
@@ -41,10 +41,24 @@
     if (!o || pct(c, t) >= pct(o.c, o.t)) s[kind][id] = { c: c, t: t, at: Date.now() };
     s.son = (s.son || 0) + 1; save(s);
     var u = me(); if (!u || !u.cloud || !window.kaAccount.cloud) return;
-    window.kaAccount.cloud().then(function (K) { return K && K.sendResult(KURS + ': ' + nomi, c, t); }).then(function (ok) { if (ok === false) toast('Natija ustozga yuborilmadi — internetni tekshiring'); }, function () {});
+    var kd = s.kod && /^[A-Z]{6}$/.test(s.kod) ? s.kod + ': ' : '';
+    window.kaAccount.cloud().then(function (K) { return K && K.sendResult(KURS + ': ' + kd + nomi, c, t); }).then(function (ok) { if (ok === false) toast('Natija ustozga yuborilmadi — internetni tekshiring'); }, function () {});
   }
   var ST = null; function status() { if (!me() || !window.kaAccount.status) return Promise.resolve(null); return window.kaAccount.status().then(function (s) { ST = s; return s; }, function () { return null; }); }
   function isUstoz() { return !!(ST && (ST.teacher || ST.admin)); }
+
+  function ukey() { var u = me(); return 'ato.ustoz.' + (u ? (u.cloud || u.name) : ''); }
+  function guruhlar() { try { return JSON.parse(localStorage.getItem(ukey())) || []; } catch (e) { return []; } }
+  function guruhSaqla(g) { try { localStorage.setItem(ukey(), JSON.stringify(g)); } catch (e) {} }
+  function yangiKod() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ', k = ''; for (var i = 0; i < 6; i++) k += a[Math.floor(Math.random() * a.length)]; return k; }
+  function havola(g) { return location.origin + location.pathname + '#/guruh/' + g.kod + '/' + encodeURIComponent(g.nom); }
+  function nusxa(x) { (navigator.clipboard ? navigator.clipboard.writeText(x) : Promise.reject()).then(function () { toast('Havoladan nusxa olindi'); }, function () { var i = document.getElementById('gn'); if (i) { i.value = x; i.select(); } toast('Havola maydonga yozildi — nusxalang'); }); }
+  function qoshil(kod, nom) {
+    kod = String(kod || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6); nom = String(nom || '').slice(0, 40);
+    if (kod.length !== 6) { toast('Kod 6 ta lotin harfidan iborat boʻladi'); return home(); }
+    V.innerHTML = '<div class="card c"><h3>' + H('Guruhga qoʻshilish') + '</h3><p>' + H((nom ? '«' + nom + '» guruhi' : 'Guruh') + ' · kod: ' + kod) + '</p><p class="mut">' + H('Qoʻshilsangiz, test natijalaringiz shu guruh ustoziga koʻrinadi.') + '</p><div class="row" style="justify-content:center"><button class="btn p" id="ha">' + H('Qoʻshilish') + '</button><a class="btn" href="#/">' + H('Bekor qilish') + '</a></div></div>';
+    document.getElementById('ha').onclick = function () { var s = load(); s.kod = kod; s.kodNom = nom; save(s); toast('Guruhga qoʻshildingiz'); location.hash = '#/'; };
+  }
 
   /* ---------- bosh sahifa ---------- */
   function home() {
@@ -56,7 +70,10 @@
       h += '<div class="bar"><i style="width:' + pct(done, LS.length) + '%"></i></div><div class="stats"><div><b>' + done + ' / ' + LS.length + '</b>' + H('mavzu oʻzlashtirildi') + '</div><div><b>' + tried + '</b>' + H('mavzu boshlangan') + '</div><div><b>' + (ex ? pct(ex.c, ex.t) + '%' : '—') + '</b>' + H('yakuniy imtihon') + '</div></div>';
       var nx = LS.filter(function (l) { var b = best('m', l.id); return !b || pct(b.c, b.t) < OTISH; })[0];
       h += '<div class="row">' + (nx ? '<a class="btn a" href="#/dars/' + nx.id + '">' + H((tried ? 'Davom etish: ' : 'Boshlash: ') + nx.no + '-mavzu') + ' ▶</a>' : '<a class="btn a" href="#/imtihon">' + H('Yakuniy imtihon') + ' ▶</a>') +
-        (isUstoz() ? '<a class="btn" href="#/natijalar">📊 ' + H('Oʻquvchilar natijalari') + '</a>' : '') + '</div>';
+        (isUstoz() ? '<a class="btn" href="#/natijalar">📊 ' + H('Natijalar va guruh ochish') + '</a>' : '') + '</div>';
+      var sg = load();
+      h += sg.kod ? '<p style="font-size:14px">👥 ' + H('Guruhingiz: ' + (sg.kodNom || sg.kod) + ' (kod ' + sg.kod + ')') + ' · <a href="#" id="gch" style="color:#fff">' + H('guruhdan chiqish') + '</a></p>'
+        : (isUstoz() ? '' : '<form id="gk" class="row" style="margin-top:12px"><input id="gki" maxlength="6" placeholder="' + esc(T('Ustoz bergan kod')) + '" style="text-transform:uppercase;width:170px" autocomplete="off"><button class="btn s">' + H('Guruhga qoʻshilish') + '</button></form>');
       if (!u.cloud) h += '<p style="font-size:14px">' + H('Diqqat: hisobingiz faqat shu qurilmada. Natijalaringiz ustozga borishi uchun parolli hisob bilan kiring.') + '</p>';
     } else {
       h += '<div class="row"><button class="btn a" id="kir">' + H('Kirish yoki hisob ochish') + '</button></div><p style="font-size:14px">' + H('Kurs bepul. Darslar va testlar hisobga kirgandan keyin ochiladi — natijalaringiz saqlanadi va ustoz ularni koʻrib boradi.') + '</p>';
@@ -74,6 +91,8 @@
     B.tickets.forEach(function (t, i) { var b = best('b', i + 1), k = !b ? '' : (b.t - b.c) <= B.exam.err ? ' class="ok"' : ' class="try"'; h += '<a' + k + ' href="#/bilet/' + (i + 1) + '">' + (i + 1) + '</a>'; });
     h += '</div><h2>' + H('Yakuniy imtihon') + '</h2><div class="card"><p style="margin-top:0">' + H(B.exam.n + ' ta savol, ' + B.exam.min + ' daqiqa. ' + (B.exam.err + 1) + '-xatoda imtihon toʻxtaydi — haqiqiy imtihondagidek.') + '</p><a class="btn p" href="#/imtihon">' + H('Imtihonni boshlash') + '</a>' + (ex ? ' <span class="mut">' + H('Eng yaxshi natija: ' + ex.c + ' / ' + ex.t) + '</span>' : '') + '</div>';
     V.innerHTML = h;
+    var gk = document.getElementById('gk'); if (gk) gk.onsubmit = function (e) { e.preventDefault(); location.hash = '#/guruh/' + document.getElementById('gki').value.toUpperCase().replace(/[^A-Z]/g, ''); };
+    var gch = document.getElementById('gch'); if (gch) gch.onclick = function (e) { e.preventDefault(); var s = load(); delete s.kod; delete s.kodNom; save(s); toast('Guruhdan chiqdingiz'); home(); };
     var k = document.getElementById('kir'); if (k) k.onclick = function () { window.kaAccount ? window.kaAccount.open() : toast('Hisob tizimi yuklanmadi'); };
   }
 
@@ -199,14 +218,25 @@
   var natT = null;
   function natijalar() {
     if (!isUstoz()) { V.innerHTML = '<div class="card c"><h3>' + H('Bu boʻlim faqat ustozlar uchun') + '</h3><a class="btn p" href="#/">' + H('Mavzular') + '</a></div>'; return; }
-    V.innerHTML = '<p class="noprint"><a href="#/">← ' + H('Mavzular') + '</a></p><h1>' + H('Oʻquvchilar natijalari') + '</h1><div class="row noprint"><select id="gr"><option value="">' + H('Barcha guruhlar') + '</option></select><input type="search" id="qs" placeholder="' + esc(T('Ism boʻyicha qidirish')) + '"><button class="btn" id="yn">↻ ' + H('Yangilash') + '</button><button class="btn" onclick="print()">🖨 ' + H('Chop etish') + '</button><span class="mut" id="vq"></span></div><div id="nt" class="card"><p class="mut">' + H('Yuklanmoqda…') + '</p></div><div id="od"></div>';
-    var rows = [], G = document.getElementById('gr'), Q = document.getElementById('qs');
+    V.innerHTML = '<p class="noprint"><a href="#/">← ' + H('Mavzular') + '</a></p><h1>' + H('Oʻquvchilar natijalari') + '</h1><div class="card noprint" id="gc"></div><div class="row noprint"><select id="kg"></select><select id="gr"><option value="">' + H('Barcha guruhlar') + '</option></select><input type="search" id="qs" placeholder="' + esc(T('Ism boʻyicha qidirish')) + '"><button class="btn" id="yn">↻ ' + H('Yangilash') + '</button><button class="btn" onclick="print()">🖨 ' + H('Chop etish') + '</button><span class="mut" id="vq"></span></div><div id="nt" class="card"><p class="mut">' + H('Yuklanmoqda…') + '</p></div><div id="od"></div>';
+    var rows = [], G = document.getElementById('gr'), Q = document.getElementById('qs'), KG = document.getElementById('kg');
+    function ajrat(r) { var x = String(r.topic).slice(KURS.length + 1), m = /^ ?([A-Z]{6}): (.*)$/.exec(x); return m ? { kod: m[1], tp: m[2] } : { kod: '', tp: x.replace(/^ /, '') }; }
+    function gcDraw() {
+      var gs = guruhlar(), cur = KG.value || '*';
+      document.getElementById('gc').innerHTML = '<h3>👥 ' + H('Guruhlarim') + '</h3>' + (gs.length ? gs.map(function (g, i) { return '<div class="fine"><b>' + esc(g.nom) + '</b> — ' + H('kod') + ': <b style="letter-spacing:2px">' + g.kod + '</b> <button class="btn s" data-n="' + i + '">🔗 ' + H('Havoladan nusxa') + '</button> <button class="btn s" data-d="' + i + '">' + H('Roʻyxatdan olish') + '</button></div>'; }).join('') : '<p class="mut">' + H('Hali guruh ochilmagan. Guruh oching va kodni yoki havolani oʻquvchilarga yuboring — ular qoʻshilgach natijalari shu yerda chiqadi.') + '</p>') +
+        '<form id="gy" class="row" style="margin-top:10px"><input id="gn" maxlength="200" required placeholder="' + esc(T('Guruh nomi, masalan: 03-25 YHQ')) + '" style="flex:1;min-width:180px"><button class="btn p">＋ ' + H('Guruh ochish') + '</button></form><p class="mut" style="font-size:13.5px;margin-bottom:0">' + H('Guruhlar roʻyxati shu qurilmada saqlanadi. Boshqa qurilmada mavjud guruhni qoʻshish uchun NOM | KOD koʻrinishida yozing (masalan: 03-25 YHQ | ABCDEF).') + '</p>';
+      KG.innerHTML = '<option value="*">' + H('Barcha oʻquvchilar') + '</option>' + gs.map(function (g) { return '<option value="' + g.kod + '"' + (g.kod === cur ? ' selected' : '') + '>' + esc(g.nom) + '</option>'; }).join('') + '<option value=""' + (cur === '' ? ' selected' : '') + '>' + H('Guruhsiz') + '</option>';
+      document.getElementById('gy').onsubmit = function (e) { e.preventDefault(); var v = document.getElementById('gn').value.trim().slice(0, 60), m = /^(.*?)\s*\|\s*([A-Za-z]{6})$/.exec(v), g = m ? { nom: (m[1] || m[2]).slice(0, 40), kod: m[2].toUpperCase() } : { nom: v.slice(0, 40), kod: yangiKod() }; var a = guruhlar(); if (!a.some(function (x) { return x.kod === g.kod; })) a.push(g); guruhSaqla(a); gcDraw(); KG.value = g.kod; draw(); toast('Guruh ochildi: kod ' + g.kod); };
+      Array.prototype.forEach.call(document.querySelectorAll('#gc [data-n]'), function (b) { b.onclick = function () { nusxa(havola(guruhlar()[+b.getAttribute('data-n')])); }; });
+      Array.prototype.forEach.call(document.querySelectorAll('#gc [data-d]'), function (b) { b.onclick = function () { var a = guruhlar(); a.splice(+b.getAttribute('data-d'), 1); guruhSaqla(a); gcDraw(); draw(); toast('Guruh roʻyxatdan olindi — natijalar oʻchmadi'); }; });
+    }
     function draw() {
       var by = {}, g = G.value, s = (Q.value || '').toLowerCase();
       rows.forEach(function (r) {
+        var aj = ajrat(r); if (KG.value !== '*' && aj.kod !== KG.value) return;
         if (g && r.group !== g) return; if (s && String(r.name).toLowerCase().indexOf(s) < 0) return;
         var k = r.name + '|' + r.group, o = by[k] = by[k] || { name: r.name, group: r.group, m: {}, im: null, bl: 0, son: 0, at: null, all: [] };
-        var tp = String(r.topic).slice(KURS.length + 2); o.son++; o.all.push(r); if (r.at && (!o.at || r.at > o.at)) o.at = r.at;
+        var tp = aj.tp; o.son++; o.all.push(r); if (r.at && (!o.at || r.at > o.at)) o.at = r.at;
         var p = pct(r.correct, r.total), mm = /^(\d+)-mavzu/.exec(tp);
         if (/xatolar\)$/.test(tp)) { /* mashq — hisobga kirmaydi */ }
         else if (mm) { if (o.m[mm[1]] == null || p > o.m[mm[1]]) o.m[mm[1]] = p; }
@@ -221,7 +251,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('#nt a[data-i]'), function (a) { a.onclick = function (e) { e.preventDefault(); one(list[+a.getAttribute('data-i')]); }; });
     }
     function one(o) {
-      document.getElementById('od').innerHTML = '<div class="card"><h3>' + esc(o.name) + ' · ' + esc(o.group) + '</h3><div class="tw"><table><thead><tr><th>' + H('Vaqt') + '</th><th>' + H('Test') + '</th><th>' + H('Natija') + '</th></tr></thead><tbody>' + o.all.sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).map(function (r) { var p = pct(r.correct, r.total); return '<tr><td>' + when(r.at) + '</td><td>' + H(String(r.topic).slice(KURS.length + 2)) + '</td><td class="n ' + (p >= OTISH ? 'g' : p < 60 ? 'r' : '') + '">' + r.correct + ' / ' + r.total + ' (' + p + '%)</td></tr>'; }).join('') + '</tbody></table></div></div>';
+      document.getElementById('od').innerHTML = '<div class="card"><h3>' + esc(o.name) + ' · ' + esc(o.group) + '</h3><div class="tw"><table><thead><tr><th>' + H('Vaqt') + '</th><th>' + H('Test') + '</th><th>' + H('Natija') + '</th></tr></thead><tbody>' + o.all.sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).map(function (r) { var p = pct(r.correct, r.total); return '<tr><td>' + when(r.at) + '</td><td>' + H(ajrat(r).tp) + '</td><td class="n ' + (p >= OTISH ? 'g' : p < 60 ? 'r' : '') + '">' + r.correct + ' / ' + r.total + ' (' + p + '%)</td></tr>'; }).join('') + '</tbody></table></div></div>';
       document.getElementById('od').scrollIntoView({ behavior: 'smooth' });
     }
     function get() {
@@ -233,7 +263,7 @@
         document.getElementById('nt').innerHTML = '<p><b>' + H(e && e.code === 'permission-denied' ? 'Natijalarni koʻrishga ruxsat hali berilmagan.' : 'Natijalar yuklanmadi.') + '</b></p><p class="mut">' + H(e && e.code === 'permission-denied' ? 'Sayt administratori Firebase qoidalarini yangilashi kerak (firestore.rules — avtotestonline qatori).' : 'Internetni tekshirib, «Yangilash»ni bosing.') + '</p>';
       });
     }
-    G.onchange = draw; Q.oninput = draw; document.getElementById('yn').onclick = get; get();
+    G.onchange = draw; Q.oninput = draw; KG.onchange = draw; document.getElementById('yn').onclick = get; gcDraw(); get();
     clearInterval(natT); natT = setInterval(function () { if (location.hash !== '#/natijalar') return clearInterval(natT); if (!document.hidden) get(); }, 30000);
   }
 
@@ -247,6 +277,7 @@
     if (p[0] === 'bilet' && B.tickets[+p[1] - 1]) { if (!need()) return; return start({ title: p[1] + '-bilet', ids: B.tickets[+p[1] - 1].filter(function (id) { return QID[id]; }), kind: 'b', key: +p[1], nomi: 'Bilet ' + p[1], err: B.exam.err, min: B.exam.min }); }
     if (p[0] === 'imtihon') { if (!need()) return; return start({ title: 'Yakuniy imtihon', ids: examIds(), kind: 'i', key: 'yakuniy', nomi: 'Yakuniy imtihon', err: B.exam.err, stop: true, min: B.exam.min }); }
     if (p[0] === 'natijalar') return need() && status().then(natijalar);
+    if (p[0] === 'guruh') return need() && qoshil(p[1], p[2] ? decodeURIComponent(p[2]) : '');
     home();
   }
   var tb = document.getElementById('til');
