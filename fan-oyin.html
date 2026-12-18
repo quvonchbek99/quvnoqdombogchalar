@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mavzu o'yini — Kuvonch Academy</title>
+<meta name="description" content="Kuvonch Academy: tanlangan mavzu savollari bilan o'yinlar — pufaklar, poyga, juftliklar, minora va blits.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--soft:#111a2e;--card:#141f38;--b:#243252;--t:#eef2ff;--d:#9fb0d0;--a:#5ee6c7;--a2:#7c9bff;--bad:#ff7a85;--gold:#ffd479}
+html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(124,155,255,.18),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(94,230,199,.1),transparent 60%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 50px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top a{color:var(--a2);text-decoration:none;font-weight:700;font-size:14px}
+.top .sp{flex:1}
+.ico{background:var(--soft);border:1px solid var(--b);color:var(--t);border-radius:10px;min-width:40px;height:40px;font-size:18px;cursor:pointer}
+h1{font-size:clamp(22px,5vw,30px);margin:12px 0 2px}
+.tp{color:var(--d);margin:0 0 14px;font-size:14.5px}
+.card{background:rgba(20,31,56,.85);border:1px solid var(--b);border-radius:20px;padding:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:700 15px/1 inherit;min-height:46px;padding:0 18px;border-radius:13px;border:1px solid var(--b);background:var(--soft);color:var(--t);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn[aria-pressed=true]{background:var(--a2);color:#0a1020;border-color:transparent}
+.btn.go{background:linear-gradient(135deg,#5ee6c7,#7c9bff);color:#07101f;border:0;padding:0 26px;font-size:17px}
+.btn:disabled{opacity:.45;cursor:default}
+.muted{color:var(--d);font-size:14px}
+.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.others a{font-size:13.5px;min-height:42px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.hud span{background:var(--soft);border:1px solid var(--b);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.q{font-size:clamp(17px,3.6vw,21px);font-weight:650;line-height:1.45;padding:14px 16px;border-radius:16px;background:#0f1830;border:1px solid var(--b);min-height:64px}
+.q img,.ka-qimg{max-width:100%;max-height:210px;display:block;margin:0 auto 8px;border-radius:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opts button{font:650 16px/1.3 inherit;min-height:58px;padding:10px 12px;border-radius:14px;border:1px solid var(--b);background:var(--soft);color:var(--t);cursor:pointer;text-align:left}
+.opts button:hover{border-color:var(--a2)}
+.opts button.ok{background:rgba(94,230,199,.22);border-color:var(--a)}
+.opts button.no{background:rgba(255,122,133,.2);border-color:var(--bad)}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.toast{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:14.5px;display:none}
+.toast.on{display:block}.toast.g{background:rgba(94,230,199,.15);border:1px solid var(--a)}.toast.r{background:rgba(255,122,133,.13);border:1px solid var(--bad)}
+/* pufak */
+.sky{position:relative;height:min(58vh,460px);margin-top:12px;border-radius:20px;overflow:hidden;border:1px solid var(--b);background:linear-gradient(180deg,#0d1a3a,#12284a 60%,#163a4e)}
+.bub{position:absolute;bottom:-170px;width:min(23%,160px);aspect-ratio:1/1;padding:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:750;font-size:15px;line-height:1.25;cursor:pointer;color:#fff;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),rgba(255,255,255,.08) 35%,rgba(124,155,255,.35) 70%,rgba(94,230,199,.4));box-shadow:inset 0 0 18px rgba(255,255,255,.25),0 6px 20px -8px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);word-break:break-word;user-select:none;-webkit-user-select:none}
+.bub.pop{animation:pop .35s forwards}.bub.bad{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.4),rgba(255,122,133,.6));}
+.bub.right{box-shadow:0 0 0 4px var(--a),0 0 30px var(--a)}
+@keyframes pop{to{transform:scale(1.5);opacity:0}}
+/* poyga */
+.track{margin-top:12px;border-radius:18px;border:1px solid var(--b);background:#0f1830;padding:12px 14px}
+.lane{position:relative;height:62px;border-bottom:2px dashed rgba(159,176,208,.25)}
+.lane:last-child{border-bottom:0}
+.lane .car{position:absolute;top:12px;font-size:36px;transition:left .35s;transform:translateX(-50%) scaleX(-1)}
+.lane .nm{position:absolute;left:0;top:-2px;font-size:11.5px;color:var(--d);font-weight:700}
+.fin{position:absolute;right:0;top:0;bottom:0;width:10px;background:repeating-linear-gradient(0deg,#fff 0 8px,#111 8px 16px);opacity:.75;border-radius:3px}
+/* juft */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pairs .col{display:flex;flex-direction:column;gap:8px}
+.pc{font:600 14.5px/1.35 inherit;padding:12px;border-radius:14px;border:1px solid var(--b);background:var(--soft);color:var(--t);cursor:pointer;text-align:left;min-height:54px;transition:opacity .3s,transform .15s}
+.pc.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.pc.done{opacity:.18;pointer-events:none;border-color:var(--a)}
+.pc.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* minora */
+.mn{display:grid;grid-template-columns:1fr 170px;gap:14px;margin-top:12px}
+@media(max-width:640px){.mn{grid-template-columns:1fr}.lad{order:-1;display:flex!important;flex-wrap:wrap;gap:4px}.lad div{flex:1 0 22%}}
+.lad{display:flex;flex-direction:column-reverse;gap:4px}
+.lad div{font:700 13px/1 inherit;padding:7px 10px;border-radius:9px;background:var(--soft);border:1px solid var(--b);display:flex;justify-content:space-between}
+.lad div.safe{border-color:rgba(255,212,121,.6)}
+.lad div.cur{background:var(--a2);color:#0a1020}
+.lad div.pass{background:rgba(94,230,199,.18)}
+.life{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.timer{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:10px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,#5ee6c7,#7c9bff);transition:width .25s linear}
+/* blits */
+.cand{margin-top:12px;padding:16px;border-radius:16px;border:2px dashed var(--a2);font-size:clamp(18px,4vw,22px);font-weight:800;text-align:center}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.yn button{font:800 20px/1 inherit;min-height:70px;border-radius:16px;border:0;cursor:pointer}
+.yn .ha{background:#1f6b56;color:#fff}.yn .yoq{background:#7a2b37;color:#fff}
+/* natija */
+.res h2{margin:0 0 6px;font-size:28px}
+.big{font-size:44px;font-weight:900;background:linear-gradient(135deg,#5ee6c7,#7c9bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rev{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
+.rev div{padding:10px 12px;border-radius:12px;background:#0f1830;border:1px solid var(--b);font-size:14px}
+.rev b{color:var(--a)}
+.hidden{display:none!important}
+.flash{animation:fl .5s}@keyframes fl{0%{box-shadow:0 0 0 0 rgba(94,230,199,.8)}100%{box-shadow:0 0 0 18px rgba(94,230,199,0)}}
+</style>
+<script async src="statistika.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a id="orqa" href="fan.html">← Fan bo'limi</a><span class="sp"></span><button class="ico" id="ovoz" type="button" aria-label="Ovoz">🔊</button></div>
+  <h1 id="nom">Mavzu o'yini</h1>
+  <p class="tp" id="mavzu">…</p>
+
+  <section class="card" id="boshi">
+    <p id="tavsif" class="muted"></p>
+    <div class="row" style="margin:10px 0 4px"><span class="muted">Boshlang'ich daraja:</span>
+      <button class="btn" type="button" data-l="1" aria-pressed="true">🙂 Oson</button><button class="btn" type="button" data-l="2" aria-pressed="false">😐 O'rta</button><button class="btn" type="button" data-l="3" aria-pressed="false">😤 Qiyin</button></div>
+    <p class="muted" id="rekord"></p>
+    <div class="row" style="margin-top:12px"><button class="btn go" id="start" type="button" disabled>⏳ Savollar tayyorlanmoqda…</button><a class="btn" id="testH" href="viktorina.html">📝 Shu mavzudan test</a></div>
+    <div class="others" id="boshqa"></div>
+  </section>
+
+  <section id="oyin" class="hidden"></section>
+  <section class="card res hidden" id="natija"></section>
+</div>
+<script src="ka-fanlar-royxat.js?v=20261218a"></script>
+<script src="ka-bolimlar.js?v=20261216a"></script>
+<script src="ka-mavzular.js?v=20261202m"></script>
+<script>
+(function () {
+  "use strict";
+  var F = window.KA_FANLAR, M = window.KA_MAVZU, qp = new URLSearchParams(location.search);
+  var fan = qp.get("f") || "", O = qp.get("o") || "pufak", id = (qp.get("mavzu") || "").replace(/[^a-z0-9]/gi, "");
+  var S = F.BY[fan] || { k: "", nom: "Fan", i: "📚", o: F.MEX.map(function (m) { return m[0]; }), v: ["🚗", "🚙"] };
+  if (!F.MEX.some(function (m) { return m[0] === O; })) O = "pufak";
+  var $ = function (s) { return document.querySelector(s); };
+  var title = (M && M.TITLE[id]) || id, tShort = String(title).replace(/^[^·]*·\s*/, "");
+  var gName = F.oyinNomi(S.k, O);
+  document.title = gName + " — " + tShort + " — Kuvonch Academy";
+  $("#nom").textContent = gName;
+  $("#mavzu").textContent = S.i + " " + S.nom + " · " + tShort;
+  $("#tavsif").textContent = F.MEX.filter(function (m) { return m[0] === O; })[0][1] + ".";
+  $("#orqa").href = S.k ? "fan.html?f=" + S.k : "fan.html";
+  $("#testH").href = "viktorina.html?mavzu=" + id;
+  $("#boshqa").innerHTML = F.tartib(tShort).filter(function (o) { return o !== O; }).map(function (o) {
+    return '<a class="btn" href="fan-oyin.html?f=' + S.k + '&o=' + o + '&mavzu=' + id + '">' + F.oyinNomi(S.k, o) + '</a>';
+  }).join("") + '<a class="btn" href="arqon.html?mavzu=' + id + '">🪢 Arqon tortish</a><a class="btn" href="shoh-savol.html?mavzu=' + id + '">👑 Shoh savol</a>';
+
+  /* ---------- ovoz ---------- */
+  var AC = null, sound = (function () { try { return localStorage.getItem("ka.fo.sound") !== "0"; } catch (e) { return true; } })();
+  function upd() { $("#ovoz").textContent = sound ? "🔊" : "🔇"; }
+  upd(); $("#ovoz").onclick = function () { sound = !sound; upd(); try { localStorage.setItem("ka.fo.sound", sound ? "1" : "0"); } catch (e) {} };
+  function beep(kind) {
+    if (!sound) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var seq = { ok: [[660, .08], [880, .12]], no: [[220, .18], [160, .2]], win: [[523, .1], [659, .1], [784, .1], [1047, .25]], up: [[700, .07], [940, .07], [1180, .12]], tick: [[1000, .03]] }[kind] || [[500, .1]];
+      var t = AC.currentTime;
+      seq.forEach(function (s) { var o = AC.createOscillator(), g = AC.createGain(); o.type = kind === "no" ? "sawtooth" : "triangle"; o.frequency.value = s[0]; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.14, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + s[1]); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + s[1] + .02); t += s[1] * .9; });
+    } catch (e) {}
+  }
+
+  /* ---------- savollar ---------- */
+  function plain(h) { var d = document.createElement("div"); d.innerHTML = String(h == null ? "" : h); return (d.textContent || "").replace(/\s+/g, " ").trim(); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var seen = {};
+  // o: {maxA, maxQ, n}
+  function ask(L, o) {
+    o = o || {}; var best = null;
+    for (var i = 0; i < 40; i++) {
+      var p = null; try { p = window.kaSavol.get(id, L); } catch (e) { p = null; }
+      if (!p || p.q == null || p.a == null || !p.w || !p.w.length) continue;
+      var key = plain(p.q) + "|" + plain(p.a);
+      if (seen[key] && i < 34) continue;
+      var c = { p: p, key: key };
+      if ((o.maxA && plain(p.a).length > o.maxA) || (o.maxQ && plain(p.q).length > o.maxQ) || (o.noImg && p.r)) { if (!best && i > 25) best = c; continue; }
+      best = c; break;
+    }
+    if (!best) return null;
+    seen[best.key] = 1;
+    var p2 = best.p, a = String(p2.a), sw = {}, w = [];
+    sw[plain(a)] = 1;
+    p2.w.forEach(function (x) { x = String(x); var k = plain(x); if (!sw[k] && k) { sw[k] = 1; w.push(x); } });
+    w = shuffle(w).slice(0, (o.n || 4) - 1);
+    var opts = shuffle([a].concat(w));
+    return { q: p2.q, a: a, w: w, opts: opts, steps: [].concat(p2.steps || []).map(String), r: p2.r || null };
+  }
+  function qHtml(x) { return (x.r && M.img ? M.img(x.r) : "") + x.q; }
+  function mathIn(el) { try { if (M.math) M.math(el); } catch (e) {} }
+
+  /* ---------- holat ---------- */
+  var L0 = 1, G = null, log = [];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-l]"), function (b) { b.onclick = function () { L0 = +b.getAttribute("data-l"); Array.prototype.forEach.call(document.querySelectorAll("[data-l]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }; });
+  var RK = "ka.fo.best." + O + "." + id;
+  function best() { try { return +localStorage.getItem(RK) || 0; } catch (e) { return 0; } }
+  if (best()) $("#rekord").textContent = "🏆 Sizning rekordingiz: " + best() + " ball";
+
+  if (!M || !id) { $("#start").textContent = "Mavzu topilmadi"; return; }
+  M.prep([id]).then(function (ok) {
+    var b = $("#start");
+    var test = ok && ok.length ? ask(1) : null;
+    if (!test) { b.textContent = "😕 Bu mavzuda savollar topilmadi"; return; }
+    seen = {};
+    b.disabled = false; b.textContent = "▶ Boshlash";
+    b.onclick = start;
+  });
+
+  var area = $("#oyin");
+  function start() {
+    seen = {}; log = [];
+    G = { L: L0, score: 0, ok: 0, tot: 0, combo: 0, streak: 0, lives: 3, over: false, timers: [] };
+    $("#boshi").classList.add("hidden"); $("#natija").classList.add("hidden"); area.classList.remove("hidden");
+    ({ pufak: pufak, poyga: poyga, juft: juft, minora: minora, blits: blits })[O]();
+  }
+  function later(fn, ms) { var t = setTimeout(fn, ms); G.timers.push(t); return t; }
+  function clearT() { if (!G) return; G.timers.forEach(clearTimeout); G.timers = []; if (G.iv) clearInterval(G.iv); }
+  function right(x) { G.ok++; G.tot++; G.combo++; G.streak++; log.push({ x: x, ok: 1 }); beep("ok"); if (G.streak % 3 === 0 && G.L < 3) { G.L++; beep("up"); return true; } return false; }
+  function wrong(x) { G.tot++; G.combo = 0; G.streak = 0; log.push({ x: x, ok: 0 }); beep("no"); }
+  function mult() { return Math.min(5, 1 + Math.floor(G.combo / 3)); }
+  function lvTxt() { return ["", "🙂 Oson", "😐 O'rta", "😤 Qiyin"][G.L]; }
+  function toast(el, ok, x) {
+    el.className = "toast on " + (ok ? "g" : "r");
+    el.innerHTML = ok ? "✅ To'g'ri! +" + (10 * G.L * mult()) + " ball" : "❌ To'g'ri javob: <b>" + x.a + "</b>" + (x.steps[0] ? "<br><span class='muted'>" + x.steps[0] + "</span>" : "");
+    mathIn(el);
+  }
+
+  /* ================= 1. PUFAKLAR ================= */
+  function pufak() {
+    var n = 0;
+    area.innerHTML = '<div class="card"><div class="hud"><span id="h1"></span><span id="h2"></span><span id="h3"></span><span id="h4"></span></div><div class="q" id="qq"></div><div class="sky" id="sky"></div><div class="toast" id="tt"></div></div>';
+    function hud() { $("#h1").textContent = "❤️".repeat(G.lives) + "🖤".repeat(3 - G.lives); $("#h2").textContent = "⭐ " + G.score; $("#h3").textContent = lvTxt(); $("#h4").textContent = "🔥 ×" + mult() + " · " + n + "/25"; }
+    function round() {
+      if (G.over) return;
+      if (G.lives <= 0 || n >= 25) return finish(G.lives > 0);
+      var x = ask(G.L, { maxA: 60, n: 4 }); if (!x) return finish(true);
+      n++; hud();
+      var qq = $("#qq"), sky = $("#sky"); qq.innerHTML = qHtml(x); mathIn(qq); sky.innerHTML = "";
+      var dur = Math.max(5.5, 13 - G.L * 2 - Math.min(3, G.combo * .3)), done = false, slots = shuffle([1, 26, 51, 76]);
+      x.opts.forEach(function (o, i) {
+        var b = document.createElement("div"); b.className = "bub"; b.innerHTML = o; b.style.left = slots[i] + "%";
+        b.style.transition = "transform " + (dur + i * .5) + "s linear"; sky.appendChild(b); mathIn(b);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transform = "translateY(-" + (sky.clientHeight + 200) + "px)"; }); });
+        b.onclick = function () {
+          if (done) return; done = true;
+          if (o === x.a) { b.classList.add("pop"); var up = right(x); G.score += 10 * G.L * mult(); toast($("#tt"), 1, x); if (up) $("#tt").innerHTML += " · 🆙 daraja oshdi!"; }
+          else { b.classList.add("bad"); G.lives--; wrong(x); toast($("#tt"), 0, x); markRight(); }
+          hud(); later(round, o === x.a ? 700 : 1700);
+        };
+        if (o === x.a) b.addEventListener("transitionend", function () { if (!done) { done = true; G.lives--; wrong(x); toast($("#tt"), 0, x); hud(); later(round, 1700); } });
+      });
+      function markRight() { Array.prototype.forEach.call(sky.children, function (c) { if (plain(c.innerHTML) === plain(x.a)) c.classList.add("right"); }); }
+    }
+    round();
+  }
+
+  /* ================= 2. POYGA ================= */
+  function poyga() {
+    var me = 0, rv = 0, cur = null, lock = false;
+    var v = S.v || ["🚗", "🚙"];
+    area.innerHTML = '<div class="card"><div class="hud"><span id="h2"></span><span id="h3"></span><span id="h4"></span></div>' +
+      '<div class="track"><div class="lane"><span class="nm">Siz</span><span class="car" id="c1">' + v[0] + '</span><i class="fin"></i></div><div class="lane"><span class="nm">Raqib (Kuvi)</span><span class="car" id="c2">' + v[1] + '</span><i class="fin"></i></div></div>' +
+      '<div class="q" id="qq" style="margin-top:12px"></div><div class="opts" id="op"></div><div class="toast" id="tt"></div></div>';
+    function draw() { $("#c1").style.left = (4 + me * .88) + "%"; $("#c2").style.left = (4 + rv * .88) + "%"; $("#h2").textContent = "⭐ " + G.score; $("#h3").textContent = lvTxt(); $("#h4").textContent = "🔥 ×" + mult() + " · ✅ " + G.ok + "/" + G.tot; }
+    function next() {
+      if (G.over) return;
+      cur = ask(G.L); lock = false; if (!cur) return finish(me >= rv);
+      var qq = $("#qq"); qq.innerHTML = qHtml(cur); mathIn(qq);
+      var op = $("#op"); op.innerHTML = "";
+      cur.opts.forEach(function (o) {
+        var b = document.createElement("button"); b.type = "button"; b.innerHTML = o; op.appendChild(b);
+        b.onclick = function () {
+          if (lock) return; lock = true; var x = cur;
+          if (o === x.a) { b.className = "ok"; right(x); G.score += 10 * G.L * mult(); me = Math.min(100, me + 7 + Math.min(5, G.combo)); toast($("#tt"), 1, x); }
+          else { b.className = "no"; wrong(x); me = Math.max(0, me - 4); toast($("#tt"), 0, x); Array.prototype.forEach.call(op.children, function (c) { if (plain(c.innerHTML) === plain(x.a)) c.className = "ok"; }); }
+          draw(); if (me >= 100) return finish(true);
+          later(next, o === x.a ? 550 : 1600);
+        };
+      });
+      mathIn(op);
+    }
+    var per = { 1: 100 / 95, 2: 100 / 70, 3: 100 / 52 };
+    G.iv = setInterval(function () { if (G.over) return; rv = Math.min(100, rv + per[G.L] * .25); draw(); if (rv >= 100) finish(false); }, 250);
+    draw(); next();
+  }
+
+  /* ================= 3. JUFTLIKLAR ================= */
+  function juft() {
+    var round = 0, t0 = Date.now(), mistakes = 0;
+    function build() {
+      if (G.over) return;
+      round++; if (round > 3) return finish(true);
+      var items = [], used = {};
+      for (var k = 0; k < 14 && items.length < 5; k++) {
+        var x = ask(G.L, { maxA: 45, maxQ: 140, noImg: true }); if (!x) break;
+        var pa = plain(x.a); if (used[pa]) continue; used[pa] = 1; items.push(x);
+      }
+      if (items.length < 2) return finish(true);
+      area.innerHTML = '<div class="card"><div class="hud"><span>🧩 ' + round + '/3-bosqich</span><span id="h2">⭐ ' + G.score + '</span><span>' + lvTxt() + '</span><span id="h5">❌ ' + mistakes + '</span></div><p class="muted" style="margin:0">Chapdan savolni, o\'ngdan uning javobini tanlang.</p>' +
+        '<div class="pairs"><div class="col" id="cl"></div><div class="col" id="cr"></div></div><div class="toast" id="tt"></div></div>';
+      var cl = $("#cl"), cr = $("#cr"), sel = null, left = items.length;
+      items.forEach(function (x, i) { var b = document.createElement("button"); b.type = "button"; b.className = "pc"; b.innerHTML = x.q; b.dataset.i = i; cl.appendChild(b); });
+      shuffle(items.map(function (x, i) { return i; })).forEach(function (i) { var b = document.createElement("button"); b.type = "button"; b.className = "pc"; b.innerHTML = items[i].a; b.dataset.i = i; cr.appendChild(b); });
+      mathIn(cl); mathIn(cr);
+      cl.onclick = function (e) { var b = e.target.closest(".pc"); if (!b) return; if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); };
+      cr.onclick = function (e) {
+        var b = e.target.closest(".pc"); if (!b) return;
+        if (!sel) { b.classList.add("shake"); setTimeout(function () { b.classList.remove("shake"); }, 400); return; }
+        var x = items[+sel.dataset.i];
+        if (b.dataset.i === sel.dataset.i) { sel.classList.remove("sel"); sel.classList.add("done"); b.classList.add("done"); right(x); G.score += 20 * G.L * mult(); left--; sel = null; $("#h2").textContent = "⭐ " + G.score; if (!left) { beep("win"); later(build, 700); } }
+        else { mistakes++; wrong(x); b.classList.add("shake"); sel.classList.add("shake"); var s2 = sel; setTimeout(function () { b.classList.remove("shake"); s2.classList.remove("shake"); }, 400); $("#h5").textContent = "❌ " + mistakes; G.score = Math.max(0, G.score - 5); }
+      };
+    }
+    G.after = function () { var sec = Math.round((Date.now() - t0) / 1000), bonus = Math.max(0, 180 - sec) * G.L; G.score += bonus; return "⏱ " + sec + " soniya · vaqt bonusi +" + bonus; };
+    build();
+  }
+
+  /* ================= 4. MINORA ================= */
+  function minora() {
+    var PR = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000], fl = 0, cur = null, lock = false, tLeft = 30, used = {};
+    area.innerHTML = '<div class="card"><div class="mn"><div><div class="hud"><span id="h3"></span><span id="h4"></span></div><div class="q" id="qq"></div><div class="timer"><i id="ti"></i></div><div class="opts" id="op"></div>' +
+      '<div class="life"><button class="btn" id="l1" type="button">½ 50:50</button><button class="btn" id="l2" type="button">🤖 Kuvi maslahati</button><button class="btn" id="l3" type="button">⏱ +15 soniya</button><button class="btn" id="l4" type="button">💼 Ballni olib ketish</button></div><div class="toast" id="tt"></div></div><div class="lad" id="lad"></div></div></div>';
+    $("#lad").innerHTML = PR.map(function (p, i) { return '<div class="' + (i === 3 || i === 7 ? "safe" : "") + '"><span>' + (i + 1) + '-qavat</span><span>' + p.toLocaleString("ru-RU") + '</span></div>'; }).join("");
+    function lad() { Array.prototype.forEach.call($("#lad").children, function (d, i) { d.classList.toggle("cur", i === fl); d.classList.toggle("pass", i < fl); }); }
+    function safeScore() { return fl >= 8 ? PR[7] : fl >= 4 ? PR[3] : 0; }
+    function next() {
+      if (G.over) return;
+      if (fl >= 12) { G.score = PR[11]; return finish(true); }
+      G.L = fl < 4 ? 1 : fl < 8 ? 2 : 3; G.L = Math.max(G.L, Math.min(3, L0 + Math.floor(fl / 4)));
+      cur = ask(G.L); lock = false; if (!cur) { G.score = fl ? PR[fl - 1] : 0; return finish(true); }
+      tLeft = 30; lad(); $("#h3").textContent = "🏢 " + (fl + 1) + "-qavat · " + lvTxt(); $("#h4").textContent = "🎯 " + PR[fl].toLocaleString("ru-RU") + " ball uchun";
+      var qq = $("#qq"); qq.innerHTML = qHtml(cur); mathIn(qq);
+      var op = $("#op"); op.innerHTML = ""; $("#tt").className = "toast";
+      cur.opts.forEach(function (o) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = o; op.appendChild(b); b.onclick = function () { pick(b, o); }; });
+      mathIn(op);
+    }
+    function pick(b, o) {
+      if (lock) return; lock = true; var x = cur, op = $("#op");
+      if (o === x.a) { b.className = "ok"; G.tot++; G.ok++; log.push({ x: x, ok: 1 }); beep(fl === 3 || fl === 7 ? "up" : "ok"); fl++; G.score = PR[fl - 1]; later(next, 900); }
+      else { if (b) b.className = "no"; wrong(x); Array.prototype.forEach.call(op.children, function (c) { if (plain(c.innerHTML) === plain(x.a)) c.className = "ok"; }); toast($("#tt"), 0, x); G.score = safeScore(); later(function () { finish(false); }, 2200); }
+    }
+    G.iv = setInterval(function () { if (G.over || lock) return; tLeft -= .25; $("#ti").style.width = Math.max(0, tLeft / 30 * 100) + "%"; if (tLeft <= 0) pick(null, "\u0000"); }, 250);
+    $("#l1").onclick = function () { if (used.l1 || lock) return; used.l1 = 1; this.disabled = true; var k = 0; Array.prototype.forEach.call($("#op").children, function (c) { if (plain(c.innerHTML) !== plain(cur.a) && k < 2) { k++; c.style.visibility = "hidden"; } }); };
+    $("#l2").onclick = function () { if (used.l2 || lock) return; used.l2 = 1; this.disabled = true; var vis = Array.prototype.filter.call($("#op").children, function (c) { return c.style.visibility !== "hidden"; }); var g = Math.random() < .8 ? vis.filter(function (c) { return plain(c.innerHTML) === plain(cur.a); })[0] : vis[Math.floor(Math.random() * vis.length)]; if (g) { g.style.borderColor = "#ffd479"; g.style.boxShadow = "0 0 0 2px #ffd479"; } $("#tt").className = "toast on g"; $("#tt").textContent = "🤖 Kuvi: «Menimcha, sariq bilan belgilangani — lekin 100% emas!»"; };
+    $("#l3").onclick = function () { if (used.l3 || lock) return; used.l3 = 1; this.disabled = true; tLeft = Math.min(45, tLeft + 15); };
+    $("#l4").onclick = function () { if (lock) return; lock = true; G.score = fl ? PR[fl - 1] : 0; finish(true); };
+    next();
+  }
+
+  /* ================= 5. BLITS ================= */
+  function blits() {
+    var tl = 60, cur = null, shown = "", isRight = false, lock = false;
+    area.innerHTML = '<div class="card"><div class="hud"><span id="h1"></span><span id="h2"></span><span id="h3"></span><span id="h4"></span></div><div class="timer"><i id="ti" style="width:100%"></i></div><div class="q" id="qq" style="margin-top:10px"></div>' +
+      '<div class="cand" id="cd"></div><div class="yn"><button class="ha" id="ha" type="button">✅ Ha (←)</button><button class="yoq" id="yo" type="button">❌ Yo\'q (→)</button></div><div class="toast" id="tt"></div></div>';
+    function hud() { $("#h1").textContent = "⏱ " + Math.ceil(tl); $("#h2").textContent = "⭐ " + G.score; $("#h3").textContent = lvTxt(); $("#h4").textContent = "🔥 ×" + mult(); }
+    function next() {
+      if (G.over) return;
+      cur = null; for (var k = 0; k < 6; k++) { var c = ask(G.L, { maxA: 90 }); if (!c) break; cur = c; if (!/To.g.ri$/.test(plain(c.a))) break; }
+      lock = false; if (!cur) return finish(true);
+      isRight = Math.random() < .5 || !cur.w.length; shown = isRight ? cur.a : cur.w[Math.floor(Math.random() * cur.w.length)];
+      var qq = $("#qq"); qq.innerHTML = qHtml(cur); mathIn(qq);
+      var cd = $("#cd"); cd.innerHTML = "Javob: " + shown + " — to'g'rimi?"; mathIn(cd); cd.classList.remove("flash");
+    }
+    function ans(yes) {
+      if (lock || G.over) return; lock = true; var x = cur;
+      if (yes === isRight) { right(x); G.score += 10 * G.L * mult(); $("#cd").classList.add("flash"); $("#tt").className = "toast"; later(next, 250); }
+      else { wrong(x); tl = Math.max(0, tl - 3); toast($("#tt"), 0, x); later(next, 1100); }
+      hud();
+    }
+    $("#ha").onclick = function () { ans(true); }; $("#yo").onclick = function () { ans(false); };
+    G.key = function (e) { if (e.key === "ArrowLeft" || e.key === "1") ans(true); else if (e.key === "ArrowRight" || e.key === "2") ans(false); };
+    document.addEventListener("keydown", G.key);
+    G.iv = setInterval(function () { if (G.over) return; tl -= .25; $("#ti").style.width = Math.max(0, tl / 60 * 100) + "%"; hud(); if (tl <= 0) finish(true); }, 250);
+    hud(); next();
+  }
+
+  /* ---------- natija ---------- */
+  function finish(won) {
+    if (!G || G.over) return; G.over = true; clearT();
+    if (G.key) document.removeEventListener("keydown", G.key);
+    var extra = G.after ? G.after() : "";
+    var b0 = best(), rec = G.score > b0; if (rec) try { localStorage.setItem(RK, String(G.score)); } catch (e) {}
+    var coins = Math.min(20, Math.round(G.ok / 2)), got = false;
+    try { if (coins && window.kaAccount) got = !!window.kaAccount.addCoins(coins, gName + ": " + tShort); } catch (e) {}
+    try { if (window.kaAccount && G.tot) window.kaAccount.sendResult(tShort + " · " + gName, G.ok, G.tot); } catch (e) {}
+    beep(won ? "win" : "no");
+    var pct = G.tot ? Math.round(G.ok / G.tot * 100) : 0;
+    var head = won ? (pct >= 80 ? "🏆 Ajoyib!" : "🎉 Barakalla!") : (O === "poyga" ? "🏁 Raqib oldinroq yetdi" : "💪 Yana bir urinib ko'ring!");
+    var miss = log.filter(function (r) { return !r.ok; });
+    var R = $("#natija");
+    R.innerHTML = '<h2>' + head + '</h2><div class="big">' + G.score.toLocaleString("ru-RU") + ' ball</div>' +
+      '<p class="muted">✅ ' + G.ok + ' / ' + G.tot + ' to\'g\'ri (' + pct + '%)' + (extra ? ' · ' + extra : '') + (rec ? ' · 🏆 yangi rekord!' : b0 ? ' · rekord: ' + b0 : '') + (got ? ' · 🪙 +' + coins + ' tanga' : '') + '</p>' +
+      '<div class="row"><button class="btn go" id="yana" type="button">🔁 Yana o\'ynash</button><a class="btn" href="viktorina.html?mavzu=' + id + '">📝 Test</a><a class="btn" href="' + (S.k ? "fan.html?f=" + S.k : "fan.html") + '">📚 Boshqa mavzular</a></div>' +
+      (miss.length ? '<h3 style="margin:16px 0 4px">📌 Xatolar ustida ishlash</h3><div class="rev">' + miss.slice(0, 15).map(function (r) { return '<div>' + r.x.q + '<br>✔ <b>' + r.x.a + '</b>' + (r.x.steps[0] ? '<br><span class="muted">' + r.x.steps[0] + '</span>' : '') + '</div>'; }).join("") + '</div>' : '') +
+      '<div class="others">' + $("#boshqa").innerHTML + '</div>';
+    area.classList.add("hidden"); R.classList.remove("hidden"); mathIn(R);
+    $("#yana").onclick = start;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+})();
+</script>
+<script src="akkount.js"></script>
+</body>
+</html>
