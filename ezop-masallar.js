@@ -2610,5 +2610,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki bola olmani o'g'irlashga harakat qilayotgan edi", "Chunki shox sinsa, daraxt keyingi yil hosil bermasligi mumkin edi", "Chunki olmalar hali pishmagan edi"],
     javob: 1,
     izoh: "Shoxni sindirish daraxtga zarar yetkazadi va keyingi yilgi hosilni yo'qotadi. Bog'bon bir dona olma uchun kelajakdagi hosilni xavf ostiga qo'ymadi. Qisqa muddatli foyda uchun uzoq muddatli zararni hisobga olish kerak."
+  },
+  {
+    id: "ez-318", mavzu: "mantiq", sarlavha: "Qafasdagi bulbul",
+    matn: "Bir bulbul katta qafasda yashardi. Egasi unga har kuni don va suv berar, lekin qafas eshigini ochiq qoldirardi. Bir kuni bulbul tashqarida ovchilar bor, degan gapni eshitdi, ammo bu haqiqatmi yoki yo'qmi, tekshirib ko'rmadi. U qo'rqib, eshik ochiq bo'lsa ham, qafasdan chiqmaslikka qaror qildi.",
+    savol: "Bulbul nima uchun qafasdan chiqmadi?",
+    variantlar: ["Chunki eshik qulflangan edi", "Chunki u eshitgan xavfni tekshirmasdan, unga ishonib qo'rqdi", "Chunki u ochiq havoda kuylashni yoqtirmasdi"],
+    javob: 1,
+    izoh: "Eshik ochiq edi, demak to'siq tashqi emas, ichki qo'rquv edi. Eshitgan gapni tekshirmasdan ishonish odamni (yoki qushni) o'z erkinligidan mahrum qilishi mumkin."
   }
 ];
