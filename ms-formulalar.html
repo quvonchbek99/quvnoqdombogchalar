@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="canonical" href="https://kuvonch.uz/ms-formulalar.html">
 <meta property="og:title" content="Milliy sertifikat: asosiy formulalar va savollar — Kuvonch Academy">
-<meta property="og:description" content="9 bo'lim formulalari, 45 ta savol, aralash test va yechimlar.">
+<meta property="og:description" content="9 bo'lim formulalari, 153 ta savol, aralash test va yechimlar.">
 <meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
 <script async src="statistika.js"></script>
 <style>
@@ -68,11 +68,11 @@ h3{font-size:16px;margin:16px 0 8px;color:var(--ac2)}
 </header>
 
 <h1>📘 Milliy sertifikat: asosiy formulalar va savollar</h1>
-<p class="sub">Imtihonda eng ko'p kerak bo'ladigan formulalar 9 bo'limga yig'ilgan. Har bo'lim ostida shu formulalarga doir 5 tadan savol bor. Javobni bosing: to'g'ri yoki noto'g'riligi va qisqa yechimi chiqadi.</p>
+<p class="sub">Imtihonda eng ko'p kerak bo'ladigan formulalar 9 bo'limga yig'ilgan. Har bo'lim ostida shu formulalarga doir 17 tadan savol bor (jami 153 ta). Javobni bosing: to'g'ri yoki noto'g'riligi va qisqa yechimi chiqadi.</p>
 
 <div class="nav no-print" id="nav"></div>
 <div class="nav no-print">
-  <a class="btn main" href="#mix">🎯 Aralash test (15 savol)</a>
+  <a class="btn main" href="#mix">🎯 Aralash test (20 savol)</a>
   <button class="btn" onclick="window.print()">🖨 Chop etish (oq-qora)</button>
 </div>
 
@@ -80,7 +80,7 @@ h3{font-size:16px;margin:16px 0 8px;color:var(--ac2)}
 
 <div class="card" id="mix">
   <h2>🎯 Aralash test</h2>
-  <p class="note">Barcha bo'limlardan tasodifiy 15 ta savol, variantlar aralashtiriladi. Har urinishda savollar boshqacha.</p>
+  <p class="note">Barcha bo'limlardan tasodifiy 20 ta savol, variantlar aralashtiriladi. Har urinishda savollar boshqacha.</p>
   <div class="bar"><button class="btn main" id="mixGo">Boshlash</button><span class="score" id="mixScore"></span><span class="note" id="best"></span></div>
   <div id="mixBox"></div>
 </div>
@@ -164,6 +164,119 @@ q:[["A(1; 2) va B(4; 6) nuqtalar orasidagi masofa?",["5","7","√7","25"],"√(3
 ["y = 2x + 3 ga perpendikulyar va (0; 1) nuqtadan o'tuvchi to'g'ri chiziq?",["y = −0,5x + 1","y = 2x + 1","y = 0,5x + 1","y = −2x + 1"],"k₂ = −1/2, b = 1."]]}
 ];
 
+// Qo'shimcha savollar (har bo'limga 12 tadan)
+const QX={
+algebra:[["(x + 3)² − (x − 3)² ifodani soddalashtiring.",["12x","6x","18","0"],"(a+b)² − (a−b)² = 4ab = 4·x·3 = 12x."],
+["x² − 5x − 14 = 0 tenglamaning katta ildizi?",["7","2","−2","14"],"(x − 7)(x + 2) = 0 ⇒ x = 7 yoki −2."],
+["2x² + bx + 8 = 0 tenglama bitta ildizga ega (b > 0). b = ?",["8","4","16","2"],"D = b² − 64 = 0 ⇒ b = 8."],
+["√50 − √18 = ?",["2√2","4√2","√2","8"],"5√2 − 3√2 = 2√2."],
+["1/(√3 − √2) kasrning maxrajini irratsionallikdan qutqaring.",["√3 + √2","√3 − √2","1","√5"],"Surat va maxrajni (√3 + √2) ga ko'paytiramiz: maxraj 3 − 2 = 1."],
+["x + y = 7, x − y = 1 bo'lsa, x·y = ?",["12","10","6","16"],"x = 4, y = 3 ⇒ xy = 12."],
+["(x − 2)(x + 5) < 0 tengsizlikni yeching.",["(−5; 2)","(−∞; −5)∪(2; ∞)","(−2; 5)","(2; 5)"],"Ildizlar −5 va 2; ko'paytma manfiy ular orasida."],
+["2¹⁰ : 2⁷ · 2⁻² = ?",["2","8","1/2","4"],"2^(10 − 7 − 2) = 2¹ = 2."],
+["x/(x − 1) = 2 tenglamani yeching.",["2","1","−2","0"],"x = 2x − 2 ⇒ x = 2 (x ≠ 1)."],
+["0,(3) + 0,(6) = ?",["1","0,9","1,1","0,99"],"1/3 + 2/3 = 1."],
+["240 ning 15 % i?",["36","24","30","40"],"240·0,15 = 36."],
+["Narx 20 % oshirildi, keyin 20 % kamaytirildi. Natijada narx…",["4 % ga kamaydi","o'zgarmadi","4 % ga oshdi","2 % ga kamaydi"],"1,2·0,8 = 0,96 ⇒ 4 % arzonlashdi."]],
+funksiya:[["y = 3x − 2 va y = x + 4 to'g'ri chiziqlarning kesishish nuqtasi?",["(3; 7)","(2; 4)","(3; 5)","(−3; 1)"],"3x − 2 = x + 4 ⇒ x = 3, y = 7."],
+["y = −x² + 4x + 1 funksiyaning eng katta qiymati?",["5","1","4","9"],"Uch: x₀ = 2, y₀ = −4 + 8 + 1 = 5."],
+["Arifmetik progressiyada a₃ = 7, a₇ = 19. a₁₀ = ?",["28","31","25","30"],"4d = 12 ⇒ d = 3, a₁ = 1, a₁₀ = 1 + 27 = 28."],
+["Geometrik progressiyada b₂ = 6, b₅ = 48. b₄ = ?",["24","12","36","96"],"q³ = 8 ⇒ q = 2, b₄ = 6·4 = 24."],
+["1 + 3 + 5 + … + 39 yig'indini toping.",["400","380","420","441"],"20 ta toq son: S = 20² = 400."],
+["f(x) = 2x + 1 bo'lsa, f(f(1)) = ?",["7","5","3","9"],"f(1) = 3, f(3) = 7."],
+["y = √(x − 2) funksiyaning aniqlanish sohasi?",["x ≥ 2","x > 2","x ≤ 2","x ≠ 2"],"Ildiz ostidagi ifoda manfiy emas: x − 2 ≥ 0."],
+["Quyidagilardan qaysi biri juft funksiya?",["y = x² + cos x","y = x³","y = sin x","y = x + 1"],"x² va cos x ning ikkalasi ham juft."],
+["y = 2x + 1 ga teskari funksiya?",["y = (x − 1)/2","y = (x + 1)/2","y = 2x − 1","y = 1/(2x + 1)"],"x = 2y + 1 dan y = (x − 1)/2."],
+["y = x² − 4 funksiyaning nollari?",["x = ±2","x = 4","x = 2","x = ±4"],"x² = 4."],
+["y = kx + 3 to'g'ri chiziq (2; 7) nuqtadan o'tadi. k = ?",["2","5","3","1"],"7 = 2k + 3 ⇒ k = 2."],
+["2, 6, 18, … geometrik progressiyaning 6-hadi?",["486","162","1458","243"],"b₆ = 2·3⁵ = 486."]],
+hosila:[["(5x⁴)′ = ?",["20x³","5x³","20x⁴","4x³"],"5·4x³ = 20x³."],
+["y = x·sin x hosilasi?",["sin x + x cos x","cos x","x cos x","sin x − x cos x"],"Ko'paytma qoidasi: (x)′sin x + x(sin x)′."],
+["y = ln(3x) hosilasi?",["1/x","3/x","1/(3x)","ln 3"],"(ln 3x)′ = 3/(3x) = 1/x."],
+["y = e^(2x) bo'lsa, y′(0) = ?",["2","1","e²","0"],"y′ = 2e^(2x); y′(0) = 2."],
+["f(x) = x² − 4x + 3 funksiyaning kamayish oralig'i?",["(−∞; 2]","[2; ∞)","(1; 3)","(−∞; 1]"],"f′ = 2x − 4 ≤ 0 ⇒ x ≤ 2."],
+["y = x³ ga x₀ = 2 nuqtada o'tkazilgan urinmaning burchak koeffitsiyenti?",["12","8","6","3"],"k = f′(2) = 3·4 = 12."],
+["∫₁³ 2x dx = ?",["8","9","4","6"],"x² |₁³ = 9 − 1 = 8."],
+["y = x², x = 3 va Ox o'qi bilan chegaralangan figura yuzi?",["9","27","3","6"],"∫₀³ x² dx = 27/3 = 9."],
+["∫₀^(π/2) cos x dx = ?",["1","0","−1","π/2"],"sin(π/2) − sin 0 = 1."],
+["f(x) = √x bo'lsa, f′(4) = ?",["1/4","1/2","2","1/8"],"f′ = 1/(2√x) = 1/4."],
+["f(x) = x³ − 12x ning [0; 3] dagi eng kichik qiymati?",["−16","−9","0","−27"],"f′ = 0 ⇒ x = 2: f(2) = −16; f(0) = 0, f(3) = −9."],
+["v(t) = 3t² + 2 (m/s). t = 1 s dagi tezlanish?",["6 m/s²","5 m/s²","3 m/s²","8 m/s²"],"a = v′ = 6t = 6."]],
+trig:[["sin 30° + cos 60° = ?",["1","√3","1/2","√3/2"],"½ + ½ = 1."],
+["tg 60° · cos 30° = ?",["3/2","√3/2","1","3/4"],"√3 · √3/2 = 3/2."],
+["cos α = 0,6 va α I chorakda. tg α = ?",["4/3","3/4","0,8","5/3"],"sin α = 0,8; tg α = 0,8/0,6 = 4/3."],
+["sin²20° + cos²20° + tg²45° = ?",["2","1","3","0"],"1 + 1 = 2."],
+["sin α = 0,6, cos α = 0,8 bo'lsa, sin 2α = ?",["0,96","1,2","0,48","0,28"],"2·0,6·0,8 = 0,96."],
+["sin α = 1/3 bo'lsa, cos 2α = ?",["7/9","2/9","8/9","1/9"],"1 − 2·(1/9) = 7/9."],
+["sin 75° = ?",["(√6 + √2)/4","(√6 − √2)/4","√3/2","(√3 + 1)/2"],"sin(45° + 30°) = (√2/2)(√3/2) + (√2/2)(½)."],
+["cos x = 0 tenglamaning yechimi?",["π/2 + πn","πn","2πn","π/2 + 2πn"],"Kosinus π/2 va 3π/2 da nol — har π da takrorlanadi."],
+["tg x = 1 tenglamaning yechimi?",["π/4 + πn","π/4 + 2πn","± π/4 + 2πn","πn"],"x = arctg 1 + πn."],
+["y = sin 2x funksiyaning eng kichik musbat davri?",["π","2π","π/2","4π"],"T = 2π/2 = π."],
+["y = 3cos x + 1 funksiyaning qiymatlar sohasi?",["[−2; 4]","[−3; 3]","[0; 4]","[−1; 1]"],"cos x ∈ [−1; 1] ⇒ 3cos x + 1 ∈ [−2; 4]."],
+["5π/6 radian necha gradus?",["150°","120°","135°","210°"],"5·180°/6 = 150°."]],
+log:[["log₂32 = ?",["5","4","6","16"],"2⁵ = 32."],
+["lg 2 + lg 50 = ?",["2","1","52","10"],"lg 100 = 2."],
+["log₄8 = ?",["3/2","2","2/3","3"],"4ˣ = 8 ⇒ 2^(2x) = 2³ ⇒ x = 3/2."],
+["log₃5 · log₅9 = ?",["2","3","1","9"],"O'tish formulasi: log₃9 = 2."],
+["2ˣ = 1/16 tenglamani yeching.",["−4","4","−3","1/4"],"1/16 = 2⁻⁴."],
+["4ˣ − 3·2ˣ − 4 = 0 tenglamani yeching.",["2","1","4","−1"],"t = 2ˣ > 0: t² − 3t − 4 = 0 ⇒ t = 4 ⇒ x = 2 (t = −1 mos emas)."],
+["log₂(x + 3) = log₂(2x − 1) tenglamani yeching.",["4","2","−4","1"],"x + 3 = 2x − 1 ⇒ x = 4 (ikkala ifoda musbat)."],
+["log₀,₅ x > 1 tengsizlikni yeching.",["(0; 0,5)","(0,5; ∞)","(−∞; 0,5)","(0; 2)"],"Asos 1 dan kichik: 0 < x < 0,5."],
+["9^(log₃4) = ?",["16","4","8","81"],"(3²)^(log₃4) = (3^(log₃4))² = 16."],
+["lg(x²) = 2, x > 0. x = ?",["10","100","√10","1"],"x² = 100 ⇒ x = 10."],
+["y = log₂(x − 5) funksiyaning aniqlanish sohasi?",["x > 5","x ≥ 5","x > 0","x < 5"],"Logarifm ostidagi ifoda musbat."],
+["25^0,5 + 27^(1/3) = ?",["8","6","15","9"],"5 + 3 = 8."]],
+ehtimol:[["6!/4! = ?",["30","2","24","720"],"6·5 = 30."],
+["A₇² = ?",["42","21","49","14"],"7·6 = 42."],
+["C₁₀² = ?",["45","90","20","55"],"10·9/2 = 45."],
+["1, 2, 3, 4, 5 raqamlaridan (takrorlanmasdan) nechta uch xonali son tuzish mumkin?",["60","125","10","120"],"A₅³ = 5·4·3 = 60."],
+["O'yin soqqasi tashlandi. Juft son tushish ehtimoli?",["1/2","1/3","1/6","2/3"],"2, 4, 6 — 3/6."],
+["Ikki soqqa tashlandi. Ochkolar yig'indisi 7 bo'lish ehtimoli?",["1/6","1/12","7/36","1/9"],"(1;6),(2;5),…,(6;1) — 6 ta: 6/36."],
+["Merganning nishonga tegish ehtimoli 0,8. Ikki o'qning ikkalasi ham tegish ehtimoli?",["0,64","1,6","0,8","0,16"],"Mustaqil: 0,8·0,8 = 0,64."],
+["P(A) = 0,3 bo'lsa, qarama-qarshi hodisa ehtimoli?",["0,7","0,3","0,6","1,3"],"1 − 0,3 = 0,7."],
+["1 dan 20 gacha sonlardan tasodifan biri tanlandi. U 5 ga karrali bo'lish ehtimoli?",["1/5","1/4","1/20","4/5"],"5, 10, 15, 20 — 4/20."],
+["2, 4, 4, 5, 9, 9, 9 qatorning modasi?",["9","4","5","6"],"9 eng ko'p (3 marta) uchraydi."],
+["4, 8, 6, 10 qatorning medianasi?",["7","6","8","14"],"Tartiblaymiz: 4, 6, 8, 10 ⇒ (6 + 8)/2 = 7."],
+["5 qiz va 4 o'g'ildan 1 qiz va 1 o'g'il necha usulda tanlanadi?",["20","9","36","45"],"5·4 = 20."]],
+planimetriya:[["Uchburchakning ikki burchagi 50° va 70°. Uchinchisi?",["60°","50°","70°","80°"],"180° − 120° = 60°."],
+["Teng yonli uchburchakning asosi 10, yon tomoni 13. Yuzi?",["60","65","120","130"],"h = √(169 − 25) = 12; S = ½·10·12 = 60."],
+["Tomoni 6 bo'lgan muntazam uchburchak yuzi?",["9√3","18√3","36","6√3"],"36√3/4 = 9√3."],
+["Radiusi 5 bo'lgan doira yuzi?",["25π","10π","5π","50π"],"πR² = 25π."],
+["Trapetsiya asoslari 6 va 10, balandligi 5. Yuzi?",["40","80","30","50"],"(6 + 10)/2·5 = 40."],
+["Kvadrat diagonali 8. Yuzi?",["32","64","16","8√2"],"S = d²/2 = 32."],
+["Muntazam ko'pburchakning ichki burchagi 140°. Tomonlari soni?",["9","8","10","7"],"Tashqi burchak 40°; 360°/40° = 9."],
+["Uchburchakda a = 10, ∠A = 30°. Tashqi chizilgan aylana radiusi?",["10","5","20","5√3"],"2R = a/sin A = 20 ⇒ R = 10."],
+["Tomonlari 5, 12, 13 bo'lgan uchburchakka ichki chizilgan aylana radiusi?",["2","3","6,5","4"],"To'g'ri burchakli: r = (5 + 12 − 13)/2 = 2."],
+["a = 6, b = 8, ∠C = 30°. Uchburchak yuzi?",["12","24","12√3","48"],"½·6·8·½ = 12."],
+["To'g'ri burchakli uchburchakning kateti 9, gipotenuzasi 15. Ikkinchi katet?",["12","6","√306","10"],"√(225 − 81) = 12."],
+["Markaziy burchak 80°. Shu yoyga tiralgan ichki chizilgan burchak?",["40°","80°","160°","100°"],"Ichki chizilgan burchak markaziyning yarmi."]],
+stereometriya:[["O'lchamlari 2, 3, 6 bo'lgan to'g'ri burchakli parallelepiped diagonali?",["7","11","6","√13"],"√(4 + 9 + 36) = 7."],
+["Kub hajmi 64. To'la sirti?",["96","64","16","48"],"a = 4; S = 6·16 = 96."],
+["Radiusi 3, balandligi 5 bo'lgan konus hajmi?",["15π","45π","30π","5π"],"⅓·π·9·5 = 15π."],
+["Radiusi 2 bo'lgan shar sirti?",["16π","32π/3","8π","4π"],"4π·4 = 16π."],
+["Radiusi 3, balandligi 4 bo'lgan silindrning to'la sirti?",["42π","24π","36π","30π"],"2π·3·4 + 2π·9 = 42π."],
+["Kub qirrasi 2 marta oshirilsa, hajmi necha marta oshadi?",["8","2","4","6"],"(2a)³ = 8a³."],
+["Prizma asosi tomonlari 3, 4, 5 bo'lgan uchburchak, balandligi 10. Hajmi?",["60","120","30","600"],"S_asos = ½·3·4 = 6; V = 60."],
+["Kub diagonali 6√3. Hajmi?",["216","108","36","648"],"a = 6; V = 216."],
+["Konusning o'q kesimi tomoni 4 bo'lgan teng tomonli uchburchak. Yon sirti?",["8π","16π","4π","12π"],"R = 2, l = 4; S = π·2·4 = 8π."],
+["Piramida asosi tomoni 3 bo'lgan kvadrat, hajmi 12. Balandligi?",["4","12","3","9"],"12 = ⅓·9·h ⇒ h = 4."],
+["Shar hajmi 288π. Radiusi?",["6","12","8","4"],"4/3·πR³ = 288π ⇒ R³ = 216."],
+["Radiusi 1, balandligi 10 bo'lgan silindrning yon sirti?",["20π","10π","22π","40π"],"2π·1·10 = 20π."]],
+vektor:[["A(−2; 3) va B(4; −1) kesmaning o'rtasi?",["(1; 1)","(2; 2)","(3; −2)","(1; 2)"],"((−2 + 4)/2; (3 − 1)/2)."],
+["a(6; 8) vektor uzunligi?",["10","14","100","2"],"√(36 + 64) = 10."],
+["a(1; 2), b(3; −1). a + 2b = ?",["(7; 0)","(4; 1)","(5; 3)","(7; 4)"],"(1 + 6; 2 − 2)."],
+["A(1; 3), B(4; 7). AB vektor koordinatalari?",["(3; 4)","(5; 10)","(−3; −4)","(4; 3)"],"B − A = (3; 4)."],
+["a(1; 0) va b(1; 1) vektorlar orasidagi burchak?",["45°","90°","30°","60°"],"cos φ = 1/(1·√2) = √2/2."],
+["a(2; 4) va b(k; 6) kollinear. k = ?",["3","12","−3","2"],"2/k = 4/6 ⇒ k = 3."],
+["Markazi (1; −2), radiusi 3 bo'lgan aylana tenglamasi?",["(x − 1)² + (y + 2)² = 9","(x + 1)² + (y − 2)² = 9","(x − 1)² + (y + 2)² = 3","(x + 1)² + (y + 2)² = 9"],"(x − a)² + (y − b)² = R²."],
+["y = 3x − 5 ga parallel va (−1; 1) nuqtadan o'tuvchi to'g'ri chiziq?",["y = 3x + 4","y = 3x − 2","y = −3x − 2","y = x/3 + 4/3"],"k = 3: 1 = −3 + b ⇒ b = 4."],
+["Ox o'qida A(1; 4) va B(5; 2) dan teng uzoqlikdagi nuqtaning abssissasi?",["1,5","3","2","2,5"],"(x − 1)² + 16 = (x − 5)² + 4 ⇒ 8x = 12."],
+["y = −2x + 6 to'g'ri chiziq Ox o'qini qaysi nuqtada kesadi?",["(3; 0)","(0; 6)","(−3; 0)","(6; 0)"],"y = 0 ⇒ x = 3."],
+["|a| = 3, |b| = 4, orasidagi burchak 60°. a·b = ?",["6","12","6√3","7"],"3·4·½ = 6."],
+["Uchlari (0; 0), (4; 0), (0; 3) bo'lgan uchburchak perimetri?",["12","7","6","10"],"Gipotenuza 5: 4 + 3 + 5 = 12."]]
+};
+D.forEach(s=>{if(QX[s.id])s.q.push(...QX[s.id])});
+
 const L="ABCD";
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
@@ -198,16 +311,16 @@ D.forEach(s=>{
 });
 // Aralash test
 const KEY="ms_formula_best";
-function showBest(){try{const b=localStorage.getItem(KEY);if(b)document.getElementById("best").textContent="Eng yaxshi natija: "+b+"/15"}catch(e){}}
+function showBest(){try{const b=localStorage.getItem(KEY);if(b)document.getElementById("best").textContent="Eng yaxshi natija: "+b+"/20"}catch(e){}}
 showBest();
 document.getElementById("mixGo").addEventListener("click",()=>{
   const all=[];D.forEach(s=>s.q.forEach(q=>all.push(q)));
-  const pick=shuffle(all).slice(0,15);
+  const pick=shuffle(all).slice(0,20);
   const box=document.getElementById("mixBox");
   box.innerHTML=pick.map((q,i)=>qHTML(q,i+1,true)).join("");
-  let c=0,a=0;const sc=document.getElementById("mixScore");sc.textContent="0/15";
-  bind(box,ok=>{a++;if(ok)c++;sc.textContent=`${c}/15`+(a===15?` — ${c>=13?"a'lo! 🏆":c>=10?"yaxshi 👍":"formulalarni yana takrorlang 📚"}`:"");
-    if(a===15){try{const b=+localStorage.getItem(KEY)||0;if(c>b)localStorage.setItem(KEY,c)}catch(e){}showBest()}});
+  let c=0,a=0;const sc=document.getElementById("mixScore");sc.textContent="0/20";
+  bind(box,ok=>{a++;if(ok)c++;sc.textContent=`${c}/20`+(a===20?` — ${c>=17?"a'lo! 🏆":c>=14?"yaxshi 👍":"formulalarni yana takrorlang 📚"}`:"");
+    if(a===20){try{const b=+localStorage.getItem(KEY)||0;if(c>b)localStorage.setItem(KEY,c)}catch(e){}showBest()}});
   box.scrollIntoView({behavior:"smooth"});
 });
 </script>
