@@ -24,5 +24,13 @@ window.ATO_VIDEO = {
   texnik: { drive: "16O-yJJTqs_ip06bsaZafirr9eDAIJU6N" },
   belgi1: { drive: "1bLZvbx-P4W8IGmhuPdgzc0rwppbUD632" },
   belgi2: { drive: "1wMeZWxzDMlAHFbHdic3VXo3MQd5_cE3a" },
+  belgi3: { drive: "1ScSKmt3t8vrLNioRPSJvear8DpidNZqB" },
+  belgi4: { drive: "16EXp1aPu6rEBgaH8FmcnlqJdS1hXT-yj" },
+  belgi5: { drive: "1oT9YeqSe-cUXqbtUlQoBftEWCaon3EqH" },
+  belgi6: { drive: "1O7bwPwPVBgSquJQCkWOJbVIaBwFTSIx9" },
+  belgi7: { drive: "1DVAyu28On-fks5VI4TOR3MwenS5WxjBW" },
+  chiziq: { drive: "1mV77EyjsNAkrBRCtNPzFYJREPiNL4kMl" },
+  tibbiy: { drive: "1i5g7Pt6QHeKha9Tg_pz3zULflxd7LYOk" },
+  jarima: { drive: "1VigbukG8xG86eDPx48OXXk5TxZWT3x95" },
   svetofor: { drive: "19Rop_H2hhWxXfmIfB1Fqdt0SomsHo-TT" }
 };
