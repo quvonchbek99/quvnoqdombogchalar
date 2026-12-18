@@ -12,7 +12,7 @@
   if (!ctx) return;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var COLORS = ["53,240,196", "162,123,255", "255,94,142", "255,194,61"];
-  var doors = Array.prototype.slice.call(document.querySelectorAll("#eshiklar .door"));
+  var doors = Array.prototype.slice.call(document.querySelectorAll("#eshiklar .door[data-nur]"));
   var spot = document.getElementById("prizmaJoy"), copy = stage.querySelector(".hero-copy");
 
   var W = 0, H = 0, dpr = 1, P = { x: 0, y: 0 }, R = 60, T = [], small = false;
