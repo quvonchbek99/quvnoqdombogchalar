@@ -8,9 +8,9 @@
     ["Algebraik shakl almashtirishlar", 11, [3, 4, 18, 21, 28, 31, 51, 52, 54, 55, 56, 62, 66, 67, 68, 98, 100], "Qisman: doiraviy va ustunli diagrammalar faqat elektron kitobda (6- va 8-sinf).", "alg"],
     ["Tenglama va tengsizliklar", 8, [1, 2, 10, 11, 12, 13, 14, 15, 16, 17, 22, 23, 24, 25, 26, 33, 34, 35, 36, 53, 58, 63, 64, 69], "Yo'q: irratsional tengsizliklar. Qisman: chiziqli tenglama va tengsizlik, kvadrat tenglamani diskriminant bilan yechish alohida mavzu emas — elektron kitobning 7–8-sinf qismida bor.", "tng"],
     ["Funksiyalar", 3, [1, 5, 6, 7, 9, 19, 20, 29, 30, 59, 60, 65], "Qisman: murakkab va teskari funksiyaning umumiy ta'rifi faqat elektron kitobda (10-sinf).", "fun"],
-    ["Matematik analiz asoslari", 4, [60, 70], "Qisman: aniq integral (Nyuton–Leybnits, yuza hisoblash) 1–102-mavzularda yo'q, elektron kitobning 11-sinf qismida bor.", "anl"],
+    ["Matematik analiz asoslari", 4, [60, 70], "", "anl"],
     ["Geometriya", 14, [40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88], "", "geo"],
-    ["To'plam, mulohazalar, ma'lumotlar tahlili, kombinatorika, ehtimollar, modellashtirish", 3, [8, 27, 32, 37, 38, 39, 89, 90, 91, 92, 93, 94, 95, 96, 99, 100, 101], "Yo'q: mulohazalar (mantiq amallari) bo'yicha alohida mavzu.", "eht"]
+    ["To'plam, mulohazalar, ma'lumotlar tahlili, kombinatorika, ehtimollar, modellashtirish", 3, [8, 27, 32, 37, 38, 39, 89, 90, 91, 92, 93, 94, 95, 96, 99, 100, 101], "", "eht"]
   ];
   var RANG = { son: "#ca8a04", alg: "#7c3aed", tng: "#db2777", fun: "#2563eb", anl: "#0f766e", geo: "#dc2626", eht: "#16a34a" };
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
