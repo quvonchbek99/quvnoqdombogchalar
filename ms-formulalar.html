@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milliy sertifikat: asosiy formulalar va savollar — Kuvonch Academy</title>
+<meta name="description" content="Milliy sertifikat (matematika) uchun asosiy formulalar: algebra, funksiya, hosila, trigonometriya, logarifm, ehtimollik, planimetriya, stereometriya, vektorlar — har bo'limga savollar va yechimlar.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="icon-192.png">
+<link rel="canonical" href="https://kuvonch.uz/ms-formulalar.html">
+<meta property="og:title" content="Milliy sertifikat: asosiy formulalar va savollar — Kuvonch Academy">
+<meta property="og:description" content="9 bo'lim formulalari, 45 ta savol, aralash test va yechimlar.">
+<meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
+<script async src="statistika.js"></script>
+<style>
+:root{--bg:#0b1220;--soft:#111a2e;--card:#141f38;--bd:#243252;--tx:#eef2ff;--dim:#9fb0d0;--ac:#5ee6c7;--ac2:#7c9bff;--gold:#ffd479;--bad:#ff8585}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(circle at 20% 0%,#16213f 0%,var(--bg) 55%);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--ac)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 80px}
+header{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap;align-items:center}
+header a{color:var(--dim);text-decoration:none;font-weight:600}
+h1{font-size:clamp(22px,4.5vw,34px);margin:22px 0 6px}
+.sub{color:var(--dim);margin:0 0 16px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.nav a,.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);padding:10px 14px;border-radius:999px;font:700 14px/1 inherit;text-decoration:none;cursor:pointer}
+.nav a:hover{border-color:var(--ac)}
+.btn.main{background:var(--ac);color:#06231d;border-color:transparent}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:16px 0;scroll-margin-top:12px}
+.card h2{margin:0 0 10px;font-size:21px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin:0 0 14px}
+.f div{background:var(--soft);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;font-size:15px}
+.f b{color:var(--gold);font-weight:700;display:block;font-size:12px;letter-spacing:.3px;text-transform:uppercase;margin-bottom:2px}
+.fm{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:17px}
+h3{font-size:16px;margin:16px 0 8px;color:var(--ac2)}
+.q{border-top:1px dashed var(--bd);padding:12px 0}
+.q p{margin:0 0 8px}
+.q .n{color:var(--ac2);font-weight:800;margin-right:6px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ops button{text-align:left;background:var(--soft);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:10px 12px;font:15px/1.3 "Cambria Math","Times New Roman",serif;cursor:pointer}
+.ops button:hover{border-color:var(--ac2)}
+.ops button.ok{border-color:var(--ac);background:#0f3a33}
+.ops button.no{border-color:var(--bad);background:#3a1515}
+.sol{display:none;margin-top:8px;font-size:14px;color:var(--dim);background:#0e1628;border-left:3px solid var(--ac);padding:8px 12px;border-radius:8px}
+.sol.on{display:block}
+.score{font-weight:800;color:var(--ac)}
+.note{font-size:13px;color:var(--dim)}
+#mix .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  header,.nav,.no-print,.btn,.ops,#mix{display:none!important}
+  .card{background:#fff;border:1px solid #000;break-inside:avoid-page}
+  .f div{background:#fff;border:1px solid #000;color:#000}
+  .f b,h3,.q .n{color:#000}
+  .sol{display:block!important;background:#fff;color:#000;border-left:2px solid #000}
+  .q .opsTxt{display:block!important}
+}
+.opsTxt{display:none;font-family:"Times New Roman",serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="index.html">🏠 Kuvonch Academy</a>
+  <a href="sertifikat.html">← Milliy sertifikat va SAT</a>
+</header>
+
+<h1>📘 Milliy sertifikat: asosiy formulalar va savollar</h1>
+<p class="sub">Imtihonda eng ko'p kerak bo'ladigan formulalar 9 bo'limga yig'ilgan. Har bo'lim ostida shu formulalarga doir 5 tadan savol bor. Javobni bosing: to'g'ri yoki noto'g'riligi va qisqa yechimi chiqadi.</p>
+
+<div class="nav no-print" id="nav"></div>
+<div class="nav no-print">
+  <a class="btn main" href="#mix">🎯 Aralash test (15 savol)</a>
+  <button class="btn" onclick="window.print()">🖨 Chop etish (oq-qora)</button>
+</div>
+
+<div id="sec"></div>
+
+<div class="card" id="mix">
+  <h2>🎯 Aralash test</h2>
+  <p class="note">Barcha bo'limlardan tasodifiy 15 ta savol, variantlar aralashtiriladi. Har urinishda savollar boshqacha.</p>
+  <div class="bar"><button class="btn main" id="mixGo">Boshlash</button><span class="score" id="mixScore"></span><span class="note" id="best"></span></div>
+  <div id="mixBox"></div>
+</div>
+
+<p class="note">Savollar Kuvonch Academy tomonidan tuzilgan. Rasmiy imtihon talablari: <a href="https://uzbmb.uz" rel="noopener">uzbmb.uz</a></p>
+</div>
+
+<script>
+// Har bir savolda o[0] — to'g'ri javob (ko'rsatishda aralashtiriladi)
+const D=[
+{id:"algebra",t:"🔢 Algebra: ifodalar, tenglamalar, darajalar",
+f:[["Qisqa ko'paytirish","(a ± b)² = a² ± 2ab + b²"],["Kvadratlar ayirmasi","a² − b² = (a − b)(a + b)"],["Kub","(a ± b)³ = a³ ± 3a²b + 3ab² ± b³"],["Kublar yig'indisi/ayirmasi","a³ ± b³ = (a ± b)(a² ∓ ab + b²)"],["Kvadrat tenglama","D = b² − 4ac,  x₁,₂ = (−b ± √D) / 2a"],["Viet teoremasi","x₁ + x₂ = −b/a,  x₁·x₂ = c/a"],["Darajalar","aᵐ·aⁿ = aᵐ⁺ⁿ,  (aᵐ)ⁿ = aᵐⁿ,  a⁻ⁿ = 1/aⁿ"],["Kasr daraja","a^(m/n) = ⁿ√(aᵐ)"],["Modulli tengsizlik","|x| ≤ a  ⇔  −a ≤ x ≤ a"]],
+q:[["101² − 99² ni hisoblang.",["400","200","4","4000"],"(101 − 99)(101 + 99) = 2·200 = 400."],
+["x² − 7x + 10 = 0 bo'lsa, x₁² + x₂² = ?",["29","49","69","39"],"Viet: x₁+x₂ = 7, x₁x₂ = 10. x₁²+x₂² = 7² − 2·10 = 29."],
+["a + b = 5, ab = 3 bo'lsa, a³ + b³ = ?",["80","125","98","70"],"a³+b³ = (a+b)³ − 3ab(a+b) = 125 − 45 = 80."],
+["|2x − 3| ≤ 5 tengsizlikning butun yechimlari nechta?",["6","5","7","4"],"−5 ≤ 2x−3 ≤ 5 ⇒ −1 ≤ x ≤ 4: −1, 0, 1, 2, 3, 4 — 6 ta."],
+["8^(2/3) + 16^(−1/2) = ?",["4,25","4,5","2,25","6"],"8^(2/3) = (∛8)² = 4;  16^(−1/2) = 1/4. Jami 4,25."]]},
+
+{id:"funksiya",t:"📈 Funksiyalar va progressiyalar",
+f:[["Chiziqli funksiya","y = kx + b  (k — burchak koeffitsiyenti)"],["Parabola uchi","x₀ = −b/2a,  y₀ = −D/4a"],["Arifmetik progressiya","aₙ = a₁ + (n − 1)d"],["AP yig'indisi","Sₙ = (a₁ + aₙ)·n / 2"],["Geometrik progressiya","bₙ = b₁·qⁿ⁻¹"],["GP yig'indisi","Sₙ = b₁(qⁿ − 1)/(q − 1)"],["Cheksiz kamayuvchi GP","S = b₁/(1 − q),  |q| < 1"],["Juft / toq","f(−x) = f(x) juft;  f(−x) = −f(x) toq"]],
+q:[["y = x² − 6x + 5 parabola uchining koordinatalari?",["(3; −4)","(−3; 4)","(3; 4)","(6; 5)"],"x₀ = 6/2 = 3, y₀ = 9 − 18 + 5 = −4."],
+["a₁ = 4, d = 3 bo'lgan arifmetik progressiyaning dastlabki 10 ta hadi yig'indisi?",["175","155","185","310"],"a₁₀ = 4 + 27 = 31;  S₁₀ = (4 + 31)·10/2 = 175."],
+["b₁ = 3, q = 2 bo'lgan geometrik progressiyaning dastlabki 5 ta hadi yig'indisi?",["93","96","48","45"],"S₅ = 3(2⁵ − 1)/(2 − 1) = 3·31 = 93."],
+["12 + 6 + 3 + … cheksiz yig'indini toping.",["24","21","18","36"],"q = 1/2;  S = 12/(1 − 1/2) = 24."],
+["y = (2x + 1)/(x − 3) funksiyaning aniqlanish sohasi?",["x ≠ 3","x ≠ −1/2","x > 3","barcha haqiqiy sonlar"],"Maxraj nolga teng bo'lmasligi kerak: x − 3 ≠ 0."]]},
+
+{id:"hosila",t:"∂ Hosila va integral",
+f:[["Daraja","(xⁿ)′ = n·xⁿ⁻¹"],["Trigonometrik","(sin x)′ = cos x,  (cos x)′ = −sin x"],["Ko'rsatkichli/log","(eˣ)′ = eˣ,  (ln x)′ = 1/x"],["Ko'paytma","(uv)′ = u′v + uv′"],["Bo'linma","(u/v)′ = (u′v − uv′)/v²"],["Urinma tenglamasi","y = f(x₀) + f′(x₀)(x − x₀)"],["Boshlang'ich","∫xⁿdx = xⁿ⁺¹/(n + 1) + C"],["Nyuton–Leybnis","∫ₐᵇ f(x)dx = F(b) − F(a)"],["Fizik ma'no","v(t) = s′(t),  a(t) = v′(t)"]],
+q:[["f(x) = x³ − 3x² + 2 bo'lsa, f′(2) = ?",["0","4","−4","12"],"f′(x) = 3x² − 6x;  f′(2) = 12 − 12 = 0."],
+["f(x) = x³ − 3x funksiyaning minimum nuqtasi?",["x = 1","x = −1","x = 0","x = 3"],"f′ = 3x² − 3 = 0 ⇒ x = ±1. x = 1 da hosila «−»dan «+»ga o'tadi — minimum."],
+["∫₀² (3x² + 1)dx = ?",["10","8","12","14"],"F(x) = x³ + x;  F(2) − F(0) = 8 + 2 = 10."],
+["y = x² ga x₀ = 1 nuqtada o'tkazilgan urinma tenglamasi?",["y = 2x − 1","y = 2x + 1","y = x + 1","y = 2x"],"f(1) = 1, f′(1) = 2:  y = 1 + 2(x − 1) = 2x − 1."],
+["s(t) = t³ − 2t (m). t = 2 s dagi tezlik?",["10 m/s","4 m/s","12 m/s","8 m/s"],"v = s′ = 3t² − 2;  v(2) = 12 − 2 = 10."]]},
+
+{id:"trig",t:"📐 Trigonometriya",
+f:[["Asosiy ayniyat","sin²α + cos²α = 1"],["Tangens","tg α = sin α / cos α,  1 + tg²α = 1/cos²α"],["Ikkilangan burchak","sin 2α = 2 sin α cos α"],["Kosinus 2α","cos 2α = cos²α − sin²α = 1 − 2sin²α"],["Qo'shish (sin)","sin(α ± β) = sin α cos β ± cos α sin β"],["Qo'shish (cos)","cos(α ± β) = cos α cos β ∓ sin α sin β"],["Radian","180° = π;  1° = π/180"],["sin x = a","x = (−1)ⁿ arcsin a + πn"],["cos x = a,  tg x = a","x = ± arccos a + 2πn;  x = arctg a + πn"]],
+q:[["sin α = 3/5 va α II chorakda. cos α = ?",["−4/5","4/5","−3/4","3/4"],"cos²α = 1 − 9/25 = 16/25; II chorakda cos < 0."],
+["sin 15°·cos 15° = ?",["1/4","1/2","√3/4","√2/4"],"½·sin 30° = ½·½ = 1/4."],
+["cos²75° − sin²75° = ?",["−√3/2","√3/2","−1/2","1/2"],"cos 150° = −√3/2."],
+["2 sin x − 1 = 0 tenglamaning [0; 2π] dagi ildizlari soni?",["2","1","3","4"],"sin x = 1/2: x = π/6 va 5π/6."],
+["240° ni radianlarda ifodalang.",["4π/3","3π/4","5π/3","2π/3"],"240·π/180 = 4π/3."]]},
+
+{id:"log",t:"🧮 Logarifm va ko'rsatkichli funksiya",
+f:[["Ta'rif","logₐ b = c  ⇔  aᶜ = b  (a > 0, a ≠ 1, b > 0)"],["Asosiy ayniyat","a^(logₐ b) = b"],["Ko'paytma / bo'linma","logₐ(bc) = logₐ b + logₐ c;  logₐ(b/c) = logₐ b − logₐ c"],["Daraja","logₐ bⁿ = n·logₐ b;  log_(aᵏ) b = (1/k)·logₐ b"],["Yangi asosga o'tish","logₐ b = log_c b / log_c a"],["O'zaro teskari","logₐ b · log_b a = 1"],["Ko'rsatkichli tenglama","aˣ = aʸ ⇔ x = y"],["Monotonlik","a > 1 — o'suvchi;  0 < a < 1 — kamayuvchi (tengsizlik belgisi almashadi)"]],
+q:[["log₂48 − log₂3 = ?",["4","3","5","16"],"log₂(48/3) = log₂16 = 4."],
+["3^(2x − 1) = 27 tenglamani yeching.",["x = 2","x = 1","x = 3","x = 1,5"],"27 = 3³ ⇒ 2x − 1 = 3 ⇒ x = 2."],
+["log₃(x − 1) = 2 tenglamani yeching.",["x = 10","x = 9","x = 7","x = 8"],"x − 1 = 3² = 9 ⇒ x = 10."],
+["5^(log₅7) + log₂8 = ?",["10","12","15","8"],"5^(log₅7) = 7;  log₂8 = 3. Jami 10."],
+["(1/2)ˣ > 1/8 tengsizlikni yeching.",["x < 3","x > 3","x < −3","x > −3"],"1/8 = (1/2)³; asos 1 dan kichik — belgi almashadi: x < 3."]]},
+
+{id:"ehtimol",t:"🎲 Kombinatorika, ehtimollik, statistika",
+f:[["O'rin almashtirish","Pₙ = n! = 1·2·…·n"],["O'rinlashtirish","Aₙᵏ = n!/(n − k)!"],["Guruhlash","Cₙᵏ = n!/(k!(n − k)!)"],["Klassik ehtimollik","P(A) = m/n"],["Mustaqil hodisalar","P(A·B) = P(A)·P(B)"],["Birgalikda bo'lmagan","P(A + B) = P(A) + P(B)"],["Qarama-qarshi hodisa","P(Ā) = 1 − P(A)"],["Statistika","o'rta arifmetik; mediana — tartiblangan qatorning o'rtasi; moda — eng ko'p uchragan"]],
+q:[["5 kishini bir qatorga necha xil usulda terish mumkin?",["120","25","60","24"],"P₅ = 5! = 120."],
+["8 o'quvchidan 3 kishilik guruhni necha usulda tanlash mumkin?",["56","336","24","112"],"C₈³ = 8·7·6/(1·2·3) = 56."],
+["Ikki tanga tashlandi. Ikkalasida ham gerb tushish ehtimoli?",["1/4","1/2","1/3","3/4"],"½·½ = 1/4."],
+["Qutida 4 ta qizil va 6 ta ko'k shar bor. Tasodifan olingan shar qizil bo'lish ehtimoli?",["2/5","3/5","2/3","1/4"],"4/10 = 2/5."],
+["3, 7, 7, 8, 10 qatorining o'rta arifmetigi va medianasi yig'indisi?",["14","15","13","16"],"O'rta arifmetik 35/5 = 7, mediana 7. Yig'indi 14."]]},
+
+{id:"planimetriya",t:"🔺 Planimetriya",
+f:[["Uchburchak yuzi","S = ½·a·hₐ = ½·ab·sin C"],["Geron formulasi","S = √(p(p − a)(p − b)(p − c)),  p = (a + b + c)/2"],["Pifagor teoremasi","c² = a² + b²"],["Kosinuslar teoremasi","c² = a² + b² − 2ab·cos C"],["Sinuslar teoremasi","a/sin A = b/sin B = c/sin C = 2R"],["To'g'ri burchakli uchburchak","R = c/2,  r = (a + b − c)/2"],["Muntazam uchburchak","S = a²√3/4"],["Ko'pburchak","ichki burchaklar yig'indisi = (n − 2)·180°"],["To'rtburchaklar","parallelogramm S = a·h;  romb S = d₁d₂/2;  trapetsiya S = (a + b)/2·h"],["Aylana va doira","C = 2πR,  S = πR²"]],
+q:[["Tomonlari 13, 14 va 15 bo'lgan uchburchak yuzi?",["84","96","72","105"],"p = 21;  S = √(21·8·7·6) = √7056 = 84."],
+["Katetlari 6 va 8 bo'lgan to'g'ri burchakli uchburchakka tashqi chizilgan aylana radiusi?",["5","10","4","7"],"Gipotenuza 10;  R = c/2 = 5."],
+["Muntazam oltiburchakning ichki burchagi?",["120°","108°","135°","150°"],"(6 − 2)·180°/6 = 120°."],
+["Diagonallari 10 va 24 bo'lgan romb tomoni?",["13","17","26","12"],"Diagonallar teng ikkiga bo'linadi va perpendikulyar: √(5² + 12²) = 13."],
+["Uchburchakda a = 7, b = 8, ∠C = 60°. c = ?",["√57","√71","9","√113"],"c² = 49 + 64 − 2·7·8·½ = 57."]]},
+
+{id:"stereometriya",t:"🧊 Stereometriya",
+f:[["Kub","V = a³,  diagonal d = a√3"],["To'g'ri burchakli parallelepiped","V = abc,  d² = a² + b² + c²"],["Prizma","V = S_asos·h"],["Piramida","V = ⅓·S_asos·h"],["Silindr","V = πR²h,  S_yon = 2πRh"],["Konus","V = ⅓πR²h,  S_yon = πRl,  l² = R² + h²"],["Shar","V = 4/3·πR³,  S = 4πR²"]],
+q:[["Qirrasi 3 ga teng kubning diagonali?",["3√3","3√2","9","6"],"d = a√3 = 3√3."],
+["Radiusi 2, balandligi 5 bo'lgan silindr hajmi?",["20π","10π","40π","25π"],"V = π·2²·5 = 20π."],
+["Radiusi 3, balandligi 4 bo'lgan konusning yon sirti?",["15π","12π","24π","20π"],"l = √(9 + 16) = 5;  S = π·3·5 = 15π."],
+["Shar sirti 36π ga teng. Uning hajmi?",["36π","27π","108π","12π"],"4πR² = 36π ⇒ R = 3;  V = 4/3·π·27 = 36π."],
+["Muntazam to'rtburchakli piramida asosining tomoni 6, balandligi 4. Hajmi?",["48","144","72","96"],"V = ⅓·36·4 = 48."]]},
+
+{id:"vektor",t:"➡️ Koordinatalar va vektorlar",
+f:[["Masofa","AB = √((x₂ − x₁)² + (y₂ − y₁)²)"],["O'rta nuqta","M((x₁ + x₂)/2; (y₁ + y₂)/2)"],["Vektor uzunligi","|a| = √(x² + y²)"],["Skalyar ko'paytma","a·b = x₁x₂ + y₁y₂ = |a||b|cos φ"],["Perpendikulyarlik","a ⊥ b ⇔ a·b = 0"],["To'g'ri chiziqlar","parallel: k₁ = k₂;  perpendikulyar: k₁·k₂ = −1"],["Aylana tenglamasi","(x − a)² + (y − b)² = R²"]],
+q:[["A(1; 2) va B(4; 6) nuqtalar orasidagi masofa?",["5","7","√7","25"],"√(3² + 4²) = 5."],
+["a(2; −3) va b(4; 1) vektorlarning skalyar ko'paytmasi?",["5","11","−5","8"],"2·4 + (−3)·1 = 5."],
+["a(3; k) va b(2; −6) vektorlar perpendikulyar. k = ?",["1","−1","4","−4"],"6 − 6k = 0 ⇒ k = 1."],
+["x² + y² − 4x + 6y − 12 = 0 aylananing radiusi?",["5","25","√12","4"],"(x − 2)² + (y + 3)² = 12 + 4 + 9 = 25 ⇒ R = 5."],
+["y = 2x + 3 ga perpendikulyar va (0; 1) nuqtadan o'tuvchi to'g'ri chiziq?",["y = −0,5x + 1","y = 2x + 1","y = 0,5x + 1","y = −2x + 1"],"k₂ = −1/2, b = 1."]]}
+];
+
+const L="ABCD";
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function qHTML(q,n,shuf){
+  const order=shuffle(q[1]);
+  const right=q[1][0];
+  const btns=order.map((o,i)=>`<button data-r="${o===right?1:0}">${L[i]}) ${esc(o)}</button>`).join("");
+  const txt=order.map((o,i)=>`${L[i]}) ${esc(o)}`).join("&nbsp;&nbsp;&nbsp; ");
+  const ri=order.indexOf(right);
+  return `<div class="q"><p><span class="n">${n}.</span>${esc(q[0])}</p><div class="ops">${btns}</div><div class="opsTxt">${txt}</div><div class="sol"><b>Javob: ${L[ri]}) ${esc(right)}.</b> ${esc(q[2])}</div></div>`;
+}
+function bind(box,onAns){
+  box.querySelectorAll(".q").forEach(qd=>{
+    qd.querySelectorAll(".ops button").forEach(b=>b.addEventListener("click",()=>{
+      if(qd.dataset.done)return;qd.dataset.done=1;
+      const ok=b.dataset.r==="1";b.classList.add(ok?"ok":"no");
+      if(!ok)qd.querySelector('[data-r="1"]').classList.add("ok");
+      qd.querySelector(".sol").classList.add("on");
+      onAns&&onAns(ok);
+    }));
+  });
+}
+// Bo'limlar
+const nav=document.getElementById("nav"),sec=document.getElementById("sec");
+D.forEach(s=>{
+  nav.insertAdjacentHTML("beforeend",`<a href="#${s.id}">${s.t.split(":")[0]}</a>`);
+  const f=s.f.map(x=>`<div><b>${esc(x[0])}</b><span class="fm">${esc(x[1])}</span></div>`).join("");
+  const qs=s.q.map((q,i)=>qHTML(q,i+1,false)).join("");
+  sec.insertAdjacentHTML("beforeend",`<section class="card" id="${s.id}"><h2>${s.t}</h2><div class="f">${f}</div><h3>Shu formulalarga doir savollar <span class="score" data-s></span></h3><div class="qs">${qs}</div></section>`);
+  const card=document.getElementById(s.id);let c=0,a=0;
+  bind(card,ok=>{a++;if(ok)c++;card.querySelector("[data-s]").textContent=`— ${c}/${a}`});
+});
+// Aralash test
+const KEY="ms_formula_best";
+function showBest(){try{const b=localStorage.getItem(KEY);if(b)document.getElementById("best").textContent="Eng yaxshi natija: "+b+"/15"}catch(e){}}
+showBest();
+document.getElementById("mixGo").addEventListener("click",()=>{
+  const all=[];D.forEach(s=>s.q.forEach(q=>all.push(q)));
+  const pick=shuffle(all).slice(0,15);
+  const box=document.getElementById("mixBox");
+  box.innerHTML=pick.map((q,i)=>qHTML(q,i+1,true)).join("");
+  let c=0,a=0;const sc=document.getElementById("mixScore");sc.textContent="0/15";
+  bind(box,ok=>{a++;if(ok)c++;sc.textContent=`${c}/15`+(a===15?` — ${c>=13?"a'lo! 🏆":c>=10?"yaxshi 👍":"formulalarni yana takrorlang 📚"}`:"");
+    if(a===15){try{const b=+localStorage.getItem(KEY)||0;if(c>b)localStorage.setItem(KEY,c)}catch(e){}showBest()}});
+  box.scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
