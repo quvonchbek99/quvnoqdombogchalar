@@ -151,7 +151,7 @@
     var l = LID[id]; if (!l) return home();
     var b = best('m', id), i = LS.indexOf(l), pr = LS[i - 1], nx = LS[i + 1];
     var h = '<p><a href="#/">← ' + H('Mavzular') + '</a></p><h1>' + H(l.no + '-mavzu. ' + l.n) + '</h1>' +
-      '<div class="row"><a class="btn p" href="#/test/' + id + '">📝 ' + H('Mavzu testi (' + Math.min(20, l.ids.length) + ' savol)') + '</a>' + (l.ids.length > 20 ? '<a class="btn" href="#/test/' + id + '/hammasi">' + H('Barcha ' + l.ids.length + ' savol') + '</a>' : '') +
+      '<div class="row"><a class="btn a" href="#/slayd/' + id + '">🖥️ ' + H('Slaydlar') + '</a><a class="btn p" href="#/test/' + id + '">📝 ' + H('Mavzu testi (' + Math.min(20, l.ids.length) + ' savol)') + '</a>' + (l.ids.length > 20 ? '<a class="btn" href="#/test/' + id + '/hammasi">' + H('Barcha ' + l.ids.length + ' savol') + '</a>' : '') +
       (b ? '<span class="mut">' + H('Eng yaxshi natija: ' + b.c + ' / ' + b.t + ' (' + pct(b.c, b.t) + '%)') + '</span>' : '') + '</div>';
     if (VID[id]) h += '<div class="card"><h3>🎬 ' + H('Video dars') + '</h3>' + video(VID[id]) + '</div>';
     h += '<div class="card">' + theory(l) + '</div><div class="row">' + (pr ? '<a class="btn" href="#/dars/' + pr.id + '">← ' + H(pr.no + '-mavzu') + '</a>' : '') + '<a class="btn p" href="#/test/' + id + '">📝 ' + H('Testni boshlash') + '</a>' + (nx ? '<a class="btn" href="#/dars/' + nx.id + '">' + H(nx.no + '-mavzu') + ' →</a>' : '') + '</div>';
@@ -273,6 +273,7 @@
   function route() {
     if (run && !run.done) return quest();
     var p = (location.hash || '#/').slice(2).split('/'), l;
+    if (p[0] === 'slayd' && window.ATO_SLAYD) { if (!need()) return; if (window.ATO_SLAYD.cur() !== p[1] || (p[2] && window.ATO_SLAYD.idx() !== +p[2] - 1)) { lesson(p[1]); window.ATO_SLAYD.open(p[1], p[2]); } return; }
     if (p[0] === 'dars') return need() && lesson(p[1]);
     if (p[0] === 'test' && (l = LID[p[1]])) { if (!need()) return; var all = p[2] === 'hammasi'; return start({ title: l.no + '-mavzu. ' + l.n, ids: all ? shuffle(l.ids) : pick(l.ids, 20), kind: all ? 'h' : 'm', key: l.id, nomi: l.no + '-mavzu. ' + l.n + (all ? ' (barcha savollar)' : ''), back: '#/dars/' + l.id }); }
     if (p[0] === 'bilet' && B.tickets[+p[1] - 1]) { if (!need()) return; return start({ title: p[1] + '-bilet', ids: B.tickets[+p[1] - 1].filter(function (id) { return QID[id]; }), kind: 'b', key: +p[1], nomi: 'Bilet ' + p[1], err: B.exam.err, min: B.exam.min }); }
