@@ -2618,5 +2618,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki eshik qulflangan edi", "Chunki u eshitgan xavfni tekshirmasdan, unga ishonib qo'rqdi", "Chunki u ochiq havoda kuylashni yoqtirmasdi"],
     javob: 1,
     izoh: "Eshik ochiq edi, demak to'siq tashqi emas, ichki qo'rquv edi. Eshitgan gapni tekshirmasdan ishonish odamni (yoki qushni) o'z erkinligidan mahrum qilishi mumkin."
+  },
+  {
+    id: "ez-319", mavzu: "moslashuvchanlik", sarlavha: "Yolg'iz daraxt va o'tlar",
+    matn: "Bir cho'lda baland, yolg'iz daraxt o'sardi. U shamol esganda ham bosh egmay, qattiq turardi. Kichik o'tlar esa shamol bilan birga egilib, bo'ron o'tguncha yerga yopishib turardi. Bir kuni kuchli bo'ron kelib, baland daraxtni tubidan ag'darib tashladi, o'tlar esa tirik qoldi.",
+    savol: "Baland daraxt nima uchun yiqildi?",
+    variantlar: ["Chunki u egilmasdan shamolga qarshi qattiq turdi", "Chunki bo'ron faqat yozda esadi", "Chunki o'tlar uni ildizidan kesib tashladi"],
+    javob: 0,
+    izoh: "Daraxt egilishni bilmagani uchun shamolning kuchiga bardosh bera olmadi. O'tlar esa egilib, omon qoldi. Moslashuvchanlik kuchsizlik emas, aksincha hayotni saqlaydi."
   }
 ];
