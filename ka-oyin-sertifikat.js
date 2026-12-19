@@ -12,7 +12,7 @@
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec";
   var SERT_SRC = (function () {
     var s = document.querySelector('script[src*="akkount.js"]');
-    return (s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js") + "?v=20261219c";
+    return (s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js") + "?v=20261219e";
   })();
   // Sahifa yuklanganda ism so'raladigan o'yin sahifalari (ka-virtual.js va ka-milliy.js sahifalari avtomatik qo'shiladi)
   var GAME_PAGES = ["aqlli-oyin", "daraja-test", "fan-oyin", "funksiya-ovchisi", "iq", "rang-soz", "royale-airdrop", "royale-orol",
@@ -74,8 +74,8 @@
 
   var sertP = null;
   function loadSert() {
-    if (window.kaSertifikat) return Promise.resolve(window.kaSertifikat);
-    if (!sertP) sertP = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = SERT_SRC; s.onload = function () { ok(window.kaSertifikat); }; s.onerror = no; document.head.appendChild(s); });
+    if (window.kaSertifikat) return window.kaSertifikat.ready ? window.kaSertifikat.ready().then(function () { return window.kaSertifikat; }) : Promise.resolve(window.kaSertifikat);
+    if (!sertP) sertP = new Promise(function (ok, no) { var s = document.createElement("script"); s.src = SERT_SRC; s.onload = function () { var S = window.kaSertifikat; (S && S.ready ? S.ready() : Promise.resolve()).then(function () { ok(S); }); }; s.onerror = no; document.head.appendChild(s); });
     return sertP;
   }
 
@@ -104,24 +104,25 @@
     var date = new Date().toLocaleDateString("uz-UZ");
     loadSert().then(function (S) {
       var u = S.unvon(correct, total);
-      var d = { full: full, name: full, group: ls(LS_GROUP), topic: topic, correct: correct, total: total, score: Math.round(correct / total * 100), date: date,
-        kind: "O'YIN SERTIFIKATI",
-        body: "«" + topic + "» bo'yicha o'yinda " + total + " ta savoldan " + correct + " tasiga to'g'ri javob berib, «" + u.name + "» unvoniga sazovor bo'ldi." };
+      var d = { full: full, name: full, group: ls(LS_GROUP), topic: topic, correct: correct, total: total, score: o.score != null ? o.score : Math.round(correct / total * 100), date: date,
+        kind: o.kind || "O'YIN SERTIFIKATI" };
+      if (o.body) d.body = o.body;
       d.no = S.no(d);
       if (!o.noSend) send(d);
-      if (!o.silent) show(S, d);
+      if (!o.silent) show(S, d, o);
     }).catch(function () {
       if (!o.noSend) send({ full: full, group: ls(LS_GROUP), topic: topic, correct: correct, total: total, no: "—" });
     });
     return true;
   }
 
-  function show(S, d) {
+  function show(S, d, o) {
+    o = o || {};
     var old = document.querySelector(".kos-ov.res"); if (old) old.remove();
     var c = S.canvas(d, 1200), fname = "Sertifikat-" + d.full.replace(/[^\p{L}\p{N}]+/gu, "-") + "-" + d.no;
     var ov = document.createElement("div"); ov.className = "kos-ov res";
     ov.innerHTML = '<div class="kos-box wide"><h3>🎉 Sertifikatingiz tayyor!</h3>' +
-      "<p><b>" + esc(d.full) + "</b> — " + d.correct + " / " + d.total + " to'g'ri. Natija o'qituvchiga yuborildi.</p>" +
+      "<p><b>" + esc(d.full) + "</b> — " + (d.kind === "KURS SERTIFIKATI" ? "kursni tugatdi! " + d.correct + " / " + d.total + " mavzu o'zlashtirildi." : d.correct + " / " + d.total + " to'g'ri.") + (o.noSend ? "" : " Natija o'qituvchiga yuborildi.") + "</p>" +
       '<img class="kos-img" alt="Sertifikat"><div class="kos-row">' +
       '<button class="kos-b go" data-a="pdf" type="button">📄 PDF yuklab olish</button>' +
       (S.canShare && S.canShare() ? '<button class="kos-b" data-a="share" type="button">📤 Ulashish</button>' : "") +

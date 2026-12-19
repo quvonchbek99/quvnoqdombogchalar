@@ -27,6 +27,14 @@
   ];
   var cur = null, curLevel = 20;
 
+  var KURS_OTISH = 70;
+  function kursSert(k, passed, avg) {
+    var S = window.kaOyinSert;
+    if (!S) { alert("Sahifa to'liq yuklanmadi — biroz kutib, qayta bosing."); return; }
+    S.ask(function () {
+      S.done("Kurs: " + k.t, passed, k.u.length, { kind: "KURS SERTIFIKATI", score: avg }); // matn ka-sertifikat.js da (QR tekshiruvida ham bir xil)
+    }, { force: true });
+  }
   function mastery(u) {
     var p = NP.unitProg(u.id), b = p.best;
     if (!p.done) return { cls: "", txt: "—" };
@@ -49,6 +57,17 @@
       head.addEventListener("click", function () { c.classList.toggle("open"); });
       c.appendChild(head);
       var bar = el("div", { class: "bar" }); var fill = el("i"); fill.style.width = avg + "%"; bar.appendChild(fill); c.appendChild(bar);
+      // 🎓 Kurs sertifikati: kursdagi har bir mavzu testidan kamida 70% olinganda
+      var passed = k.u.filter(function (x) { var pp = NP.unitProg(x.id); return pp.done && pp.best >= KURS_OTISH; }).length;
+      if (!f) {
+        var cs = el("div", { class: "kurs-sert" + (passed === k.u.length ? " on" : "") });
+        if (passed === k.u.length) {
+          var cb = el("button", { class: "btn pri", type: "button" }, "🎓 Kurs sertifikatini olish");
+          cb.addEventListener("click", function (e) { e.stopPropagation(); kursSert(k, passed, avg); });
+          cs.appendChild(el("span", null, "🎉 Kurs tugatildi!")); cs.appendChild(cb);
+        } else cs.appendChild(el("span", null, "🎓 Sertifikat uchun: barcha mavzu testlaridan kamida " + KURS_OTISH + "% · " + passed + " / " + k.u.length + " tayyor"));
+        c.appendChild(cs);
+      }
       var ul = el("div", { class: "units" });
       units.forEach(function (u) {
         var m = mastery(u);

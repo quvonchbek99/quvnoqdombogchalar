@@ -10,6 +10,38 @@
   var SERIF = "Georgia, 'Times New Roman', 'Noto Serif', 'DejaVu Serif', serif";
   var SANS = "'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif";
   var INK = "#111";
+  var VERIFY = "https://kuvonch.uz/tekshir.html#";
+  var BASE = (function () { var c = document.currentScript; return c && c.src ? c.src.replace(/[^/]*$/, "") : ""; })();
+  // QR kod kutubxonasi (oflayn nusxa, bo'lmasa CDN)
+  var qrP = window.qrcode ? Promise.resolve() : new Promise(function (ok) {
+    var srcs = [BASE + "vendor/qrcode-1.4.4.min.js", "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"], i = 0;
+    (function next() { if (window.qrcode || i >= srcs.length) return ok(); var e = document.createElement("script"); e.src = srcs[i++]; e.onload = function () { ok(); }; e.onerror = next; document.head.appendChild(e); })();
+  });
+  function b64u(str) { var b = new TextEncoder().encode(str), bin = ""; for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function unb64u(t) { t = String(t).replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var bin = atob(t), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
+  // Sertifikat ma'lumoti -> tekshirish havolasi (QR ichida). Serversiz: raqam ma'lumotdan hisoblanadi, o'zgartirilsa mos kelmaydi.
+  function packD(d) {
+    var o = { n: String(d.full || d.name || ""), t: String(d.topic || ""), c: d.correct | 0, a: d.total | 0, s: d.score | 0, d: String(d.date || "") };
+    if (d.full && d.name && d.name !== d.full) o.m = d.name;
+    if (d.group) o.g = String(d.group); if (d.rank) { o.r = d.rank; o.o = d.of; } if (d.kind) o.k = d.kind;
+    if (d.unvon && d.unvon.name) o.u = [d.unvon.name, d.unvon.stars | 0];
+    o.x = certNo(d); return o;
+  }
+  function unpackD(o) {
+    var d = { full: o.n, name: o.m || o.n, topic: o.t, correct: o.c, total: o.a, score: o.s, date: o.d, group: o.g || "", rank: o.r || 0, of: o.o || 0, kind: o.k || "" };
+    if (o.u) d.unvon = { name: o.u[0], stars: o.u[1] };
+    if (!d.kind) delete d.kind; return d;
+  }
+  function verifyUrl(d) { return VERIFY + b64u(JSON.stringify(packD(d))); }
+  function decode(hash) { try { var o = JSON.parse(unb64u(String(hash).replace(/^#/, ""))); var d = unpackD(o); return { d: d, no: o.x, ok: o.x === certNo(d) }; } catch (e) { return null; } }
+  function drawQr(ctx, text, x, y, size, color) {
+    if (!window.qrcode) return false;
+    try { var q = window.qrcode(0, "L"); q.addData(unescape(encodeURIComponent(text))); q.make(); } catch (e) { return false; }
+    var n = q.getModuleCount(), m = size / (n + 2);
+    ctx.save(); ctx.fillStyle = "#fff"; ctx.fillRect(x, y, size, size); ctx.fillStyle = color;
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(Math.floor(x + (c + 1) * m), Math.floor(y + (r + 1) * m), Math.ceil(m), Math.ceil(m));
+    ctx.restore(); return true;
+  }
 
   function spaced(ctx, text, x, y, sp) { // markazlashtirilgan, harflar orasi ochiq matn
     var chars = String(text).split(""), w = 0, i;
@@ -38,7 +70,9 @@
   }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul ? Math.imul(h, 16777619) : (h * 16777619) | 0; } return (h >>> 0).toString(36).toUpperCase(); }
   function certNo(d) { var h = hash([d.full || d.name, d.topic, d.date, d.score, d.correct].join("|")); return "KA-" + ("000000" + h).slice(-6); }
-  function kindOf(d) { return d.kind || (d.correct && d.rank === 1 ? "1-O'RIN · G'OLIB" : d.correct && d.rank === 2 ? "2-O'RIN · SOVRINDOR" : d.correct && d.rank === 3 ? "3-O'RIN · SOVRINDOR" : "JONLI VIKTORINA"); }
+  // Faol ishtirokchi: 1–3-o'rin emas va natija 70% dan past (lekin kamida bitta to'g'ri javob bor)
+  function isFaol(d) { var a = d.total ? (d.correct || 0) / d.total : 0; return !(d.rank >= 1 && d.rank <= 3) && d.correct > 0 && a < 0.7 && d.kind !== "KURS SERTIFIKATI"; }
+  function kindOf(d) { if (isFaol(d)) return "FAOL ISHTIROKCHI SERTIFIKATI"; return d.kind || (d.correct && d.rank === 1 ? "1-O'RIN · G'OLIB" : d.correct && d.rank === 2 ? "2-O'RIN · SOVRINDOR" : d.correct && d.rank === 3 ? "3-O'RIN · SOVRINDOR" : "JONLI VIKTORINA"); }
   /* Unvon — o'quvchi nechta savolni to'g'ri yechganiga qarab (fan nomidan qat'i nazar).
      [chegara (aniqlik ulushi), unvon, yulduzlar, ekrandagi belgi] */
   var UNVON = [[1, "Mutlaq bilimdon", 5, "🏆"], [0.9, "Oltin bilimdon", 5, "🥇"], [0.75, "Kumush bilimdon", 4, "🥈"], [0.6, "Bronza bilimdon", 3, "🥉"],
@@ -124,7 +158,8 @@
     var y = 644, nick = d.full && d.name && d.name !== d.full;
     if (nick) { ctx.fillStyle = P.text; ctx.font = Math.round(22 * k) + "px " + SANS; ctx.fillText("(" + d.name + ")", cx, 676 * k); y = 676; }
     // unvon: yulduzlar + unvon nomi
-    var u = d.unvon && d.unvon.name ? d.unvon : unvon(d.correct, d.total);
+    var u = d.unvon && d.unvon.name ? d.unvon : unvon(d.correct, d.total), faol = isFaol(d);
+    if (faol) u = { name: "Faol ishtirokchi", stars: Math.max(1, Math.min(3, u.stars || 1)) };
     ctx.lineWidth = 2 * k; ctx.strokeStyle = P.bw ? INK : P.gold; ctx.fillStyle = P.bw ? INK : P.star;
     for (var si = 0; si < 5; si++) star(ctx, cx + (si - 2) * 46 * k, (y + 44) * k, 17 * k, si < u.stars);
     if (!P.bw) for (si = 0; si < u.stars; si++) star(ctx, cx + (si - 2) * 46 * k, (y + 44) * k, 17 * k, false);
@@ -133,13 +168,15 @@
     ctx.strokeStyle = P.line; ctx.lineWidth = 1.2 * k; ctx.beginPath(); ctx.moveTo(cx - uw / 2 - 30 * k, (y + 88) * k); ctx.lineTo(cx - uw / 2 - 120 * k, (y + 88) * k); ctx.moveTo(cx + uw / 2 + 30 * k, (y + 88) * k); ctx.lineTo(cx + uw / 2 + 120 * k, (y + 88) * k); ctx.stroke();
     // matn
     var topic = String(d.topic || "Jonli viktorina");
-    var body = d.body ? String(d.body) : d.correct && !d.rank ? "«" + topic + "» bo'yicha viktorinada " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berib, «" + u.name + "» unvoniga sazovor bo'ldi." :
+    var joy = d.kind === "O'YIN SERTIFIKATI" ? "o'yinda" : d.rank ? "jonli viktorinada" : "viktorinada";
+    var body = faol ? "«" + topic + "» bo'yicha " + joy + " faol ishtirok etib, " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berdi" + (d.rank && d.of ? " (" + d.of + " nafar ishtirokchi orasida " + d.rank + "-o'rin)" : "") + ". Bilimga intilishingiz uchun rahmat!" :
+      d.body ? String(d.body) : d.kind === "KURS SERTIFIKATI" ? "«" + topic.replace(/^Kurs:\s*/, "") + "» kursini muvaffaqiyatli tugatdi: " + d.total + " ta mavzuning barchasini o'zlashtirdi, o'rtacha natija " + (d.score || 0) + "%." : d.kind === "O'YIN SERTIFIKATI" ? "«" + topic + "» bo'yicha o'yinda " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berib, «" + u.name + "» unvoniga sazovor bo'ldi." : d.correct && !d.rank ? "«" + topic + "» bo'yicha viktorinada " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berib, «" + u.name + "» unvoniga sazovor bo'ldi." :
       d.correct ? "«" + topic + "» bo'yicha jonli viktorinada " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berib, " +
       d.of + " nafar ishtirokchi orasida " + d.rank + "-o'rinni egalladi va «" + u.name + "» unvoniga sazovor bo'ldi." :
       "«" + topic + "» bo'yicha jonli viktorinada ishtirok etdi. Keyingi safar albatta yaxshiroq natija bo'ladi!";
     var fs = 25, lh = 35, lines;
-    ctx.fillStyle = P.text; ctx.font = Math.round(fs * k) + "px " + SANS; lines = wrap(ctx, body, 1300 * k);
-    if (lines.length > 2 && nick) { fs = 22; lh = 31; ctx.font = Math.round(fs * k) + "px " + SANS; lines = wrap(ctx, body, 1360 * k); }
+    ctx.fillStyle = P.text; ctx.font = Math.round(fs * k) + "px " + SANS; lines = wrap(ctx, body, 1180 * k);
+    if (lines.length > 2 && nick) { fs = 22; lh = 31; ctx.font = Math.round(fs * k) + "px " + SANS; lines = wrap(ctx, body, 1220 * k); }
     lines = lines.slice(0, 3);
     var ly = y + 166;
     lines.forEach(function (ln, j) { ctx.fillText(ln, cx, (ly + j * lh) * k); });
@@ -156,6 +193,14 @@
     });
     // oltin medal (faqat rangli)
     if (!P.bw) medal(ctx, W - 250 * k, 250 * k, 82 * k, k, acc);
+    // QR kod — skaner qilinsa kuvonch.uz da sertifikat tekshiriladi
+    if (!d.noQr) {
+      var qs = 150 * k, qx = W - 262 * k, qy = 846 * k;
+      if (drawQr(ctx, verifyUrl(d), qx, qy, qs, P.bw ? "#000" : "#2a1a7a")) {
+        ctx.strokeStyle = P.bw ? INK : P.gold; ctx.lineWidth = 2 * k; ctx.strokeRect(qx - 4 * k, qy - 4 * k, qs + 8 * k, qs + 8 * k);
+        ctx.fillStyle = P.text; ctx.font = "bold " + Math.round(14 * k) + "px " + SANS; ctx.fillText("Skaner qiling — tekshirish", qx + qs / 2, qy + qs + 24 * k);
+      }
+    }
     // pastki qism: sana, raqam, imzo
     var fy = 1062 * k;
     ctx.fillStyle = P.text; ctx.textAlign = "left"; ctx.font = Math.round(19 * k) + "px " + SANS; ctx.fillText("Sana", 170 * k, fy - 34 * k);
@@ -222,5 +267,5 @@
     return Promise.resolve(false);
   }
   function canShareFiles() { try { return !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([""], "a.pdf", { type: "application/pdf" })] })); } catch (e) { return false; } }
-  window.kaSertifikat = { canvas: canvas, pdf: pdf, pdfCanvas: function (c) { return build([jpeg(c, 0.92)]); }, save: save, share: share, canShare: canShareFiles, no: certNo, kind: kindOf, unvon: unvon };
+  window.kaSertifikat = { canvas: canvas, pdf: pdf, pdfCanvas: function (c) { return build([jpeg(c, 0.92)]); }, save: save, share: share, canShare: canShareFiles, no: certNo, verifyUrl: verifyUrl, decode: decode, ready: function () { return qrP; }, kind: kindOf, unvon: unvon };
 })();
