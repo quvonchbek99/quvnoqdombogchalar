@@ -183,7 +183,10 @@
             ["CFOP usulidagi formulalar jami nechta (F2L + OLL + PLL)?", "119", ["78", "57", "1118"]], ["Har qanday aralash kubni ko'pi bilan nechta burilishda yig'ish mumkin (kub diametri)?", "20", ["50", "100", "13"]],
             ["Rubik kubigida nechta turli holat bor?", "43 252 003 274 489 856 000", ["1 000 000", "8! × 12!", "6⁵⁴"]], ["PLL «skip» (yuqori qatlam o'zi yig'ilib qolishi) ehtimoli?", "1/72", ["1/21", "1/216", "1/2"]],
             ["CFOP qisqartmasidagi C harfi nimani bildiradi?", "Cross — krest", ["Corner — burchak", "Center — markaz", "Cube — kub"]], ["«R'» belgisi nimani bildiradi?", "O'ng tomonni teskari (soat strelkasiga qarshi) 90° burish", ["O'ng tomonni 180° burish", "Chap tomonni 90° burish", "Butun kubni aylantirish"]],
-            ["«R2» nimani bildiradi?", "O'ng tomonni 180° burish", ["O'ng tomonni 2 marta teskari burish", "R va L ni birga burish", "Ikkinchi qatlamni burish"]]
+            ["«R2» nimani bildiradi?", "O'ng tomonni 180° burish", ["O'ng tomonni 2 marta teskari burish", "R va L ni birga burish", "Ikkinchi qatlamni burish"]],
+            ["4×4 kubda nechta markaz bo'lagi bor?", "24", ["6", "16", "36"]], ["5×5 kubda nechta qirra bo'lagi bor (12 × (N − 2))?", "36", ["24", "12", "48"]],
+            ["Hozirgacha yasalgan eng katta NxN kub qaysi?", "49×49×49", ["33×33×33", "17×17×17", "100×100×100"]], ["2×2 kubda nechta turli holat bor?", "3 674 160", ["43 252 003 274 489 856 000", "88 179 840", "40 320"]],
+            ["Qaysi kublarda OLL va PLL paritet uchraydi?", "Juft o'lchamli (4×4, 6×6 …)", ["Faqat 3×3 da", "Faqat toq o'lchamlilarda", "Hech birida"]], ["«Rw» belgisi nimani bildiradi?", "O'ngdan 2 ta qatlamni birga burish", ["Faqat 2-qatlamni burish", "Butun kubni aylantirish", "R ni 2 marta burish"]]
           ]);
           return mcq(F[0], F[1], F[2]);
         }

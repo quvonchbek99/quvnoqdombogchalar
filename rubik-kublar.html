@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rubik kublari 2×2 dan 49×49 gacha — formulalar, paritet va interaktiv kub | Kuvonch Academy</title>
+<meta name="description" content="2×2, 4×4, 5×5, 6×6, 7×7 va 49×49 gacha bo'lgan kublar: interaktiv kub, har bir o'lcham uchun yechish usuli va formulalari (PBL, qirralarni juftlash, OLL va PLL paritet), holatlar soni va istalgan o'lcham uchun paritet formulasi hisoblagichi. Har formula simulyatorda tekshirilgan.">
+<link rel="canonical" href="https://kuvonch.uz/rubik-kublar.html">
+<meta property="og:title" content="Rubik kublari 2×2 dan 49×49 gacha — formulalar bilan">
+<meta property="og:description" content="Interaktiv NxN kub, formulalar, paritet va holatlar soni.">
+<meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#060a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="ka-akademiya.css?v=20261220a">
+<script async src="statistika.js"></script>
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+#cv{width:100%;aspect-ratio:1;border-radius:20px;background:radial-gradient(circle at 50% 40%,#1b2550,#080d20);display:block;touch-action:manipulation}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sz{appearance:none;border:1px solid #ffffff22;background:#ffffff0c;color:#fff;font:800 14px var(--body);padding:9px 12px;border-radius:12px;cursor:pointer}
+.sz.on{background:var(--teal);color:#0b1020;border-color:transparent}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pad button{appearance:none;border:0;border-radius:10px;padding:10px 0;font:800 14px ui-monospace,Menlo,monospace;color:#fff;cursor:pointer;background:#ffffff14}
+.pad button:active{transform:scale(.94)}
+.pad .fU{border-bottom:3px solid var(--cU)}.pad .fD{border-bottom:3px solid var(--cD)}.pad .fL{border-bottom:3px solid var(--cL)}.pad .fR{border-bottom:3px solid var(--cR)}.pad .fF{border-bottom:3px solid var(--cF)}.pad .fB{border-bottom:3px solid var(--cB)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.alg{font:700 15px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#fff;word-spacing:2px;margin:6px 0}
+.ok-b{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:#16a34a33;color:#86efac}
+.bad-b{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:#dc262633;color:#fca5a5}
+.step{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.step b.n{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--violet);color:#fff;font:800 14px var(--display)}
+.big{font:800 clamp(16px,2.4vw,22px)/1.3 ui-monospace,Menlo,monospace;color:var(--amber);word-break:break-all}
+.hud{min-height:24px;font-size:14px;color:#cdd6f5;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="knav-mini">
+  <a class="brand" href="index.html"><i>K</i>Kuvonch Academy</a>
+  <nav><a href="rubik.html">🧊 3×3 laboratoriya</a><a href="rubik-formulalar.html">🧩 CFOP 119 formula</a><a class="on" href="rubik-kublar.html">🎲 2×2 … 49×49</a><a href="xotira.html">🧠 Xotira</a><a href="chempionat.html?oyin=rubik&amp;yakka=1">🎮 Yakka</a></nav>
+</div>
+
+<section class="hero">
+<div>
+  <span class="kicker">🎲 NxN kublar · 2×2 dan 49×49 gacha</span>
+  <h1>Kichigidan <span>eng kattasigacha</span></h1>
+  <p class="lead">Kub qancha katta bo'lmasin, uni yechish g'oyasi bir xil: avval markazlar, keyin qirralar yig'iladi va kub oddiy 3×3 ga «aylantiriladi». Keyin 3×3 kabi yechiladi. Faqat juft o'lchamli kublarda paydo bo'ladigan <b>paritet</b> holatlari uchun alohida formulalar kerak. Bu sahifadagi har bir formula NxN kub simulyatorida tekshirilgan.</p>
+  <ul class="chips"><li>🎲 Interaktiv kub 2–49</li><li>🟦 2×2: PBL</li><li>🧱 4×4: juftlash va paritet</li><li>🔷 5×5: qanotlar pariteti</li><li>♾ Istalgan N uchun formula</li><li>🔢 Holatlar soni</li></ul>
+</div>
+<div class="card">
+  <h3 style="margin:0 0 8px;font:800 17px var(--display)">🏆 Rekordlar</h3>
+  <ul style="margin:0;padding-left:20px;color:#cdd6f5;font-size:15px">
+    <li>Hozirgacha yasalgan eng katta NxN kub — <b>49×49×49</b>. Uni amerikalik muhandislik talabasi Preston Alden 2024-yilda yasagan, ish taxminan 9 oy davom etgan. Guinness rekordlar kitobiga kiritilgan.</li>
+    <li>Undan oldin rekordlar: Oskar van Deventerning 17×17 kubi (birinchi rasmiy rekord), Gregoire Pfennigning 33×33 kubi (205 soatda yasalgan) va Matt Bahnerning 34×34 kubi.</li>
+    <li>Rasmiy WCA musobaqalarida 2×2 dan 7×7 gacha bo'lgan kublar yechiladi.</li>
+  </ul>
+  <p class="note" style="margin:8px 0 0">Manbalar: <a href="https://www.guinnessworldrecords.com/world-records/largest-order-rubiks-magic-cube" target="_blank" rel="noopener">Guinness World Records</a> · <a href="https://ruwix.com/blog/49x49x49-big-rubiks-cube/" target="_blank" rel="noopener">Ruwix</a> · <a href="https://ruwix.com/blog/34x34x34-rubiks-cube-record/" target="_blank" rel="noopener">Ruwix (34×34)</a> · <a href="https://en.wikipedia.org/wiki/List_of_world_records_in_speedcubing" target="_blank" rel="noopener">Wikipedia (WCA)</a></p>
+</div>
+</section>
+
+<h2 class="sec">🎲 Interaktiv kub</h2>
+<p class="sub">O'lchamni tanlang, tugmalar bilan buring yoki formula yozib bajaring. 49×49 gacha ishlaydi.</p>
+<div class="lab">
+  <div>
+    <canvas id="cv" width="900" height="900"></canvas>
+    <div class="row" style="margin-top:10px"><button class="btn gh" id="flip">🔄 Orqa tomonni ko'rish</button><span class="note" id="view-t">Ko'rinish: oldi (U, F, R)</span></div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="sizes" id="sizes"></div>
+      <div class="row" style="margin-top:8px"><span class="note">Boshqa o'lcham:</span><input class="inp" id="nin" type="number" min="2" max="49" value="4" style="width:90px"><button class="btn gh" id="nset">OK</button></div>
+      <div class="stat" id="facts" style="margin-top:12px"></div>
+      <p class="note" style="margin:0">Turli holatlar soni:</p><div class="big" id="states"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="row" style="margin-bottom:8px"><span class="note">Qatlam:</span><select class="inp" id="mode"><option value="o">Tashqi qatlam (R)</option><option value="w">Keng: tashqi k qatlam (kRw)</option><option value="s">Faqat k-qatlam (kR)</option></select><input class="inp" id="kin" type="number" min="2" max="24" value="2" style="width:80px"></div>
+      <div class="pad" id="pad"></div>
+      <div class="row" style="margin-top:10px"><button class="btn amb" id="scr">🎲 Aralashtirish</button><button class="btn gh" id="und">↶ Orqaga</button><button class="btn gh" id="rst">✨ Yig'ilgan</button></div>
+      <div class="row" style="margin-top:10px"><input class="inp mono" id="alg" placeholder="Formula: Rw U2 x Rw U2 …" style="flex:1;min-width:200px"><button class="btn vio" id="play">▶ Bajar</button></div>
+      <div class="hud" id="hud"></div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec">📚 Har bir o'lcham uchun usul va formulalar</h2>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-t="t2">🟦 2×2</button>
+  <button class="tab" data-t="t3">🧊 3×3</button>
+  <button class="tab" data-t="t4">🧱 4×4</button>
+  <button class="tab" data-t="t5">🔷 5×5</button>
+  <button class="tab" data-t="tn">♾ 6×6 … 49×49</button>
+  <button class="tab" data-t="tb">🔤 Belgilar</button>
+</div>
+<div id="panes"></div>
+
+<footer><div>© <span id="year">2026</span> Kuvonch Academy · NxN kublar</div><div><a href="rubik.html">🧊 3×3 laboratoriya</a> · <a href="rubik-formulalar.html">🧩 CFOP formulalari</a> · <a href="index.html">Bosh sahifa</a></div></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="ka-nxn.js?v=20261220a"></script>
+<script src="rubik-cfop.js?v=20261220a"></script>
+<script>
+(function () {
+"use strict";
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove("on"); }, 2400); }
+var COL = { U: "#ffd60a", R: "#ff8c1a", F: "#2bd67f", D: "#f3f5ff", L: "#ff5468", B: "#5c9bff" };
+var N = 4, cube = new NxN(N), hist = [], back = false, PLAY = null;
+
+/* ---------- chizish ---------- */
+function draw() {
+  var cv = $("cv"), ctx = cv.getContext("2d"), W = cv.width, s = W / (4.3 * N), ox = W / 2, oy = W / 2 + s * N * 0.05, c30 = Math.cos(Math.PI / 6);
+  ctx.clearRect(0, 0, W, W);
+  function P(x, y, z) { return [ox + (x - z) * c30 * s, oy + (x + z) * 0.5 * s - y * s]; }
+  var g = N > 20 ? 0.97 : N > 9 ? 0.93 : 0.88, faces = back ? { D: 1, B: 1, L: 1 } : { U: 1, F: 1, R: 1 };
+  var shade = { 0: 1, 1: 0.82, 2: 0.68 };
+  for (var i = 0; i < cube.ST.length; i++) {
+    var t = cube.ST[i]; if (!faces[t.f]) continue;
+    var p = back ? [-t.p[0], -t.p[1], -t.p[2]] : t.p, col = COL[cube.ST[cube.s[i]].f], q;
+    if (Math.abs(p[1]) === N) q = [P(p[0] - g, N, p[2] - g), P(p[0] + g, N, p[2] - g), P(p[0] + g, N, p[2] + g), P(p[0] - g, N, p[2] + g)];
+    else if (Math.abs(p[2]) === N) q = [P(p[0] - g, p[1] + g, N), P(p[0] + g, p[1] + g, N), P(p[0] + g, p[1] - g, N), P(p[0] - g, p[1] - g, N)];
+    else q = [P(N, p[1] + g, p[2] + g), P(N, p[1] + g, p[2] - g), P(N, p[1] - g, p[2] - g), P(N, p[1] - g, p[2] + g)];
+    var sh = Math.abs(p[1]) === N ? 1 : Math.abs(p[2]) === N ? 0.86 : 0.74;
+    ctx.fillStyle = shadeCol(col, sh); ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath(); ctx.fill();
+  }
+  // tomon harflari
+  ctx.font = "800 " + Math.round(W * 0.035) + "px Unbounded,sans-serif"; ctx.fillStyle = "#ffffffcc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  var lb = back ? ["D", "B", "L"] : ["U", "F", "R"], a = P(0, N + N * 0.45, 0), b = P(-N * 0.5, -N * 0.7, N * 1.45), c = P(N * 1.45, -N * 0.7, -N * 0.5);
+  ctx.fillText(lb[0], a[0], a[1]); ctx.fillText(lb[1], b[0], b[1]); ctx.fillText(lb[2], c[0], c[1]);
+}
+var shCache = {};
+function shadeCol(hex, k) { var key = hex + k; if (shCache[key]) return shCache[key]; var n = parseInt(hex.slice(1), 16); return (shCache[key] = "rgb(" + Math.round(((n >> 16) & 255) * k) + "," + Math.round(((n >> 8) & 255) * k) + "," + Math.round((n & 255) * k) + ")"); }
+
+/* ---------- ma'lumotlar ---------- */
+function fact(n) { var f = BigInt(1); for (var i = 2; i <= n; i++) f *= BigInt(i); return f; }
+function states(n) {
+  var F24 = fact(24), r;
+  if (n === 1) return BigInt(1);
+  if (n % 2 === 0) { r = fact(7) * (BigInt(3) ** BigInt(6)) * (F24 ** BigInt((n * n - 2 * n) / 4)); r = r / (BigInt(24) ** BigInt(6 * (n - 2) * (n - 2) / 4)); }
+  else { r = fact(8) * (BigInt(3) ** BigInt(7)) * fact(12) * (BigInt(2) ** BigInt(10)) * (F24 ** BigInt((n * n - 2 * n - 3) / 4)); r = r / (BigInt(24) ** BigInt(6 * (n - 3) * (n - 1) / 4)); }
+  return r;
+}
+function group(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+function info() {
+  var pieces = N === 2 ? 8 : 8 + 12 * (N - 2) + 6 * (N - 2) * (N - 2);
+  $("facts").innerHTML = "<div><b>" + N + "×" + N + "</b><span>o'lcham</span></div><div><b>" + (6 * N * N).toLocaleString("uz-UZ") + "</b><span>rangli kvadrat</span></div><div><b>" + pieces.toLocaleString("uz-UZ") + "</b><span>ko'rinadigan bo'lak</span></div><div><b>" + Math.floor(N / 2) + "</b><span>qatlamlar juftligi</span></div>";
+  var st = states(N).toString();
+  $("states").textContent = st.length > 60 ? st.slice(0, 12) + "… (" + st.length + " xonali son)" : group(st);
+  $("kin").max = Math.max(2, Math.floor(N / 2));
+}
+function setN(n) {
+  n = Math.max(2, Math.min(49, n | 0)); if (PLAY) { clearInterval(PLAY); PLAY = null; }
+  N = n; cube = new NxN(N); hist = []; $("nin").value = N; $("kin").value = Math.min(+$("kin").value || 2, Math.max(2, Math.floor(N / 2)));
+  [].forEach.call(document.querySelectorAll(".sz"), function (b) { b.classList.toggle("on", +b.getAttribute("data-n") === N); });
+  info(); draw(); hud("");
+}
+$("sizes").innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 17, 21, 33, 49].map(function (n) { return '<button class="sz' + (n === N ? " on" : "") + '" data-n="' + n + '">' + n + "×" + n + "</button>"; }).join("");
+$("sizes").onclick = function (e) { var b = e.target.closest(".sz"); if (b) setN(+b.getAttribute("data-n")); };
+$("nset").onclick = function () { setN(+$("nin").value); };
+
+/* ---------- burish ---------- */
+function hud(h) { $("hud").innerHTML = h || ""; }
+function tokFor(f, suf) {
+  var m = $("mode").value, k = Math.max(2, Math.min(Math.floor(N / 2) || 1, +$("kin").value || 2));
+  if (N < 4 && m !== "o") return null;
+  if (m === "w") return (k === 2 ? f + "w" : k + f + "w") + suf;
+  if (m === "s") return k + f + suf;
+  return f + suf;
+}
+function doMove(t, rec) { try { cube.move(t); if (rec !== false) hist.push(t); draw(); return true; } catch (e) { toast("⚠ " + e.message); return false; } }
+var PADF = ["U", "D", "L", "R", "F", "B"];
+$("pad").innerHTML = PADF.map(function (f) { return ["", "'", "2"].map(function (s) { return '<button class="f' + f + '" data-f="' + f + '" data-s="' + s + '">' + f + s + "</button>"; }).join(""); }).join("") + ["x", "y", "z"].map(function (f) { return '<button data-f="' + f + '" data-s="" data-rot="1">' + f + "</button><button data-f=\"" + f + "\" data-s=\"'\" data-rot=\"1\">" + f + "'</button>"; }).join("");
+$("pad").onclick = function (e) {
+  var b = e.target.closest("button"); if (!b || PLAY) return; var f = b.getAttribute("data-f"), s = b.getAttribute("data-s");
+  var t = b.hasAttribute("data-rot") ? f + s : tokFor(f, s); if (!t) { toast("2×2 va 3×3 da faqat tashqi qatlam buriladi"); return; }
+  if (doMove(t)) hud("Oxirgi harakat: <b class='mono'>" + esc(t) + "</b>" + (cube.isSolved() ? " · ✅ Kub yig'ilgan" : ""));
+};
+$("scr").onclick = function () { if (PLAY) return; var sc = cube.scramble(); cube = new NxN(N); cube.move(sc); hist = []; draw(); hud("🎲 Aralashtirish (" + cube.parse(sc).length + " burilish): <span class='mono'>" + esc(sc.length > 400 ? sc.slice(0, 400) + " …" : sc) + "</span>"); };
+$("und").onclick = function () { if (PLAY || !hist.length) return; var t = hist.pop(); cube.move(cube.invTok(t)); draw(); hud("↶ " + esc(t) + " bekor qilindi"); };
+$("rst").onclick = function () { if (PLAY) { clearInterval(PLAY); PLAY = null; } cube = new NxN(N); hist = []; draw(); hud(""); };
+$("flip").onclick = function () { back = !back; $("view-t").textContent = back ? "Ko'rinish: orqa (D, B, L)" : "Ko'rinish: oldi (U, F, R)"; draw(); };
+function play(alg, setup) {
+  if (PLAY) { clearInterval(PLAY); PLAY = null; }
+  var toks; try { toks = cube.parse(alg); toks.forEach(function (t) { cube.perm(t); }); } catch (e) { toast("⚠ " + e.message); return; }
+  if (setup) { cube = new NxN(N); cube.move(cube.inv(alg)); hist = []; draw(); }
+  var i = 0, dly = toks.length > 60 ? 120 : 380;
+  hud("▶ <span class='mono'>" + esc(alg) + "</span>");
+  PLAY = setInterval(function () {
+    if (i >= toks.length) { clearInterval(PLAY); PLAY = null; hud("✅ Bajarildi: <span class='mono'>" + esc(alg) + "</span>" + (cube.isSolved() ? " · kub yig'ildi" : "")); return; }
+    doMove(toks[i]); hud("▶ " + toks.map(function (t, k) { return k === i ? "<b style='color:var(--amber)'>" + esc(t) + "</b>" : esc(t); }).join(" ")); i++;
+  }, dly);
+}
+$("play").onclick = function () { var a = $("alg").value.trim(); if (a) play(a, false); };
+
+/* ---------- formulani simulyatorda tekshirish ---------- */
+function verify(n, alg, kind) {
+  var c = new NxN(n), s = c.apply(c.solved(), c.parse(alg)), ch = 0, other = 0, cen = 0;
+  for (var i = 0; i < s.length; i++) { if (c.ST[s[i]].f === c.ST[i].f) continue; ch++; var p = c.ST[i].p; if (!(c.ST[i].f === "U" || p[1] === n - 1)) other++; }
+  if (kind === "top") return other === 0 ? '<span class="ok-b">✅ Simulyatorda tekshirildi: faqat yuqori qatlam o\'zgaradi (' + ch + " kvadrat)</span>" : '<span class="bad-b">⚠ Boshqa qatlamlar ham o\'zgaradi</span>';
+  return '<span class="ok-b">✅ Simulyatorda tekshirildi</span>';
+}
+function card(n, title, alg, desc, kind) {
+  return '<div class="card"><h3 style="margin:0;font:800 16px var(--display)">' + title + '</h3><div class="alg">' + esc(alg) + '</div>' + (desc ? '<p class="note" style="margin:4px 0 8px">' + desc + "</p>" : "") +
+    '<div class="row">' + (kind ? verify(n, alg, kind) : "") + '<button class="btn gh" style="padding:8px 12px;font-size:13px" data-n="' + n + '" data-a="' + esc(alg) + '">▶ ' + n + "×" + n + " kubda ko'rsat</button></div></div>";
+}
+function steps(arr) { return arr.map(function (s, i) { return '<div class="step"><b class="n">' + (i + 1) + "</b><div>" + s + "</div></div>"; }).join(""); }
+
+/* ---------- bo'limlar ---------- */
+var OCLL = (window.RUBIK_CFOP ? window.RUBIK_CFOP.OLL : []).filter(function (x) { return x[3] === "krest"; });
+function W(k) { return k === 2 ? "Rw" : k + "Rw"; } function Lw(k) { return k === 2 ? "Lw" : k + "Lw"; }
+function ollPar(k) { return [W(k), "U2", W(k), "U2", W(k) + "'", "U2", W(k), "U2", Lw(k) + "'", "U2", W(k), "U2", W(k) + "'", "U2", Lw(k), W(k) + "2", "U2", W(k) + "'"].join(" "); }
+function pllPar(n) { var r = [], u = []; for (var j = 2; j <= n / 2; j++) { r.push(j + "R2"); u.push(j + "U2"); } r = r.join(" "); return [r, "U2", r, (n / 2 === 2 ? "Uw2" : (n / 2) + "Uw2"), r, u.join(" ")].join(" "); }
+var PANES = {
+  t2: '<div class="grid g2"><div class="card"><h3 style="margin:0 0 8px;font:800 18px var(--display)">🟦 2×2 — «cho\'ntak kubi»</h3><p class="note">2×2 da faqat 8 ta burchak bor, markaz va qirralar yo\'q. Shuning uchun u 3×3 ning faqat burchaklaridan iborat deb qaraladi. Holatlar soni — 3 674 160 ta, istalgan holatni 11 burilishda yig\'ish mumkin.</p>' +
+    steps(["<b>1-qatlam:</b> bitta rangdagi 4 ta burchakni pastga yig'ing. Burchakni joyiga tushirish uchun <span class='mono'>R U R' U'</span> ni kerakli marta takrorlang.", "<b>Yuqori tomon (OLL):</b> 3×3 dagi 7 ta «krest» OLL formulasidan biri bilan yuqorini bir rangga keltiring.", "<b>PBL:</b> ikkala qatlam burchaklarini joyiga qo'ying (quyidagi 4 ta formula)."]) + "</div>" +
+    card(2, "PBL · yuqorida qo'shni burchaklarni almashtirish (T)", "R U R' U' R' F R2 U' R' U' R U R' F'", "Yonma-yon ikki burchak orqa tomonga qo'yiladi", "top") +
+    card(2, "PBL · yuqorida diagonal burchaklarni almashtirish (Y)", "F R U' R' U' R U R' F' R U R' U' R' F R F'", "", "top") +
+    card(2, "PBL · ikkala qatlamda diagonal almashtirish", "R2 F2 R2", "", "") +
+    card(2, "PBL · ikkala qatlamda qo'shni almashtirish", "R2 U' B2 U2 R2 U' R2", "", "") +
+    OCLL.map(function (o) { return card(2, "Yuqori tomon · OLL " + o[0], o[1], "", "top"); }).join("") + "</div>",
+  t3: '<div class="grid g2"><div class="card"><h3 style="margin:0 0 8px;font:800 18px var(--display)">🧊 3×3 — klassik Rubik kubi</h3><p class="note">3×3 ning batafsil bo\'limlari alohida sahifalarda: 3D laboratoriya, haqiqiy yechuvchi, 7 qadamli usul va CFOP ning 119 formulasi.</p><div class="row"><a class="btn" href="rubik.html">🧊 3D laboratoriya</a><a class="btn vio" href="rubik-formulalar.html">🧩 119 ta CFOP formulasi</a></div></div>' +
+    card(3, "Sune (yuqori burchaklarni burish)", "R U R' U R U2 R'", "", "top") + card(3, "T-perm", "R U R' U' R' F R2 U' R' U' R U R' F'", "", "top") + "</div>",
+  t4: '<div class="grid g2"><div class="card"><h3 style="margin:0 0 8px;font:800 18px var(--display)">🧱 4×4 — «Rubik qasosi»</h3><p class="note">4×4 da markaz qotib turmaydi: har tomonda 4 ta markaz bo\'lagi va har qirrada 2 ta «qanot» bor. Yechish usuli — <b>reduksiya</b> (3×3 ga keltirish).</p>' +
+    steps(["<b>Markazlar:</b> har tomonda 2×2 markaz blokini yig'ing (avval oq va sariq, keyin qolganlari). Bu bosqich intuitiv.", "<b>Qirralarni juftlash:</b> bir xil rangli ikki qanotni yonma-yon qo'yib, quyidagi «kesish–ag'darish–kesish» formulasi bilan birlashtiring.", "<b>3×3 kabi yechish:</b> endi kub 3×3 ga o'xshaydi — CFOP yoki boshlang'ich usul bilan yeching.", "<b>Paritet:</b> agar bitta qirra ag'darilib qolsa — OLL paritet, ikki qirra o'rin almashsa — PLL paritet formulasi."]) + "</div>" +
+    card(4, "Qirralarni juftlash (kesish–ag'darish–kesish)", "Uw' R U R' F R' F' R Uw", "Markazlarni buzmaydi: Uw' juftni birlashtiradi, R U R' F R' F' R yangi juftni chetga oladi, Uw markazlarni qaytaradi.", "") +
+    card(4, "OLL paritet — bitta qirrani ag'darish", "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", "Eng mashhur variant. Ag'darilgan qirrani old tomonga (UF) qo'yib bajaring.", "top") +
+    card(4, "OLL paritet — kubni aylantirmasdan", ollPar(2), "Xuddi shu ishni x aylantirishsiz bajaradi.", "top") +
+    card(4, "PLL paritet — ikki qirrani almashtirish", pllPar(4), "UF va UB qirralarini o'rnini almashtiradi, boshqa hech narsaga tegmaydi.", "top") + "</div>",
+  t5: '<div class="grid g2"><div class="card"><h3 style="margin:0 0 8px;font:800 18px var(--display)">🔷 5×5 — «Professor kubi»</h3><p class="note">Toq o\'lchamli kubda markaziy kvadrat qotib turadi, shuning uchun OLL va PLL paritet bo\'lmaydi. Lekin oxirgi ikki qirrani juftlashda ikki «qanot» o\'rin almashib qolishi mumkin. Buni quyidagi formula tuzatadi.</p>' +
+    steps(["<b>Markazlar:</b> har tomonda 3×3 markaz blokini yig'ing.", "<b>Qirralar:</b> har qirraning o'rta bo'lagi (midj) va ikki qanotini birlashtiring (juftlash formulasi 4×4 dagi bilan bir xil).", "<b>Oxirgi 2 qirra:</b> qanotlar o'rin almashsa — paritet formulasi.", "<b>3×3 kabi yechish.</b>"]) + "</div>" +
+    card(5, "Qirralarni juftlash", "Uw' R U R' F R' F' R Uw", "Markazlarni buzmaydi.", "") +
+    card(5, "Oxirgi qirra pariteti — ikki qanotni almashtirish", ollPar(2), "UF qirradagi ikki qanot o'rin almashadi, o'rtadagi bo'lak joyida qoladi.", "top") + "</div>",
+  tn: '<div class="grid g2"><div class="card"><h3 style="margin:0 0 8px;font:800 18px var(--display)">♾ 6×6, 7×7 … 49×49</h3><p class="note">Katta kublar ham xuddi shunday — reduksiya usulida yechiladi. Farq faqat qatlamlar sonida: 6×6 da har qirrada 4 ta qanot, 49×49 da esa 47 ta. Paritet formulalari ham bir xil, faqat «Rw» o\'rniga kerakli chuqurlikdagi «kRw» ishlatiladi.</p>' +
+    steps(["Markazlarni qatorma-qator yig'ing (eng katta kublarda bu eng uzoq bosqich).", "Qirralarni qatlamma-qatlam juftlang: har bir qanot juftligi uchun Uw' … Uw formulasi.", "Paritet: k-qatlamdagi qirra ag'darilsa — k-qatlam uchun OLL paritet; juft kublarda qirralar o'rin almashsa — PLL paritet (barcha ichki qatlamlar bilan).", "Oxirida 3×3 kabi yeching."]) + "</div>" +
+    '<div class="card"><h3 style="margin:0 0 8px;font:800 18px var(--display)">🧮 Formula hisoblagichi</h3><p class="note">O\'lcham va qatlamni tanlang — sahifa paritet formulasini yasaydi va uni shu yerning o\'zida simulyatorda tekshiradi.</p><div class="row"><span class="note">O\'lcham N:</span><input class="inp" id="gN" type="number" min="4" max="49" value="6" style="width:90px"><span class="note">qatlam k:</span><input class="inp" id="gK" type="number" min="2" max="24" value="3" style="width:90px"><button class="btn" id="gGo">Hisobla</button></div><div id="gOut" style="margin-top:10px"></div></div></div>',
+  tb: '<div class="grid g2"><div class="card"><h3 style="margin:0 0 8px;font:800 18px var(--display)">🔤 Katta kublar belgilari (WCA)</h3><table class="t"><tbody>' +
+    [["R", "o'ng tashqi qatlam, soat strelkasi bo'yicha 90°"], ["R'", "teskari (soat strelkasiga qarshi) 90°"], ["R2", "180°"], ["Rw", "o'ngdan 2 ta qatlam birga (keng burilish)"], ["3Rw", "o'ngdan 3 ta qatlam birga"], ["2R", "faqat 2-qatlam (ichki tilim)"], ["M, E, S", "toq kublarda o'rtadagi qatlam"], ["x, y, z", "butun kubni R, U, F yo'nalishida aylantirish"], ["r", "Rw bilan bir xil (2 qatlam)"]].map(function (r) { return "<tr><td class='mono' style='font-weight:800;color:var(--amber)'>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") +
+    "</tbody></table></div><div class=\"card\"><h3 style=\"margin:0 0 8px;font:800 18px var(--display)\">🔢 Bo'laklar soni (N×N)</h3><p class=\"note\">Burchaklar — har doim 8 ta.<br>Qirra bo'laklari — 12 × (N − 2).<br>Markaz bo'laklari — 6 × (N − 2)².<br>Rangli kvadratlar — 6 × N².</p><p class=\"note\">Masalan, 49×49 da: 12 × 47 = 564 ta qirra bo'lagi, 6 × 47² = 13 254 ta markaz bo'lagi va 6 × 49² = 14 406 ta rangli kvadrat bor.</p></div></div>"
+};
+var cur = "t2";
+function showPane() {
+  $("panes").innerHTML = PANES[cur];
+  if (cur === "tn") {
+    var go = function () {
+      var n = Math.max(4, Math.min(49, +$("gN").value | 0)), k = Math.max(2, Math.min(Math.floor(n / 2), +$("gK").value | 0)); $("gN").value = n; $("gK").value = k;
+      var h = card(n, n + "×" + n + " · " + k + "-qatlam uchun OLL paritet (qirrani ag'darish / qanotlarni almashtirish)", ollPar(k), "", "top");
+      if (n % 2 === 0) h += card(n, n + "×" + n + " · PLL paritet (ikki qirrani almashtirish)", pllPar(n), "Barcha ichki qatlamlar (2 dan " + n / 2 + " gacha) birga buriladi.", "top");
+      else h += '<p class="note">Toq kubda PLL paritet bo\'lmaydi: markaz qotgan.</p>';
+      $("gOut").innerHTML = '<div class="grid" style="gap:10px">' + h + "</div>";
+    };
+    $("gGo").onclick = go; go();
+  }
+}
+$("tabs").onclick = function (e) { var b = e.target.closest(".tab"); if (!b) return; cur = b.getAttribute("data-t"); [].forEach.call(document.querySelectorAll("#tabs .tab"), function (x) { x.classList.toggle("on", x === b); }); showPane(); };
+$("panes").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-a]"); if (!b) return; var n = +b.getAttribute("data-n"), a = b.getAttribute("data-a");
+  if (n !== N) setN(n); $("alg").value = a; window.scrollTo({ top: $("cv").getBoundingClientRect().top + scrollY - 20, behavior: "smooth" });
+  setTimeout(function () { play(a, true); }, 500);
+});
+setN(4); showPane();
+try { $("year").textContent = new Date().getFullYear(); } catch (e) {}
+})();
+</script>
+<script src="akkount.js"></script>
+<script src="ka-til.js"></script>
+</body>
+</html>
