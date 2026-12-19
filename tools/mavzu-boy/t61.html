@@ -1,0 +1,184 @@
+<!-- 61-mavzu: Bo'linish belgilari, EKUB va EKUK (DeepSeek varianti asosida, Claude tahriri; ikki to'g'ri javobli testlar qayta tuzildi; barcha qiymatlar Python bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Bo'linish belgilari</b> — sonni bo'lmasdan, u qaysi songa qoldiqsiz bo'linishini aniqlash qoidalari. 2340 ning 5 ga bo'linishini bilish uchun oxirgi raqamga (0) qarash kifoya.</p>
+  <ul class="mz-list">
+    <li><b>EKUB</b> (eng katta umumiy bo'luvchi) — sonlarning barcha umumiy bo'luvchilari ichida eng kattasi. 12 va 18 ning umumiy bo'luvchilari 1, 2, 3, 6 — EKUB(12, 18) = 6.</li>
+    <li><b>EKUK</b> (eng kichik umumiy karrali) — sonlarning barcha umumiy karralilari ichida eng kichigi. 4 ning karralilari 4, 8, 12, …, 6 niki 6, 12, … — EKUK(4, 6) = 12.</li>
+    <li><b>O'zaro tub sonlar</b> — EKUB i 1 ga teng sonlar (8 va 15).</li>
+  </ul>
+  <p><b>Nima uchun kerak?</b> Kasrlarni qisqartirish (EKUB) va umumiy maxrajga keltirish (EKUK), narsalarni teng guruhlarga bo'lish, takrorlanuvchi hodisalarning qachon ustma-ust tushishini topish.</p>
+  <p><b>Hayotiy misol.</b> Ali sport zaliga har 6 kunda, Vali har 8 kunda boradi. Bugun ikkalasi uchrashdi. Keyingi uchrashuv EKUK(6, 8) = 24 kundan keyin. 24 ta olma va 36 ta nokni bir xil sovg'a to'plamlariga eng ko'p nechta to'plam qilib bo'lish mumkin? EKUB(24, 36) = 12 ta to'plam (har birida 2 olma, 3 nok).</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Bo'linish belgilari</h3>
+  <div class="mz-table"><table>
+    <tr><th>Songa</th><th>Belgi</th><th>Misol</th></tr>
+    <tr><td>2</td><td>oxirgi raqam juft</td><td>3564</td></tr>
+    <tr><td>3</td><td>raqamlar yig'indisi 3 ga bo'linadi</td><td>123: 1 + 2 + 3 = 6</td></tr>
+    <tr><td>4</td><td>oxirgi ikki raqamdan tuzilgan son 4 ga bo'linadi</td><td>7128: 28</td></tr>
+    <tr><td>5</td><td>oxirgi raqam 0 yoki 5</td><td>4185</td></tr>
+    <tr><td>6</td><td>2 ga ham, 3 ga ham bo'linadi</td><td>522</td></tr>
+    <tr><td>8</td><td>oxirgi uch raqamdan tuzilgan son 8 ga bo'linadi</td><td>1128: 128</td></tr>
+    <tr><td>9</td><td>raqamlar yig'indisi 9 ga bo'linadi</td><td>729: 18</td></tr>
+    <tr><td>10</td><td>oxirgi raqam 0</td><td>2340</td></tr>
+    <tr><td>11</td><td>toq va juft o'rindagi raqamlar yig'indilari ayirmasi 11 ga bo'linadi</td><td>2794: (2 + 9) − (7 + 4) = 0</td></tr>
+  </table></div>
+  <p class="mz-note">Murakkab bo'luvchi uchun uni <b>o'zaro tub</b> ko'paytuvchilarga ajrating: 12 = 3 · 4, 15 = 3 · 5, 18 = 2 · 9, 36 = 4 · 9. Masalan, 12 ga bo'linish uchun 3 ga va 4 ga bo'linish kerak (2 va 6 ga emas!).</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 EKUB va EKUK formulalari</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Kanonik yoyilma</span>$$a = p_1^{\alpha_1} p_2^{\alpha_2}\cdots,\quad b = p_1^{\beta_1} p_2^{\beta_2}\cdots$$</div>
+    <div class="mz-f"><span class="mz-fl">EKUB — eng kichik darajalar</span>$$\text{EKUB} = p_1^{\min(\alpha_1,\beta_1)}\, p_2^{\min(\alpha_2,\beta_2)}\cdots$$</div>
+    <div class="mz-f"><span class="mz-fl">EKUK — eng katta darajalar</span>$$\text{EKUK} = p_1^{\max(\alpha_1,\beta_1)}\, p_2^{\max(\alpha_2,\beta_2)}\cdots$$</div>
+    <div class="mz-f"><span class="mz-fl">Asosiy bog'lanish (ikki son)</span>$$\text{EKUB}(a,b)\cdot\text{EKUK}(a,b) = a\cdot b$$</div>
+    <div class="mz-f"><span class="mz-fl">O'zaro tub sonlar</span>$$\text{EKUB} = 1 \Rightarrow \text{EKUK} = a\cdot b$$</div>
+    <div class="mz-f"><span class="mz-fl">Evklid algoritmi</span>$$\text{EKUB}(a,b) = \text{EKUB}(b,\ a \bmod b)$$</div>
+  </div>
+  <p class="mz-note">Evklid algoritmi: kattasini kichigiga qoldiqli bo'lamiz, keyin bo'luvchini qoldiqqa bo'lamiz… Oxirgi noldan farqli qoldiq — EKUB. 48 = 18 · 2 + 12; 18 = 12 · 1 + 6; 12 = 6 · 2 + 0 ⇒ EKUB(48, 18) = 6. Bog'lanish formulasi faqat <b>ikki</b> son uchun to'g'ri. Doim: EKUB ≤ eng kichik son, EKUK ≥ eng katta son.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">3564 soni 2, 3, 4 va 9 ga bo'linishini tekshiring.</p>
+    <ol class="mz-steps">
+      <li><span>2 ga: oxirgi raqam 4 — juft ✓. 4 ga: 64 = 4 · 16 ✓.</span></li>
+      <li><span>Raqamlar yig'indisi 3 + 5 + 6 + 4 = 18 — 3 ga ham, 9 ga ham bo'linadi ✓.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: to'rttalasiga ham bo'linadi (demak 36 ga ham: 3564 = 36 · 99).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">EKUB(24, 36) va EKUK(24, 36) ni toping.</p>
+    <ol class="mz-steps">
+      <li>$24 = 2^3\cdot 3,\qquad 36 = 2^2\cdot 3^2$</li>
+      <li>$\text{EKUB} = 2^2\cdot 3 = 12,\qquad \text{EKUK} = 2^3\cdot 3^2 = 72$</li>
+      <li><span>Tekshiruv: 12 · 72 = 864 = 24 · 36 ✓.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 12 va 72.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">EKUB(126, 180) va EKUK(126, 180) ni toping.</p>
+    <ol class="mz-steps">
+      <li>$126 = 2\cdot 3^2\cdot 7,\qquad 180 = 2^2\cdot 3^2\cdot 5$</li>
+      <li>$\text{EKUB} = 2\cdot 3^2 = 18,\qquad \text{EKUK} = 2^2\cdot 3^2\cdot 5\cdot 7 = 1260$</li>
+      <li><span>Tekshiruv: 18 · 1260 = 22 680 = 126 · 180 ✓.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 18 va 1260.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">Evklid algoritmi bilan EKUB(1071, 462) ni toping.</p>
+    <ol class="mz-steps">
+      <li><span>1071 = 462 · 2 + 147</span></li>
+      <li><span>462 = 147 · 3 + 21</span></li>
+      <li><span>147 = 21 · 7 + 0 — oxirgi noldan farqli qoldiq 21.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 21.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Ikki sonning EKUB i 6, EKUK i 72. Ulardan biri 18. Ikkinchisini toping.</p>
+    <ol class="mz-steps">
+      <li>$6\cdot 72 = 18\cdot b \Rightarrow b = \dfrac{432}{18} = 24$</li>
+      <li><span>Tekshiruv: EKUB(18, 24) = 6 ✓, EKUK(18, 24) = 72 ✓.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 24.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Bekatdan 1-avtobus har 12 daqiqada, 2-avtobus har 18 daqiqada jo'naydi. 8:00 da ikkalasi birga jo'nadi. Keyingi safar qachon birga jo'naydi?</p>
+    <ol class="mz-steps">
+      <li>$12 = 2^2\cdot 3,\quad 18 = 2\cdot 3^2 \Rightarrow \text{EKUK} = 2^2\cdot 3^2 = 36$</li>
+      <li><span>8:00 + 36 daqiqa = 8:36.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 8:36 da.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>EKUB va EKUK ni almashtirish.</b> EKUB(12, 18) = 6 (kichik), EKUK(12, 18) = 36 (katta).</li>
+    <li><b>Tub bo'lmagan ko'paytuvchida to'xtash.</b> 36 = 4 · 9 emas, 2² · 3² — har bir ko'paytuvchi tub bo'lsin.</li>
+    <li><b>4 ga bo'linishni oxirgi raqamdan tekshirish.</b> 316 ning oxirgi raqami 6, lekin 16 ga qarash kerak — 316 = 4 · 79.</li>
+    <li><b>3 va 9 belgilarini aralashtirish.</b> 123 da yig'indi 6: 3 ga bo'linadi, 9 ga yo'q.</li>
+    <li><b>12 ga bo'linishni «2 va 6 ga» deb tekshirish.</b> 18 son 2 ga ham, 6 ga ham bo'linadi, lekin 12 ga emas. To'g'ri: 3 va 4 ga.</li>
+    <li><b>Bog'lanish formulasini uch songa qo'llash.</b> EKUB · EKUK = a · b faqat ikki son uchun.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Tub ko'paytuvchilarga ajratishni kichik tub sonlardan boshlang: 2, 3, 5, 7, 11, 13 …</li>
+    <li>Katta sonlarda EKUB uchun Evklid algoritmi tezroq.</li>
+    <li>Kasrni qisqartirish: surat va maxrajni EKUB ga bo'ling; kasrlarni qo'shish: maxrajlarning EKUK iga keltiring.</li>
+    <li>Topgan EKUB va EKUK ni doim EKUB · EKUK = a · b bilan tekshiring.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>2340 soni quyidagilardan qaysi biriga bo'linmaydi? &nbsp;A) 4 &nbsp;B) 6 &nbsp;C) 8 &nbsp;D) 9</li>
+    <li>EKUB(36, 48) + EKUK(36, 48) = ? &nbsp;A) 156 &nbsp;B) 168 &nbsp;C) 144 &nbsp;D) 132</li>
+    <li>EKUB(a, b) = 8, EKUK(a, b) = 48. a · b = ? &nbsp;A) 384 &nbsp;B) 48 &nbsp;C) 56 &nbsp;D) 192</li>
+    <li>Qaysi son 4 ga ham, 9 ga ham bo'linadi, lekin 5 ga bo'linmaydi? &nbsp;A) 2340 &nbsp;B) 7128 &nbsp;C) 4185 &nbsp;D) 1236</li>
+    <li>EKUB(84, 126, 210) = ? &nbsp;A) 14 &nbsp;B) 21 &nbsp;C) 42 &nbsp;D) 6</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) C.</b> Oxirgi uch raqam 340 = 8 · 42,5 — 8 ga bo'linmaydi; 4 (40), 6 (juft, yig'indi 9), 9 (yig'indi 9) ga bo'linadi.</p>
+    <p><b>2) A.</b> 36 = 2² · 3², 48 = 2⁴ · 3: 12 + 144 = 156.</p>
+    <p><b>3) A.</b> 8 · 48 = 384.</p>
+    <p><b>4) B.</b> 7128: 28 ⋮ 4, yig'indi 18 ⋮ 9, oxiri 8. 2340 — 5 ga bo'linadi, 4185 — 4 ga emas, 1236 — 9 ga emas.</p>
+    <p><b>5) C.</b> 84 = 2² · 3 · 7, 126 = 2 · 3² · 7, 210 = 2 · 3 · 5 · 7: 2 · 3 · 7 = 42.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>156 soni 3 ga bo'linadimi?</li>
+        <li>4185 soni 9 ga bo'linadimi?</li>
+        <li>EKUB(18, 24) ni toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>EKUK(15, 20) ni toping.</li>
+        <li>$\dfrac{126}{180}$ kasrni qisqartiring.</li>
+        <li>EKUK(4, 6, 10) ni toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>Ikki sonning EKUB i 12, EKUK i 180, biri 36. Ikkinchisini toping.</li>
+        <li>Uch xil chiroq har 4, 6 va 10 soniyada yonadi. Hozir birga yondi. Necha soniyadan keyin yana birga yonadi?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 1 + 5 + 6 = 12 — ha; 2) 18 — ha; 3) 6.</p>
+    <p><b>B:</b> 1) 60; 2) EKUB = 18: 7/10; 3) 60.</p>
+    <p><b>C:</b> 1) 12 · 180 / 36 = 60; 2) EKUK(4, 6, 10) = 60 soniya.</p>
+  </details>
+</div>
+
+</div>
