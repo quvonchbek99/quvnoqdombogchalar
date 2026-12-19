@@ -21,9 +21,11 @@ for (const id of process.argv.slice(2)) {
   const start = html.indexOf('<section class="topic" id="' + id + '">');
   if (start < 0) throw new Error(id + " topilmadi");
   const h2end = html.indexOf("</h2>", start) + 5;
-  const cta = html.indexOf('<div class="test-cta">', h2end);
   const end = html.indexOf("</section>", start);
-  if (cta < 0 || cta > end) throw new Error(id + ": test tugmasi topilmadi");
+  let cta = html.indexOf('<div class="test-cta">', h2end);
+  // test tugmasi bo'lmagan mavzular (61–102, A1–A8) — mazmun «Mundarijaga qaytish» havolasidan oldin turadi
+  if (cta < 0 || cta > end) cta = html.indexOf('<a class="back-top"', h2end);
+  if (cta < 0 || cta > end) throw new Error(id + ": joylash nuqtasi topilmadi");
   // mavzu ichi <template class="mz-tb"> da saqlanadi (tools/mashq-qolip.py) — sahifa tez ochilishi uchun
   html = html.slice(0, h2end) + '\n<template class="mz-tb">\n  ' + out + "\n</template>\n  " + html.slice(cta);
   console.log(id + ": " + out.length + " belgi");

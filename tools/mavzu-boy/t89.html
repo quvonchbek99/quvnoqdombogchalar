@@ -1,0 +1,177 @@
+<!-- 89-mavzu: Faktorial (Gemini + DeepSeek variantlari asosida, Claude tahriri va tekshiruvi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>1 dan n gacha bo'lgan barcha natural sonlar ko'paytmasi</b> n sonining faktoriali deyiladi va <b>n!</b> deb belgilanadi (o'qilishi: «en faktorial»).</p>
+  $$n! = 1 \cdot 2 \cdot 3 \cdot \ldots \cdot (n-1) \cdot n$$
+  <ul class="mz-list">
+    <li>Kelishuvga ko'ra <b>0! = 1</b> va <b>1! = 1</b>. Faktorial faqat natural sonlar va 0 uchun aniqlangan — (−3)! mavjud emas.</li>
+    <li><b>Nima uchun kerak?</b> n ta har xil narsani bir qatorga necha xil tartibda qo'yish mumkinligi aynan n! ga teng. Shuning uchun faktorial kombinatorika, ehtimollar nazariyasi va Nyuton binomining asosi.</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> 4 do'st (Ali, Vali, Hasan, Husan) kinoteatrdagi 4 ta o'rindiqqa necha xil usulda o'tira oladi? 1-o'rindiqqa 4 kishidan biri, 2-siga qolgan 3 kishidan biri, 3-siga 2 kishidan biri, oxirgisiga 1 kishi o'tiradi: 4 · 3 · 2 · 1 = 4! = <b>24 xil</b> usul.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va xossalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Ta'rif</span>$$n! = 1\cdot 2\cdot\ldots\cdot n,\quad 0! = 1! = 1$$</div>
+    <div class="mz-f"><span class="mz-fl">Rekurrent formula</span>$$(n+1)! = (n+1)\cdot n!$$</div>
+    <div class="mz-f"><span class="mz-fl">Yoyish</span>$$n! = n(n-1)\cdots(n-k+1)\cdot (n-k)!$$</div>
+    <div class="mz-f"><span class="mz-fl">Nisbat (k ta had qoladi)</span>$$\frac{n!}{(n-k)!} = n(n-1)\cdots(n-k+1)$$</div>
+    <div class="mz-f"><span class="mz-fl">Qo'shni faktoriallar</span>$$\frac{(n+1)!}{n!} = n+1,\qquad \frac{n!}{(n-1)!} = n$$</div>
+    <div class="mz-f"><span class="mz-fl">Oxiridagi nollar (Lejandr)</span>$$\left[\tfrac{n}{5}\right] + \left[\tfrac{n}{25}\right] + \left[\tfrac{n}{125}\right] + \ldots$$</div>
+  </div>
+  <p class="mz-note">Faktorial juda tez o'sadi: har qadamda qiymat n marta ortadi. Shuning uchun katta faktoriallarni hech qachon to'liq ko'paytirmang — avval qisqartiring.</p>
+  <div class="mz-table"><table>
+    <tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+    <tr><th>n!</th><td>1</td><td>1</td><td>2</td><td>6</td><td>24</td><td>120</td><td>720</td><td>5040</td><td>40320</td><td>362880</td><td>3628800</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Hisoblang:</p>
+    $$\frac{9!}{7!}$$
+    <ol class="mz-steps">
+      <li><span>Katta faktorialni kichigigacha yoyamiz:</span> $9! = 9\cdot 8\cdot 7!$</li>
+      <li><span>7! qisqaradi:</span> $\dfrac{9\cdot 8\cdot 7!}{7!} = 9\cdot 8 = 72$</li>
+    </ol>
+    <div class="mz-ans">Javob: 72.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">Hisoblang:</p>
+    $$\frac{6!\cdot 4!}{5!\cdot 3!}$$
+    <ol class="mz-steps">
+      <li><span>Har bir juftni alohida yoyamiz:</span> $6! = 6\cdot 5!,\quad 4! = 4\cdot 3!$</li>
+      <li><span>Qisqartiramiz:</span> $\dfrac{6\cdot 5!\cdot 4\cdot 3!}{5!\cdot 3!} = 6\cdot 4 = 24$</li>
+    </ol>
+    <div class="mz-ans">Javob: 24.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Hisoblang:</p>
+    $$\frac{10! - 9!}{9! + 8!}$$
+    <ol class="mz-steps">
+      <li><span>Hammasini eng kichik faktorial 8! orqali yozamiz:</span> $10! = 90\cdot 8!,\quad 9! = 9\cdot 8!$</li>
+      <li><span>8! ni qavsdan chiqarib qisqartiramiz:</span> $\dfrac{8!\,(90 - 9)}{8!\,(9 + 1)} = \dfrac{81}{10}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 8,1.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">Tenglamani yeching (n — natural son):</p>
+    $$\frac{n!}{(n-2)!} = 42$$
+    <ol class="mz-steps">
+      <li><span>Nisbat formulasi (2 ta had qoladi):</span> $\dfrac{n!}{(n-2)!} = n(n-1)$</li>
+      <li><span>Tenglama:</span> $n(n-1) = 42 \;\Rightarrow\; n^2 - n - 42 = 0$</li>
+      <li><span>Ildizlar:</span> $n_1 = 7,\; n_2 = -6$ — manfiy son faktorial uchun yaramaydi.</li>
+      <li><span>Tekshirish:</span> $7\cdot 6 = 42$ ✓</li>
+    </ol>
+    <div class="mz-ans">Javob: n = 7.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Ifodani soddalashtiring:</p>
+    $$\frac{(n+2)! - (n+1)!}{n!}$$
+    <ol class="mz-steps">
+      <li><span>Suratdagi faktoriallarni n! orqali yozamiz:</span> $(n+2)! = (n+2)(n+1)\,n!,\quad (n+1)! = (n+1)\,n!$</li>
+      <li><span>n!(n+1) ni qavsdan chiqaramiz:</span> $n!\,(n+1)\big[(n+2) - 1\big] = n!\,(n+1)^2$</li>
+      <li><span>n! ga bo'lamiz:</span> $(n+1)^2$</li>
+      <li><span>Tekshirish (n = 2):</span> $\dfrac{4! - 3!}{2!} = \dfrac{24 - 6}{2} = 9 = (2+1)^2$ ✓</li>
+    </ol>
+    <div class="mz-ans">Javob: (n + 1)².</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">100! soni nechta nol bilan tugaydi?</p>
+    <ol class="mz-steps">
+      <li><span>Har bir oxirgi nol bitta 10 = 2 · 5 juftidan hosil bo'ladi. Ikkilar juda ko'p, shuning uchun nollar soni 5 ko'paytuvchilar soniga teng.</span></li>
+      <li><span>5 ga karralilar:</span> $\left[\tfrac{100}{5}\right] = 20$; <span>25 ga karralilar (ikkinchi beshlik):</span> $\left[\tfrac{100}{25}\right] = 4$</li>
+      <li><span>125 &gt; 100, shuning uchun to'xtaymiz:</span> $20 + 4 = 24$</li>
+    </ol>
+    <div class="mz-ans">Javob: 24 ta nol.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>0! = 0 deb yozish.</b> Aslida 0! = 1. Aks holda n!/(n − n)! ifodada nolga bo'lish chiqib qolardi.</li>
+    <li><b>(a + b)! = a! + b! deb o'ylash.</b> (2 + 3)! = 5! = 120, lekin 2! + 3! = 8. Ko'paytmada ham xuddi shunday: (2 · 3)! = 720 ≠ 2! · 3! = 12.</li>
+    <li><b>Undov belgisini «qisqartirish».</b> 8!/4! ≠ 2!. To'g'risi: 8!/4! = 8 · 7 · 6 · 5 = 1680.</li>
+    <li><b>Rekurrent formulani buzish.</b> n! = n · (n − 1)!, lekin n! ≠ n · n!.</li>
+    <li><b>Qolgan hadlar sonini adashtirish.</b> 7!/5! da 2 ta had (7 · 6), 7!/4! da 3 ta had (7 · 6 · 5) qoladi: n!/(n − k)! da k ta had.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Kasrda yoki yig'indida <b>eng kichik faktorialni qavsdan chiqaring</b> — hisob bir necha marta qisqaradi.</li>
+    <li>Tenglamada n topilgach, uni albatta tekshiring va manfiy ildizlarni tashlang (n! dagi n — natural son yoki 0).</li>
+    <li>0! dan 10! gacha qiymatlarni yodlab oling — test vaqtini tejaydi.</li>
+    <li>5! dan boshlab har bir faktorial 0 bilan tugaydi — oxirgi raqam haqidagi savollarda shundan foydalaning.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>$\dfrac{7! + 6!}{5!}$ ni hisoblang. &nbsp;A) 42 &nbsp;B) 48 &nbsp;C) 56 &nbsp;D) 36</li>
+    <li>$1! + 2! + 3! + \ldots + 2026!$ yig'indining oxirgi raqamini toping. &nbsp;A) 1 &nbsp;B) 3 &nbsp;C) 5 &nbsp;D) 9</li>
+    <li>$\dfrac{(n+1)!}{(n-1)!} = 30$ bo'lsa, n ni toping. &nbsp;A) 4 &nbsp;B) 5 &nbsp;C) 6 &nbsp;D) 7</li>
+    <li>50! soni nechta nol bilan tugaydi? &nbsp;A) 10 &nbsp;B) 11 &nbsp;C) 12 &nbsp;D) 14</li>
+    <li>$7! - 6!$ ning qiymati: &nbsp;A) 720 &nbsp;B) 4320 &nbsp;C) 5040 &nbsp;D) 3600</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> (7 · 6 · 5! + 6 · 5!)/5! = 42 + 6 = 48.</p>
+    <p><b>2) B.</b> 5! dan boshlab hadlar 0 bilan tugaydi: 1 + 2 + 6 + 24 = 33 → oxirgi raqam 3.</p>
+    <p><b>3) B.</b> (n + 1)n = 30 = 6 · 5 → n = 5.</p>
+    <p><b>4) C.</b> [50/5] + [50/25] = 10 + 2 = 12.</p>
+    <p><b>5) B.</b> 7! − 6! = 6!(7 − 1) = 720 · 6 = 4320.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>$5! + 0! - 3!$ ni hisoblang.</li>
+        <li>$\dfrac{11!}{9!}$ ni hisoblang.</li>
+        <li>$\dfrac{n!}{(n-1)!}$ ni soddalashtiring.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>$\dfrac{8!}{6!\cdot 2!}$ ni hisoblang.</li>
+        <li>$\dfrac{(n+2)!}{n!} = 30$ bo'lsa, n ni toping.</li>
+        <li>$\dfrac{12! - 11!}{10!}$ ni hisoblang.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>$\dfrac{1}{5!} + \dfrac{1}{6!} = \dfrac{x}{7!}$ tenglamadan x ni toping.</li>
+        <li>75! soni nechta nol bilan tugaydi?</li>
+        <li>$\dfrac{(n+1)! - n!}{n!}$ ni soddalashtiring.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 120 + 1 − 6 = 115; 2) 11 · 10 = 110; 3) n.</p>
+    <p><b>B:</b> 1) 8 · 7 / 2 = 28; 2) (n + 2)(n + 1) = 30 = 6 · 5 → n = 4; 3) 11 · (12 − 1) = 121.</p>
+    <p><b>C:</b> 1) ikkala tomonni 7! ga ko'paytiramiz: 7 · 6 + 7 = 49; 2) 15 + 3 = 18; 3) (n + 1) − 1 = n.</p>
+  </details>
+</div>
+
+</div>
