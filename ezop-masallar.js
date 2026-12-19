@@ -2642,5 +2642,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki yo'l juda tekis va quruq edi", "Chunki ho'kizlar bir tekis va birgalikda tortmadi", "Chunki arava juda yengil edi"],
     javob: 1,
     izoh: "Aravani harakatga keltirish uchun ikkala ho'kiz bir yo'nalishda va baravar kuch sarflashi kerak edi. Bir-birini kutib, ishni boshqaga yuklash jamoaviy ishni buzadi."
+  },
+  {
+    id: "ez-322", mavzu: "mantiq", sarlavha: "Sut sotuvchi qiz",
+    matn: "Bir qiz boshida sut to'la chelak ko'tarib bozorga ketayotgan edi. Yo'lda u sutni sotgandan keyin oladigan pulni xayolan hisoblab, shu pulga tuxum, undan jo'ja, jo'jadan esa ko'p tovuq olishini o'ylardi. Xayollari shu qadar uzoqqa ketdiki, u o'zini kelajakdagi boylik ichida ko'rib, shodlanib sakray boshladi. Shu paytda oyog'i toshga urilib, chelak ag'darildi va sut yerga to'kildi.",
+    savol: "Qiz nega sutini to'kib yubordi?",
+    variantlar: ["Chunki u kelajakdagi boylik haqidagi xayollari bilan ovora bo'lib, hozirgi qadamiga e'tibor bermadi", "Chunki u sutni ataylab yerga to'kmoqchi bo'ldi", "Chunki bozorga juda sekin borardi"],
+    javob: 0,
+    izoh: "Qiz hali bo'lmagan boylikni hisoblashga berilib, yo'ldagi haqiqiy vaziyatni unutdi. Kelajakni rejalashtirish foydali, lekin hozirgi qadamga e'tibor bermasa, qo'lidagi narsani ham yo'qotish mumkin."
   }
 ];
