@@ -192,6 +192,13 @@
     lines = lines.slice(0, 3);
     var ly = y + 166;
     lines.forEach(function (ln, j) { ctx.fillText(ln, cx, (ly + j * lh) * k); });
+    if (d.skills) { // o'yinda rivojlangan qobiliyatlar
+      var sy = Math.min(ly + lines.length * lh + 6, 896), sfs = 19;
+      ctx.fillStyle = P.accent; ctx.font = "italic bold " + Math.round(sfs * k) + "px " + SANS;
+      var stx = "Rivojlangan qobiliyatlar: " + d.skills;
+      while (ctx.measureText(stx).width > 1300 * k && sfs > 13) { sfs--; ctx.font = "italic bold " + Math.round(sfs * k) + "px " + SANS; }
+      ctx.fillText(stx, cx, sy * k);
+    }
     // natija qutilari
     var acc = d.total ? Math.round(d.correct / d.total * 100) : 0;
     var boxes = d.theme === "gold" ? [["O'YINLAR", d.games ? String(d.games) : "—"], ["TO'G'RI JAVOB", d.correct + " / " + d.total], ["ANIQLIK", acc + "%"], ["GURUH", d.group || "—"]] : [["O'RIN", d.rank ? d.rank + " / " + d.of : "—"], ["TO'G'RI JAVOB", d.correct + " / " + d.total], ["ANIQLIK", acc + "%"], ["OCHKO", String(d.score || 0)]];

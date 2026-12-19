@@ -12,7 +12,7 @@
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec";
   var SERT_SRC = (function () {
     var s = document.querySelector('script[src*="akkount.js"]');
-    return (s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js") + "?v=20261219n";
+    return (s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js") + "?v=20261219s";
   })();
   // Sahifa yuklanganda ism so'raladigan o'yin sahifalari (ka-virtual.js va ka-milliy.js sahifalari avtomatik qo'shiladi)
   var GAME_PAGES = ["aqlli-oyin", "daraja-test", "fan-oyin", "funksiya-ovchisi", "iq", "rang-soz", "royale-airdrop", "royale-orol",
@@ -107,6 +107,7 @@
       var d = { full: full, name: full, group: ls(LS_GROUP), topic: topic, correct: correct, total: total, score: o.score != null ? o.score : Math.round(correct / total * 100), date: date,
         kind: o.kind || "O'YIN SERTIFIKATI" };
       if (o.body) d.body = o.body;
+      try { var SKX = window.KA_SERT_SKILLS; if (SKX && clean(SKX.topic) === topic && SKX.txt) d.skills = String(SKX.txt); } catch (e) {}
       d.no = S.no(d);
       if (!o.noSend) send(d);
       if (!o.silent) show(S, d, o);

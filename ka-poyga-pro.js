@@ -1133,7 +1133,7 @@
         for (var c = 1; c <= 400; c++) cps.push({ z: racers[0].z0 + c * CP_M * UPM, n: c, done: false });
         if (OPT.tosiq === "tirbandlik" || OPT.tosiq === "aralash") for (var t = 0; t < 7; t++) spawnTraffic(racers[0].z + (90 + t * 75 + R(0, 40)) * UPM);
         X.S.score = [0, 0, 0, 0]; lastCP = 0;
-        window.__KAV_RACE = function () { return { racers: racers, obs: obs, rows: rows, traffic: traffic, opt: OPT }; };
+        window.__KAV_RACE = function () { return { racers: racers, obs: obs, rows: rows, traffic: traffic, opt: OPT, S: X.S }; };
         if (!X.mouseMode) { var need = n === 1 ? 2 : n; if (X.CFG.hands < need) X.CFG.hands = need; }
         engines = []; for (var e = 0; e < n; e++) engines.push(mkEngine(n === 1 ? 0 : -0.7 + 1.4 * e / (n - 1)));
         screech = mkScreech();
