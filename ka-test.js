@@ -283,6 +283,12 @@
   /* ---------- Test o'ynash ---------- */
   function run(topicId, title, level, count, mode, opts) {
     opts = opts || {};
+    // Testdan oldin sertifikat uchun ism-familiya so'raladi
+    if (!opts.resume && !opts._sert && window.kaOyinSert) {
+      opts._sert = true;
+      window.kaOyinSert.ask(function () { run(topicId, title, level, count, mode, opts); }, { force: true });
+      return;
+    }
     var qs, rs = opts.resume || null;
     if (rs) qs = rs.qs;
     else if (opts.diag) {

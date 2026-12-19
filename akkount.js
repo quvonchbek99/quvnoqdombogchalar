@@ -1338,8 +1338,11 @@
     addCoins: function (n, why) { var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
     // O'qituvchi jadvaliga natija yuborish (faqat akkauntga kirgan o'quvchi uchun)
     sendResult: function (topic, correct, total) {
-      var u = me(); if (!u || !total) return false;
-      try {
+      var u = me(); if (!total) return false;
+      // O'yin sertifikati: ism-familiya bilan sertifikat beradi va natijani jadvalga o'zi yuboradi
+      var sert = false; try { sert = !!(window.kaOyinSert && window.kaOyinSert.done(topic, correct, total)); } catch (e) {}
+      if (!u) return sert;
+      if (!sert) try {
         window.kaNatijaToken().then(function (tok) {
           return fetch("https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec", {
             method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1363,6 +1366,8 @@
   } catch (e) {}
   // Menyuning fasl va oyga mos bezagi — har bir sahifada (sahifa o'zi ulamagan bo'lsa)
   try { if (!window.kaFasl) { var fs = document.createElement("script"); fs.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-fasl.js"); fs.async = true; document.head.appendChild(fs); } } catch (e) {}
+  // O'yin sertifikati — o'yindan oldin ism-familiya, oxirida sertifikat
+  try { if (!window.kaOyinSert) { var os = document.createElement("script"); os.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-oyin-sertifikat.js"); document.head.appendChild(os); } } catch (e) {}
   // Bilim daraxti va Bilimcoin ₿ — har bir sahifada
   try { if (!window.kaDaraxt && !/[?&]daraxt=0/.test(location.search)) { var ds = document.createElement("script"); ds.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-daraxt.js"); ds.async = true; document.head.appendChild(ds); } } catch (e) {}
   if (location.hash === "#akkount") setTimeout(function () { window.kaAccount.open(); }, 300);

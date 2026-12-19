@@ -465,7 +465,7 @@ function finish(){
   const ix=Object.keys(INDEX).map(k=>{let g=0,n=0;SECTIONS.forEach((s,i)=>{if(s.ix===k){g+=score[i];n+=s.qs.length}});return[k,toIQ(g/n)]});
   const iq=Math.round(ix.reduce((a,b)=>a+b[1],0)/ix.length);
   try{const b=JSON.parse(localStorage.getItem('ka-iq-best')||'null');if(!b||iq>b.iq)localStorage.setItem('ka-iq-best',JSON.stringify({iq,date:new Date().toLocaleDateString('uz')}))}catch(e){}
-  let acc='';try{const A=window.kaAccount;if(A&&A.me()){A.addCoins(Math.min(200,raw),'IQ test');A.sendResult('IQ test (taxminiy IQ '+iq+')',raw,TOTAL);acc=`<p class="note">🪙 Akkauntingizga +${Math.min(200,raw)} coin yozildi, natija o'qituvchi jadvaliga yuborildi.</p>`}else if(A)acc=`<p class="note">Natija va coinlar saqlanishi uchun <a href="#akkount" onclick="kaAccount.open();return false">akkauntga kiring</a>.</p>`}catch(e){}
+  let acc='';try{const A=window.kaAccount;if(A&&A.me()){A.addCoins(Math.min(200,raw),'IQ test');A.sendResult('IQ test (taxminiy IQ '+iq+')',raw,TOTAL);acc=`<p class="note">🪙 Akkauntingizga +${Math.min(200,raw)} coin yozildi, natija o'qituvchi jadvaliga yuborildi.</p>`}else if(A){A.sendResult('IQ test (taxminiy IQ '+iq+')',raw,TOTAL);acc=`<p class="note">Natija va coinlar saqlanishi uchun <a href="#akkount" onclick="kaAccount.open();return false">akkauntga kiring</a>.</p>`}}catch(e){}
   $('#t-run').hidden=true;const r=$('#t-res');r.hidden=false;
   const pos=v=>((v-55)/90*100)+'%';
   r.innerHTML=`<h2>Taxminiy natijangiz</h2><div class="card"><div class="top"><div><div class="big">${iq}</div><b>${band(iq)}</b></div><div class="stat">To'g'ri javoblar<b>${raw} / ${TOTAL}</b></div></div>
@@ -626,7 +626,7 @@ const VK=[
 ].map(([q,o])=>({q,o,a:o[0]}));
 let ki=0,ks=0;
 function vk(){
-  if(ki>=VK.length){$('#k-bar').style.width='100%';try{const A=window.kaAccount;if(A&&A.me()){A.addCoins(ks,'IQ viktorina');A.sendResult('IQ viktorina',ks,VK.length)}}catch(e){}$('#k-q').innerHTML=`<h2>Natija: ${ks} / ${VK.length}</h2><p>${ks>=VK.length*0.85?'Ajoyib! Siz haqiqiy bilimdonsiz.':ks>=VK.length*0.6?'Yaxshi natija!':'Yana bir urinib ko\'ring.'}</p><div class="row"><button class="pri" id="k-again">Qaytadan</button><a class="btn" href="#test">🧠 IQ testga o'tish</a></div>`;$('#k-again').onclick=()=>{ki=0;ks=0;vk()};return}
+  if(ki>=VK.length){$('#k-bar').style.width='100%';try{const A=window.kaAccount;if(A){if(A.me())A.addCoins(ks,'IQ viktorina');A.sendResult('IQ viktorina',ks,VK.length)}}catch(e){}$('#k-q').innerHTML=`<h2>Natija: ${ks} / ${VK.length}</h2><p>${ks>=VK.length*0.85?'Ajoyib! Siz haqiqiy bilimdonsiz.':ks>=VK.length*0.6?'Yaxshi natija!':'Yana bir urinib ko\'ring.'}</p><div class="row"><button class="pri" id="k-again">Qaytadan</button><a class="btn" href="#test">🧠 IQ testga o'tish</a></div>`;$('#k-again').onclick=()=>{ki=0;ks=0;vk()};return}
   const q=VK[ki],o=shuf(q.o);$('#k-num').textContent=`Savol ${ki+1} / ${VK.length}`;$('#k-score').textContent=`Ball: ${ks}`;$('#k-bar').style.width=(ki/VK.length*100)+'%';
   $('#k-q').innerHTML=`<div class="qtext">${esc(q.q)}</div><div class="opts">${o.map((x,i)=>`<button data-i="${i}">${String.fromCharCode(65+i)}) ${esc(x)}</button>`).join('')}</div><div id="k-fb" class="row"></div>`;
   const bs=$('#k-q').querySelectorAll('.opts button');

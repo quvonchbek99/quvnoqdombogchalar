@@ -527,6 +527,7 @@ var qz={};Object.keys(QN).forEach(function(k){qz[k]=[0,0];});QIZ.forEach(functio
 var qi={};Object.keys(qz).forEach(function(k){qi[k]=qz[k][0]/qz[k][1];});
 var ks=K.map(function(k){var a=0,w=0;for(var x in k[2]){if(p[x]==null)continue;a+=p[x]*k[2][x];w+=k[2][x];}var fb=a/w;a=0;w=0;for(var y in k[3]){a+=qi[y]*k[3][y];w+=k[3][y];}var qb=a/w;return{k:k,s:fb*0.5+qb*0.5,fb:fb,qb:qb};}).sort(function(a,b){return b.s-a.s;});
 var tog=0,jami=0,wt=0,wj=0;f.forEach(function(k){var j=st.jv[k]||[0,0,0,0];tog+=j[0];jami+=j[1];wt+=j[2];wj+=j[3];});var ind=Math.round(wt/wj*100),dq=Math.round((Date.now()-st.t0)/60000);
+try{window.kaOyinSert&&kaOyinSert.done("Iqtidor testi (indeks "+ind+")",tog,jami,{silent:true});}catch(e){}
 var ism=st.ism?esc(st.ism)+", ":"";
 $("rsar").textContent=(st.ism?st.ism+", natijangiz":"Natijangiz");
 var tart=f.slice().sort(function(a,b){return p[b]-p[a];}),kuch=tart.slice(0,2),zaif=tart.filter(function(k){return p[k]<0.5;}).slice(-2).reverse();
@@ -620,5 +621,10 @@ try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o)$("oldin").textCont
 <script src="ka-effektlar.js"></script>
 <script src="akkount.js"></script>
 <script src="ka-til.js"></script>
+<script>
+/* Sertifikat uchun: test boshlanishidan oldin ism-familiya to'liq so'raladi */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#bosh");if(!b||!window.kaOyinSert)return;if(b._sertOk){b._sertOk=false;return;}
+e.stopImmediatePropagation();e.preventDefault();kaOyinSert.ask(function(){var i=document.getElementById("ism");if(i)i.value=kaOyinSert.full();b._sertOk=true;b.click();},{force:true});},true);
+</script>
 </body>
 </html>
