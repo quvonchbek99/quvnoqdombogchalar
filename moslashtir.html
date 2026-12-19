@@ -137,10 +137,13 @@
   function makeSet(ids, lvl, n, seen) {
     var out = [], usedA = {}, usedQ = {}, tries = 0;
     while (out.length < n && tries++ < n * 14) {
-      var q = K.ask(ids, lvl, seen, { maxQ: 70, maxA: 30, noImg: true });
+      var keng = tries > n * 7; // uzun savolli mavzularda (66, 99, 101) juftlik yetmasa — chegarani kengaytiramiz
+      var q = K.ask(ids, lvl, seen, { maxQ: keng ? 115 : 70, maxA: keng ? 45 : 30, noImg: true });
       if (!q) break;
       var a = K.plain(q.a).toLowerCase(), qq = K.plain(q.q).toLowerCase();
-      if (!a || usedA[a] || usedQ[qq] || K.plain(q.q).length > 90) continue;
+      // matematikada javobi variantlarga bog'liq savol ("Qaysi son irratsional?", "AB ga ayqash chiziqni toping") juftlashga yaramaydi: bir nechta kartaga mos keladi
+      if (/^(a|t|s|gf)\d/.test(q.tid) && /^(quyidagi|qaysi)|qaysi qirra|qaysi biri|ayqash to'g'ri chiziqni toping/.test(qq)) continue;
+      if (!a || usedA[a] || usedQ[qq] || K.plain(q.q).length > (keng ? 120 : 90)) continue;
       usedA[a] = usedQ[qq] = 1; out.push({ q: q.q, a: q.a, k: out.length });
     }
     return out;

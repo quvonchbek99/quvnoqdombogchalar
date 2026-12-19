@@ -157,6 +157,9 @@
 <script src="ka-savollar-8.js"></script>
 <script src="ka-savollar-9.js"></script>
 <script src="ka-savollar-10.js"></script>
+<script src="ka-savollar-11.js"></script>
+<script src="ka-savollar-12.js"></script>
+<script src="ka-savollar-dts.js"></script>
 <script src="ka-savollar-fanlar.js?v=20261116a"></script>
 <script>
 (function(){
@@ -245,7 +248,7 @@ function fx(x){return String(x).replace(/-(?![A-Za-z'ʻ’]{2})/g,"−");} // mi
 function getP(id){
   var S=window.kaSavol,p=null,g=0;
   if(!S||!S.has(id))return null;
-  do{try{p=S.get(id,st.level);}catch(e){p=null;}g++;}while(p&&seenQ[p.q]&&g<25);
+  do{try{p=S.get(id,st.level);}catch(e){p=null;}g++;}while(g<40&&(!p||!p.w||p.w.length<3||seenQ[p.q])); // kam variantli savol tushsa — shu mavzudan boshqasi (begona mavzuga o'tib ketmasin)
   if(!p||!p.w||p.w.length<3)return null;
   seenQ[p.q]=1;return p;
 }

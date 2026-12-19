@@ -80,7 +80,7 @@
 // boshqa fayldagi mavzular (97–102, sinflar, daraja-logarifm, muddatlar…) katalog orqali yuklanadi
 (function(){
   var id0=new URLSearchParams(location.search).get("mavzu")||"t1", st=document.getElementById("start");
-  if(window.kaSavol.has(id0)||!window.KA_MAVZU) return boshla();
+  if(!window.KA_MAVZU) return boshla(); // mavzuning barcha savol fayllari (qo'shimcha va DTS) ham yuklansin
   st.disabled=true; document.getElementById("ttl").textContent="⏳ Savollar yuklanmoqda…";
   KA_MAVZU.prep([id0]).then(function(){st.disabled=false;boshla();},boshla);
 function boshla(){
@@ -122,7 +122,9 @@ function boshla(){
             .replace(/\?$/,"?").replace(/\s{2,}/g," ").trim();
   }
   function topicQ(l){
-    var p=S.get(id, sel.lv? sel.lv : (l? Math.min(3,l):0));
+    var p=null,c,g=0; // dvigatelga kamida 3 ta noto'g'ri variant va qisqa savol kerak
+    do{ c=S.get(id, sel.lv? sel.lv : (l? Math.min(3,l):0)); if(c&&(!p||(c.w||[]).length>(p.w||[]).length)) p=c; }while(g++<25&&(!c||(c.w||[]).length<3||strip(c.q).length>120));
+    if(c&&(c.w||[]).length>=3) p=c;
     var w=(p.w||[]).map(String).filter(function(x){return x!==String(p.a);});
     if(w.length<4){ var base=parseFloat(p.a); if(!isNaN(base)) w=w.concat(S.H.nearW(base,4-w.length).map(String)); }
     var seen={},uw=[]; w.forEach(function(x){if(!seen[x]){seen[x]=1;uw.push(x);}});

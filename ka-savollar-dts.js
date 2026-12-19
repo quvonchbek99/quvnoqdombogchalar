@@ -79,10 +79,12 @@
       tf("«Shunday haqiqiy x mavjudki, x² = −1» mulohazasi rostmi?", false, ["Haqiqiy sonning kvadrati manfiy bo'lmaydi — yolg'on."])]);
   }
 
+  // 2026-12-20: aniq nomlar faqat o'zbekchada — asl nom ka-til.js tarjima kaliti, o'zgartirilmaydi
+  var NOM = (function () { try { var q = /[?&]til=(uz|ru|en|kk|ky)\b/.exec(location.search); return ((q && q[1]) || localStorage.getItem("ka.til") || "uz") === "uz"; } catch (e) { return true; } })() ? {"t10": "Sodda ratsional va chiziqli tenglamalar", "t62": "Sonlar, kvadrat ildiz va ratsional ko'rsatkichli daraja", "t63": "Kvadrat tenglama va Vyet teoremasi", "t64": "Irratsional tenglama va tengsizliklar", "t65": "Funksiyaning aniqlanish sohasi, murakkab va teskari funksiya", "t70": "Aniqmas va aniq integral asoslari", "t94": "To'plamlar va mulohazalar asoslari", "t100": "Diagrammalar: nuqtali, quti, doiraviy, ustunli, gistogramma"} : {};
   // asl generator bilan aralashtirish: har safar ~40% yangi savol
   function aralash(id, yangi, ulush) {
     var asl = S.fn(id); if (!asl) return;
-    S.register(id, function (L) { return Math.random() < ulush ? yangi(L) : asl(L); });
+    S.register(id, function (L) { return Math.random() < ulush ? yangi(L) : asl(L); }, NOM[id]);
   }
   aralash("t70", aniq, 0.45);
   aralash("t94", mantiq, 0.4);
@@ -196,4 +198,184 @@
   aralash("t65", murTes, 0.4);
   aralash("t62", sonlar, 0.45);
   aralash("t100", diagr, 0.45);
+
+  /* ========== 2026-12-20: savollari mavzusiga mos bo'lmagan 8 mavzu (t16, t43, t45–t50) uchun o'z savollari ==========
+   * Oldin t16 da tenglama yo'q edi, t43–t50 esa bitta umumiy stereometriya ro'yxatidan olardi. Asl generator o'rniga to'liq ishlaydi. */
+  /* ---------- t16: irratsional tenglamalar ---------- */
+  function irrTen(L) {
+    var k = pick(L === 1 ? [0, 1, 2] : L === 2 ? [1, 2, 3, 4, 5] : [3, 4, 5, 6, 7]), r, a, b, c, d, p, q;
+    if (k === 0) { a = R(2, 4); r = R(1, 9); c = R(3, 8); b = c * c - a * r;
+      return num("√(" + a + "x" + (b ? sh(b) : "") + ") = " + c + " tenglamani yeching.", r, [r + 1, r + 2, -r, c], ["Kvadratga oshiramiz: " + a + "x" + (b ? sh(b) : "") + " = " + c * c, a + "x = " + a * r + ", x = " + r]); }
+    if (k === 1) { c = R(2, 4); a = R(1, 9); r = c * c * c + a;
+      return num("∛(x − " + a + ") = " + c + " tenglamani yeching.", r, [c * c + a, c * c * c - a, c * c * c, 3 * c + a], ["Kubga oshiramiz: x − " + a + " = " + c * c * c, "x = " + r]); }
+    if (k === 2) { c = R(1, 3); a = c + R(1, 3); r = R(1, 7); b = R(1, 9); d = (a - c) * r + b;
+      return num("√(" + a + "x + " + b + ") = √(" + (c === 1 ? "" : c) + "x + " + d + ") tenglamani yeching.", r, [-r, r + 1, r + 3, r + 2], ["Ildiz ostilari teng: " + a + "x + " + b + " = " + (c === 1 ? "" : c) + "x + " + d, "x = " + r + ", ildiz osti " + (a * r + b) + " > 0"]); }
+    if (k === 3 || k === 4) { p = R(2, 5); b = R(1, 5); r = b + p; a = p * p - r; var ch = b + 1 - p, ten = "√(x" + (a ? sh(a) : "") + ") = x − " + b;
+      if (k === 3) return num(ten + " tenglamani yeching.", r, [ch, r + 1, p, -r], ["Shart: x ≥ " + b, "Kvadratga oshirsak ildizlar: " + r + " va " + m(ch), m(ch) + " — chet ildiz (o'ng tomon manfiy). Javob: " + r]);
+      return num(ten + " tenglamani kvadratga oshirib yechganda qanday chet ildiz paydo bo'ladi?", ch, [r, ch + 1, -r, b], ["Kvadratga oshirilgan tenglama ildizlari: " + r + " va " + m(ch), "x = " + m(ch) + " da o'ng tomon " + m(ch - b) + " < 0 — chet ildiz"]); }
+    if (k === 5) { p = R(1, 4); q = p + R(1, 3);
+      return num("x − " + (p + q) + "√x + " + p * q + " = 0 tenglama ildizlarining yig'indisini toping.", p * p + q * q, [p + q, p * q, q * q, (p + q) * (p + q)], ["√x = t ≥ 0: t² − " + (p + q) + "t + " + p * q + " = 0", "t = " + p + " va " + q + " → x = " + p * p + " va " + q * q, "Yig'indi: " + (p * p + q * q)]); }
+    if (k === 6) { a = R(1, 4); r = R(1, 6); b = 2 * a * r + a * a;
+      return num("√(x² + " + b + ") = x + " + a + " tenglamani yeching.", r, [-r, r + 1, b - a, r + 2], ["x² + " + b + " = x² + " + 2 * a + "x + " + a * a, 2 * a + "x = " + 2 * a * r + ", x = " + r]); }
+    p = R(1, 4); q = p + R(1, 3); r = R(0, p * p); a = p * p - r; b = q * q - r;
+    return num("√(x" + (a ? " + " + a : "") + ") + √(x + " + b + ") = " + (p + q) + " tenglamani yeching.", r, [r + 1, r + 3, p + q, r + 5], ["Chap tomon o'suvchi — ildiz ko'pi bilan bitta", "x = " + r + ": √" + p * p + " + √" + q * q + " = " + p + " + " + q + " = " + (p + q)]);
+  }
+
+  /* ---------- kub: hamma holat koordinatalar orqali hisoblanadi ---------- */
+  var KV = { A: [0, 0, 0], B: [1, 0, 0], C: [1, 1, 0], D: [0, 1, 0], "A₁": [0, 0, 1], "B₁": [1, 0, 1], "C₁": [1, 1, 1], "D₁": [0, 1, 1] }, UCH = Object.keys(KV), KUB = "ABCDA₁B₁C₁D₁ kubda ";
+  function ay(a, b) { return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function vek(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function nol(v) { return !v[0] && !v[1] && !v[2]; }
+  function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = R(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nomi(l) { return shuf(l).slice(0, 3).map(function (c) { return c.n; }); }
+  var CHZ = [], QIR = [];
+  UCH.forEach(function (s, i) { UCH.slice(i + 1).forEach(function (e) { var c = { n: s + e, s: s, e: e, v: ay(KV[s], KV[e]) }; CHZ.push(c); if (dot(c.v, c.v) === 1) QIR.push(c); }); });
+  function holat(a, b) { var w = ay(KV[a.s], KV[b.s]), x = vek(a.v, b.v); if (nol(x)) return nol(vek(a.v, w)) ? "ustma-ust tushadi" : "parallel"; return dot(x, w) === 0 ? "kesishadi" : "ayqash"; }
+  var HOL = ["parallel", "kesishadi", "ayqash", "ustma-ust tushadi"];
+  function tek(s) { var u = s.match(/[A-D]₁?/g); return { n: "(" + s + ")", u: u, o: KV[u[0]], v: vek(ay(KV[u[0]], KV[u[1]]), ay(KV[u[0]], KV[u[2]])) }; }
+  var YOQ = ["ABCD", "A₁B₁C₁D₁", "ABB₁A₁", "BCC₁B₁", "DCC₁D₁", "ADD₁A₁"].map(tek), DTK = ["ACC₁A₁", "BDD₁B₁", "ABC₁D₁", "A₁B₁CD", "BCD₁A₁", "ADC₁B₁"].map(tek);
+  function boshqa(list, a) { return list.filter(function (x) { return x !== a; }); }
+  function test(q, a, w, s) { return txt(q, a, w, [s]); }
+
+  /* ---------- t46: to'g'ri chiziqlarning o'zaro joylashuvi ---------- */
+  function chizJoy(L) {
+    var k = pick(L === 1 ? [0, 0, 3] : [0, 0, 1, 2, 3]), h = pick(["parallel", "kesishadi", "ayqash"]), a = pick(QIR), b, n, i;
+    if (k === 0) { for (i = 0; i < 400; i++) { a = pick(L === 1 ? QIR : CHZ); b = pick(L === 1 ? QIR : CHZ); if (a !== b && holat(a, b) === h) break; } h = holat(a, b);
+      return test(KUB + a.n + " va " + b.n + " to'g'ri chiziqlar qanday joylashgan?", h, boshqa(HOL, h), h === "parallel" ? "Bir tekislikda yotadi va kesishmaydi" : h === "kesishadi" ? "Bitta umumiy nuqtasi bor" : "Bir tekislikda yotmaydi va kesishmaydi"); }
+    if (k === 1) { n = QIR.filter(function (q) { return q !== a && holat(a, q) === h; }).length;
+      return num(KUB + a.n + " qirra bilan " + (h === "parallel" ? "parallel bo'lgan" : h === "kesishadi" ? "kesishadigan" : "ayqash bo'lgan") + " nechta qirra bor?", n, [n + 1, n - 1, n + 2, n + 4], ["Kubda 12 ta qirra: har bir qirraga 3 tasi parallel, 4 tasi kesishadi, 4 tasi ayqash"]); }
+    if (k === 2) { h = h === "kesishadi" ? "ayqash" : h; b = pick(QIR.filter(function (q) { return q !== a && holat(a, q) === h; }));
+      return test(KUB + a.n + " qirraga qaysi qirra " + h + "?", b.n, nomi(QIR.filter(function (q) { return q !== a && holat(a, q) !== h; })), a.n + " va " + b.n + " — " + h); }
+    return pick([
+      test("Fazoda ikki turli to'g'ri chiziq bir tekislikda yotadi va kesishmaydi. Ular qanday joylashgan?", "parallel", ["ayqash", "perpendikulyar", "ustma-ust tushadi"], "Parallel chiziqlar ta'rifi"),
+      test("a ∥ b va b ∥ c bo'lsa, turli a va c to'g'ri chiziqlar qanday joylashgan?", "parallel", ["ayqash", "kesishadi", "perpendikulyar"], "Uchinchi chiziqqa parallel ikki chiziq o'zaro parallel"),
+      test("Ikki turli to'g'ri chiziqning ko'pi bilan nechta umumiy nuqtasi bo'lishi mumkin?", "1 ta", ["2 ta", "3 ta", "cheksiz ko'p"], "Ikki nuqtadan faqat bitta to'g'ri chiziq o'tadi"),
+      test("Fazoda to'g'ri chiziqda yotmagan nuqtadan unga nechta parallel to'g'ri chiziq o'tadi?", "1 ta", ["2 ta", "cheksiz ko'p", "birorta ham yo'q"], "Parallel chiziq yagona"),
+      test("Fazoda ikki to'g'ri chiziq kesishmasa, ular albatta parallelmi?", "yo'q, ayqash bo'lishi mumkin", ["ha, har doim", "ha, uzunligi teng bo'lsa", "yo'q, ustma-ust tushadi"], "Kesishmaydigan chiziqlar parallel yoki ayqash bo'ladi")]);
+  }
+
+  /* ---------- t47: ayqash to'g'ri chiziqlar ---------- */
+  function ayqash(L) {
+    var k = pick(L === 1 ? [0, 3, 2] : L === 2 ? [0, 1, 2, 3] : [1, 1, 2, 4]), a, b, i, g, n, d;
+    if (k === 0) { a = pick(QIR); b = pick(CHZ.filter(function (q) { return holat(a, q) === "ayqash"; }));
+      return test(KUB + a.n + " qirraga ayqash to'g'ri chiziqni toping.", b.n, nomi(CHZ.filter(function (q) { return q !== a && holat(a, q) !== "ayqash"; })), b.n + " va " + a.n + " bir tekislikda yotmaydi"); }
+    if (k === 1) for (i = 0; i < 600; i++) { a = pick(CHZ); b = pick(CHZ); if (a === b || holat(a, b) !== "ayqash") continue;
+      g = Math.round(Math.acos(Math.abs(dot(a.v, b.v)) / Math.sqrt(dot(a.v, a.v) * dot(b.v, b.v))) * 18000 / Math.PI) / 100;
+      if (g === 45 || g === 60 || (g === 90 && i % 3 === 0)) return test(KUB + a.n + " va " + b.n + " ayqash to'g'ri chiziqlar orasidagi burchakni toping.", g + "°", boshqa(["30°", "45°", "60°", "90°"], g + "°"), "Birini parallel ko'chirib, kesishuvchi chiziqlar orasidagi burchakni topamiz"); }
+    if (k === 1 || k === 2) { d = shuf([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3); a = pick(QIR); b = pick(QIR.filter(function (q) { return holat(a, q) === "ayqash"; })); for (i = 0; i < 3; i++) if (!a.v[i] && !b.v[i]) break;
+      return num("ABCDA₁B₁C₁D₁ to'g'ri burchakli parallelepipedda AB = " + d[0] + ", AD = " + d[1] + ", AA₁ = " + d[2] + ". " + a.n + " va " + b.n + " ayqash qirralar orasidagi masofani toping.", d[i], boshqa(d, d[i]).concat([d[0] + d[1] + d[2]]), ["Masofa — ikkalasiga ham perpendikulyar qirra uzunligi: " + d[i]]); }
+    if (k === 4) { a = pick(CHZ.filter(function (q) { return dot(q.v, q.v) > 1; })); n = QIR.filter(function (q) { return holat(a, q) === "ayqash"; }).length;
+      return num(KUB + a.n + " diagonalga nechta qirra ayqash?", n, [n - 2, n + 2, n + 3, n - 3], ["12 qirradan " + (12 - n) + " tasi diagonal uchlaridan chiqadi (kesishadi), qolgan " + n + " tasi ayqash"]); }
+    return pick([
+      test("Ayqash to'g'ri chiziqlar qanday chiziqlar?", "bir tekislikda yotmaydigan", ["bir tekislikda yotib kesishmaydigan", "90° ostida kesishadigan", "bitta umumiy nuqtali"], "Ta'rif"),
+      test("Ayqash to'g'ri chiziqlarning nechta umumiy nuqtasi bor?", "birorta ham yo'q", ["1 ta", "2 ta", "cheksiz ko'p"], "Kesishsa, bir tekislikda yotgan bo'lardi"),
+      test("Ikki ayqash to'g'ri chiziqning nechta umumiy perpendikulyari bor?", "1 ta", ["2 ta", "cheksiz ko'p", "birorta ham yo'q"], "Umumiy perpendikulyar yagona, uning uzunligi — masofa"),
+      test("Ayqash to'g'ri chiziqlar orasidagi masofa nimaga teng?", "umumiy perpendikulyar uzunligiga", ["ixtiyoriy ikki nuqta orasidagi masofaga", "ular orasidagi burchakka", "eng uzun tutashtiruvchi kesmaga"], "Ta'rif"),
+      test("Tetraedrda nechta juft ayqash (qarama-qarshi) qirra bor?", "3 ta", ["2 ta", "4 ta", "6 ta"], "6 qirra 3 juft qarama-qarshi qirraga bo'linadi"),
+      test("a va b ayqash. a orqali b ga parallel nechta tekislik o'tadi?", "1 ta", ["2 ta", "cheksiz ko'p", "birorta ham yo'q"], "a va b ga parallel chiziq bitta tekislikni aniqlaydi")]);
+  }
+
+  /* ---------- t48: to'g'ri chiziq va tekislik ---------- */
+  var HT = ["tekislikda yotadi", "parallel", "perpendikulyar", "og'ma"], UCHL = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20]];
+  function chTek(c, t) { if (dot(c.v, t.v) === 0) return dot(ay(t.o, KV[c.s]), t.v) === 0 ? HT[0] : HT[1]; return nol(vek(c.v, t.v)) ? HT[2] : HT[3]; }
+  function chizTek(L) {
+    var k = pick(L === 1 ? [0, 0, 3] : L === 2 ? [0, 0, 1, 2, 3] : [0, 1, 2, 4]), i, c, t, h = pick(HT);
+    if (k === 0) { for (i = 0; i < 600; i++) { c = pick(CHZ); t = pick(L === 3 ? YOQ.concat(DTK) : YOQ); if (chTek(c, t) === h) break; } h = chTek(c, t);
+      return test(KUB + c.n + " to'g'ri chiziq va " + t.n + " tekislik qanday joylashgan?", h, boshqa(HT, h), h === "og'ma" ? "Tekislikni kesadi, lekin perpendikulyar emas" : "Javob: " + h); }
+    if (k === 1) { t = pick(UCHL); i = R(0, 1);
+      return Math.random() < .5 ? num("Nuqtadan tekislikka tushirilgan perpendikulyar " + t[i] + ", og'ma " + t[2] + ". Og'maning proyeksiyasini toping.", t[1 - i], [t[2] - t[i], t[2] + t[i], t[1 - i] + 1, t[1 - i] + 3, t[1 - i] + 2], ["Pifagor: √(" + t[2] + "² − " + t[i] + "²) = " + t[1 - i]]) :
+        num("Nuqtadan tekislikkacha masofa " + t[i] + ", og'maning proyeksiyasi " + t[1 - i] + ". Og'ma uzunligini toping.", t[2], [t[0] + t[1], t[1] - t[0], t[2] + 1, t[2] + 2], ["Pifagor: √(" + t[i] + "² + " + t[1 - i] + "²) = " + t[2]]); }
+    if (k === 2) { c = 2 * R(2, 12);
+      return num("Uzunligi " + c + " bo'lgan og'ma tekislik bilan 30° burchak hosil qiladi. Og'ma tushirilgan nuqtadan tekislikkacha masofani toping.", c / 2, [c, 2 * c, c / 2 + 1, c / 2 + 3], ["Masofa = " + c + " · sin 30° = " + c / 2]); }
+    if (k === 4) return pick([
+      test(KUB + "AC₁ diagonal va (ABCD) tekislik orasidagi burchakning tangensi nimaga teng?", "1/√2", ["√2", "1", "√3"], "Qirra a: CC₁ = a, AC = a√2 → tg = 1/√2"),
+      test(KUB + "AB₁ to'g'ri chiziq va (ABCD) tekislik orasidagi burchak necha gradus?", "45°", ["30°", "60°", "90°"], "AB₁ ning proyeksiyasi AB, AB = BB₁"),
+      test("Tekislikdagi to'g'ri chiziq og'maning proyeksiyasiga perpendikulyar. U og'maning o'ziga nisbatan qanday?", "perpendikulyar", ["parallel", "45° burchak ostida", "ustma-ust tushadi"], "Uch perpendikulyar haqidagi teorema")]);
+    return pick([
+      test("To'g'ri chiziq va tekislikning ikkita umumiy nuqtasi bor. To'g'ri chiziq qanday joylashgan?", "tekislikda yotadi", ["parallel", "perpendikulyar", "og'ma"], "Aksioma: ikki nuqtasi tekislikda bo'lsa, butun chiziq tekislikda yotadi"),
+      test("Tekislikka parallel to'g'ri chiziqning u bilan nechta umumiy nuqtasi bor?", "birorta ham yo'q", ["1 ta", "2 ta", "cheksiz ko'p"], "Ta'rif"),
+      test("Chiziq tekislikka perpendikulyar bo'lishi uchun u tekislikdagi qanday chiziqlarga perpendikulyar bo'lishi yetarli?", "ikki kesishuvchi chiziqqa", ["bitta chiziqqa", "ikki parallel chiziqqa", "uchta parallel chiziqqa"], "Perpendikulyarlik alomati"),
+      test("Tekislikda yotmagan chiziq shu tekislikdagi biror chiziqqa parallel. U tekislikka nisbatan qanday?", "parallel", ["perpendikulyar", "og'ma", "tekislikda yotadi"], "Parallellik alomati"),
+      test("Bitta tekislikka perpendikulyar ikki turli to'g'ri chiziq o'zaro qanday joylashgan?", "parallel", ["kesishadi", "ayqash", "perpendikulyar"], "Teorema")]);
+  }
+
+  /* ---------- t49: tekisliklarning o'zaro joylashuvi ---------- */
+  var HP = ["parallel", "perpendikulyar", "og'ma kesishadi", "ustma-ust tushadi"];
+  function tekTek(a, b) { if (nol(vek(a.v, b.v))) return dot(ay(a.o, b.o), a.v) === 0 ? HP[3] : HP[0]; return dot(a.v, b.v) === 0 ? HP[1] : HP[2]; }
+  function tekislik(L) {
+    var k = pick(L === 1 ? [0, 0, 4] : [0, 1, 2, 3, 4]), T = L === 1 ? YOQ : YOQ.concat(DTK), h = pick(HP.slice(0, L === 1 ? 2 : 3)), a, b, i, x, y, z;
+    if (k === 0) { for (i = 0; i < 500; i++) { a = pick(T); b = pick(T); if (a !== b && tekTek(a, b) === h) break; } h = tekTek(a, b);
+      return test(KUB + a.n + " va " + b.n + " tekisliklar qanday joylashgan?", h, boshqa(HP, h), h === HP[2] ? "Kesishadi, lekin burchagi 90° emas" : "Javob: " + h); }
+    if (k === 1) { for (i = 0; i < 500; i++) { a = pick(T); b = pick(T); x = UCH.filter(function (u) { return a.u.indexOf(u) > -1 && b.u.indexOf(u) > -1; }); if (a !== b && x.length === 2) break; }
+      h = x.join("");
+      return test(KUB + a.n + " va " + b.n + " tekisliklar qaysi to'g'ri chiziq bo'yicha kesishadi?", h, nomi(CHZ.filter(function (c) { return c.n !== h; })), "Ikkala tekislikka tegishli uchlar: " + x.join(" va ")); }
+    if (k === 2) { x = R(2, 6); y = R(2, 4); z = R(3, 9);
+      return num("O nuqtadan chiqqan ikki nur parallel tekisliklarni A, B va A₁, B₁ nuqtalarda kesadi. OA = " + x + ", OA₁ = " + x * y + ", AB = " + z + ". A₁B₁ ni toping.", y * z, [z + x * y - x, z * y + y, z, x * y], ["AB ∥ A₁B₁, OAB va OA₁B₁ uchburchaklar o'xshash", "A₁B₁ = " + z + " · " + x * y + "/" + x + " = " + y * z]); }
+    if (k === 3) { x = 2 * R(2, 12);
+      return num("Ikki yoqli burchak 30°. Bir yog'idagi nuqta qirradan " + x + " masofada. Shu nuqtadan ikkinchi yoqqacha masofani toping.", x / 2, [x, 2 * x, x / 2 + 1, x / 2 + 2], ["Masofa = " + x + " · sin 30° = " + x / 2]); }
+    return pick([
+      test("Ikki tekislik parallel bo'lishi uchun birining nimasi ikkinchisiga parallel bo'lishi yetarli?", "ikki kesishuvchi chizig'i", ["bitta chizig'i", "ikki parallel chizig'i", "bitta nuqtasi"], "Tekisliklar parallelligi alomati"),
+      test("Ikki turli tekislikning umumiy nuqtasi bor. Ular nima bo'yicha kesishadi?", "to'g'ri chiziq", ["nuqta", "kesma", "nur"], "Aksioma"),
+      test("Ikki parallel tekislikni uchinchi tekislik kesdi. Kesishish chiziqlari o'zaro qanday?", "parallel", ["ayqash", "kesishadi", "perpendikulyar"], "Parallel tekisliklar xossasi"),
+      test("Tekislikdan tashqaridagi nuqtadan unga nechta parallel tekislik o'tadi?", "1 ta", ["2 ta", "cheksiz ko'p", "birorta ham yo'q"], "Parallel tekislik yagona"),
+      test("Parallel tekisliklar orasidagi parallel kesmalar haqida nima deyish mumkin?", "ular teng", ["ular perpendikulyar", "ular ayqash", "uzunligi har xil"], "Parallel tekisliklar xossasi"),
+      test("Tekislik boshqa tekislikka perpendikulyar to'g'ri chiziq orqali o'tadi. Bu tekisliklar qanday joylashgan?", "perpendikulyar", ["parallel", "ustma-ust tushadi", "45° burchak ostida"], "Tekisliklar perpendikulyarligi alomati")]);
+  }
+
+  /* ---------- t50: parallel proyeksiyalash ---------- */
+  function proyeksiya(L) {
+    var k = pick(L === 1 ? [0, 4, 4] : [0, 1, 2, 3, 4]), p = R(1, 5), q = R(1, 5), c = R(2, 6), r; while (q === p) q = R(1, 5);
+    if (k === 0) return num("M nuqta AB kesmada yotadi, AM : MB = " + p + " : " + q + ". Parallel proyeksiyada A′B′ = " + c * (p + q) + ". A′M′ ni toping.", c * p, [c * q, c * p + c, p, c * p + 1], ["Bir to'g'ri chiziqdagi kesmalar nisbati saqlanadi", "A′M′ = " + c * (p + q) + " · " + p + "/" + (p + q) + " = " + c * p]);
+    if (k === 1) { p += 2; q += p; r = R(2, 4); return num("AB ∥ CD, AB = " + p + ", CD = " + q + ". Parallel proyeksiyada A′B′ = " + p * r + ". C′D′ ni toping.", q * r, [q, q + p * r - p, p * r, q * r + r], ["Parallel kesmalar nisbati saqlanadi: C′D′ / A′B′ = " + q + "/" + p, "C′D′ = " + q * r]); }
+    if (k === 2) { r = 3 * R(2, 8); return num("Uchburchak proyeksiyasida A′M′ mediana uzunligi " + r + ". Medianalar kesishgan nuqta proyeksiyasi A′ dan qanday masofada?", 2 * r / 3, [r / 3, r / 2, r, 2 * r / 3 + 1], ["Nisbat saqlanadi: medianalar uchidan boshlab 2 : 1 nisbatda bo'linadi", "2/3 · " + r + " = " + 2 * r / 3]); }
+    if (k === 3) { r = R(3, 15); return num("AB kesmaning proyeksiyasi A′B′ = " + 2 * r + ". AB o'rtasining proyeksiyasi A′ dan qanday masofada?", r, [2 * r, r + 1, r + 2, r * 4], ["Kesma o'rtasi proyeksiyaning o'rtasiga o'tadi: " + 2 * r + "/2 = " + r]); }
+    return pick([
+      test("Parallel proyeksiyalashda nima saqlanadi?", "parallel kesmalar nisbati", ["burchaklar kattaligi", "kesmalar uzunligi", "chiziqlar perpendikulyarligi"], "Parallel proyeksiyalash xossasi"),
+      test("Parallel proyeksiyalashda umuman olganda nima saqlanmaydi?", "burchak kattaligi", ["chiziqlar parallelligi", "kesma o'rtasi", "bir chiziqdagi kesmalar nisbati"], "Burchak va uzunlik o'zgarishi mumkin"),
+      test("Kvadratning parallel proyeksiyasi (kesma bo'lmasa) qanday shakl?", "parallelogramm", ["trapetsiya", "uchburchak", "beshburchak"], "Qarama-qarshi tomonlar parallelligi saqlanadi"),
+      test("Aylananing parallel proyeksiyasi (kesma bo'lmasa) qanday chiziq?", "ellips", ["parabola", "giperbola", "siniq chiziq"], "Aylana ellips ko'rinishida tasvirlanadi"),
+      test("Proyeksiyalash yo'nalishiga parallel to'g'ri chiziqning proyeksiyasi nima?", "nuqta", ["to'g'ri chiziq", "kesma", "nur"], "Chiziqning hamma nuqtalari bitta nuqtaga tushadi"),
+      test("Trapetsiyaning parallel proyeksiyasi (kesma bo'lmasa) qanday shakl?", "trapetsiya", ["parallelogramm", "romb", "uchburchak"], "Asoslar parallel va teng emasligicha qoladi"),
+      test("Proyeksiyalash yo'nalishi tekislikka perpendikulyar bo'lsa, proyeksiya qanday ataladi?", "ortogonal", ["markaziy", "og'ma", "teskari"], "Ta'rif"),
+      test("Uchburchak tekisligi proyeksiyalash yo'nalishiga parallel. Uchburchakning proyeksiyasi nima?", "kesma", ["uchburchak", "nuqta", "to'rtburchak"], "Butun tekislik bitta to'g'ri chiziqqa tushadi")]);
+  }
+
+  /* ---------- t43: fazoda to'g'ri chiziqlar va tekisliklar (aksiomalar) ---------- */
+  function aksioma(L) {
+    var k = pick(L === 1 ? [0, 0, 1, 3, 3] : L === 2 ? [0, 1, 2, 3] : [1, 2, 3, 3]), n = R(4, 8), i, u, t, x;
+    if (k === 1) return num(n + " ta nuqtaning hech 3 tasi bir to'g'ri chiziqda yotmaydi. Ular orqali nechta to'g'ri chiziq o'tkazish mumkin?", n * (n - 1) / 2, [n * (n - 1), n, n * (n + 1) / 2, n * 2], ["Har ikki nuqta bitta to'g'ri chiziqni aniqlaydi: C(" + n + "; 2) = " + n * (n - 1) / 2]);
+    if (k === 2) return num("Fazodagi " + n + " ta nuqtaning hech 4 tasi bir tekislikda yotmaydi. Har uchtasi orqali tekislik o'tkazilsa, nechta tekislik hosil bo'ladi?", n * (n - 1) * (n - 2) / 6, [n * (n - 1) / 2, n * (n - 1) * (n - 2) / 2, n, n * (n - 1) * (n - 2) / 6 + 2], ["C(" + n + "; 3) = " + n * (n - 1) * (n - 2) / 6]);
+    if (k === 3) { for (i = 0; i < 300; i++) { u = shuf(UCH).slice(0, 3); t = vek(ay(KV[u[0]], KV[u[1]]), ay(KV[u[0]], KV[u[2]])); x = UCH.filter(function (v) { return u.indexOf(v) < 0 && dot(ay(KV[u[0]], KV[v]), t) === 0; }); if (x.length === 1) break; }
+      return test(KUB + u.join(", ") + " nuqtalar orqali o'tgan tekislik yana qaysi uchdan o'tadi?", x[0], shuf(UCH.filter(function (v) { return u.indexOf(v) < 0 && v !== x[0]; })).slice(0, 3), "Bu to'rt uch bir tekislikda yotadi"); }
+    return pick([
+      test("Bir to'g'ri chiziqda yotmagan uchta nuqta orqali nechta tekislik o'tadi?", "1 ta", ["2 ta", "3 ta", "cheksiz ko'p"], "Stereometriya aksiomasi"),
+      test("Bir to'g'ri chiziqda yotgan uchta nuqta orqali nechta tekislik o'tadi?", "cheksiz ko'p", ["1 ta", "3 ta", "birorta ham yo'q"], "To'g'ri chiziq orqali cheksiz ko'p tekislik o'tadi"),
+      test("Ikki kesishuvchi to'g'ri chiziq orqali nechta tekislik o'tadi?", "1 ta", ["2 ta", "cheksiz ko'p", "birorta ham yo'q"], "Aksiomalar natijasi"),
+      test("Ikki parallel to'g'ri chiziq orqali nechta tekislik o'tadi?", "1 ta", ["2 ta", "cheksiz ko'p", "birorta ham yo'q"], "Parallel chiziqlar ta'rifi bo'yicha bir tekislikda yotadi"),
+      test("To'g'ri chiziq va unda yotmagan nuqta orqali nechta tekislik o'tadi?", "1 ta", ["2 ta", "cheksiz ko'p", "birorta ham yo'q"], "Aksiomalar natijasi"),
+      test("Ayqash ikki to'g'ri chiziq orqali nechta tekislik o'tadi?", "birorta ham yo'q", ["1 ta", "2 ta", "cheksiz ko'p"], "Ayqash chiziqlar bir tekislikda yotmaydi"),
+      test("Ikki turli tekislikning umumiy nuqtasi bo'lsa, ular nima bo'yicha kesishadi?", "to'g'ri chiziq", ["nuqta", "kesma", "nur"], "Stereometriya aksiomasi"),
+      test("Qaysi biri tekislikni bir qiymatli aniqlamaydi?", "bitta to'g'ri chiziq", ["ikki kesishuvchi chiziq", "ikki parallel chiziq", "chiziq va undan tashqari nuqta"], "Bitta chiziqdan cheksiz ko'p tekislik o'tadi")]);
+  }
+
+  /* ---------- t45: ko'pyoqlarni tasvirlash va modelini yasash ---------- */
+  function model(L) {
+    var k = pick(L === 1 ? [0, 1, 6] : [0, 1, 2, 3, 4, 5, 6]), a = R(2, 9), b = R(2, 9), c = R(2, 9), n = R(3, 8);
+    if (k === 0) return num("Qirrasi " + a + " sm kub karkasini yasash uchun necha sm sim kerak?", 12 * a, [6 * a, 8 * a, 4 * a, a * a * 6], ["Kubda 12 ta qirra: 12 · " + a + " = " + 12 * a]);
+    if (k === 1) return num("Qirrasi " + a + " sm kub modelini yasash uchun (yelim joyisiz) necha sm² qog'oz kerak?", 6 * a * a, [4 * a * a, a * a * a, 12 * a, a * a], ["6 ta kvadrat yoq: 6 · " + a * a + " = " + 6 * a * a]);
+    if (k === 2) return num("O'lchamlari " + a + ", " + b + ", " + c + " sm to'g'ri burchakli parallelepiped karkasiga necha sm sim kerak?", 4 * (a + b + c), [2 * (a + b + c), a + b + c, a * b * c, 3 * (a + b + c)], ["Har o'lchamdan 4 tadan qirra: 4 · (" + a + " + " + b + " + " + c + ") = " + 4 * (a + b + c)]);
+    if (k === 3) return num("O'lchamlari " + a + ", " + b + ", " + c + " sm to'g'ri burchakli parallelepiped yoyilmasining yuzini toping (sm²).", 2 * (a * b + b * c + a * c), [a * b + b * c + a * c, a * b * c, 4 * (a + b + c), 2 * (a * b + b * c)], ["2(ab + bc + ac) = " + 2 * (a * b + b * c + a * c)]);
+    if (k === 4) { n = R(3, 5); b = a + R(1, 5); return num("Muntazam " + n + " burchakli piramida karkasi: asos qirrasi " + a + " sm, yon qirrasi " + b + " sm. Necha sm sim kerak?", n * (a + b), [n * a + b, a + n * b, 2 * n * (a + b), n * a * b], [n + " ta asos va " + n + " ta yon qirra: " + n + " · (" + a + " + " + b + ") = " + n * (a + b)]); }
+    if (k === 5) return Math.random() < .5 ? num("To'g'ri " + n + " burchakli prizma yoyilmasi nechta ko'pburchakdan iborat?", n + 2, [n, n + 1, 2 * n, 3 * n], [n + " ta yon yoq va 2 ta asos"]) : num(n + " burchakli piramida yoyilmasi nechta ko'pburchakdan iborat?", n + 1, [n, n + 2, 2 * n, n - 1], [n + " ta yon yoq va 1 ta asos"]);
+    return pick([
+      test("Chizmada ko'pyoqning ko'rinmaydigan qirralari qanday chiziladi?", "punktir (uzuq) chiziq bilan", ["qalin chiziq bilan", "rangli chiziq bilan", "umuman chizilmaydi"], "Ko'rinadigan qirralar — tutash, ko'rinmaydiganlari — punktir"),
+      test("Kubning yoyilmasi nimalardan iborat?", "6 ta teng kvadratdan", ["4 ta teng kvadratdan", "8 ta teng kvadratdan", "6 ta uchburchakdan"], "Kubda 6 ta yoq bor"),
+      test("Muntazam tetraedr yoyilmasi nechta teng tomonli uchburchakdan iborat?", "4 ta", ["3 ta", "6 ta", "8 ta"], "Tetraedrda 4 ta yoq bor"),
+      test("To'g'ri prizmaning yon yoqlari yoyilmada qanday shakl?", "to'g'ri to'rtburchak", ["uchburchak", "trapetsiya", "doira"], "Yon qirralar asosga perpendikulyar"),
+      test("Kub tasvirida old yoq kvadrat bo'lsa, yon yoqlar qanday shaklda chiziladi?", "parallelogramm", ["trapetsiya", "doira", "uchburchak"], "Parallel proyeksiyada kvadrat parallelogrammga o'tadi"),
+      test("Yoyilmasi 1 ta kvadrat va 4 ta uchburchakdan iborat ko'pyoq qaysi?", "to'rtburchakli piramida", ["kub", "tetraedr", "uchburchakli prizma"], "Kvadrat — asos, uchburchaklar — yon yoqlar")]);
+  }
+  aralash("t16", irrTen, 1); aralash("t43", aksioma, 1); aralash("t45", model, 1); aralash("t46", chizJoy, 1);
+  aralash("t47", ayqash, 1); aralash("t48", chizTek, 1); aralash("t49", tekislik, 1); aralash("t50", proyeksiya, 1);
 })();
