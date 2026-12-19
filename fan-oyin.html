@@ -334,7 +334,7 @@ h1{font-size:clamp(22px,5vw,30px);margin:12px 0 2px}
 
   /* ================= 5. BLITS ================= */
   function blits() {
-    var tl = 60, cur = null, shown = "", isRight = false, lock = false;
+    var TMAX = 180, tl = TMAX, cur = null, shown = "", isRight = false, lock = false;
     area.innerHTML = '<div class="card"><div class="hud"><span id="h1"></span><span id="h2"></span><span id="h3"></span><span id="h4"></span></div><div class="timer"><i id="ti" style="width:100%"></i></div><div class="q" id="qq" style="margin-top:10px"></div>' +
       '<div class="cand" id="cd"></div><div class="yn"><button class="ha" id="ha" type="button">✅ Ha (←)</button><button class="yoq" id="yo" type="button">❌ Yo\'q (→)</button></div><div class="toast" id="tt"></div></div>';
     function hud() { $("#h1").textContent = "⏱ " + Math.ceil(tl); $("#h2").textContent = "⭐ " + G.score; $("#h3").textContent = lvTxt(); $("#h4").textContent = "🔥 ×" + mult(); }
@@ -348,14 +348,14 @@ h1{font-size:clamp(22px,5vw,30px);margin:12px 0 2px}
     }
     function ans(yes) {
       if (lock || G.over) return; lock = true; var x = cur;
-      if (yes === isRight) { right(x); G.score += 10 * G.L * mult(); $("#cd").classList.add("flash"); $("#tt").className = "toast"; later(next, 250); }
+      if (yes === isRight) { right(x); tl = Math.min(TMAX, tl + 8); G.score += 10 * G.L * mult(); $("#cd").classList.add("flash"); $("#tt").className = "toast"; later(next, 250); }
       else { wrong(x); tl = Math.max(0, tl - 3); toast($("#tt"), 0, x); later(next, 1100); }
       hud();
     }
     $("#ha").onclick = function () { ans(true); }; $("#yo").onclick = function () { ans(false); };
     G.key = function (e) { if (e.key === "ArrowLeft" || e.key === "1") ans(true); else if (e.key === "ArrowRight" || e.key === "2") ans(false); };
     document.addEventListener("keydown", G.key);
-    G.iv = setInterval(function () { if (G.over) return; tl -= .25; $("#ti").style.width = Math.max(0, tl / 60 * 100) + "%"; hud(); if (tl <= 0) finish(true); }, 250);
+    G.iv = setInterval(function () { if (G.over) return; tl -= .25; $("#ti").style.width = Math.max(0, tl / TMAX * 100) + "%"; hud(); if (tl <= 0) finish(true); }, 250);
     hud(); next();
   }
 
