@@ -18,7 +18,7 @@
     (function next() { if (window.qrcode || i >= srcs.length) return ok(); var e = document.createElement("script"); e.src = srcs[i++]; e.onload = function () { ok(); }; e.onerror = next; document.head.appendChild(e); })();
   });
   // O'qituvchi imzosi (imzo.png — shaffof fon) va ismi: har bir sertifikatga avtomatik qo'yiladi
-  var IMZO_ISM = "Q. Mashrapov";
+  var IMZO_ISM = "Mashrapov Quvonchbek";
   var imzo = null, imzoP = new Promise(function (ok) {
     var im = new Image(); im.onload = function () { imzo = im; ok(); }; im.onerror = function () { ok(); }; im.src = BASE + "imzo.png?v=1";
   });
@@ -208,7 +208,7 @@
     if (!P.bw) medal(ctx, W - 250 * k, 250 * k, 82 * k, k, acc);
     // QR kod — skaner qilinsa kuvonch.uz da sertifikat tekshiriladi
     if (!d.noQr) {
-      var qs = 150 * k, qx = W - 262 * k, qy = 846 * k;
+      var qs = 150 * k, qx = W - 262 * k, qy = 792 * k;
       if (drawQr(ctx, verifyUrl(d), qx, qy, qs, P.bw ? "#000" : P.gold3 ? "#3b2604" : "#2a1a7a")) {
         ctx.strokeStyle = P.bw ? INK : P.gold; ctx.lineWidth = 2 * k; ctx.strokeRect(qx - 4 * k, qy - 4 * k, qs + 8 * k, qs + 8 * k);
         ctx.fillStyle = P.text; ctx.font = "bold " + Math.round(14 * k) + "px " + SANS; ctx.fillText("Skaner qiling — tekshirish", qx + qs / 2, qy + qs + 24 * k);
