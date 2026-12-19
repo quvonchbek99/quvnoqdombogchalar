@@ -106,6 +106,15 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
+    // Ko'rinish sozlamasi: rang mavzusi va fasl bezagi — faqat egasi (2026-12-20)
+    match /sozlama/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['mavzu','bezak','at'])
+        && request.resource.data.mavzu in ['q','asl','a','b','c']
+        && request.resource.data.bezak in ['oy','havo','qish','bahor','yoz','kuz','off'];
+    }
+
     // Reyting uchun ochiq nusxa: faqat ism, guruh, avatar va tanga. Qiymatlar users/{uid} dagi bilan aynan teng bo'lishi shart.
     match /reyting/{uid} {
       allow read: if signedIn();
