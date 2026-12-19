@@ -1,0 +1,166 @@
+<!-- 66-mavzu: Gorner sxemasi va Bezu teoremasi (DeepSeek varianti asosida, Claude tahriri; AI'dagi o'zaro zid misol va noto'g'ri variantli test tuzatildi; barcha bo'lishlar numpy bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Ko'phad</b> P(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀. Uni ikkihad (x − a) ga bo'lganda: <b>P(x) = (x − a) · Q(x) + R</b>, bunda Q(x) — bo'linma (darajasi bittaga kichik), R — qoldiq (son).</p>
+  <p><b>Bezu teoremasi:</b> P(x) ni (x − a) ga bo'lishdagi qoldiq <b>P(a)</b> ga teng. Demak, qoldiqni topish uchun uzun bo'lish shart emas — x = a ni qo'yish kifoya. Natija: <b>P(a) = 0 ⇔ (x − a) — ko'paytuvchi</b>, ya'ni a — ildiz.</p>
+  <p><b>Gorner sxemasi</b> — (x − a) ga bo'lishning eng tez usuli: bitta jadvalda ham bo'linma koeffitsiyentlari, ham qoldiq chiqadi. Uni P(a) ni hisoblash uchun ham ishlatish mumkin.</p>
+  <p><b>Hayotiy misol.</b> Kompyuter P(x) qiymatini aynan Gorner usulida hisoblaydi: 2x⁴ − 3x³ + 5x − 1 = (((2x − 3)x + 0)x + 5)x − 1 — darajaga ko'tarish o'rniga atigi 4 ta ko'paytirish.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Qoldiqli bo'lish</span>$$P(x) = (x - a)\,Q(x) + R$$</div>
+    <div class="mz-f"><span class="mz-fl">Bezu teoremasi</span>$$R = P(a)$$</div>
+    <div class="mz-f"><span class="mz-fl">Ildiz sharti</span>$$P(a) = 0 \iff (x - a) \mid P(x)$$</div>
+    <div class="mz-f"><span class="mz-fl">Gorner qadami</span>$$b_n = a_n,\quad b_k = a_k + a\cdot b_{k+1}$$</div>
+    <div class="mz-f"><span class="mz-fl">(ax − b) ga bo'lish</span>$$R = P\!\left(\tfrac{b}{a}\right)$$</div>
+    <div class="mz-f"><span class="mz-fl">Butun ildizlar</span>$$a \mid a_0 \text{ (ozod hadning bo'luvchisi)}$$</div>
+  </div>
+  <p class="mz-note"><b>Gorner sxemasini tuzish:</b> yuqori qatorga koeffitsiyentlarni darajalar tartibida yozing (tushib qolgan daraja o'rniga 0!). Chapga a ni yozing. Birinchi koeffitsiyentni pastga tushiring; keyin har gal: oldingi pastki son × a + yuqoridagi son. Oxirgi son — qoldiq P(a), qolganlari — Q(x) koeffitsiyentlari. (x + 1) ga bo'lishda a = −1.</p>
+  <div class="mz-table"><table>
+    <tr><th>a = 2</th><th>2</th><th>−3</th><th>0</th><th>5</th><th>−1</th></tr>
+    <tr><td></td><td>2</td><td>−3 + 2·2 = 1</td><td>0 + 2·1 = 2</td><td>5 + 2·2 = 9</td><td>−1 + 2·9 = <b>17</b></td></tr>
+  </table></div>
+  <p class="mz-note">Bu jadval: (2x⁴ − 3x³ + 5x − 1) : (x − 2) = 2x³ + x² + 2x + 9, qoldiq 17 = P(2).</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">P(x) = x³ − 2x² − x + 2 ni (x − 1) ga bo'lishdagi qoldiqni toping.</p>
+    <ol class="mz-steps">
+      <li>$P(1) = 1 - 2 - 1 + 2 = 0$</li>
+    </ol>
+    <div class="mz-ans">Javob: qoldiq 0, demak (x − 1) — ko'paytuvchi.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">P(x) = 3x³ − 2x² + 5 ni (x + 2) ga bo'lishdagi qoldiq.</p>
+    <ol class="mz-steps">
+      <li><span>x + 2 = x − (−2), a = −2.</span></li>
+      <li>$P(-2) = 3\cdot(-8) - 2\cdot 4 + 5 = -24 - 8 + 5 = -27$</li>
+    </ol>
+    <div class="mz-ans">Javob: −27.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">x³ − 6x² + 11x − 6 ni Gorner sxemasi bilan (x − 1) ga bo'ling va ko'paytuvchilarga ajrating.</p>
+    <ol class="mz-steps">
+      <li><span>Koeffitsiyentlar 1, −6, 11, −6; a = 1. Pastki qator: 1, −5, 6, 0.</span></li>
+      <li><span>Bo'linma x² − 5x + 6, qoldiq 0.</span></li>
+      <li>$x^3 - 6x^2 + 11x - 6 = (x-1)(x-2)(x-3)$</li>
+    </ol>
+    <div class="mz-ans">Javob: (x − 1)(x − 2)(x − 3).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">x³ − 3x − 2 ni (x + 1) ga bo'ling (x² hadi yo'q!).</p>
+    <ol class="mz-steps">
+      <li><span>Koeffitsiyentlar 1, <b>0</b>, −3, −2; a = −1.</span></li>
+      <li><span>Pastki qator: 1; 0 + (−1)·1 = −1; −3 + (−1)(−1) = −2; −2 + (−1)(−2) = 0.</span></li>
+      <li>$x^3 - 3x - 2 = (x+1)(x^2 - x - 2) = (x+1)^2(x-2)$</li>
+    </ol>
+    <div class="mz-ans">Javob: bo'linma x² − x − 2, qoldiq 0.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">x³ − 4x² + x + 6 = 0 tenglamani yeching.</p>
+    <ol class="mz-steps">
+      <li><span>Butun ildizlar 6 ning bo'luvchilari ichida: ±1, ±2, ±3, ±6. P(−1) = −1 − 4 − 1 + 6 = 0 ✓.</span></li>
+      <li><span>Gorner, a = −1: 1, −5, 6, 0 ⇒ x² − 5x + 6 = (x − 2)(x − 3).</span></li>
+    </ol>
+    <div class="mz-ans">Javob: −1; 2; 3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">2x⁴ − 3x³ − 7x² + 12x − 4 = 0 tenglamaning barcha ildizlarini toping.</p>
+    <ol class="mz-steps">
+      <li><span>P(1) = 2 − 3 − 7 + 12 − 4 = 0. Gorner a = 1: 2, −1, −8, 4, 0 ⇒ 2x³ − x² − 8x + 4.</span></li>
+      <li><span>Bu ko'phadda x = 2: 16 − 4 − 16 + 4 = 0. Gorner a = 2: 2, 3, −2, 0 ⇒ 2x² + 3x − 2.</span></li>
+      <li>$2x^2 + 3x - 2 = (2x - 1)(x + 2) \Rightarrow x = \tfrac{1}{2},\ x = -2$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1; 2; 1/2; −2.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Ishora:</b> (x + 1) ga bo'lishda a = −1, +1 emas.</li>
+    <li><b>Tushib qolgan daraja:</b> x³ − 4x + 1 da koeffitsiyentlar 1, 0, −4, 1 — nolni unutsangiz, natija buziladi.</li>
+    <li><b>Oxirgi sonni bo'linmaga qo'shish:</b> oxirgi son — qoldiq, bo'linma koeffitsiyenti emas.</li>
+    <li><b>Bo'linma darajasi:</b> n-darajali ko'phad (x − a) ga bo'linsa, bo'linma (n − 1)-darajali.</li>
+    <li><b>Qo'shish o'rniga ayirish:</b> Gorner qadamida doim «ko'paytir va qo'sh».</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Butun ildizni ozod hadning bo'luvchilari ichidan qidiring: ±1 dan boshlang.</li>
+    <li>Koeffitsiyentlar yig'indisi 0 bo'lsa, x = 1 ildiz; toq va juft darajali koeffitsiyentlar yig'indilari teng bo'lsa, x = −1 ildiz.</li>
+    <li>Gorner natijasini P(a) ni to'g'ridan-to'g'ri hisoblab tekshiring.</li>
+    <li>Ildiz topilgach, bo'linmani yana Gorner bilan bo'lishda davom eting — darajani ketma-ket pasaytiring.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>x³ − 2x² − x + 2 ni (x − 1) ga bo'lishdagi qoldiq? &nbsp;A) 1 &nbsp;B) 0 &nbsp;C) −2 &nbsp;D) 2</li>
+    <li>x³ − 3x − 2 ni (x + 1) ga bo'lgandagi bo'linma? &nbsp;A) x² − x − 2 &nbsp;B) x² + x − 2 &nbsp;C) x² − 2x − 1 &nbsp;D) x² + 2x − 1</li>
+    <li>P(x) = x⁴ − 2x³ + 3x − 1 uchun P(2) = ? &nbsp;A) 5 &nbsp;B) 7 &nbsp;C) 9 &nbsp;D) 11</li>
+    <li>x³ − 4x² + x + 6 ning ildizlari? &nbsp;A) 1, 2, 3 &nbsp;B) −1, 2, 3 &nbsp;C) −1, −2, 3 &nbsp;D) 1, −2, −3</li>
+    <li>x³ + mx² − 4 ko'phad (x − 2) ga qoldiqsiz bo'linadi. m = ? &nbsp;A) −1 &nbsp;B) 1 &nbsp;C) 2 &nbsp;D) −2</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> P(1) = 0.</p>
+    <p><b>2) A.</b> Gorner a = −1: 1, −1, −2, 0.</p>
+    <p><b>3) A.</b> 16 − 16 + 6 − 1 = 5.</p>
+    <p><b>4) B.</b> P(−1) = 0, bo'linma x² − 5x + 6.</p>
+    <p><b>5) A.</b> P(2) = 8 + 4m − 4 = 0 ⇒ m = −1.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>x² − 5x + 6 uchun P(2) ni toping. Xulosa?</li>
+        <li>x³ − 1 ni (x − 1) ga bo'lishdagi qoldiq?</li>
+        <li>x³ − 4x + 1 ni (x − 3) ga bo'lishdagi qoldiq?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>x³ + 2x² − 5x − 6 ni Gorner bilan (x + 1) ga bo'ling.</li>
+        <li>x³ − 8 ni (x − 2) ga bo'ling.</li>
+        <li>2x² − 3x − 2 ning ildizlaridan biri 2. Ikkinchisini Gorner bilan toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>x³ − 7x + 6 = 0 tenglamani yeching.</li>
+        <li>x⁴ − 3x³ + 2x² − 4x + 8 ni (x − 2) ga bo'ling.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 0 — (x − 2) ko'paytuvchi; 2) 0; 3) 27 − 12 + 1 = 16.</p>
+    <p><b>B:</b> 1) x² + x − 6, qoldiq 0 ⇒ (x + 1)(x + 3)(x − 2); 2) x² + 2x + 4, qoldiq 0; 3) Gorner: 2, 1, 0 ⇒ 2x + 1 = 0 ⇒ x = −1/2.</p>
+    <p><b>C:</b> 1) P(1) = 0 ⇒ x² + x − 6 ⇒ 1; 2; −3; 2) Gorner: 1, −1, 0, −4, 0 ⇒ x³ − x² − 4, qoldiq 0 (x = 2 — ildiz).</p>
+  </details>
+</div>
+
+</div>
