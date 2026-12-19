@@ -226,6 +226,43 @@
       return Qz(N + " ning " + p + "%", v, [N / p === Math.round(N / p) ? N / p : null, N - p, p, v * 10, v + 10, v / 2], N + " ning " + p + "% = " + N + " : 100 × " + p + " = " + dec(N / 100, 2) + " × " + p + " = " + v);
     } },
     /* ---------------- Tenglamalar ---------------- */
+    /* ---------------- Tenglamalar sistemasi (#28) ---------------- */
+    sistema: { n: "Tenglamalar sistemasi", g: 7, q: function (l) {
+      l = lv(l); var x, y, a, b, c, d;
+      if (l <= 2) {   // x + y = s, x − y = d  → qo'shish usuli
+        x = R(3, l === 1 ? 9 : 19); y = R(1, x - 1); var sY = l === 2 && R(0, 1);
+        return Qz("x + y = " + (x + y) + ";  x − y = " + (x - y) + ".  " + (sY ? "y" : "x") + " = ?", sY ? y : x, sY ? [x, y + 1, (x + y) / 2, x - y] : [y, x + 1, x - 1, (x + y) / 2, x + y],
+          "Tenglamalarni qo'shamiz: 2x = " + (x + y) + " + " + (x - y) + " = " + (2 * x) + " → x = " + x + "; y = " + (x + y) + " − " + x + " = " + y);
+      }
+      if (l === 3) {  // ax + y = c, x + y = d → ayirish usuli
+        x = R(2, 9); y = R(1, 12); a = R(2, 5); c = a * x + y; d = x + y;
+        return Qz(a + "x + y = " + c + ";  x + y = " + d + ".  x = ?", x, [y, x + 1, d - x, Math.round(c / a)],
+          "Birinchidan ikkinchisini ayiramiz: " + (a - 1) + "x = " + c + " − " + d + " = " + (c - d) + " → x = " + x + " (y = " + y + ")");
+      }
+      if (l === 4) {  // o'rniga qo'yish: y = kx + m, ax + by = c
+        x = R(1, 8); var k = R(2, 4), m = R(-5, 6); y = k * x + m; a = R(1, 3); b = R(1, 3); c = a * x + b * y;
+        var cf = function (n) { return n === 1 ? "" : String(n); };
+        return Qz("y = " + k + "x " + (m < 0 ? "− " + (-m) : "+ " + m) + ";  " + cf(a) + "x + " + cf(b) + "y = " + c + ".  x = ?", x, [y, x + 1, x - 1, x * k], "y ni o'rniga qo'yamiz: " + cf(a) + "x + " + cf(b) + "(" + k + "x " + (m < 0 ? "− " + (-m) : "+ " + m) + ") = " + c + " → " + (a + b * k) + "x = " + (c - b * m) + " → x = " + x + " (y = " + y + ")", true);
+      }
+      // 5: matnli masala
+      var q1 = R(2, 9), d1 = R(1, 6), t = R(0, 1);
+      if (t) { x = q1 + d1; y = q1; return Qz("Daftar va qalam birga " + (x + y) + " ming so'm. Daftar qalamdan " + d1 + " ming so'm qimmat. Daftar necha ming so'm?", x, [y, x + y - d1, (x + y) / 2, x + 1], "x + y = " + (x + y) + ", x − y = " + d1 + " → 2x = " + (x + y + d1) + " → x = " + x + " (qalam " + y + ")"); }
+      var tov = R(4, 12), oy = R(3, 10); return Qz("Hovlida tovuq va qo'ylar " + (tov + oy) + " ta, oyoqlari " + (2 * tov + 4 * oy) + " ta. Qo'ylar nechta?", oy, [tov, oy + 1, (2 * tov + 4 * oy) / 4, tov + oy - 1],
+        "x + y = " + (tov + oy) + ", 2x + 4y = " + (2 * tov + 4 * oy) + " → 2y = " + (2 * tov + 4 * oy) + " − 2·" + (tov + oy) + " = " + (2 * oy) + " → y = " + oy);
+    } },
+    /* ---------------- Chiziqli funksiya (#65) ---------------- */
+    chiziqli: { n: "Chiziqli funksiya y = kx + b", g: 7, q: function (l) {
+      l = lv(l); var k, b, x, y;
+      function fx(k, b) { return "y = " + (k === 1 ? "" : k === -1 ? "−" : (k < 0 ? "−" + (-k) : k)) + "x" + (b ? (b < 0 ? " − " + (-b) : " + " + b) : ""); }
+      if (l === 1) { k = R(2, 5); b = R(0, 9); x = R(1, 6); y = k * x + b; return Qz(fx(k, b) + ",  x = " + x + ".  y = ?", y, [k + x + b, k * (x + b), y + k, y - b], "y = " + k + " · " + x + (b ? " + " + b + " = " + (k * x) + " + " + b : "") + " = " + y); }
+      if (l === 2) { k = R(-5, 5) || 2; b = R(-9, 9); x = R(-4, 4); y = k * x + b; return Qz(fx(k, b) + ",  x = " + mstr(x) + ".  y = ?", y, [-k * x + b, k * x - b, k + x + b, y + 1], "y = " + mstr(k) + " · (" + mstr(x) + ") " + (b < 0 ? "− " + (-b) : "+ " + b) + " = " + mstr(k * x) + (b < 0 ? " − " + (-b) : " + " + b) + " = " + mstr(y), true); }
+      if (l === 3) { k = R(2, 6); x = R(-3, 8); b = R(-8, 8); y = k * x + b; return Qz(fx(k, b) + ",  y = " + mstr(y) + ".  x = ?", x, [y - b, (y + b) / k, x + 1, -x], "x = (y − b) : k = (" + mstr(y) + " − " + (b < 0 ? "(" + mstr(b) + ")" : b) + ") : " + k + " = " + mstr(x), true); }
+      if (l === 4) { k = R(-4, 5) || 3; b = R(-6, 6); var x1 = R(-3, 2), x2 = x1 + R(1, 4); return Qz("To'g'ri chiziq (" + mstr(x1) + "; " + mstr(k * x1 + b) + ") va (" + mstr(x2) + "; " + mstr(k * x2 + b) + ") nuqtalardan o'tadi. k = ?", k, [-k, k * (x2 - x1), b, k + 1], "k = (y₂ − y₁) : (x₂ − x₁) = " + mstr(k * (x2 - x1)) + " : " + (x2 - x1) + " = " + mstr(k), true); }
+      k = R(-4, 5) || 2; b = R(-7, 7); var t = R(0, 2);
+      if (t === 0) return Qz(fx(k, b) + " grafigi Oy o'qini qaysi nuqtada kesadi? y = ?", b, [k, -b, b + k, 0], "x = 0 da y = b = " + mstr(b), true);
+      if (t === 1 && b % k === 0) return Qz(fx(k, b) + " grafigi Ox o'qini qaysi nuqtada kesadi? x = ?", -b / k, [b / k, b, -b, k], "y = 0 → " + mstr(k) + "x = " + mstr(-b) + " → x = " + mstr(-b / k), true);
+      var f1 = k + b, f3 = 3 * k + b; return Qz("f(x) = kx + b, f(1) = " + mstr(f1) + ", f(3) = " + mstr(f3) + ". b = ?", b, [k, f1, -b, b + 1], "k = (" + mstr(f3) + " − " + (f1 < 0 ? "(" + mstr(f1) + ")" : f1) + ") : 2 = " + mstr(k) + " → b = f(1) − k = " + mstr(f1) + " − " + mstr(k) + " = " + mstr(b), true);
+    } },
     tenglama: { n: "Tenglamalar", g: 6, q: function (l) {
       l = lv(l); var x, a, b, c, t = typ(l, { 1: ["p", "s"], 2: ["k", "b"], 3: ["kb", "kb", "kb2"], 4: ["qavs", "ikki", "kb"], 5: ["neg", "frac", "soz", "ikki"] });
       if (t === "p") { x = R(2, 30); a = R(2, 20); return Qz("x + " + a + " = " + (x + a), x, [x + 2 * a, a, x + 1, x - 1], "x = " + (x + a) + " − " + a + " = " + x); }
@@ -660,6 +697,16 @@
 
   // Juftlar (xotira o'yini): [chap, o'ng]
   var PAIRS = {
+    // O'lchov birliklari juftlari (#46): «3 km» ↔ «3000 m»
+    birlik: function (l) {
+      l = lv(l);
+      var B1 = [["km", "m", 1000], ["m", "sm", 100], ["sm", "mm", 10], ["kg", "g", 1000], ["soat", "min", 60], ["min", "s", 60], ["l", "ml", 1000], ["sutka", "soat", 24]],
+        B2 = [["t", "kg", 1000], ["dm", "sm", 10], ["m³", "l", 1000], ["kW", "W", 1000], ["kN", "N", 1000], ["MJ", "kJ", 1000], ["ga", "ar", 100], ["m²", "dm²", 100]],
+        B3 = [["m²", "sm²", 10000], ["ga", "m²", 10000], ["km²", "ga", 100], ["dm³", "sm³", 1000], ["MW", "kW", 1000], ["kPa", "Pa", 1000], ["soat", "s", 3600]];
+      var u = pick(l <= 1 ? B1 : l === 2 ? B1.concat(B2) : l === 3 ? B2 : B2.concat(B3)), n = l <= 1 ? R(1, 9) : l <= 3 ? R(2, 15) : pick([R(2, 9), R(11, 40) / 10]);
+      var v = Math.round(n * u[2] * 100) / 100;
+      return [String(n).replace(".", ",") + " " + u[0], String(v).replace(".", ",") + " " + u[1]];
+    },
     kopaytirish: function (l) { l = lv(l); var a = R(2, l <= 1 ? 5 : 9), b = R(2, 9); if (l === 4) a = R(11, 19); if (l >= 5) { a = R(12, 25); b = R(11, 15); } return [a + "×" + b, String(a * b)]; },
     kasrFoiz: function (l) {
       l = lv(l);
@@ -844,7 +891,7 @@
     { t: "Butun sonlarni tartibla", m: "tartib", k: "butun", th: "zarra", i: "3D Neon zarrachalar" },
     { t: "3 ga karralilarni kes", m: "kesish", k: "karra3", th: "tutun", i: "Realistik ko'k tutun" },
     { t: "5 ga karralilarni tut", m: "tutish", k: "karra5", th: "suv", i: "Suv simulyatsiyasi" },
-    { t: "Tenglama nishoni", m: "nishon", k: "tenglama", th: "neon", i: "Neon Blue Skeleton Laser" },
+    { t: "Tenglamalar sistemasi", m: "nishon", k: "sistema", th: "neon", i: "Neon Blue Skeleton Laser" },
     { t: "Proporsiya pufaklari", m: "pufak", k: "proporsiya", th: "neon", i: "Neon Hand Interaction" },
     { t: "Viyet yomg'iri", m: "yomgir", k: "kvTenglama", th: "olov", i: "Realistic Fire Spark" },
     { t: "Yuza va perimetr", m: "pufak", k: "yuza", th: "zarra", i: "Zarrachalar AR" },
@@ -862,7 +909,7 @@
     { t: "Kvadrat sonlarni kes", m: "kesish", k: "kvadratSon", th: "zarra", i: "Neon chang zarrachalari" },
     { t: "Modul son o'qida", m: "sonoq", k: "modul", th: "neon", i: "AG" },
     { t: "Ildiz son o'qida", m: "sonoq", k: "ildiz", th: "galaktika", i: "Kinematik 3D" },
-    { t: "Tenglama va yechim juftlari", m: "xotira", k: "tenglama", th: "zarra", i: "Particle Text Effect" },
+    { t: "O'lchov birliklari juftlari", m: "xotira", k: "birlik", th: "zarra", i: "Particle Text Effect" },
     { t: "O'nli kasrlarni tartibla", m: "tartib", k: "onli", th: "kamalak", i: "Final", duel: 1 },
     { t: "Qo'shish-ayirish poygasi", m: "poyga", k: "poyga", th: "olov", i: "Poyga" },
     { t: "Grafik doskasi", m: "grafik", k: "grafik", th: "neon", i: "Grafik doska" },
@@ -881,7 +928,7 @@
   if (EXT && EXT.games) GAMES.push.apply(GAMES, EXT.games);
   var SRC = { pufak: TOPICS, yomgir: TOPICS, orbita: TOPICS, nishon: TOPICS, pianino: TOPICS, barmoq: TOPICS, kesish: RULES, tutish: RULES, savat: BINS, tartib: ORDERS, sonoq: LINES, burchak: ANGLES, tutash: CHAINS, poyga: Object.assign({}, TOPICS, { poyga: { n: "Qo'shish va ayirish (tezlik)" } }), grafik: { grafik: { n: "Funksiya grafiklari" } } };
   if (EXT && EXT.src) for (var es in EXT.src) SRC[es] = EXT.src[es];
-  var PAIRN = { kopaytirish: "Ko'paytma juftlari", kasrFoiz: "Kasr = foiz", tenglama: "Tenglama = yechim" };
+  var PAIRN = { kopaytirish: "Ko'paytma juftlari", kasrFoiz: "Kasr = foiz", tenglama: "Tenglama = yechim", birlik: "O'lchov birliklari" };
   GAMES.forEach(function (g, i) {
     g.id = i + 1;
     g.topic = g.m === "xotira" ? PAIRN[g.k] : (SRC[g.m][g.k] || {}).n || g.k;
