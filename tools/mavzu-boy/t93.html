@@ -1,0 +1,178 @@
+<!-- 93-mavzu: Ehtimollik qoidalari (Gemini + Qwen + DeepSeek variantlari asosida, Claude tahriri va tekshiruvi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Ehtimollik qoidalari</b> — murakkab hodisaning ehtimolligini soddaroq hodisalar ehtimolliklari orqali hisoblash qonunlari. Tanga 10 marta tashlansa, 2¹⁰ = 1024 ta natija bor — ularni bittalab sanash qiyin. Qoidalar barcha holatlarni sanamasdan tez va aniq javob beradi.</p>
+  <ul class="mz-list">
+    <li><b>Qarama-qarshi hodisa Ā</b> — «A ro'y bermaydi».</li>
+    <li><b>Hodisalar yig'indisi A ∪ B</b> — «A <b>yoki</b> B» (kamida bittasi) ro'y beradi.</li>
+    <li><b>Hodisalar ko'paytmasi A ∩ B</b> — «A <b>va</b> B» ikkalasi ham ro'y beradi.</li>
+    <li><b>Birgalikda bo'lmagan hodisalar</b> — bir vaqtda ro'y bera olmaydi (bitta soqqada ham 2, ham 5 tushishi).</li>
+    <li><b>Erkli hodisalar</b> — birining ro'y berishi ikkinchisining ehtimolligini o'zgartirmaydi (tangani qayta tashlash, sharni qaytarib olish).</li>
+    <li><b>Bog'liq hodisalar</b> — birinchi natija ikkinchisiga ta'sir qiladi (sharni qaytarmasdan olish).</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> Ertaga yomg'ir yog'ish ehtimolligi 0,3 bo'lsa, yog'maslik ehtimolligi 1 − 0,3 = 0,7. Sexda ikki dastgoh mustaqil ishlaydi: biri 0,9, ikkinchisi 0,8 ehtimollik bilan soz. Ikkalasi ham soz ishlash ehtimolligi 0,9 · 0,8 = 0,72 — bu ko'paytirish qoidasi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va qoidalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Qarama-qarshi hodisa</span>$$P(\overline{A}) = 1 - P(A)$$</div>
+    <div class="mz-f"><span class="mz-fl">Qo'shish (birgalikda bo'lmagan)</span>$$P(A \cup B) = P(A) + P(B)$$</div>
+    <div class="mz-f"><span class="mz-fl">Qo'shish (umumiy holda)</span>$$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'paytirish (erkli)</span>$$P(A \cap B) = P(A)\cdot P(B)$$</div>
+    <div class="mz-f"><span class="mz-fl">Shartli ehtimollik</span>$$P(B\,|\,A) = \frac{P(A \cap B)}{P(A)}$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'paytirish (bog'liq)</span>$$P(A \cap B) = P(A)\cdot P(B\,|\,A)$$</div>
+    <div class="mz-f"><span class="mz-fl">Kamida bittasi (erkli)</span>$$P(A \cup B) = 1 - P(\overline{A})\cdot P(\overline{B})$$</div>
+    <div class="mz-f"><span class="mz-fl">n ta erkli tajribada kamida bir marta</span>$$P = 1 - (1-p)^n$$</div>
+  </div>
+  <p class="mz-note">Umumiy qo'shish formulasida A ∩ B ni ayirishimiz sababi: P(A) + P(B) yig'indisida ikkalasi ham ro'y bergan holatlar ikki marta sanalib qoladi. Shartli ehtimollikda A ro'y bergan deb, «yangi olam» faqat A ning natijalaridan iborat bo'ladi.</p>
+  <div class="mz-table"><table>
+    <tr><th>Shartdagi so'z</th><th>Amal</th><th>Formula</th></tr>
+    <tr><td>«yoki», «kamida bittasi»</td><td>qo'shish (+)</td><td>P(A) + P(B) − P(A ∩ B)</td></tr>
+    <tr><td>«va», «ikkalasi ham», «ketma-ket»</td><td>ko'paytirish (·)</td><td>P(A) · P(B) yoki P(A) · P(B|A)</td></tr>
+    <tr><td>«…emas», «hech biri»</td><td>1 dan ayirish</td><td>1 − P(A)</td></tr>
+    <tr><td>«qaytarmasdan», «bir vaqtda olindi»</td><td>bog'liq hodisa</td><td>ikkinchi kasrning maxraji 1 ga kamayadi</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Tanga ketma-ket 3 marta tashlandi. Uch marta ham gerb tushish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Har bir tashlashda P(G) = 1/2; tashlashlar erkli.</span></li>
+      <li>$P = \dfrac{1}{2}\cdot\dfrac{1}{2}\cdot\dfrac{1}{2} = \left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1/8.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">P(A) = 0,4, P(B) = 0,5, P(A ∩ B) = 0,2. P(Ā) va P(A ∪ B) ni toping.</p>
+    <ol class="mz-steps">
+      <li>$P(\overline{A}) = 1 - 0{,}4 = 0{,}6$</li>
+      <li>$P(A \cup B) = 0{,}4 + 0{,}5 - 0{,}2 = 0{,}7$</li>
+    </ol>
+    <div class="mz-ans">Javob: 0,6 va 0,7.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Qutida 3 ta oq va 2 ta qora shar bor. Qaytarmasdan ketma-ket 2 ta shar olindi. Ikkalasi ham oq bo'lish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Birinchisi oq: P(O₁) = 3/5.</span></li>
+      <li><span>Qutida 4 ta shar qoldi, 2 tasi oq: P(O₂ | O₁) = 2/4 = 1/2.</span></li>
+      <li>$P(O_1 \cap O_2) = \dfrac{3}{5}\cdot\dfrac{1}{2} = \dfrac{3}{10}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 3/10 = 0,3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">Ikkita o'yin soqqasi tashlandi. Kamida bittasida 6 ochko tushish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Qarama-qarshi hodisa: «hech birida 6 yo'q». Bitta soqqada 6 tushmaslik: 5/6.</span></li>
+      <li>$P(\overline{A}) = \dfrac{5}{6}\cdot\dfrac{5}{6} = \dfrac{25}{36}$</li>
+      <li>$P(A) = 1 - \dfrac{25}{36} = \dfrac{11}{36}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 11/36. (Tekshiruv: 36 juftlikdan 6 bor juftliklar 6 + 6 − 1 = 11 ta.)</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Ikki mergan bittadan o'q uzdi. Birinchisining nishonga tegish ehtimolligi 0,7, ikkinchisiniki 0,8. a) Faqat bitta o'q tegish; b) kamida bitta o'q tegish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>P(Ā) = 0,3, P(B̄) = 0,2; otishlar erkli.</span></li>
+      <li><span>a) «faqat bitta» = A·B̄ yoki Ā·B (birgalikda emas): </span>$0{,}7\cdot 0{,}2 + 0{,}3\cdot 0{,}8 = 0{,}14 + 0{,}24 = 0{,}38$</li>
+      <li><span>b) «kamida bitta» = 1 − «ikkalasi ham tegmadi»: </span>$1 - 0{,}3\cdot 0{,}2 = 0{,}94$</li>
+    </ol>
+    <div class="mz-ans">Javob: a) 0,38; b) 0,94.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Qutida 4 ta qizil va 6 ta ko'k shar bor. Qaytarmasdan ketma-ket 2 ta shar olindi. Ular turli rangda bo'lish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Ikki birgalikda bo'lmagan holat: «qizil, keyin ko'k» va «ko'k, keyin qizil».</span></li>
+      <li>$P(Q_1K_2) = \dfrac{4}{10}\cdot\dfrac{6}{9} = \dfrac{24}{90},\qquad P(K_1Q_2) = \dfrac{6}{10}\cdot\dfrac{4}{9} = \dfrac{24}{90}$</li>
+      <li>$P = \dfrac{24}{90} + \dfrac{24}{90} = \dfrac{48}{90} = \dfrac{8}{15}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 8/15. (Klassik usulda ham: C₄¹ · C₆¹ / C₁₀² = 24/45 = 8/15.)</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>«Yoki» va «va»ni adashtirish.</b> «Yoki» — qo'shish, «va» — ko'paytirish. Teskarisini qilish eng ko'p uchraydigan xato.</li>
+    <li><b>Kesishmani ayirishni unutish.</b> Birgalikda bo'ladigan hodisalarda P(A) + P(B) deb yozilsa, javob 1 dan oshib ketishi mumkin. P(A) + P(B) &gt; 1 bo'lsa, albatta P(A ∩ B) ni ayiring.</li>
+    <li><b>Qaytarmasdan olishda maxrajni kamaytirmaslik.</b> 3/5 · 3/5 emas, 3/5 · 2/4 bo'ladi. «Bir vaqtda 2 ta olindi» ham «qaytarmasdan ketma-ket» bilan bir xil.</li>
+    <li><b>Ikkinchi tartibni tashlab ketish.</b> «Bitta qizil va bitta ko'k» — QK ham, KQ ham hisobga olinadi; faqat birini olsangiz javob 2 marta kichik chiqadi.</li>
+    <li><b>Birgalikda bo'lmagan va erkli hodisalarni chalkashtirish.</b> Birgalikda bo'lmagan hodisalar (P &gt; 0 bo'lsa) erkli emas: biri ro'y bersa, ikkinchisi ro'y bera olmaydi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>«Kamida bitta» ko'rsangiz — darhol 1 − P(hech biri) yo'lini tanlang.</li>
+    <li>Murakkab masalada ehtimolliklar daraxtini chizing: har bir shoxda ehtimolliklar ko'paytiriladi, kerakli shoxlar natijalari qo'shiladi.</li>
+    <li>Foizli masalalarda (ingliz tili 60%, rus tili 50%…) Eyler–Venn doirasi chizing.</li>
+    <li>Javobni tekshiring: ehtimollik har doim 0 va 1 orasida bo'lishi shart.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>A va B erkli, P(A) = 0,4, P(B) = 0,5. P(A ∪ B) ni toping. &nbsp;A) 0,9 &nbsp;B) 0,7 &nbsp;C) 0,2 &nbsp;D) 0,8</li>
+    <li>O'quvchilarning 60% i ingliz tilini, 50% i rus tilini, 30% i ikkalasini ham biladi. Tasodifiy o'quvchi bu tillardan birini ham bilmaslik ehtimolligi? &nbsp;A) 0,1 &nbsp;B) 0,2 &nbsp;C) 0,3 &nbsp;D) 0,4</li>
+    <li>1 dan 20 gacha sonlardan biri tanlandi. U 3 ga ham, 5 ga ham bo'linmaslik ehtimolligi? &nbsp;A) 11/20 &nbsp;B) 9/20 &nbsp;C) 1/2 &nbsp;D) 3/5</li>
+    <li>Qutida 5 ta oq va 3 ta qora shar bor. Qaytarmasdan 2 ta olindi. Birinchisi oq, ikkinchisi qora bo'lish ehtimolligi? &nbsp;A) 15/64 &nbsp;B) 15/56 &nbsp;C) 15/28 &nbsp;D) 1/2</li>
+    <li>Uskunaning 3 ta erkli detali bir yilda 0,1; 0,2; 0,3 ehtimollik bilan buziladi. Hammasi soz ishlash ehtimolligi? &nbsp;A) 0,006 &nbsp;B) 0,4 &nbsp;C) 0,504 &nbsp;D) 0,6</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> P(A ∩ B) = 0,4 · 0,5 = 0,2; 0,4 + 0,5 − 0,2 = 0,7.</p>
+    <p><b>2) B.</b> Kamida bittasini biladi: 0,6 + 0,5 − 0,3 = 0,8; hech birini bilmaydi: 1 − 0,8 = 0,2.</p>
+    <p><b>3) A.</b> 3 ga bo'linadigan 6 ta, 5 ga 4 ta, ikkalasiga 1 ta (15): 6 + 4 − 1 = 9; bo'linmaydiganlar 11 ta.</p>
+    <p><b>4) B.</b> 5/8 · 3/7 = 15/56.</p>
+    <p><b>5) C.</b> 0,9 · 0,8 · 0,7 = 0,504.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>P(A) = 0,3 bo'lsa, P(Ā) ni toping.</li>
+        <li>P(A) = 1/2, P(B) = 1/3, P(A ∩ B) = 1/6. P(A ∪ B) ni toping.</li>
+        <li>Tanga 4 marta tashlandi. To'rt marta ham raqam tushish ehtimolligini toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>A va B birgalikda bo'lmagan, P(A) = 0,25, P(B) = 0,45. P(A ∪ B) va P(Ā ∩ B̄) ni toping.</li>
+        <li>Qutida 4 ta oq va 3 ta qora shar bor. Qaytarmasdan olingan 2 ta sharning ikkalasi ham qora bo'lish ehtimolligini toping.</li>
+        <li>P(A) = 0,5, P(A ∩ B) = 0,15. P(B | A) ni toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>Ikki talabaning imtihondan o'tish ehtimolliklari 0,8 va 0,7. Kamida bittasi o'tish ehtimolligini toping.</li>
+        <li>Soqqa 3 marta tashlandi. Kamida bir marta 6 tushish ehtimolligini toping.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 0,7; 2) 1/2 + 1/3 − 1/6 = 2/3; 3) (1/2)⁴ = 1/16.</p>
+    <p><b>B:</b> 1) 0,7 va 1 − 0,7 = 0,3; 2) 3/7 · 2/6 = 1/7; 3) 0,15/0,5 = 0,3.</p>
+    <p><b>C:</b> 1) 1 − 0,2 · 0,3 = 0,94; 2) 1 − (5/6)³ = 1 − 125/216 = 91/216.</p>
+  </details>
+</div>
+
+</div>

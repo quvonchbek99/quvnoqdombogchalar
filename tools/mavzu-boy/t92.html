@@ -1,0 +1,179 @@
+<!-- 92-mavzu: Ehtimollik: klassik ta'rif (Gemini + Qwen + DeepSeek variantlari asosida, Claude tahriri va tekshiruvi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p>Ertaga yomg'ir yog'adimi? Tanga tashlansa, gerb tushadimi? Imtihonda o'zimiz o'qigan bilet chiqadimi? Natijasi oldindan aniq bo'lmagan bunday jarayonlar <b>tasodifiy tajriba</b> (sinov) deyiladi. <b>Ehtimollik</b> — tasodifiy hodisaning ro'y berish imkoniyatini 0 dan 1 gacha bo'lgan son bilan ifodalovchi o'lchov.</p>
+  <ul class="mz-list">
+    <li><b>Elementar natija</b> — tajribaning bitta mumkin bo'lgan oxiri (soqqada «4 ochko»).</li>
+    <li><b>Tasodifiy hodisa</b> — ro'y berishi ham, bermasligi ham mumkin (soqqada juft ochko tushishi).</li>
+    <li><b>Muqarrar hodisa</b> — albatta ro'y beradi (soqqada 7 dan kichik ochko), P = 1.</li>
+    <li><b>Mumkin bo'lmagan hodisa</b> — hech qachon ro'y bermaydi (oddiy soqqada 8 ochko), P = 0.</li>
+  </ul>
+  <p><b>Klassik ta'rif.</b> Agar tajribaning n ta natijasi chekli, bir-birini istisno qiladigan va <b>teng imkoniyatli</b> bo'lsa, A hodisaning ehtimolligi — unga qulay natijalar soni m ning barcha natijalar soni n ga nisbati.</p>
+  <p><b>Hayotiy misol.</b> Sinfda 25 o'quvchi bor, ulardan 5 tasi uy vazifasini bajarmagan. O'qituvchi jurnaldan tasodifan bittasini doskaga chaqirsa, vazifa bajarmagan o'quvchi chiqish ehtimolligi 5/25 = 0,2, ya'ni 20%. Sug'urta, ob-havo prognozi, sifat nazorati va sun'iy intellekt ham shu hisobga tayanadi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va xossalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Klassik ta'rif</span>$$P(A) = \frac{m}{n}$$</div>
+    <div class="mz-f"><span class="mz-fl">Chegaralar</span>$$0 \le P(A) \le 1$$</div>
+    <div class="mz-f"><span class="mz-fl">Muqarrar hodisa (m = n)</span>$$P(\Omega) = 1$$</div>
+    <div class="mz-f"><span class="mz-fl">Mumkin bo'lmagan hodisa (m = 0)</span>$$P(\varnothing) = 0$$</div>
+    <div class="mz-f"><span class="mz-fl">Qarama-qarshi hodisa</span>$$P(\overline{A}) = 1 - P(A)$$</div>
+    <div class="mz-f"><span class="mz-fl">Guruhlash (n va m ni sanash uchun)</span>$$C_n^k = \frac{n!}{k!\,(n-k)!}$$</div>
+  </div>
+  <p class="mz-note">Formula faqat natijalar <b>teng imkoniyatli</b> bo'lganda ishlaydi. Bir tomoni og'irroq soqqa yoki «2 ta gerb / 2 ta raqam / aralash» kabi teng bo'lmagan natijalarga uni qo'llab bo'lmaydi. Ehtimollikni kasr, o'nli kasr yoki foizda yozish mumkin: 1/4 = 0,25 = 25%.</p>
+  <div class="mz-table"><table>
+    <tr><th>Tajriba</th><th>Barcha natijalar n</th><th>Qanday sanaladi</th></tr>
+    <tr><td>1 ta soqqa</td><td>6</td><td>{1, 2, 3, 4, 5, 6}</td></tr>
+    <tr><td>2 ta tanga</td><td>4</td><td>2 · 2: GG, GR, RG, RR</td></tr>
+    <tr><td>3 ta tanga</td><td>8</td><td>2 · 2 · 2</td></tr>
+    <tr><td>2 ta soqqa</td><td>36</td><td>6 · 6 juftlik (a; b)</td></tr>
+    <tr><td>N ta shardan k tasi olinadi</td><td>C<sub>N</sub><sup>k</sup></td><td>guruhlash</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">O'yin soqqasi tashlandi. 5 dan katta ochko tushish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Barcha natijalar: {1, 2, 3, 4, 5, 6}, n = 6.</span></li>
+      <li><span>5 dan katta faqat 6 ochko: m = 1.</span></li>
+      <li>$P = \dfrac{1}{6}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1/6.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">Qutida 3 ta oq va 5 ta qora shar bor. Tasodifan olingan shar oq bo'lish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Jami sharlar: n = 3 + 5 = 8.</span></li>
+      <li><span>Oq sharlar: m = 3.</span></li>
+      <li>$P = \dfrac{3}{8} = 0{,}375$</li>
+    </ol>
+    <div class="mz-ans">Javob: 3/8.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Ikkita o'yin soqqasi tashlandi. Tushgan ochkolar yig'indisi 7 ga teng bo'lish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Har bir soqqada 6 natija: n = 6 · 6 = 36. (2; 5) va (5; 2) — turli natijalar.</span></li>
+      <li><span>Yig'indisi 7: (1; 6), (2; 5), (3; 4), (4; 3), (5; 2), (6; 1) — m = 6.</span></li>
+      <li>$P = \dfrac{6}{36} = \dfrac{1}{6}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1/6.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">1 dan 20 gacha bo'lgan natural sonlardan tasodifan bittasi tanlandi. Uning 5 ga karrali bo'lish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Barcha sonlar: n = 20.</span></li>
+      <li><span>5 ga karralilar: 5, 10, 15, 20 — m = 4.</span></li>
+      <li>$P = \dfrac{4}{20} = \dfrac{1}{5} = 0{,}2$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1/5.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Qutida 6 ta qizil va 4 ta ko'k shar bor. Bir vaqtda 2 ta shar olindi. Ikkalasi ham qizil bo'lish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Tartib muhim emas — guruhlash. Barcha natijalar: </span>$n = C_{10}^2 = \dfrac{10\cdot 9}{2} = 45$</li>
+      <li><span>Qulay natijalar (6 qizildan 2 tasi): </span>$m = C_6^2 = \dfrac{6\cdot 5}{2} = 15$</li>
+      <li>$P = \dfrac{15}{45} = \dfrac{1}{3}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1/3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Qutida 5 ta oq va 4 ta qora shar bor. Tasodifan 3 ta shar olindi. Ulardan kamida bittasi qora bo'lish ehtimolligini toping.</p>
+    <ol class="mz-steps">
+      <li><span>«Kamida bitta» — qarama-qarshi hodisa qulay: Ā = «uchalasi ham oq».</span></li>
+      <li>$n = C_9^3 = \dfrac{9\cdot 8\cdot 7}{6} = 84,\qquad m_{\overline{A}} = C_5^3 = 10$</li>
+      <li>$P(\overline{A}) = \dfrac{10}{84} = \dfrac{5}{42}$</li>
+      <li>$P(A) = 1 - \dfrac{5}{42} = \dfrac{37}{42}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 37/42.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Kasrni teskari yozish.</b> P = n/m deb yozilsa, javob 1 dan katta chiqadi. Ehtimollik hech qachon 1 dan katta emas — m ≤ n.</li>
+    <li><b>Teng bo'lmagan natijalarni sanash.</b> 2 tanga uchun «2 gerb, 2 raqam, aralash» — 3 natija emas: aralash holat ikki xil (GR va RG), jami 4 natija.</li>
+    <li><b>Juftlik tartibini unutish.</b> Ikki soqqada (2; 5) va (5; 2) — alohida natijalar, n = 36, 21 emas.</li>
+    <li><b>«Kamida bitta» va «aynan bitta»ni adashtirish.</b> «Kamida bitta» 1, 2, 3 … holatlarning hammasini o'z ichiga oladi.</li>
+    <li><b>Guruhlash o'rniga o'rinlashtirish.</b> Bir vaqtda olingan sharlarda tartib muhim emas — Cₙᵏ ishlatiladi. Agar n va m ikkalasi bir xil usulda sanalsa, javob baribir to'g'ri chiqadi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Har doim avval <b>n</b> ni, keyin <b>m</b> ni toping; ikkalasini ham bir xil «tilda» (tartibli yoki tartibsiz) sanang.</li>
+    <li>«Kamida bitta», «hech bo'lmaganda bitta» — darhol P(A) = 1 − P(birortasi ham yo'q) ni qo'llang.</li>
+    <li>Ikki soqqa masalalari uchun 6 × 6 jadval chizing — yig'indi 7 bo'lgan kataklar diagonalda turadi.</li>
+    <li>Javobni oxirida qisqartiring va testdagi ko'rinishga keltiring: kasr, o'nli kasr yoki foiz.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>Qutida 5 ta qizil, 7 ta yashil va 8 ta sariq ruchka bor. Tasodifan olingan ruchka sariq bo'lmaslik ehtimolligini toping. &nbsp;A) 0,4 &nbsp;B) 0,6 &nbsp;C) 0,25 &nbsp;D) 0,35</li>
+    <li>Ikkita soqqa tashlandi. Ochkolar yig'indisi 8 dan katta bo'lish ehtimolligi qancha? &nbsp;A) 5/18 &nbsp;B) 1/6 &nbsp;C) 1/4 &nbsp;D) 1/9</li>
+    <li>10 dan 29 gacha (ikkalasi ham kiradi) sonlardan biri tanlandi. U 4 ga karrali bo'lish ehtimolligi qancha? &nbsp;A) 0,2 &nbsp;B) 0,25 &nbsp;C) 0,3 &nbsp;D) 0,15</li>
+    <li>Sinfda 12 o'g'il va 8 qiz bor. Tasodifan tanlangan 2 o'quvchining ikkalasi ham qiz bo'lish ehtimolligi qancha? &nbsp;A) 14/95 &nbsp;B) 4/25 &nbsp;C) 7/95 &nbsp;D) 28/95</li>
+    <li>A hodisaning ro'y bermaslik ehtimolligi ro'y berish ehtimolligidan 3 marta katta. P(A) ni toping. &nbsp;A) 0,2 &nbsp;B) 0,3 &nbsp;C) 0,25 &nbsp;D) 0,75</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> n = 20, sariq bo'lmaganlar m = 5 + 7 = 12: 12/20 = 0,6.</p>
+    <p><b>2) A.</b> Yig'indi 9: 4 ta, 10: 3 ta, 11: 2 ta, 12: 1 ta — m = 10; 10/36 = 5/18.</p>
+    <p><b>3) B.</b> n = 29 − 10 + 1 = 20; 12, 16, 20, 24, 28 — m = 5; 5/20 = 0,25.</p>
+    <p><b>4) A.</b> n = C₂₀² = 190, m = C₈² = 28; 28/190 = 14/95.</p>
+    <p><b>5) C.</b> P(A) = x, P(Ā) = 3x; x + 3x = 1 ⇒ x = 0,25.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>O'yin soqqasi tashlandi. Toq ochko tushish ehtimolligini toping.</li>
+        <li>Qutida 7 ta qizil va 3 ta ko'k shar bor. Olingan shar ko'k bo'lish ehtimolligini toping.</li>
+        <li>Ikkita tanga tashlandi. Ikkalasida ham gerb tushish ehtimolligini toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>«MATEMATIKA» so'zining harflari kartochkalarga yozildi. Tasodifan olingan kartochkada «A» harfi bo'lish ehtimolligini toping.</li>
+        <li>Ikkita soqqa tashlandi. Ochkolar ko'paytmasi 12 ga teng bo'lish ehtimolligini toping.</li>
+        <li>1 dan 50 gacha sonlardan biri tanlandi. U 7 ga karrali bo'lish ehtimolligini toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>Uchta tanga tashlandi. Aynan ikkita gerb tushish ehtimolligini toping.</li>
+        <li>Qutida 5 ta oq va 3 ta qora shar bor. Bir vaqtda 2 ta shar olindi. Ular turli rangda bo'lish ehtimolligini toping.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 3/6 = 1/2; 2) 3/10; 3) 1/4.</p>
+    <p><b>B:</b> 1) 10 harfdan 3 tasi «A»: 3/10; 2) (2; 6), (3; 4), (4; 3), (6; 2): 4/36 = 1/9; 3) 7, 14, …, 49 — 7 ta: 7/50.</p>
+    <p><b>C:</b> 1) GGR, GRG, RGG: 3/8; 2) n = C₈² = 28, m = 5 · 3 = 15: 15/28.</p>
+  </details>
+</div>
+
+</div>
