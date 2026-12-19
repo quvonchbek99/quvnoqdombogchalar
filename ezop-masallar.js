@@ -2650,5 +2650,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u kelajakdagi boylik haqidagi xayollari bilan ovora bo'lib, hozirgi qadamiga e'tibor bermadi", "Chunki u sutni ataylab yerga to'kmoqchi bo'ldi", "Chunki bozorga juda sekin borardi"],
     javob: 0,
     izoh: "Qiz hali bo'lmagan boylikni hisoblashga berilib, yo'ldagi haqiqiy vaziyatni unutdi. Kelajakni rejalashtirish foydali, lekin hozirgi qadamga e'tibor bermasa, qo'lidagi narsani ham yo'qotish mumkin."
+  },
+  {
+    id: "ez-323", mavzu: "mantiq", sarlavha: "Ikki eshikli ombor",
+    matn: "Tulki ikki eshikli omborning ortida go'sht bor-yo'qligini bilmoqchi bo'ldi. Go'sht ikki eshikdan aynan birining ortida turardi. Birinchi eshikda «Go'sht shu eshik ortida» deb, ikkinchisida «Go'sht bu eshik ortida emas» deb yozilgan edi. Tulki ikkala yozuv ham yolg'on ekanini bilardi.",
+    savol: "Tulki qaysi eshikni ochishi kerak?",
+    variantlar: ["Birinchi eshikni", "Ikkinchi eshikni", "Ikkala eshikni ham ochmasligi kerak"],
+    javob: 1,
+    izoh: "Birinchi yozuv yolg'on bo'lgani uchun go'sht birinchi eshik ortida emas. Demak, go'sht ikkinchi eshik ortida. Ikkinchi yozuv ham yolg'on bo'lishi bu xulosani tasdiqlaydi."
   }
 ];
