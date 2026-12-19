@@ -1027,6 +1027,7 @@
    * ================================================================= */
   var G = GAMES[(window.KAV_ID | 0) - 1] || GAMES[0];
   var TH = THEMES[G.th] || THEMES.neon;
+  try { document.documentElement.classList.add("kv-m-" + G.m); } catch (e) {}   // mexanikaga xos CSS (masalan, barmoq — yechim paneli klaviatura ustida)
   var MK = MECH[G.m];
   var FONT = TH.mono ? "'JetBrains Mono','Fira Code',Consolas,monospace" : "'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif";
   var LS_BEST = "kav.best." + G.id;
@@ -1083,6 +1084,8 @@
     "@keyframes kvpulse{50%{box-shadow:0 0 0 8px rgba(255,92,122,.25)}}",
     ".kv-banner{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;font-weight:900;font-size:clamp(26px,6vw,58px);text-shadow:0 0 24px currentColor,0 4px 0 #000;z-index:7;pointer-events:none;transition:transform .3s cubic-bezier(.2,1.6,.4,1),opacity .3s;white-space:normal;text-align:center;max-width:92vw;line-height:1.12}",
     ".kv-banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}",
+    "html.kv-m-barmoq .kv-teach{bottom:auto;top:calc(50% - 40px)}",
+    ".kv-banner.sm{top:24%;font-size:clamp(17px,3vw,26px);font-weight:800;background:rgba(8,12,24,.72);padding:8px 18px;border-radius:14px;text-shadow:0 0 12px currentColor;max-width:min(620px,90vw)}",
     ".kv-rep{display:inline-block;font-size:.45em;vertical-align:middle;background:#ffd479;color:#000;border-radius:999px;padding:3px 10px;text-shadow:none;margin-right:6px}",
     ".kv-miss{text-align:left;background:rgba(255,255,255,.04);border:1px solid #3a2a40;border-radius:12px;padding:10px 12px;margin:10px 0;max-height:190px;overflow:auto;font-size:14px;color:#e8ecff}",
     ".kv-miss div{padding:4px 0;border-bottom:1px dashed #ffffff18}.kv-miss div:last-child{border:0}",
@@ -1108,7 +1111,14 @@
   /* --- 🗣 Kuvi: xato qilganda dalda va pand-nasihat, yutuqlarda maqtov (ka-kuvi-dalda.js, ovozlar ovoz/k/ kutubxonasidan) --- */
   (function () { if (window.KuviDalda) return; var sc = document.createElement("script"); sc.src = KV_BASE + "ka-kuvi-dalda.js"; sc.async = true; document.head.appendChild(sc); })();
   var KUVI_TOP = { savat: 1, xotira: 1, poyga: 1, pianino: 1, barmoq: 1, tutish: 1, grafik: 1, yugurish: 1 };   // pastida savat/klaviatura/tugmalar bor
-  function kuvi(tur, o) { try { if (window.KuviDalda) { o = o || {}; if (KUVI_TOP[G.m]) o.joy = "top"; KuviDalda.ayt(tur, o); } } catch (e) {} }
+  function kuvi(tur, o) {
+    try {
+      if (!window.KuviDalda) return; o = o || {};
+      // tepada — savol matni ostida (yugurish/poyga savollari uzun, ustiga chiqmasin)
+      if (KUVI_TOP[G.m]) { o.joy = "top"; try { var r = qEl.getBoundingClientRect(); if (r.height && qEl.textContent) o.topPx = Math.round(r.bottom + 8); } catch (e) {} }
+      KuviDalda.ayt(tur, o);
+    } catch (e) {}
+  }
   setTimeout(function () {
     var kb = document.getElementById("kv-kuvi"); if (!kb) return;
     var on = function () { try { return localStorage.getItem("kav.kuvi") !== "0"; } catch (e) { return true; } };
@@ -1565,7 +1575,7 @@
   var bannerT = null, bq = [];
   function bannerShow() {
     if (!bq.length) { bannerEl.className = "kv-banner"; bannerT = null; return; }
-    var b = bq.shift(); bannerEl.textContent = b[0]; bannerEl.style.color = b[1] || "#fff"; bannerEl.className = "kv-banner"; void bannerEl.offsetWidth; bannerEl.className = "kv-banner on";
+    var b = bq.shift(); bannerEl.textContent = b[0]; bannerEl.style.color = b[1] || "#fff"; var sm = String(b[0]).length > 24 ? " sm" : ""; bannerEl.className = "kv-banner" + sm; void bannerEl.offsetWidth; bannerEl.className = "kv-banner on" + sm;
     bannerT = setTimeout(bannerShow, bq.length ? 1000 : 1300);
   }
   function banner(t, c) { if (bq.length > 3) bq.shift(); bq.push([t, c]); if (!bannerT) bannerShow(); }
@@ -1803,7 +1813,7 @@
       var gr = ctx.createRadialGradient(g.cx - g.pr * 0.4, g.cy - g.pr * 0.4, g.pr * 0.1, g.cx, g.cy, g.pr);
       gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.25, TH.acc); gr.addColorStop(1, TH.acc2 + "44");
       ctx.fillStyle = gr; ctx.shadowColor = TH.acc; ctx.shadowBlur = 50; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.pr, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.fillStyle = "#000"; ctx.globalAlpha = 0.65; ctx.font = "900 " + Math.min(g.pr * 0.42, g.pr * 1.55 / Math.max(3, q.q.length * 0.6)) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(q.q, g.cx, g.cy); ctx.globalAlpha = 1;
+      ctx.fillStyle = "#000"; ctx.globalAlpha = 0.65; ctx.font = "900 " + (g.pr * 0.9) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", g.cx, g.cy + g.pr * 0.05); ctx.globalAlpha = 1;   // savol tepada yozilgan — sayyorada katta «?»
     }
     function ring(g, front) {
       ctx.lineWidth = 3; for (var k = 0; k < 3; k++) { ctx.strokeStyle = TH.acc + (k ? "33" : "77"); ctx.beginPath(); ctx.ellipse(g.cx, g.cy, g.rx * (1 - k * 0.07), g.ry * (1 - k * 0.07), 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke(); }
@@ -2029,7 +2039,7 @@
     return {
       start: function () { setQ(rule.n); },
       update: function (dt) {
-        spawnT -= dt; if (spawnT <= 0) { spawn(); if (Math.random() < 0.3 + lvl() * 0.05) spawn(); spawnT = Math.max(0.55, 1.2 - lvl() * 0.07); }
+        spawnT -= dt; if (spawnT <= 0) { spawn(); if (Math.random() < 0.45 + lvl() * 0.05) spawn(); spawnT = Math.max(0.5, 0.95 - lvl() * 0.07); }
         for (var i = items.length - 1; i >= 0; i--) {
           var t = items[i]; t.vy += t.g * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.rot += t.vr * dt;
           if (t.y > H + t.r * 2 && t.vy > 0) { items.splice(i, 1); continue; }
@@ -2262,13 +2272,14 @@
       },
       draw: function () {
         var g = geo();
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.shadowColor = TH.acc; ctx.shadowBlur = 16; ctx.beginPath(); ctx.moveTo(g.x0, g.y); ctx.lineTo(g.x1, g.y); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = TH.acc + "1f"; ctx.fillRect(g.x0 - 10, g.y - 34, g.x1 - g.x0 + 20, 68);   // yorqin «yo'lak» — o'q yaqqol ko'rinsin
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 6; ctx.shadowColor = TH.acc; ctx.shadowBlur = 18; ctx.beginPath(); ctx.moveTo(g.x0, g.y); ctx.lineTo(g.x1, g.y); ctx.stroke(); ctx.shadowBlur = 0;
         ctx.beginPath(); ctx.moveTo(g.x1 + 18, g.y); ctx.lineTo(g.x1 + 2, g.y - 9); ctx.lineTo(g.x1 + 2, g.y + 9); ctx.fillStyle = "#fff"; ctx.fill();
         var steps = Math.round((L.max - L.min) / L.ticks);
         for (var i = 0; i <= steps; i++) {
           var v = L.min + i * L.ticks, x = xOf(v), major = Math.abs(v - Math.round(v)) < 1e-9;
-          ctx.strokeStyle = major ? "#fff" : "#ffffff88"; ctx.lineWidth = major ? 3 : 2; ctx.beginPath(); ctx.moveTo(x, g.y - (major ? 16 : 9)); ctx.lineTo(x, g.y + (major ? 16 : 9)); ctx.stroke();
-          if (major && (steps <= 12 || W >= 700 || Math.round(v) % 2 === 0)) { ctx.fillStyle = "#fff"; ctx.font = "700 " + (U * 2.6 + 8) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(mstr(Math.round(v * 100) / 100), x, g.y + 22); }
+          ctx.strokeStyle = major ? "#fff" : "#ffffff88"; ctx.lineWidth = major ? 4 : 2; ctx.beginPath(); ctx.moveTo(x, g.y - (major ? 22 : 12)); ctx.lineTo(x, g.y + (major ? 22 : 12)); ctx.stroke();
+          if (major && (steps <= 12 || W >= 700 || Math.round(v) % 2 === 0)) { ctx.fillStyle = "#fff"; ctx.font = "800 " + (U * 3.2 + 10) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(mstr(Math.round(v * 100) / 100), x, g.y + 28); }
         }
         // kichik bo'linmalar (o'nliklar)
         if (L.ticks === 1) for (var j = 0; j <= (L.max - L.min) * 10; j++) { if (j % 10 === 0) continue; var xx = xOf(L.min + j / 10); ctx.strokeStyle = "#ffffff33"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xx, g.y - 5); ctx.lineTo(xx, g.y + 5); ctx.stroke(); }
@@ -2283,6 +2294,22 @@
   };
 
   // ---------- Burchak ----------
+  // Transportir (0°–180°): har 10° da belgi, har 30° da raqam — burchak o'yinlarida bo'sh ekran o'rniga
+  function protractor(cx, cy, R, a) {
+    ctx.save(); ctx.globalAlpha = a;
+    var gr = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R); gr.addColorStop(0, TH.acc + "10"); gr.addColorStop(1, TH.acc + "30");
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.arc(cx, cy, R, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = TH.acc; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.55, Math.PI, 0); ctx.strokeStyle = TH.acc + "88"; ctx.lineWidth = 2; ctx.stroke();
+    for (var d = 0; d <= 180; d += 5) {
+      var t = d * Math.PI / 180, k = d % 30 === 0 ? 0.86 : d % 10 === 0 ? 0.91 : 0.95, x1 = cx + Math.cos(t) * R, y1 = cy - Math.sin(t) * R;
+      ctx.strokeStyle = d % 10 === 0 ? "#ffffffcc" : "#ffffff66"; ctx.lineWidth = d % 30 === 0 ? 3 : 1.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(cx + Math.cos(t) * R * k, cy - Math.sin(t) * R * k); ctx.stroke();
+      if (d % 30 === 0) { ctx.fillStyle = "#fff"; ctx.font = "800 " + Math.max(12, R * 0.07) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(d + "°", cx + Math.cos(t) * R * 0.76, cy - Math.sin(t) * R * 0.76); }
+    }
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill();
+    ctx.restore();
+  }
   M.burchak = function () {
     var A = ANGLES[G.k], tg = null, holdT = 0, cur = null;
     var hintT = 0, offT = 0, inTol = false, lastSec = 0;
@@ -2337,8 +2364,14 @@
         needTxt = cur == null ? "" : inTol ? "✔ Ushlab turing: " + Math.max(1, Math.ceil(HOLD_A - holdT)) + " s" : (((tg.a - cur + 180) % 180) < 90 ? "⤴ yana +" : "⤵ yana −") + Math.round(diff) + "°";
       },
       draw: function () {
-        var l = line(); if (!l) { ctx.fillStyle = "#cfd8ef"; ctx.font = "600 16px " + FONT; ctx.textAlign = "center"; ctx.fillText(mouseMode ? "Ekranni bosib burchak yasang" : "Qo'lni (yoki ikkala qo'lni) kameraga ko'rsating · ekranga bosish, raqam yozish yoki 🎤 aytish ham mumkin", W / 2, H * 0.5); return; }
+        var l = line(), z = safeZone(), Rp = Math.min(W * 0.36, (z.b - z.t) * 0.62);
+        if (!l) {
+          protractor(W / 2, z.b - 30, Rp, 0.9);
+          ctx.fillStyle = "#e6ecff"; ctx.font = "700 " + (U * 1.6 + 13) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+          ctx.fillText(mouseMode ? "👆 Transportir markazidan sudrab burchak yasang" : "✋ Qo'lni kameraga ko'rsating · ekranga bosish yoki raqam yozish ham mumkin", W / 2, z.b - Rp - 50); return;
+        }
         var c = l.a, ang = cur * Math.PI / 180, R0 = Math.max(60, Math.min(W, H) * 0.16);
+        protractor(c.x, c.y, R0 * 1.9, 0.35);
         var dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
         ctx.strokeStyle = "#ffffff55"; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(c.x - R0 * 1.6, c.y); ctx.lineTo(c.x + R0 * 1.8, c.y); ctx.stroke(); ctx.setLineDash([]);
         var ok = inTol;

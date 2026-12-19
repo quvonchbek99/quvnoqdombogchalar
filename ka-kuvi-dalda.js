@@ -65,22 +65,22 @@
   function css() {
     if (document.getElementById("kvd-css")) return;
     var s = document.createElement("style"); s.id = "kvd-css";
-    s.textContent = ".kvd{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:30;max-width:min(300px,62vw);display:flex;gap:8px;align-items:flex-end;pointer-events:none;" +
+    s.textContent = ".kvd{position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:30;max-width:min(250px,52vw);display:flex;gap:8px;align-items:flex-end;pointer-events:none;" +
       "opacity:0;transform:translateY(10px) scale(.96);transition:opacity .25s,transform .25s}.kvd.on{opacity:1;transform:none}" +
       ".kvd i{font-style:normal;font-size:30px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}" +
-      ".kvd b{display:block;background:#fff;color:#1d2230;font:700 15px/1.35 system-ui,sans-serif;padding:9px 13px;border-radius:16px 16px 16px 4px;box-shadow:0 6px 18px rgba(0,0,0,.3)}" +
+      ".kvd b{display:block;background:rgba(255,255,255,.94);color:#1d2230;font:700 14px/1.35 system-ui,sans-serif;padding:9px 13px;border-radius:16px 16px 16px 4px;box-shadow:0 6px 18px rgba(0,0,0,.3)}" +
       ".kvd b small{display:block;font-size:11px;color:#16a34a;font-weight:800;margin-bottom:1px}" +
       ".kvd.top{bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));max-width:min(250px,42vw)}.kvd.top b{font-size:13.5px;padding:7px 11px}.kvd.top i{font-size:24px}" +
       "@media (prefers-reduced-motion:reduce){.kvd{transition:none}}";
     document.head.appendChild(s);
   }
   var FACE = { happy: "😄", love: "🥰", think: "🤔", wow: "🤩", sad: "🥺" };
-  function bubble(t, mood, joy) {
+  function bubble(t, mood, joy, topPx) {
     css();
     if (!el) { el = document.createElement("div"); el.className = "kvd"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
     el.innerHTML = "<i>" + (FACE[mood] || "🤖") + "</i><b><small>Kuvi</small></b>";
     el.querySelector("b").appendChild(document.createTextNode(t));
-    el.classList.toggle("top", joy === "top"); el.classList.add("on"); clearTimeout(hideT);
+    el.classList.toggle("top", joy === "top"); el.style.top = joy === "top" && topPx ? topPx + "px" : ""; el.classList.add("on"); clearTimeout(hideT);
     hideT = setTimeout(function () { el.classList.remove("on"); }, Math.min(6500, 2200 + t.length * 45));
     try { window.postMessage({ kuviMood: mood === "think" ? "think" : mood }, location.origin); } catch (e) {} // sayt bo'ylab Kuvi yuzi ham o'zgaradi
   }
@@ -99,7 +99,7 @@
     var p = pick(tur); if (!p) return;
     var text = p[0], mood = o.mood || p[1];
     (o.ustiga || []).forEach(function (t2) { var q = pick(t2); if (q) text += " " + q[0]; });
-    bubble(text, mood, o.joy);
+    bubble(text, mood, o.joy, o.topPx);
     if (!on()) return;
     var now = Date.now();
     if (!o.muhim && now < busyTill) return;          // Kuvi gapirib turgan bo'lsa — faqat yozuv chiqadi, ovoz ustma-ust tushmaydi
