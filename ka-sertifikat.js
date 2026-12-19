@@ -25,11 +25,13 @@
     if (d.full && d.name && d.name !== d.full) o.m = d.name;
     if (d.group) o.g = String(d.group); if (d.rank) { o.r = d.rank; o.o = d.of; } if (d.kind) o.k = d.kind;
     if (d.unvon && d.unvon.name) o.u = [d.unvon.name, d.unvon.stars | 0];
+    if (d.theme) { o.h = d.theme; delete o.u; if (d.games) o.n2 = d.games; }
     o.x = certNo(d); return o;
   }
   function unpackD(o) {
     var d = { full: o.n, name: o.m || o.n, topic: o.t, correct: o.c, total: o.a, score: o.s, date: o.d, group: o.g || "", rank: o.r || 0, of: o.o || 0, kind: o.k || "" };
     if (o.u) d.unvon = { name: o.u[0], stars: o.u[1] };
+    if (o.h) { d.theme = o.h; if (o.n2) d.games = o.n2; }
     if (!d.kind) delete d.kind; return d;
   }
   function verifyUrl(d) { return VERIFY + b64u(JSON.stringify(packD(d))); }
@@ -72,7 +74,7 @@
   function certNo(d) { var h = hash([d.full || d.name, d.topic, d.date, d.score, d.correct].join("|")); return "KA-" + ("000000" + h).slice(-6); }
   // Faol ishtirokchi: 1–3-o'rin emas va natija 70% dan past (lekin kamida bitta to'g'ri javob bor)
   function isFaol(d) { var a = d.total ? (d.correct || 0) / d.total : 0; return !(d.rank >= 1 && d.rank <= 3) && d.correct > 0 && a < 0.7 && d.kind !== "KURS SERTIFIKATI"; }
-  function kindOf(d) { if (isFaol(d)) return "FAOL ISHTIROKCHI SERTIFIKATI"; return d.kind || (d.correct && d.rank === 1 ? "1-O'RIN · G'OLIB" : d.correct && d.rank === 2 ? "2-O'RIN · SOVRINDOR" : d.correct && d.rank === 3 ? "3-O'RIN · SOVRINDOR" : "JONLI VIKTORINA"); }
+  function kindOf(d) { if (d.theme === "gold") return "OLTIN SERTIFIKAT · FAXRIY"; if (isFaol(d)) return "FAOL ISHTIROKCHI SERTIFIKATI"; return d.kind || (d.correct && d.rank === 1 ? "1-O'RIN · G'OLIB" : d.correct && d.rank === 2 ? "2-O'RIN · SOVRINDOR" : d.correct && d.rank === 3 ? "3-O'RIN · SOVRINDOR" : "JONLI VIKTORINA"); }
   /* Unvon — o'quvchi nechta savolni to'g'ri yechganiga qarab (fan nomidan qat'i nazar).
      [chegara (aniqlik ulushi), unvon, yulduzlar, ekrandagi belgi] */
   var UNVON = [[1, "Mutlaq bilimdon", 5, "🏆"], [0.9, "Oltin bilimdon", 5, "🥇"], [0.75, "Kumush bilimdon", 4, "🥈"], [0.6, "Bronza bilimdon", 3, "🥉"],
@@ -90,6 +92,8 @@
 
   /* Ranglar: d.bw = true bo'lsa — oq-qora (printer uchun), aks holda rangli (sayt ranglari: binafsha–ko'k–to'q sariq + oltin) */
   function palette(d) {
+    if (d && d.theme === "gold" && !d.bw) return { bw: false, gold3: true, ink: "#3b2604", text: "#5a3f0d", name: "#4a2c00", title: null, accent: "#8a5a00", accent2: "#a8740c", gold: "#b8860b", frame: null, line: "#c99a1e", star: "#f2b01e",
+      boxes: [["#a8740c", "#fff4cc"], ["#a8740c", "#fff4cc"], ["#a8740c", "#fff4cc"], ["#a8740c", "#fff4cc"]] };
     if (d && d.bw) return { bw: true, ink: INK, text: INK, name: INK, title: INK, accent: INK, accent2: INK, gold: INK, frame: INK, line: INK, star: INK, boxes: [[INK, null], [INK, null], [INK, null], [INK, null]] };
     return { bw: false, ink: "#1d1640", text: "#3a3558", name: "#2a1a7a", title: null, accent: "#5b3df0", accent2: "#2f6df6", gold: "#c99a1e", frame: null, line: "#d4a72c", star: "#f2b01e",
       boxes: [["#6c4cf5", "#f1edff"], ["#2f6df6", "#e8f1ff"], ["#ef7a1a", "#fff2e5"], ["#1e9e5a", "#e7f8ee"]] };
@@ -113,17 +117,20 @@
     var ctx = c.getContext("2d"), cx = W / 2;
     if (P.bw) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, Hh); }
     else {
-      var bg = ctx.createLinearGradient(0, 0, W, Hh); bg.addColorStop(0, "#fffaf0"); bg.addColorStop(0.5, "#ffffff"); bg.addColorStop(1, "#f4f0ff"); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, Hh);
-      [[0, 0, "rgba(108,76,245,.16)"], [W, Hh, "rgba(239,122,26,.14)"], [W, 0, "rgba(47,109,246,.10)"], [0, Hh, "rgba(30,158,90,.08)"]].forEach(function (b) {
+      var bg = ctx.createLinearGradient(0, 0, W, Hh);
+      if (P.gold3) { bg.addColorStop(0, "#fff3c4"); bg.addColorStop(0.5, "#fffdf3"); bg.addColorStop(1, "#ffe9a8"); } else { bg.addColorStop(0, "#fffaf0"); bg.addColorStop(0.5, "#ffffff"); bg.addColorStop(1, "#f4f0ff"); }
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, Hh);
+      (P.gold3 ? [[0, 0, "rgba(242,176,30,.30)"], [W, Hh, "rgba(201,154,30,.30)"], [W, 0, "rgba(255,215,90,.22)"], [0, Hh, "rgba(255,215,90,.22)"]] :
+      [[0, 0, "rgba(108,76,245,.16)"], [W, Hh, "rgba(239,122,26,.14)"], [W, 0, "rgba(47,109,246,.10)"], [0, Hh, "rgba(30,158,90,.08)"]]).forEach(function (b) {
         var rg = ctx.createRadialGradient(b[0], b[1], 0, b[0], b[1], 620 * k); rg.addColorStop(0, b[2]); rg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, Hh);
       });
       // fon naqshi: xira π va formulalar
-      ctx.save(); ctx.globalAlpha = 0.045; ctx.fillStyle = "#5b3df0"; ctx.textAlign = "center"; ctx.font = "bold " + Math.round(520 * k) + "px " + SERIF; ctx.fillText("π", cx, Hh * 0.74); ctx.restore();
+      ctx.save(); ctx.globalAlpha = P.gold3 ? 0.07 : 0.045; ctx.fillStyle = P.gold3 ? "#b8860b" : "#5b3df0"; ctx.textAlign = "center"; ctx.font = "bold " + Math.round(520 * k) + "px " + SERIF; ctx.fillText("π", cx, Hh * 0.74); ctx.restore();
     }
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     // ramka
-    var fr = P.bw ? INK : (function () { var g = ctx.createLinearGradient(0, 0, W, Hh); g.addColorStop(0, "#6c4cf5"); g.addColorStop(0.5, "#2f6df6"); g.addColorStop(1, "#ef7a1a"); return g; })();
-    ctx.strokeStyle = fr; ctx.lineWidth = (P.bw ? 9 : 16) * k; ctx.strokeRect(36 * k, 36 * k, W - 72 * k, Hh - 72 * k);
+    var fr = P.bw ? INK : P.gold3 ? goldGrad(ctx, 0, W) : (function () { var g = ctx.createLinearGradient(0, 0, W, Hh); g.addColorStop(0, "#6c4cf5"); g.addColorStop(0.5, "#2f6df6"); g.addColorStop(1, "#ef7a1a"); return g; })();
+    ctx.strokeStyle = fr; ctx.lineWidth = (P.bw ? 9 : P.gold3 ? 24 : 16) * k; ctx.strokeRect(36 * k, 36 * k, W - 72 * k, Hh - 72 * k);
     ctx.strokeStyle = P.bw ? INK : goldGrad(ctx, 0, W);
     ctx.lineWidth = (P.bw ? 2 : 3) * k; ctx.strokeRect(58 * k, 58 * k, W - 116 * k, Hh - 116 * k);
     ctx.lineWidth = 1 * k; ctx.strokeRect(66 * k, 66 * k, W - 132 * k, Hh - 132 * k);
@@ -131,7 +138,7 @@
     corner(ctx, 82 * k, 82 * k, 1, 1, k); corner(ctx, W - 82 * k, 82 * k, -1, 1, k); corner(ctx, 82 * k, Hh - 82 * k, 1, -1, k); corner(ctx, W - 82 * k, Hh - 82 * k, -1, -1, k);
     // gerb: doira ichida π
     var ey = 168 * k;
-    if (!P.bw) { var eg = ctx.createLinearGradient(cx - 56 * k, ey - 56 * k, cx + 56 * k, ey + 56 * k); eg.addColorStop(0, "#6c4cf5"); eg.addColorStop(1, "#2f6df6"); ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(cx, ey, 56 * k, 0, Math.PI * 2); ctx.fill(); }
+    if (!P.bw) { var eg = ctx.createLinearGradient(cx - 56 * k, ey - 56 * k, cx + 56 * k, ey + 56 * k); eg.addColorStop(0, P.gold3 ? "#c99a1e" : "#6c4cf5"); eg.addColorStop(1, P.gold3 ? "#7a4f00" : "#2f6df6"); ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(cx, ey, 56 * k, 0, Math.PI * 2); ctx.fill(); }
     ctx.strokeStyle = P.bw ? INK : P.gold;
     ctx.lineWidth = 4 * k; ctx.beginPath(); ctx.arc(cx, ey, 56 * k, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = P.bw ? INK : "#fff3c4"; ctx.lineWidth = 1.2 * k; ctx.beginPath(); ctx.arc(cx, ey, 47 * k, 0, Math.PI * 2); ctx.stroke();
@@ -141,7 +148,7 @@
     ctx.fillStyle = P.accent; ctx.font = "bold " + Math.round(25 * k) + "px " + SANS; spaced(ctx, "KUVONCH ACADEMY", cx, 272 * k, 9 * k);
     // sarlavha
     ctx.font = "bold " + Math.round(104 * k) + "px " + SERIF;
-    if (!P.bw) { ctx.save(); ctx.fillStyle = "rgba(91,61,240,.18)"; spaced(ctx, "SERTIFIKAT", cx + 4 * k, 396 * k, 16 * k); ctx.restore(); ctx.fillStyle = goldGrad(ctx, cx - 420 * k, cx + 420 * k); }
+    if (!P.bw) { ctx.save(); ctx.fillStyle = P.gold3 ? "rgba(90,55,0,.28)" : "rgba(91,61,240,.18)"; spaced(ctx, "SERTIFIKAT", cx + 4 * k, 396 * k, 16 * k); ctx.restore(); ctx.fillStyle = goldGrad(ctx, cx - 420 * k, cx + 420 * k); }
     else ctx.fillStyle = INK;
     spaced(ctx, "SERTIFIKAT", cx, 392 * k, 16 * k);
     var kind = kindOf(d);
@@ -160,16 +167,17 @@
     // unvon: yulduzlar + unvon nomi
     var u = d.unvon && d.unvon.name ? d.unvon : unvon(d.correct, d.total), faol = isFaol(d);
     if (faol) u = { name: "Faol ishtirokchi", stars: Math.max(1, Math.min(3, u.stars || 1)) };
+    if (d.theme === "gold") u = { name: "Oltin bilimdon", stars: 5 };
     ctx.lineWidth = 2 * k; ctx.strokeStyle = P.bw ? INK : P.gold; ctx.fillStyle = P.bw ? INK : P.star;
     for (var si = 0; si < 5; si++) star(ctx, cx + (si - 2) * 46 * k, (y + 44) * k, 17 * k, si < u.stars);
     if (!P.bw) for (si = 0; si < u.stars; si++) star(ctx, cx + (si - 2) * 46 * k, (y + 44) * k, 17 * k, false);
-    ctx.fillStyle = P.bw ? INK : "#e0661a"; ctx.font = "bold " + Math.round(38 * k) + "px " + SERIF; var uw = spaced(ctx, u.name.toUpperCase(), cx, (y + 100) * k, 6 * k);
+    ctx.fillStyle = P.bw ? INK : P.gold3 ? "#8a5a00" : "#e0661a"; ctx.font = "bold " + Math.round(38 * k) + "px " + SERIF; var uw = spaced(ctx, u.name.toUpperCase(), cx, (y + 100) * k, 6 * k);
     ctx.fillStyle = P.text; ctx.font = "italic " + Math.round(20 * k) + "px " + SERIF; ctx.fillText("unvoni", cx, (y + 126) * k);
     ctx.strokeStyle = P.line; ctx.lineWidth = 1.2 * k; ctx.beginPath(); ctx.moveTo(cx - uw / 2 - 30 * k, (y + 88) * k); ctx.lineTo(cx - uw / 2 - 120 * k, (y + 88) * k); ctx.moveTo(cx + uw / 2 + 30 * k, (y + 88) * k); ctx.lineTo(cx + uw / 2 + 120 * k, (y + 88) * k); ctx.stroke();
     // matn
     var topic = String(d.topic || "Jonli viktorina");
     var joy = d.kind === "O'YIN SERTIFIKATI" ? "o'yinda" : d.rank ? "jonli viktorinada" : "viktorinada";
-    var body = faol ? "«" + topic + "» bo'yicha " + joy + " faol ishtirok etib, " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berdi" + (d.rank && d.of ? " (" + d.of + " nafar ishtirokchi orasida " + d.rank + "-o'rin)" : "") + ". Bilimga intilishingiz uchun rahmat!" :
+    var body = d.theme === "gold" ? "«" + topic + "»da " + (d.games ? d.games + " marta ishtirok etib, " : "") + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berdi. Yuqori natijalari, tirishqoqligi va bilimga intilishi uchun oltin sertifikat bilan taqdirlanadi." : faol ? "«" + topic + "» bo'yicha " + joy + " faol ishtirok etib, " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berdi" + (d.rank && d.of ? " (" + d.of + " nafar ishtirokchi orasida " + d.rank + "-o'rin)" : "") + ". Bilimga intilishingiz uchun rahmat!" :
       d.body ? String(d.body) : d.kind === "KURS SERTIFIKATI" ? "«" + topic.replace(/^Kurs:\s*/, "") + "» kursini muvaffaqiyatli tugatdi: " + d.total + " ta mavzuning barchasini o'zlashtirdi, o'rtacha natija " + (d.score || 0) + "%." : d.kind === "O'YIN SERTIFIKATI" ? "«" + topic + "» bo'yicha o'yinda " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berib, «" + u.name + "» unvoniga sazovor bo'ldi." : d.correct && !d.rank ? "«" + topic + "» bo'yicha viktorinada " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berib, «" + u.name + "» unvoniga sazovor bo'ldi." :
       d.correct ? "«" + topic + "» bo'yicha jonli viktorinada " + d.total + " ta savoldan " + d.correct + " tasiga to'g'ri javob berib, " +
       d.of + " nafar ishtirokchi orasida " + d.rank + "-o'rinni egalladi va «" + u.name + "» unvoniga sazovor bo'ldi." :
@@ -182,7 +190,7 @@
     lines.forEach(function (ln, j) { ctx.fillText(ln, cx, (ly + j * lh) * k); });
     // natija qutilari
     var acc = d.total ? Math.round(d.correct / d.total * 100) : 0;
-    var boxes = [["O'RIN", d.rank ? d.rank + " / " + d.of : "—"], ["TO'G'RI JAVOB", d.correct + " / " + d.total], ["ANIQLIK", acc + "%"], ["OCHKO", String(d.score || 0)]];
+    var boxes = d.theme === "gold" ? [["O'YINLAR", d.games ? String(d.games) : "—"], ["TO'G'RI JAVOB", d.correct + " / " + d.total], ["ANIQLIK", acc + "%"], ["GURUH", d.group || "—"]] : [["O'RIN", d.rank ? d.rank + " / " + d.of : "—"], ["TO'G'RI JAVOB", d.correct + " / " + d.total], ["ANIQLIK", acc + "%"], ["OCHKO", String(d.score || 0)]];
     var bw = 250 * k, gap = 34 * k, bx = cx - (boxes.length * bw + (boxes.length - 1) * gap) / 2, by = 912 * k, bh = 88 * k;
     boxes.forEach(function (b, j) {
       var x = bx + j * (bw + gap), bc = P.boxes[j][0], bf = P.boxes[j][1];
@@ -196,7 +204,7 @@
     // QR kod — skaner qilinsa kuvonch.uz da sertifikat tekshiriladi
     if (!d.noQr) {
       var qs = 150 * k, qx = W - 262 * k, qy = 846 * k;
-      if (drawQr(ctx, verifyUrl(d), qx, qy, qs, P.bw ? "#000" : "#2a1a7a")) {
+      if (drawQr(ctx, verifyUrl(d), qx, qy, qs, P.bw ? "#000" : P.gold3 ? "#3b2604" : "#2a1a7a")) {
         ctx.strokeStyle = P.bw ? INK : P.gold; ctx.lineWidth = 2 * k; ctx.strokeRect(qx - 4 * k, qy - 4 * k, qs + 8 * k, qs + 8 * k);
         ctx.fillStyle = P.text; ctx.font = "bold " + Math.round(14 * k) + "px " + SANS; ctx.fillText("Skaner qiling — tekshirish", qx + qs / 2, qy + qs + 24 * k);
       }
