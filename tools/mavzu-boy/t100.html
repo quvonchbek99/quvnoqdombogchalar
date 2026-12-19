@@ -1,0 +1,177 @@
+<!-- 100-mavzu: Diagrammalar — nuqtali, quti diagrammasi, gistogramma (DeepSeek varianti asosida, Claude tahriri; kvartillar hisoblash usuli qo'shildi, hisoblar tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p>Diagramma sonlar qatorini rasmga aylantiradi: qaysi qiymat ko'p uchraydi, ma'lumotlar qanchalik tarqoq, markaz qayerda — bir qarashda ko'rinadi.</p>
+  <ul class="mz-list">
+    <li><b>Nuqtali diagramma</b> — son o'qida har bir qiymat ustiga bittadan nuqta qo'yiladi. Kichik ma'lumotlar (20–30 tagacha) uchun qulay: nuqtalarni sanab n, moda va medianani bevosita topish mumkin.</li>
+    <li><b>Gistogramma</b> — ma'lumotlar oraliqlarga (masalan, 140–150 sm, 150–160 sm) guruhlanadi, har bir ustun balandligi — shu oraliqdagi qiymatlar soni (chastota). Ustunlar bir-biriga tegib turadi, chunki oraliqlar uzluksiz.</li>
+    <li><b>Quti diagrammasi (box plot)</b> — beshta son orqali chiziladi: eng kichik qiymat, Q₁, mediana, Q₃, eng katta qiymat. Ikki guruhni taqqoslashda juda qulay.</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> Ikki guruhning test natijalari quti diagrammalarida yonma-yon chizilsa: medianasi baland guruh o'rtacha yaxshiroq, qutisi qisqa guruh esa barqarorroq ekani darhol ko'rinadi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va qoidalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Mediana o'rni (n toq)</span>$$\frac{n+1}{2}\text{-o'rin}$$</div>
+    <div class="mz-f"><span class="mz-fl">Mediana (n juft)</span>$$\frac{x_{n/2} + x_{n/2+1}}{2}$$</div>
+    <div class="mz-f"><span class="mz-fl">Qamrov</span>$$R = x_{\max} - x_{\min}$$</div>
+    <div class="mz-f"><span class="mz-fl">Kvartillararo kenglik</span>$$\text{IQR} = Q_3 - Q_1$$</div>
+    <div class="mz-f"><span class="mz-fl">Chastotalar yig'indisi</span>$$f_1 + f_2 + \dots + f_k = n$$</div>
+    <div class="mz-f"><span class="mz-fl">Gistogrammadan o'rtacha (taxminiy)</span>$$\bar{x} \approx \frac{\sum f_i\, c_i}{n},\ c_i \text{ — oraliq o'rtasi}$$</div>
+    <div class="mz-f"><span class="mz-fl">Foiz → sektor burchagi</span>$$\alpha = 3{,}6^\circ\cdot p$$</div>
+    <div class="mz-f"><span class="mz-fl">Miqdor → sektor burchagi</span>$$\alpha = \frac{m}{N}\cdot 360^\circ$$</div>
+  </div>
+  <p class="mz-note"><b>Kvartillarni topish.</b> Qiymatlarni o'sish tartibida yozing, medianani toping. Medianadan chapdagi yarmining medianasi — Q₁, o'ngdagi yarmining medianasi — Q₃ (n toq bo'lsa, medianani ikkala yarmiga ham qo'shmang). Quti diagrammasidagi to'rt bo'lak (min–Q₁, Q₁–mediana, mediana–Q₃, Q₃–max) har biri ma'lumotlarning taxminan 25% ini, quti esa 50% ini qamraydi. Bo'lak uzunligi kattaligi ko'p qiymat degani emas — qiymatlar tarqoq degani.</p>
+  <div class="mz-table"><table>
+    <tr><th>Diagramma</th><th>Nima uchun</th><th>Undan topiladi</th></tr>
+    <tr><td>Nuqtali</td><td>kam sonli aniq qiymatlar</td><td>n, moda, mediana, qamrov</td></tr>
+    <tr><td>Gistogramma</td><td>ko'p qiymat, oraliqlar</td><td>moda oralig'i, mediana oralig'i, taxminiy o'rtacha</td></tr>
+    <tr><td>Quti</td><td>tarqoqlik va taqqoslash</td><td>mediana, Q₁, Q₃, IQR, qamrov</td></tr>
+    <tr><td>Ustunli</td><td>alohida guruhlarni taqqoslash</td><td>har guruh miqdori (ustunlar orasida bo'shliq bor)</td></tr>
+    <tr><td>Doiraviy</td><td>butunning qismlari</td><td>foizlar, 360° ning ulushlari</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Nuqtali diagrammada 1 qiymati ustida 2 ta, 2 ustida 5 ta, 3 ustida 3 ta nuqta bor. Moda va medianani toping.</p>
+    <ol class="mz-steps">
+      <li><span>n = 2 + 5 + 3 = 10. Moda — eng baland ustun: 2.</span></li>
+      <li><span>Tartib: 1, 1, 2, 2, 2, 2, 2, 3, 3, 3. n juft — 5- va 6-qiymatlar: 2 va 2.</span></li>
+      <li>$\text{Me} = \dfrac{2 + 2}{2} = 2$</li>
+    </ol>
+    <div class="mz-ans">Javob: moda 2, mediana 2.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">Quti diagrammasi: min = 4, Q₁ = 7, mediana 10, Q₃ = 14, max = 20. IQR va qamrovni toping.</p>
+    <ol class="mz-steps">
+      <li>$\text{IQR} = 14 - 7 = 7,\qquad R = 20 - 4 = 16$</li>
+    </ol>
+    <div class="mz-ans">Javob: IQR = 7, qamrov 16.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Gistogramma: 0–10 da 3 ta, 10–20 da 7 ta, 20–30 da 2 ta. Mediana qaysi oraliqda?</p>
+    <ol class="mz-steps">
+      <li><span>n = 12; mediana 6- va 7-qiymatlarning o'rtasi.</span></li>
+      <li><span>To'plangan chastotalar: 0–10 → 3 (1–3-o'rinlar), 10–20 → 10 (4–10-o'rinlar).</span></li>
+      <li><span>6- va 7-o'rinlar 10–20 oraliqda.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 10–20 oraliqda.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">11 o'quvchining ballari: 3, 5, 6, 6, 7, 8, 8, 9, 10, 12, 15. Quti diagrammasi uchun beshta sonni toping.</p>
+    <ol class="mz-steps">
+      <li><span>min = 3, max = 15. n = 11 — mediana 6-o'rin: 8.</span></li>
+      <li><span>Chap yarmi: 3, 5, 6, 6, 7 → Q₁ = 6. O'ng yarmi: 8, 9, 10, 12, 15 → Q₃ = 10.</span></li>
+      <li>$\text{IQR} = 10 - 6 = 4$</li>
+    </ol>
+    <div class="mz-ans">Javob: 3; 6; 8; 10; 15 (IQR = 4).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Gistogramma: 0–5 da 4 ta, 5–10 da 6 ta, 10–15 da 8 ta, 15–20 da 2 ta. a) n; b) moda oralig'i; c) mediana qayerda; d) taxminiy o'rtacha.</p>
+    <ol class="mz-steps">
+      <li><span>a) n = 4 + 6 + 8 + 2 = 20. b) Eng baland ustun — 10–15.</span></li>
+      <li><span>c) Mediana 10- va 11-o'rinlar: to'plangan chastota 5–10 gacha 10 ta, demak 10-o'rin 5–10 da, 11-o'rin 10–15 da — mediana ≈ 10 (chegarada).</span></li>
+      <li>$\bar{x} \approx \dfrac{4\cdot 2{,}5 + 6\cdot 7{,}5 + 8\cdot 12{,}5 + 2\cdot 17{,}5}{20} = \dfrac{190}{20} = 9{,}5$</li>
+    </ol>
+    <div class="mz-ans">Javob: 20; 10–15; ≈ 10; ≈ 9,5.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Ikki guruh quti diagrammalari: A: min 40, Q₁ 55, Me 65, Q₃ 72, max 90; B: min 50, Q₁ 60, Me 63, Q₃ 66, max 75. Qaysi guruhning natijasi yuqoriroq va qaysi biri barqarorroq?</p>
+    <ol class="mz-steps">
+      <li><span>Mediana: A — 65, B — 63. Markaz bo'yicha A biroz yuqori.</span></li>
+      <li><span>IQR: A — 72 − 55 = 17, B — 66 − 60 = 6. Qamrov: A — 50, B — 25.</span></li>
+      <li><span>B ning qutisi va qamrovi ancha kichik — natijalar bir-biriga yaqin.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: medianasi A da yuqoriroq, B guruh esa ancha barqaror.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Tartiblamasdan mediana topish.</b> Avval qiymatlarni o'sish tartibida yozing.</li>
+    <li><b>Juft n da bitta qiymat olish.</b> n juft bo'lsa, ikki o'rta qiymatning o'rta arifmetigi olinadi.</li>
+    <li><b>Gistogrammadan aniq mediana kutish.</b> Gistogramma faqat mediana yotgan oraliqni ko'rsatadi.</li>
+    <li><b>IQR va qamrovni chalkashtirish.</b> IQR = Q₃ − Q₁ (o'rta 50%), qamrov = max − min (hammasi).</li>
+    <li><b>Gistogramma va ustunli diagrammani adashtirish.</b> Gistogramma — uzluksiz oraliqlar, ustunlar tegib turadi; ustunli — alohida guruhlar, orasida bo'shliq.</li>
+    <li><b>Uzun mo'ylov = ko'p qiymat deb o'ylash.</b> Har bir bo'lakda ≈ 25% qiymat bor; uzunlik faqat tarqoqlikni bildiradi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Avval n ni toping — mediana o'rni va foizlar shunga bog'liq.</li>
+    <li>Gistogramma uchun «to'plangan chastota» ustunini yozing: mediana oralig'i darhol ko'rinadi.</li>
+    <li>Doiraviy diagrammada tekshiruv: burchaklar yig'indisi 360°, foizlar yig'indisi 100%.</li>
+    <li>Doim: min ≤ Q₁ ≤ Me ≤ Q₃ ≤ max — bu tartib buzilsa, xato bor.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>Nuqtali diagrammada 2 qiymati 3 marta, 3 qiymati 6 marta, 4 qiymati 1 marta. Moda? &nbsp;A) 2 &nbsp;B) 3 &nbsp;C) 4 &nbsp;D) 2 va 3</li>
+    <li>Quti diagrammasida Q₁ = 8, Q₃ = 20. IQR? &nbsp;A) 8 &nbsp;B) 12 &nbsp;C) 20 &nbsp;D) 28</li>
+    <li>Gistogramma: 0–10 da 5, 10–20 da 9, 20–30 da 6 ta. Jami ma'lumotlar? &nbsp;A) 15 &nbsp;B) 18 &nbsp;C) 20 &nbsp;D) 24</li>
+    <li>Doiraviy diagrammada sektor burchagi 72°. Bu necha foiz? &nbsp;A) 15% &nbsp;B) 20% &nbsp;C) 25% &nbsp;D) 30%</li>
+    <li>Quti diagrammasida ma'lumotlarning taxminan necha foizi Q₁ dan katta? &nbsp;A) 25% &nbsp;B) 50% &nbsp;C) 75% &nbsp;D) 100%</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> 3 — 6 marta.</p>
+    <p><b>2) B.</b> 20 − 8 = 12.</p>
+    <p><b>3) C.</b> 5 + 9 + 6 = 20.</p>
+    <p><b>4) B.</b> 72 / 360 · 100% = 20%.</p>
+    <p><b>5) C.</b> Q₁ dan kichiklari ≈ 25%, kattalari ≈ 75%.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>Nuqtali diagrammada 3 qiymati 4 marta, 4 qiymati 1 marta, 5 qiymati 2 marta. Moda va medianani toping.</li>
+        <li>Quti diagrammasida min = 5, max = 25. Qamrovni toping.</li>
+        <li>25% ga mos sektor burchagini toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>200 o'quvchidan 50 tasi sport bilan shug'ullanadi. Doiraviy diagrammadagi sektor burchagi?</li>
+        <li>7 ta qiymat: 2, 4, 4, 5, 7, 9, 11. Q₁, mediana, Q₃ va IQR ni toping.</li>
+        <li>Gistogramma: 0–10 da 3 ta, 10–20 da 7 ta, 20–30 da 2 ta. Taxminiy o'rtachani toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>Nuqtali diagramma: 1 (2 marta), 2 (4), 3 (5), 4 (3), 5 (1). n, moda, mediana, qamrov va IQR ni toping.</li>
+        <li>300 kishidan 90 tasi velosipedda yuradi. Doiraviy diagrammadagi sektor burchagi va foizi?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) n = 7: 3, 3, 3, 3, 4, 5, 5 — moda 3, mediana (4-o'rin) 3; 2) 20; 3) 90°.</p>
+    <p><b>B:</b> 1) 50/200 · 360° = 90°; 2) Me = 5, Q₁ = 4 (2, 4, 4), Q₃ = 9 (7, 9, 11), IQR = 5; 3) (3 · 5 + 7 · 15 + 2 · 25)/12 = 170/12 ≈ 14,2.</p>
+    <p><b>C:</b> 1) n = 15, moda 3, mediana (8-o'rin) 3, qamrov 4, Q₁ = 2, Q₃ = 4, IQR = 2; 2) 90/300 · 360° = 108°, 30%.</p>
+  </details>
+</div>
+
+</div>
