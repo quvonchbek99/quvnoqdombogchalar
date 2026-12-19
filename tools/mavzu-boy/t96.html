@@ -1,0 +1,181 @@
+<!-- 96-mavzu: Nyuton binomi (DeepSeek + Qwen variantlari asosida, Claude tahriri; DeepSeek'dagi «(a+b)⁶ da 9 ta had» xatosi tuzatildi; barcha koeffitsiyentlar sympy bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Nyuton binomi</b> — ikki hadli yig'indining natural darajasini, ya'ni (a + b)ⁿ ni hadlar yig'indisi ko'rinishida yozish formulasi. (a + b)² = a² + 2ab + b² va (a + b)³ = a³ + 3a²b + 3ab² + b³ — uning xususiy hollari.</p>
+  <ul class="mz-list">
+    <li><b>Tezlik:</b> (a + b)¹⁰ ni qavslarni ketma-ket ko'paytirib ochish juda uzoq; formula bilan bir necha qadamda yoziladi.</li>
+    <li><b>Bitta hadni topish:</b> butun yoyilmani yozmasdan, faqat x⁵ li hadni yoki ozod hadni topish mumkin.</li>
+    <li><b>Ehtimollik:</b> tanga 10 marta tashlanganda aynan 3 marta gerb tushish ehtimolligi C₁₀³ · (1/2)¹⁰ — binom koeffitsiyenti orqali hisoblanadi.</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> Bankka qo'yilgan pul har yili 1% o'ssa, 5 yildan keyin (1 + 0,01)⁵ marta ko'payadi. Binom bilan: 1 + 5 · 0,01 + 10 · 0,0001 + … ≈ 1,0510 — ya'ni taxminan 5,1% o'sish. Dastlabki ikki-uch had taqribiy hisob uchun yetarli.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va xossalar</h3>
+  <div class="mz-f"><span class="mz-fl">Nyuton binomi</span>$$(a+b)^n = \sum_{k=0}^{n} C_n^k\, a^{n-k} b^k = C_n^0 a^n + C_n^1 a^{n-1}b + \dots + C_n^n b^n$$</div>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Binom koeffitsiyenti</span>$$C_n^k = \frac{n!}{k!\,(n-k)!}$$</div>
+    <div class="mz-f"><span class="mz-fl">Umumiy (k + 1)-had</span>$$T_{k+1} = C_n^k\, a^{n-k} b^k$$</div>
+    <div class="mz-f"><span class="mz-fl">Hadlar soni</span>$$n + 1$$</div>
+    <div class="mz-f"><span class="mz-fl">Koeffitsiyentlar yig'indisi</span>$$C_n^0 + C_n^1 + \dots + C_n^n = 2^n$$</div>
+    <div class="mz-f"><span class="mz-fl">Ishorasi almashinuvchi yig'indi</span>$$C_n^0 - C_n^1 + C_n^2 - \dots = 0\ (n \ge 1)$$</div>
+    <div class="mz-f"><span class="mz-fl">Simmetriya</span>$$C_n^k = C_n^{n-k}$$</div>
+    <div class="mz-f"><span class="mz-fl">Paskal qoidasi</span>$$C_n^k = C_{n-1}^{k-1} + C_{n-1}^{k}$$</div>
+    <div class="mz-f"><span class="mz-fl">Ayirma darajasi</span>$$(a-b)^n = \sum_{k=0}^{n} (-1)^k C_n^k\, a^{n-k} b^k$$</div>
+  </div>
+  <p class="mz-note">Har bir hadda a va b darajalari yig'indisi doim n ga teng: a ning darajasi n dan 0 gacha kamayadi, b niki 0 dan n gacha oshadi. Koeffitsiyentlar yig'indisini topish uchun o'zgaruvchi o'rniga 1 qo'yiladi: (2x − 1)⁴ da yig'indi (2 − 1)⁴ = 1.</p>
+  <div class="mz-table"><table>
+    <tr><th>n</th><th>Paskal uchburchagi (koeffitsiyentlar)</th><th>Yig'indi 2ⁿ</th></tr>
+    <tr><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td>1</td><td>1 1</td><td>2</td></tr>
+    <tr><td>2</td><td>1 2 1</td><td>4</td></tr>
+    <tr><td>3</td><td>1 3 3 1</td><td>8</td></tr>
+    <tr><td>4</td><td>1 4 6 4 1</td><td>16</td></tr>
+    <tr><td>5</td><td>1 5 10 10 5 1</td><td>32</td></tr>
+    <tr><td>6</td><td>1 6 15 20 15 6 1</td><td>64</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">(a + b)⁶ yoyilmasida nechta had bor? Uning koeffitsiyentlarini yozing.</p>
+    <ol class="mz-steps">
+      <li><span>Hadlar soni n + 1 = 6 + 1 = 7.</span></li>
+      <li><span>Paskal uchburchagining 6-qatori: 1, 6, 15, 20, 15, 6, 1.</span></li>
+      <li>$(a+b)^6 = a^6 + 6a^5b + 15a^4b^2 + 20a^3b^3 + 15a^2b^4 + 6ab^5 + b^6$</li>
+    </ol>
+    <div class="mz-ans">Javob: 7 ta had.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">(x + 1)⁴ yoyilmasida x² oldidagi koeffitsiyentni toping.</p>
+    <ol class="mz-steps">
+      <li>$T_{k+1} = C_4^k\, x^{4-k}\cdot 1^k$</li>
+      <li><span>4 − k = 2 ⇒ k = 2.</span></li>
+      <li>$C_4^2 = \dfrac{4\cdot 3}{2} = 6$</li>
+    </ol>
+    <div class="mz-ans">Javob: 6.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">(2x − 1)⁴ yoyilmasini to'liq yozing.</p>
+    <ol class="mz-steps">
+      <li><span>a = 2x, b = 1, koeffitsiyentlar 1, 4, 6, 4, 1, ishoralar navbatma-navbat.</span></li>
+      <li>$(2x)^4 - 4(2x)^3 + 6(2x)^2 - 4(2x) + 1$</li>
+      <li>$= 16x^4 - 32x^3 + 24x^2 - 8x + 1$</li>
+      <li><span>Tekshiruv: x = 1 da 16 − 32 + 24 − 8 + 1 = 1 = (2 − 1)⁴.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 16x⁴ − 32x³ + 24x² − 8x + 1.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">(2x + 3)⁴ yoyilmasida x³ qatnashgan hadni toping.</p>
+    <ol class="mz-steps">
+      <li>$T_{k+1} = C_4^k (2x)^{4-k}\, 3^k,\quad 4 - k = 3 \Rightarrow k = 1$</li>
+      <li>$T_2 = 4\cdot 8x^3\cdot 3 = 96x^3$</li>
+    </ol>
+    <div class="mz-ans">Javob: 96x³ (koeffitsiyent 2³ = 8 ni unutmang!).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">$\left(x - \dfrac{1}{x}\right)^6$ yoyilmasining ozod hadini (x qatnashmagan hadni) toping.</p>
+    <ol class="mz-steps">
+      <li>$T_{k+1} = C_6^k\, x^{6-k}\left(-\dfrac{1}{x}\right)^k = (-1)^k C_6^k\, x^{6-2k}$</li>
+      <li><span>Ozod had: 6 − 2k = 0 ⇒ k = 3.</span></li>
+      <li>$T_4 = (-1)^3 C_6^3 = -20$</li>
+    </ol>
+    <div class="mz-ans">Javob: −20.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">(1 + x)ⁿ yoyilmasida x² va x³ oldidagi koeffitsiyentlar nisbati 3 : 2. n ni toping.</p>
+    <ol class="mz-steps">
+      <li>$\dfrac{C_n^2}{C_n^3} = \dfrac{n(n-1)/2}{n(n-1)(n-2)/6} = \dfrac{3}{n-2}$</li>
+      <li>$\dfrac{3}{n-2} = \dfrac{3}{2} \Rightarrow n = 4$</li>
+      <li><span>Tekshiruv: C₄² = 6, C₄³ = 4, 6 : 4 = 3 : 2.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: n = 4.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Hadlar sonini n deb olish.</b> (a + b)⁸ da 8 emas, 9 ta had bor.</li>
+    <li><b>Had raqamini adashtirish.</b> Cₙᵏ aⁿ⁻ᵏbᵏ — bu (k + 1)-had; 3-had uchun k = 2 olinadi.</li>
+    <li><b>Koeffitsiyent darajasini unutish.</b> (2x)³ = 8x³, 2x³ emas; (−3)² = 9 musbat.</li>
+    <li><b>(a − b)ⁿ da ishorani tashlab ketish.</b> Toq k li hadlar manfiy bo'ladi: (x − 1/x)⁶ ning ozod hadi −20, 20 emas.</li>
+    <li><b>(a + b)ⁿ = aⁿ + bⁿ deb yozish.</b> Bu eng qo'pol xato: (a + b)² = a² + 2ab + b².</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Kerakli hadni topishda: umumiy hadni yozing → x ning darajasini k orqali ifodalang → tenglama tuzib k ni toping.</li>
+    <li>Katta k uchun simmetriyadan foydalaning: C₁₀⁸ = C₁₀² = 45.</li>
+    <li>Koeffitsiyentlar yig'indisi = ifodaga x = 1 qo'yilgandagi qiymat.</li>
+    <li>Kichik n uchun Paskal uchburchagi, n ≥ 7 uchun formula qulayroq.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>(a + b)⁹ yoyilmasida nechta had bor? &nbsp;A) 8 &nbsp;B) 9 &nbsp;C) 10 &nbsp;D) 11</li>
+    <li>(x + 3)⁴ yoyilmasida x² oldidagi koeffitsiyent? &nbsp;A) 18 &nbsp;B) 36 &nbsp;C) 54 &nbsp;D) 108</li>
+    <li>(1 + x)⁷ yoyilmasidagi koeffitsiyentlar yig'indisi? &nbsp;A) 64 &nbsp;B) 128 &nbsp;C) 256 &nbsp;D) 512</li>
+    <li>(x − 1)⁵ yoyilmasida x³ oldidagi koeffitsiyent? &nbsp;A) −10 &nbsp;B) −5 &nbsp;C) 5 &nbsp;D) 10</li>
+    <li>$\left(x + \dfrac{2}{x^2}\right)^6$ yoyilmasining ozod hadi? &nbsp;A) 15 &nbsp;B) 30 &nbsp;C) 60 &nbsp;D) 120</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) C.</b> 9 + 1 = 10.</p>
+    <p><b>2) C.</b> k = 2: C₄² · 3² = 6 · 9 = 54.</p>
+    <p><b>3) B.</b> 2⁷ = 128.</p>
+    <p><b>4) D.</b> k = 2: C₅² · (−1)² = 10.</p>
+    <p><b>5) C.</b> T = C₆ᵏ · 2ᵏ · x^(6 − 3k); 6 − 3k = 0 ⇒ k = 2: 15 · 4 = 60.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>(a + b)⁸ yoyilmasida nechta had bor?</li>
+        <li>(a + b)⁵ yoyilmasidagi koeffitsiyentlar yig'indisini toping.</li>
+        <li>$C_9^4$ ni hisoblang.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>(2 + x)³ yoyilmasida x² oldidagi koeffitsiyentni toping.</li>
+        <li>(x + 2)⁶ yoyilmasida x⁴ oldidagi koeffitsiyentni toping.</li>
+        <li>(x − 1)⁶ yoyilmasidagi koeffitsiyentlar yig'indisini toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>(2x − 3)⁴ yoyilmasida x² oldidagi koeffitsiyentni toping.</li>
+        <li>$\left(x^2 + \dfrac{1}{x}\right)^5$ yoyilmasida x⁴ oldidagi koeffitsiyentni toping.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 9; 2) 2⁵ = 32; 3) (9 · 8 · 7 · 6)/24 = 126.</p>
+    <p><b>B:</b> 1) C₃² · 2 = 6; 2) C₆² · 2² = 60; 3) (1 − 1)⁶ = 0.</p>
+    <p><b>C:</b> 1) C₄² · 2² · (−3)² = 6 · 4 · 9 = 216; 2) x^(10 − 3k), k = 2: C₅² = 10.</p>
+  </details>
+</div>
+
+</div>
