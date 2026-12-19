@@ -3,7 +3,7 @@
  * O'yin boshlanishidan oldin o'quvchidan ism-familiyasini to'liq so'raydi,
  * o'yin tugagach (kaAccount.sendResult chaqirilganda) sertifikat beradi
  * va natijani o'qituvchining Google jadvaliga yuboradi.
- * API: kaOyinSert.ask(cb, {force}) · .done(topic, correct, total, {silent}) · .full() · .group()
+ * API: kaOyinSert.ask(cb, {force}) · .done(topic, correct, total, {silent, full, noSend}) · .valid(n) · .setFull(n, g) · .full() · .group()
  */
 (function () {
   "use strict";
@@ -99,7 +99,7 @@
     var key = topic + "|" + correct + "|" + total, now = Date.now();
     if (key === last.k && now - last.t < 5000) return true; // takroriy chaqiruv
     last = { k: key, t: now };
-    var full = ls(LS_FULL);
+    var full = o.full && validFull(o.full) ? titleCase(o.full) : ls(LS_FULL);
     if (!validFull(full)) { ask(function () { done(topic, correct, total, o); }, { force: true }); last = { k: "", t: 0 }; return true; }
     var date = new Date().toLocaleDateString("uz-UZ");
     loadSert().then(function (S) {
@@ -108,10 +108,10 @@
         kind: "O'YIN SERTIFIKATI",
         body: "«" + topic + "» bo'yicha o'yinda " + total + " ta savoldan " + correct + " tasiga to'g'ri javob berib, «" + u.name + "» unvoniga sazovor bo'ldi." };
       d.no = S.no(d);
-      send(d);
+      if (!o.noSend) send(d);
       if (!o.silent) show(S, d);
     }).catch(function () {
-      send({ full: full, group: ls(LS_GROUP), topic: topic, correct: correct, total: total, no: "—" });
+      if (!o.noSend) send({ full: full, group: ls(LS_GROUP), topic: topic, correct: correct, total: total, no: "—" });
     });
     return true;
   }
@@ -135,7 +135,8 @@
     ov.querySelector('[data-a="close"]').onclick = function () { ov.remove(); };
   }
 
-  window.kaOyinSert = { ask: ask, done: done, full: function () { var f = ls(LS_FULL); return validFull(f) ? f : ""; }, group: function () { return ls(LS_GROUP); } };
+  window.kaOyinSert = { ask: ask, done: done, valid: validFull,
+    setFull: function (n, g) { if (validFull(n)) { ls(LS_FULL, titleCase(n)); if (g != null) ls(LS_GROUP, clean(g).slice(0, 20)); confirmed = true; return true; } return false; }, full: function () { var f = ls(LS_FULL); return validFull(f) ? f : ""; }, group: function () { return ls(LS_GROUP); } };
 
   // O'yin sahifasi ochilganda — darhol ism-familiya so'raladi
   function isGame() {

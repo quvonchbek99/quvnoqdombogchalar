@@ -552,7 +552,7 @@
     return Promise.all([N.host({
       kind: o.kind,
       onConn: function (id, hello) {
-        var name = String(hello.name || "").trim().slice(0, 24);
+        var name = String(hello.name || "").trim().slice(0, 40);
         if (!name) return "Ismingizni yozing";
         if (!players[id] && order.length >= max) return "Xona to'lgan (" + max + " kishi)";
         if (!players[id] && o.locked && o.locked()) return "O'yin boshlanib bo'ldi — keyingi o'yinni kuting";
@@ -561,7 +561,7 @@
         return true;
       },
       onJoin: function (id, hello) {
-        var p = players[id] || (players[id] = { id: id, name: String(hello.name).trim().slice(0, 24) });
+        var p = players[id] || (players[id] = { id: id, name: String(hello.name).trim().slice(0, 40) });
         p.off = false; if (order.indexOf(id) < 0) order.push(id);
         draw(); snd("pop"); if (o.onJoin) o.onJoin(p);
       },
@@ -585,11 +585,12 @@
     });
   }
 
+  function sertName() { try { return localStorage.getItem("ka.sert.full") || ""; } catch (e) { return ""; } }
   // O'quvchi tomoni. o: {el, code, title, onMsg(msg, api), onReady(api), onClose(why)}
   function roomJoin(o) {
     var N = window.KANet, el = o.el, idn = N && N.identity ? N.identity() : { name: "" };
     el.innerHTML = '<div class="ks-join"><div class="ks-jcode">Xona: <b>' + esc(o.code) + '</b></div><h2>' + esc(o.title || "O'yinga kirish") + '</h2>' +
-      '<form class="ks-jform"><input class="ks-field" name="n" maxlength="24" autocomplete="nickname" placeholder="Ismingiz" value="' + esc(idn.name || "") + '" required>' +
+      '<form class="ks-jform"><input class="ks-field" name="n" maxlength="40" autocomplete="name" placeholder="Ism va familiya (to\'liq)" value="' + esc(sertName() || idn.name || "") + '" required>' +
       '<button class="ks-btn primary" type="submit">Kirish ▶</button></form><div class="ks-jerr" role="alert"></div></div>';
     var f = $(".ks-jform", el), err = $(".ks-jerr", el);
     $("input", f).focus();
@@ -597,7 +598,8 @@
       f.onsubmit = function (e) {
         e.preventDefault();
         var name = $("input", f).value.trim().replace(/\s+/g, " ");
-        if (name.length < 2) { err.textContent = "Ismingizni to'liq yozing"; return; }
+        if (!(function (s) { s = String(s || "").replace(/\s+/g, " ").trim(); if (window.kaOyinSert) return kaOyinSert.valid(s); return s.split(" ").filter(function (w) { return w.length >= 2; }).length >= 2; })(name)) { err.textContent = "🎓 Sertifikat uchun ism va familiyangizni to'liq yozing (masalan: Aliyev Sardor)"; return; }
+        if (window.kaOyinSert) kaOyinSert.setFull(name);
         var bn = N.badName && N.badName(name); if (bn) { err.textContent = bn; return; }
         err.textContent = ""; $("button", f).disabled = true; $("button", f).textContent = "⏳ Ulanmoqda…";
         try { N.saveIdentity(name, idn.group || ""); } catch (x) {}
@@ -683,7 +685,7 @@
     var api = {
       left: function () { return Math.max(0, (P.end - Date.now()) / 1000); },
       report: function (s, ok, no) {
-        P.pend = { type: "sc", s: s, ok: ok, no: no };
+        P.pend = { type: "sc", s: s, ok: ok, no: no }; P.ok = ok | 0; P.no = no | 0;
         var wait = 700 - (Date.now() - P.last);
         clearTimeout(P.t);
         P.t = setTimeout(function () { if (P.api && P.pend) { P.api.send(P.pend); P.pend = null; P.last = Date.now(); } }, Math.max(0, wait));
@@ -704,6 +706,8 @@
           closeModal();
           msg([m.rank <= 3 ? ["🥇", "🥈", "🥉"][m.rank - 1] : "🏁", "O'yin tugadi!<br><b style=\"font-size:34px;color:var(--gold)\">" + m.rank + "-o'rin</b> / " + m.n + "<br>" + m.score + " ball"]);
           if (m.rank <= 3) confetti();
+          // har bir o'yinchiga o'z sertifikati + natija o'qituvchi jadvaliga
+          try { if (window.kaOyinSert && P.api && (P.ok || P.no)) setTimeout(function () { kaOyinSert.done(o.title + " (" + m.rank + "-o'rin / " + m.n + ")", P.ok, P.ok + P.no, { full: P.api.name }); }, 1800); } catch (x) {}
         }
       },
       onClose: function (why) { box.innerHTML = '<div class="ks-join"><div style="font-size:60px">👋</div>' + esc(why) + '<p><a class="ks-btn primary" href="live/">Boshqa xonaga kirish</a></p></div>'; }
