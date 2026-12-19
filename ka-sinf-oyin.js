@@ -340,7 +340,7 @@
       '<div class="ks-qfoot"></div></div>';
     document.body.appendChild(el);
     var m = modal = { el: el, done: false, timer: 0, cards: !!o.cards };
-    var tEl = $(".ks-qtime", el), foot = $(".ks-qfoot", el), left = o.time || 0;
+    var tEl = $(".ks-qtime", el), foot = $(".ks-qfoot", el), left = o.time ? Math.max(60, o.time) : 0; // ⏱ har savolga kamida 1 daqiqa
     requestAnimationFrame(function () { fit($(".ks-qtext", el), 46, 15); $$(".ks-opt span", el).forEach(function (s) { s.style.fontSize = ""; }); });
     if (q.open) M.math($(".ks-qtext", el)).then(function () { fit($(".ks-qtext", el), 46, 15); });
     // 📗 ochiq savol: o'qituvchi ✅ / ❌ bosadi

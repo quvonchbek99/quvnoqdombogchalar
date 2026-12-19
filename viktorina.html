@@ -1135,8 +1135,8 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
 
   /* ---------------- sozlamalar ---------------- */
   // cmode: "jami" — jami count ta savol (mavzulardan teng bo'lib); "har" — har mavzudan per ta (perT — mavzu bo'yicha alohida son)
-  var cfg = { topics: [], count: 10, cmode: "jami", per: 5, perT: {}, juice: { on: false, off: [] }, box: true, lvl: "prog", time: 20, limit: 0, auto: 8, showQ: true, sound: true, tease: true, xtime: true, guard: true, full: true, d3: true, rmode: "free", rkey: "", fan: "all", mix: { fans: ["mantiq"], pct: 0 }, mixV: 0, byMode: {} };
-  try { var sv = JSON.parse(localStorage.getItem(LS) || "null"); if (sv) for (var k in sv) if (k in cfg) cfg[k] = sv[k]; } catch (e) {}
+  var cfg = { topics: [], count: 10, cmode: "jami", per: 5, perT: {}, juice: { on: false, off: [] }, box: true, lvl: "prog", time: 60, t60: true, limit: 0, auto: 8, showQ: true, sound: true, tease: true, xtime: true, guard: true, full: true, d3: true, rmode: "free", rkey: "", fan: "all", mix: { fans: ["mantiq"], pct: 0 }, mixV: 0, byMode: {} };
+  try { var sv = JSON.parse(localStorage.getItem(LS) || "null"); if (sv) for (var k in sv) if (k in cfg) cfg[k] = sv[k]; if (!(sv && sv.t60) && cfg.time < 60) cfg.time = 60; cfg.t60 = true; } catch (e) {}
   // 2026-11-28: tanlangan mavzu aralashmasin — «boshqa fandan» (Juice) va «+% mantiq» standart o'chiq; eski saqlangan sozlamalar bir marta o'chiriladi
   if (cfg.mixV !== 2) { cfg.mixV = 2; if (cfg.juice && typeof cfg.juice === "object") cfg.juice.on = false; if (cfg.mix) cfg.mix.pct = 0; }
   var MK = MAT ? "m" : "g";
@@ -1725,7 +1725,7 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     mp.addEventListener("change", function () { cfg.mix.pct = +mp.value; if (cfg.mix.pct && !cfg.mix.fans.length) cfg.mix.fans = ["mantiq"]; mixSync(); });
     $("#cntOpts").addEventListener("click", function () { setTimeout(mixSync, 0); });
     mixSync(); setupMixSync = mixSync; // tahrirlash oynasida ulush o'zgarsa — sozlamalar sahifasi ham yangilanadi
-    var st = $("#sTime"); st.value = String(cfg.time); if (st.value !== String(cfg.time)) { st.value = "20"; cfg.time = 20; }
+    var st = $("#sTime"); st.value = String(cfg.time); if (st.value !== String(cfg.time)) { st.value = "60"; cfg.time = 60; }
     st.addEventListener("change", function () { cfg.time = +st.value; summary(); });
     var sl = $("#sLimit"); sl.value = String(cfg.limit || 0); if (sl.value !== String(cfg.limit || 0)) { sl.value = "0"; cfg.limit = 0; }
     sl.addEventListener("change", function () { cfg.limit = +sl.value; saveCfg(); summary(); });

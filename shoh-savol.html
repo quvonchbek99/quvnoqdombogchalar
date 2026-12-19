@@ -125,7 +125,7 @@
   "use strict";
   var K = window.KSO, $ = K.$, $$ = K.$$, esc = K.esc;
   var LS = "ka.shohsavol.v1";
-  var cfg = K.load(LS, { topics: [], n: 3, names: [], cols: 5, rows: 5, time: 45, neg: 0, dd: 1, fin: 1, ans: "ekran", kr: "", kn: 30 });
+  var cfg = K.load(LS, { topics: [], n: 3, names: [], cols: 5, rows: 5, time: 60, neg: 0, dd: 1, fin: 1, ans: "ekran", kr: "", kn: 30 });
   var ut = K.urlTopics(); if (ut) cfg.topics = ut;
   cfg.topics = cfg.topics.filter(function (id) { return K.TITLE[id]; });
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -256,7 +256,7 @@
   }
   function showFinal(q) {
     if (G.cls) {
-      return K.askModal({ q: q, title: "🏁 Final", color: "#ffd479", time: 60, value: "hamma kartani ko'taradi", cards: { teams: G.teams, cls: G.cls, teamOf: G.teamOf }, cardsTitle: "Final",
+      return K.askModal({ q: q, title: "🏁 Final", color: "#ffd479", time: 90, value: "hamma kartani ko'taradi", cards: { teams: G.teams, cls: G.cls, teamOf: G.teamOf }, cardsTitle: "Final",
         onReveal: function (r) {
           return '<ul style="text-align:left;display:inline-block;margin:6px 0">' + G.teams.map(function (t, i) {
             var s = r.st[i], ok = s.n && s.ok * 2 >= s.n, d = ok ? t.wager : -t.wager; t.score += d;

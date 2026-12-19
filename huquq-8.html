@@ -233,14 +233,14 @@ body.simm .qimg img{max-height:20vh}body.simm .qt{font-size:clamp(20px,2.4vw,38p
 "use strict";
 var D=window.HUQ8||[], BOL=["","I bob","II bob","III bob","IV bob"],IMG="hqh-img/";
 var NAMES=[["MrBeast","🦁","#c0392b"],["Burgutlar","🦅","#2a68c9"],["Lochinlar","🪶","#8e44ad"],["Qaldirg‘ochlar","🐦","#16a085"],["Moychechaklar","🌼","#d4a017"],["Shunqorlar","⚡","#d35400"],["Sherlar","🐯","#a0522d"],["Bo‘rilar","🐺","#5d6d7e"],["Yulduzlar","⭐","#b7950b"],["Chaqmoqlar","🌩️","#1f618d"],["Ninjalar","🥷","#34495e"],["Raketalar","🚀","#922b21"]];
-var S={sel:{},n:4,per:5,time:30,kind:"all",order:"mix",mode:"nav",teams:[]};
+var S={sel:{},n:4,per:5,time:60,kind:"all",order:"mix",mode:"nav",teams:[]};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
 function show(id){document.querySelectorAll(".scr").forEach(function(s){s.classList.toggle("on",s.id===id)});stopTimer();window.scrollTo(0,0)}
 function fs(){var d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}
 function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},1800)}
-try{var sv=JSON.parse(localStorage.getItem("hqh_set")||"null");if(sv){S.n=sv.n||4;S.per=sv.per||5;S.time=sv.time===0?0:(sv.time||30);S.kind=sv.kind||"all";S.order=sv.order||"mix";S.mode=sv.mode||"nav";S.sel=sv.sel||{};S.names=sv.names}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("hqh_set")||"null");if(sv){S.n=sv.n||4;S.per=sv.per||5;S.time=sv.time===0?0:Math.max(60,sv.time||60);S.kind=sv.kind||"all";S.order=sv.order||"mix";S.mode=sv.mode||"nav";S.sel=sv.sel||{};S.names=sv.names}}catch(e){}
 function save(){try{localStorage.setItem("hqh_set",JSON.stringify({n:S.n,per:S.per,time:S.time,kind:S.kind,order:S.order,mode:S.mode,sel:S.sel,names:S.teams.map(function(t){return t.name})}))}catch(e){}}
 
 /* ---------- AUDIO ---------- */
@@ -365,7 +365,7 @@ function answer(k){if(G.done||G.tried[k])return;if(G.stealing&&G.stealer==null){
 function fail(){stopTimer();var others=G.teams.map(function(t,i){return i}).filter(function(i){return i!==G.turn});var left=curQ.opts?curQ.opts.filter(function(o,k){return!G.tried[k]}).length:0;
  if(curQ.q.t==="m"&&left>1&&others.length){G.stealing=true;G.stealer=null;drawBoard();$("gStealBtns").innerHTML=others.map(function(i){var t=G.teams[i];return '<button class="chip" style="border-left:8px solid '+t.c+'" onclick="steal('+i+')"><span class="em">'+t.em+'</span>'+esc(t.name)+'</button>'}).join("")+'<button class="btn" onclick="noSteal()">Hech kim</button>';$("gSteal").classList.add("on")}
  else{revealRight();finish(false)}}
-function steal(i){G.stealer=i;$("gSteal").classList.remove("on");$("gTurn").innerHTML='<span class="em">🦊</span> O‘g‘irlayapti: '+esc(G.teams[i].name);startTimer(Math.min(15,S.time||15))}
+function steal(i){G.stealer=i;$("gSteal").classList.remove("on");$("gTurn").innerHTML='<span class="em">🦊</span> O‘g‘irlayapti: '+esc(G.teams[i].name);startTimer(Math.min(30,S.time||30))}
 function noSteal(){$("gSteal").classList.remove("on");revealRight();finish(false)}
 function revealRight(){if(!curQ.opts)return;curQ.opts.forEach(function(o,k){var b=$("gOps").children[k];if(o.ok)b.classList.add("right");else if(!b.classList.contains("wrong"))b.classList.add("dim")})}
 function finish(ok){G.done=true;stopTimer();$("gSteal").classList.remove("on");$("gOps").querySelectorAll(".op").forEach(function(b){if(!b.classList.contains("right"))b.classList.add("dim")});showExp(ok);
@@ -394,7 +394,7 @@ var CF=[],cfOn=false;function confetti(n){var c=$("cf");c.width=innerWidth;c.hei
 function cfLoop(){var c=$("cf"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);CF=CF.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore();return p.y<c.height+20});if(CF.length)requestAnimationFrame(cfLoop);else{cfOn=false;x.clearRect(0,0,c.width,c.height)}}
 
 /* ---------- INIT ---------- */
-seg("segN",[1,2,3,4,5,6],"n");seg("segQ",[3,5,8,10],"per");seg("segT",[0,20,30,45,60],"time",function(v){return v?v:"∞"});
+seg("segN",[1,2,3,4,5,6],"n");seg("segQ",[3,5,8,10],"per");seg("segT",[0,30,60,90,120],"time",function(v){return v?v:"∞"});
 seg("segK",["all","nofikr","test","nokw"],"kind",function(v){return{all:"Hammasi",nofikr:"Fikrsiz",test:"Faqat test",nokw:"Kalit so‘zsiz"}[v]});
 seg("segM",["nav","sim"],"mode",function(v){return v==="nav"?"🔁 Navbat bilan":"⚡ Bir vaqtda (2–3 jamoa)"});
 seg("segO",["mix","seq"],"order",function(v){return v==="mix"?"Aralash":"Mavzu tartibida"});
