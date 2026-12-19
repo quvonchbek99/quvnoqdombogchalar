@@ -19,9 +19,8 @@
   });
   // O'qituvchi imzosi (imzo.png — shaffof fon) va ismi: har bir sertifikatga avtomatik qo'yiladi
   var IMZO_ISM = "Mashrapov Quvonchbek";
-  var imzo = null, imzoP = new Promise(function (ok) {
-    var im = new Image(); im.onload = function () { imzo = im; ok(); }; im.onerror = function () { ok(); }; im.src = BASE + "imzo.png?v=7";
-  });
+  // Imzo rasmi foydalanuvchi so'rovi bilan olib tashlangan (2026-12-19): sertifikatda imzo uchun bo'sh chiziq qoladi
+  var imzo = null, imzoP = Promise.resolve();
   function b64u(str) { var b = new TextEncoder().encode(str), bin = ""; for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function unb64u(t) { t = String(t).replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var bin = atob(t), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
   // Sertifikat ma'lumoti -> tekshirish havolasi (QR ichida). Serversiz: raqam ma'lumotdan hisoblanadi, o'zgartirilsa mos kelmaydi.
