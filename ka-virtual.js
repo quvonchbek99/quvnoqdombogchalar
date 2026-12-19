@@ -105,7 +105,12 @@
     ayirish: { n: "Ayirish", g: 1, q: function (l) {
       l = lv(l); var a, b, t = typ(l, { 1: ["d", "d", "m"], 2: ["d", "d", "m", "s"], 3: ["d", "m", "s"], 4: ["d", "m", "s", "m2"], 5: ["d", "s", "m2", "m"] });
       if (l === 1) { a = R(5, 20); b = R(1, Math.min(10, a)); }
-      else if (l === 2) { a = R(21, 99); if (a % 10 > 7) a -= 3; b = R((a % 10) + 1, 9); }
+      else if (l === 2) {   // turli xil: o'nlik olinadigan (62 − 5), yaxlit o'nlikdan (70 − 8), ikki xonali o'nlik olinmaydigan (58 − 23)
+        var v2 = R(0, 3);
+        if (v2 === 2) { a = R(3, 9) * 10; b = R(1, 9); }
+        else if (v2 === 3) { a = R(41, 99); if (a % 10 === 0) a += R(1, 8); b = R(1, Math.floor(a / 10) - 1) * 10 + R(0, a % 10); }
+        else { a = R(21, 99); if (a % 10 > 7) a -= 3; b = R((a % 10) + 1, 9); }
+      }
       else if (l === 3) { a = R(40, 99); b = R(12, a - 5); }
       else if (l === 4) { a = R(300, 999); b = R(105, a - 50); }
       else { a = R(2000, 9999); b = R(1005, a - 100); }
@@ -813,7 +818,7 @@
   // m — mexanika, k — mavzu kaliti, th — vizual mavzu, i — ilhom manbai (asl sahifa nomi)
   var GAMES = [
     { t: "Zarra pufaklari", m: "pufak", k: "qoshish", th: "zarra", i: "3D Particle & Bone Gestures" },
-    { t: "Skelet yomg'iri", m: "yomgir", k: "ayirish", th: "neon", i: "3D Particle & Bone Gestures II" },
+    { t: "Ayirish yomg'iri", m: "yomgir", k: "ayirish", th: "neon", i: "3D Particle & Bone Gestures II" },
     { t: "Terminal: ko'paytirish", m: "pianino", k: "kopaytirish", th: "terminal", i: "Terminal Animation" },
     { t: "Xaker: tenglama", m: "pianino", k: "tenglama", th: "terminal", i: "Terminal Animation II" },
     { t: "Kod buzish: bo'lish", m: "pianino", k: "bolish", th: "terminal", i: "Terminal Animation III" },
@@ -1708,27 +1713,35 @@
   // ---------- Son yomg'iri ----------
   M.yomgir = function () {
     var tp = TOPICS[G.k], b = [], q;
+    // sharlar savol matni ostidan chiqib, javob maydoni ustigacha tushadi (savolni yopmaydi, javob maydoni ostiga kirib ketmaydi)
     function nq() {
       q = askQ(tp); showQ(q);
-      var o = makeOpts(q, 5), lanes = shuffle([0, 1, 2, 3, 4]), r = Math.max(30, Math.min(W / 12, H / 9));
-      b = o.map(function (op, i) { return { x: W * (0.12 + lanes[i] * 0.19), y: -r - i * H * 0.16 - Math.random() * 40, r: r, s: op.s, ok: op.ok, v: H / (6.5 - Math.min(3, lvl() * 0.35)) }; });
+      var z = safeZone(), zh = Math.max(1, z.b - z.t), o = makeOpts(q, 5), lanes = shuffle([0, 1, 2, 3, 4]), r = Math.max(30, Math.min(W / 12, H / 9, zh / 5.5));
+      var slow = String(q.q).length > 28 ? 0.72 : 1;   // so'zli masala — o'qib ulgurish uchun sharlar sekinroq tushadi
+      // birinchi shar darhol ko'rinadi, qolganlari ketma-ket
+      b = o.map(function (op, i) { return { x: W * (0.12 + lanes[i] * 0.19), y: z.t + r * 0.6 - i * zh * 0.15 - Math.random() * 30, r: r, s: op.s, ok: op.ok, v: zh / (6.5 - Math.min(3, lvl() * 0.35)) * slow }; });
     }
     return {
       answer: function (v) { return genericAnswer(q, v, nq); },
       start: nq,
       update: function (dt) {
+        var z = safeZone();
         for (var i = b.length - 1; i >= 0; i--) {
           var t = b[i]; t.y += t.v * dt;
-          if (t.y > H + t.r) { if (t.ok) { bad(t.x, H - 30, 0, null, q); nq(); return; } b.splice(i, 1); continue; }
+          if (t.y > z.b - t.r * 0.2) { if (t.ok) { bad(t.x, z.b - 30, 0, null, q); nq(); return; } b.splice(i, 1); continue; }
+          if (t.y < z.t) continue;   // hali savol ostidan chiqmagan — tegib bo'lmaydi
           var p = holdPick(t, dt, inCircle(t, 1.15), false, 0.35);
           if (p) { if (t.ok) { good(t.x, t.y, p.player, 0, qDone(q, t.s)); nq(); return; } bad(t.x, t.y, p.player, null, q); b.splice(i, 1); }
         }
       },
       draw: function () {
+        var z = safeZone();
+        ctx.save(); ctx.beginPath(); ctx.rect(0, z.t, W, z.b - z.t); ctx.clip();
         b.forEach(function (t) {
           ctx.strokeStyle = TH.acc + "55"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(t.x, t.y - t.r - 60); ctx.lineTo(t.x, t.y - t.r); ctx.stroke();
           drawBall(t.x, t.y, t.r, t.s); drawHoldRing(t.x, t.y, t.r, t.hold, 0.35);
         });
+        ctx.restore();
       }
     };
   };
