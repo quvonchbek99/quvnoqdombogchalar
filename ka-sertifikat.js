@@ -17,6 +17,11 @@
     var srcs = [BASE + "vendor/qrcode-1.4.4.min.js", "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"], i = 0;
     (function next() { if (window.qrcode || i >= srcs.length) return ok(); var e = document.createElement("script"); e.src = srcs[i++]; e.onload = function () { ok(); }; e.onerror = next; document.head.appendChild(e); })();
   });
+  // O'qituvchi imzosi (imzo.png — shaffof fon) va ismi: har bir sertifikatga avtomatik qo'yiladi
+  var IMZO_ISM = "Q. Mashrapov";
+  var imzo = null, imzoP = new Promise(function (ok) {
+    var im = new Image(); im.onload = function () { imzo = im; ok(); }; im.onerror = function () { ok(); }; im.src = BASE + "imzo.png?v=1";
+  });
   function b64u(str) { var b = new TextEncoder().encode(str), bin = ""; for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function unb64u(t) { t = String(t).replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var bin = atob(t), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
   // Sertifikat ma'lumoti -> tekshirish havolasi (QR ichida). Serversiz: raqam ma'lumotdan hisoblanadi, o'zgartirilsa mos kelmaydi.
@@ -218,7 +223,11 @@
     ctx.fillStyle = P.accent; ctx.font = "bold " + Math.round(27 * k) + "px " + "ui-monospace, Menlo, Consolas, monospace"; ctx.fillText("№ " + certNo(d), cx, fy);
     ctx.fillStyle = P.accent2; ctx.font = "bold " + Math.round(20 * k) + "px " + SANS; ctx.fillText("kuvonch.uz", cx, fy + 34 * k);
     ctx.strokeStyle = P.ink; ctx.textAlign = "right"; ctx.lineWidth = 1.5 * k; ctx.beginPath(); ctx.moveTo(W - 470 * k, fy); ctx.lineTo(W - 170 * k, fy); ctx.stroke();
-    ctx.fillStyle = P.text; ctx.font = Math.round(19 * k) + "px " + SANS; ctx.fillText("O'qituvchi imzosi", W - 170 * k, fy + 30 * k);
+    if (imzo && !d.noImzo) { // imzo chiziq ustida, chiziqni biroz bosib turadi
+      var iw = 270 * k, ih = iw * imzo.height / imzo.width; if (ih > 120 * k) { ih = 120 * k; iw = ih * imzo.width / imzo.height; }
+      ctx.drawImage(imzo, W - 320 * k - iw / 2, fy - ih + 18 * k, iw, ih);
+    }
+    ctx.fillStyle = P.text; ctx.font = Math.round(19 * k) + "px " + SANS; ctx.fillText("O'qituvchi: " + IMZO_ISM, W - 170 * k, fy + 30 * k);
     ctx.textAlign = "center";
     return c;
   }
@@ -275,5 +284,5 @@
     return Promise.resolve(false);
   }
   function canShareFiles() { try { return !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([""], "a.pdf", { type: "application/pdf" })] })); } catch (e) { return false; } }
-  window.kaSertifikat = { canvas: canvas, pdf: pdf, pdfCanvas: function (c) { return build([jpeg(c, 0.92)]); }, save: save, share: share, canShare: canShareFiles, no: certNo, verifyUrl: verifyUrl, decode: decode, ready: function () { return qrP; }, kind: kindOf, unvon: unvon };
+  window.kaSertifikat = { canvas: canvas, pdf: pdf, pdfCanvas: function (c) { return build([jpeg(c, 0.92)]); }, save: save, share: share, canShare: canShareFiles, no: certNo, verifyUrl: verifyUrl, decode: decode, ready: function () { return Promise.all([qrP, imzoP]); }, kind: kindOf, unvon: unvon };
 })();
