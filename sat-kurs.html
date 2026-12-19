@@ -29,6 +29,8 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
 .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:800 14px/1 inherit;cursor:pointer;background:var(--v);color:#fff;text-decoration:none}
 .btn.w{background:#fff;color:var(--v)}.btn.o{background:var(--o)}.btn.g{background:#efeafe;color:var(--v)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.ic{flex:none;width:56px;height:56px;border-radius:15px;padding:5px;display:inline-block}.ic.u{width:62px;height:62px;border-radius:18px;padding:6px}.ic.q{width:40px;height:40px;border-radius:11px;padding:4px;vertical-align:middle;margin-right:6px}
+.uh .tt{display:flex;align-items:center;gap:12px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin:0 0 12px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .sq{width:16px;height:16px;border-radius:5px;display:inline-block;flex:none;background:var(--m0)}
@@ -111,6 +113,7 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 
 <script src="sat-kurs-gen.js"></script>
+<script src="sat-kurs-ikon.js"></script>
 <script src="ka-doska.js?v=20261205a"></script>
 <script src="ka-bulut.js"></script>
 <script src="akkount.js"></script>
@@ -123,6 +126,8 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var IK = window.SAT_IKON;
+  function ic(kind, id, unit) { if (!IK) return ""; var c = IK.rang[unit] || "#5b3fd6"; return '<span class="ic ' + kind + '" style="color:' + c + ';background:' + c + '1c">' + (kind === "u" ? IK.unit(id) : IK.skill(id)) + "</span>"; }
   function lvl(id) { return st.m[id] | 0; }
   function setLvl(id, v) { st.m[id] = Math.max(0, Math.min(4, v)); }
 
@@ -132,12 +137,12 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
     K.units.forEach(function (u, ui) {
       var sks = K.skills.filter(function (s) { return s.unit === u.id; });
       var up = sks.reduce(function (a, s) { return a + PTS[lvl(s.id)]; }, 0);
-      h += '<section class="unit" id="u-' + u.id + '"><div class="uh"><h2>Unit ' + (ui + 1) + ': ' + esc(u.en) + ' <small>· ' + esc(u.uz) + ' · ' + u.w + ' of the test</small></h2>' +
+      h += '<section class="unit" id="u-' + u.id + '"><div class="uh"><div class="tt">' + ic("u", u.id, u.id) + '<h2>Unit ' + (ui + 1) + ': ' + esc(u.en) + ' <small><br>' + esc(u.uz) + ' · ' + u.w + ' of the test</small></h2></div>' +
         '<button class="btn" data-ut="' + u.id + '" type="button">📝 Unit test</button></div>' +
         '<div class="usq">' + sks.map(function (s) { return '<i class="sq s' + lvl(s.id) + '" title="' + esc(s.en + " — " + NAMES[lvl(s.id)]) + '"></i>'; }).join("") +
         ' <small style="color:var(--dim);font-size:12.5px;margin-left:6px">' + up + ' / ' + sks.length * 100 + ' points</small></div>';
       sks.forEach(function (s) {
-        h += '<div class="sk" id="s-' + s.id + '"><div class="skr"><i class="sq s' + lvl(s.id) + '" title="' + NAMES[lvl(s.id)] + '"></i>' +
+        h += '<div class="sk" id="s-' + s.id + '"><div class="skr">' + ic("", s.id, s.unit) + '<i class="sq s' + lvl(s.id) + '" title="' + NAMES[lvl(s.id)] + '"></i>' +
           '<div class="nm" data-learn="' + s.id + '">' + esc(s.en) + '<small>' + esc(s.uz) + ' · ' + NAMES[lvl(s.id)] + ' · 📖 tap to learn</small></div><div class="tiers">' +
           LV.map(function (n, l) { var b = st.best[s.id + "_" + l]; return '<button class="tier' + (b >= 4 ? " done" : "") + '" data-pr="' + s.id + '" data-l="' + l + '" type="button">' + n + '<b>' + (b != null ? "Best " + b + "/5" : "Practice 5 Q") + '</b></button>'; }).join("") +
           '</div></div><div class="learn" id="l-' + s.id + '"></div></div>';
@@ -172,7 +177,7 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
   function close() { $("#ov").classList.remove("on"); try { window.kaDoska && kaDoska.off(); } catch (e) {} Q = null; render(); }
   function show() {
     var q = Q.items[Q.i], dots = Q.items.map(function (_, i) { return '<i class="' + (i < Q.res.length ? (Q.res[i] ? "ok" : "no") : i === Q.i ? "c" : "") + '"></i>'; }).join("");
-    var body = '<button class="x" type="button" data-a="x" aria-label="Close">✕</button><h3>' + esc(Q.title) + '</h3><small style="color:var(--dim)">Question ' + (Q.i + 1) + ' of ' + Q.items.length + ' · ' + esc(K.byId[q.skill].en) + ' · ' + LV[q.level] + '</small><div class="dots">' + dots + '</div>' +
+    var body = '<button class="x" type="button" data-a="x" aria-label="Close">✕</button><h3>' + ic("q", q.skill, K.byId[q.skill].unit) + esc(Q.title) + '</h3><small style="color:var(--dim)">Question ' + (Q.i + 1) + ' of ' + Q.items.length + ' · ' + esc(K.byId[q.skill].en) + ' · ' + LV[q.level] + '</small><div class="dots">' + dots + '</div>' +
       '<div class="q' + (/\|/.test(q.q) ? " tbl" : "") + '">' + esc(q.q) + "</div>";
     if (q.type === "mc") body += '<div class="ch">' + q.ch.map(function (c, k) { return '<button type="button" data-c="' + esc(c) + '"><span class="l">' + "ABCD"[k] + "</span>" + esc(c) + "</button>"; }).join("") + "</div>";
     else body += '<div class="spr"><input id="spr" inputmode="decimal" autocomplete="off" placeholder="Your answer"><small>Enter a number, a fraction like 3/4, or a decimal.</small></div>';
