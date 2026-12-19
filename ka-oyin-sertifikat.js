@@ -12,7 +12,7 @@
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec";
   var SERT_SRC = (function () {
     var s = document.querySelector('script[src*="akkount.js"]');
-    return s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js";
+    return (s ? s.src.replace(/akkount\.js.*$/, "ka-sertifikat.js") : "/ka-sertifikat.js") + "?v=20261219c";
   })();
   // Sahifa yuklanganda ism so'raladigan o'yin sahifalari (ka-virtual.js va ka-milliy.js sahifalari avtomatik qo'shiladi)
   var GAME_PAGES = ["aqlli-oyin", "daraja-test", "fan-oyin", "funksiya-ovchisi", "iq", "rang-soz", "royale-airdrop", "royale-orol",
@@ -34,7 +34,7 @@
   var css = document.createElement("style");
   css.textContent =
     ".kos-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(7,12,23,.78);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Segoe UI',Roboto,Arial,sans-serif;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}" +
-    ".kos-box{background:#fff;color:#14182b;border-radius:18px;max-width:460px;width:100%;padding:22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45);max-height:94vh;overflow:auto}" +
+    ".kos-box{background:linear-gradient(180deg,#fff 0%,#fbf8ff 100%);border-top:6px solid #6c4cf5;color:#14182b;border-radius:18px;max-width:460px;width:100%;padding:22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.45);max-height:94vh;overflow:auto}" +
     ".kos-box.wide{max-width:720px}" +
     ".kos-box h3{margin:0 0 6px;font-size:21px}.kos-box p{margin:0 0 14px;color:#4a5170;font-size:14.5px;line-height:1.45}" +
     ".kos-box label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:#333a5c}" +
@@ -42,8 +42,8 @@
     ".kos-box input:focus{border-color:#6c4cf5}.kos-err{color:#c62828;font-size:13px;min-height:18px;margin-top:6px}" +
     ".kos-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}" +
     ".kos-b{flex:1 1 auto;border:0;border-radius:11px;padding:12px 14px;font-size:15.5px;font-weight:800;cursor:pointer;background:#eef0f8;color:#22284a}" +
-    ".kos-b.go{background:linear-gradient(135deg,#6c4cf5,#3d7bff);color:#fff}" +
-    ".kos-img{width:100%;border:1px solid #d6dbee;border-radius:8px;display:block;background:#fff}" +
+    ".kos-b.go{background:linear-gradient(135deg,#6c4cf5,#3d7bff 60%,#ef7a1a);color:#fff;box-shadow:0 4px 14px rgba(91,61,240,.35)}" +
+    ".kos-img{width:100%;border:0;border-radius:10px;box-shadow:0 6px 22px rgba(91,61,240,.25);display:block;background:#fff}" +
     ".kos-note{font-size:12.5px;color:#6a7090;margin-top:8px}";
   document.head.appendChild(css);
 
@@ -125,6 +125,7 @@
       '<img class="kos-img" alt="Sertifikat"><div class="kos-row">' +
       '<button class="kos-b go" data-a="pdf" type="button">📄 PDF yuklab olish</button>' +
       (S.canShare && S.canShare() ? '<button class="kos-b" data-a="share" type="button">📤 Ulashish</button>' : "") +
+      '<button class="kos-b" data-a="bw" type="button">🖨 Oq-qora PDF</button>' +
       '<button class="kos-b" data-a="close" type="button">Yopish</button></div>' +
       '<div class="kos-note">Sertifikat raqami: ' + esc(d.no) + "</div></div>";
     ov.querySelector("img").src = c.toDataURL("image/jpeg", 0.88);
@@ -132,6 +133,7 @@
     var pdf = function () { return S.pdfCanvas(S.canvas(d)); };
     ov.querySelector('[data-a="pdf"]').onclick = function () { S.save(pdf(), fname); };
     var sh = ov.querySelector('[data-a="share"]'); if (sh) sh.onclick = function () { S.share(pdf(), fname); };
+    ov.querySelector('[data-a="bw"]').onclick = function () { var b = Object.assign({}, d, { bw: true }); S.save(S.pdfCanvas(S.canvas(b)), fname + "-oq-qora"); };
     ov.querySelector('[data-a="close"]').onclick = function () { ov.remove(); };
   }
 
