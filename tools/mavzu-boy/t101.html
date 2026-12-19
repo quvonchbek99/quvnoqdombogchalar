@@ -1,0 +1,165 @@
+<!-- 101-mavzu: Sochilma diagramma va eng yaxshi moslik chizig'i (Qwen varianti asosida, Claude tahriri va tekshiruvi; Desmos havolasi saqlandi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Sochilma diagramma</b> — ikki kattalik orasidagi bog'liqlikni ko'rsatuvchi grafik: har bir (x; y) juftlik koordinata tekisligida bitta nuqta bo'ladi. x — mustaqil o'zgaruvchi (tayyorgarlik soati, yosh, masofa), y — unga bog'liq kattalik (ball, bo'y, narx).</p>
+  <ul class="mz-list">
+    <li><b>Musbat bog'liqlik:</b> x oshsa, y ham odatda oshadi (nuqtalar o'ngga qarab ko'tariladi).</li>
+    <li><b>Manfiy bog'liqlik:</b> x oshsa, y kamayadi (avtomobil yoshi va narxi).</li>
+    <li><b>Bog'liqlik yo'q:</b> nuqtalar tartibsiz sochilgan (bo'y va telefon raqami).</li>
+  </ul>
+  <p><b>Eng yaxshi moslik chizig'i</b> — nuqtalarga iloji boricha yaqin o'tuvchi to'g'ri chiziq y = mx + b. U umumiy tendensiyani ko'rsatadi va <b>bashorat</b> qilishga imkon beradi. Nuqtalarning bir qismi chiziqdan yuqorida, bir qismi pastda bo'ladi.</p>
+  <p><b>Hayotiy misol.</b> 30 o'quvchining imtihonga tayyorgarlik soati (x) va bali (y) yig'ildi, chiziq y = 3x + 12 chiqdi. Demak, har qo'shimcha 1 soat tayyorgarlik o'rtacha 3 ball qo'shadi, umuman tayyorlanmagan o'quvchi (x = 0) uchun bashorat 12 ball.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Chiziq tenglamasi</span>$$y = mx + b$$</div>
+    <div class="mz-f"><span class="mz-fl">Qiyalik (ikki nuqtadan)</span>$$m = \frac{y_2 - y_1}{x_2 - x_1}$$</div>
+    <div class="mz-f"><span class="mz-fl">Ozod had</span>$$b = y_1 - m\,x_1$$</div>
+    <div class="mz-f"><span class="mz-fl">Qoldiq</span>$$e = y_{\text{haqiqiy}} - y_{\text{bashorat}}$$</div>
+    <div class="mz-f"><span class="mz-fl">Eng kichik kvadratlar: qiyalik</span>$$m = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - \left(\sum x\right)^2}$$</div>
+    <div class="mz-f"><span class="mz-fl">Eng kichik kvadratlar: ozod had</span>$$b = \bar{y} - m\,\bar{x}$$</div>
+  </div>
+  <p class="mz-note"><b>m</b> — x bir birlikka oshganda y ning o'rtacha o'zgarishi (birligi bilan aytiladi: «har soat uchun 3 ball»). <b>b</b> — x = 0 dagi bashorat. Qoldiq musbat bo'lsa, nuqta chiziqdan yuqorida (haqiqat bashoratdan katta), manfiy bo'lsa — pastda. Eng yaxshi chiziq qoldiqlar kvadratlari yig'indisini eng kichik qiladi va doim (x̄; ȳ) nuqtadan o'tadi.</p>
+  <p class="mz-note">Desmos'da jadvalga nuqtalarni kiritib, y₁ ~ mx₁ + b deb yozsangiz, m va b avtomatik hisoblanadi (qarang: <a href="desmos.html">Desmos darslari</a>, 5-dars).</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">y = 3x + 12 (x — tayyorgarlik soati, y — ball). x = 5 dagi bashoratni toping. (5; 30) nuqta chiziqqa nisbatan qayerda?</p>
+    <ol class="mz-steps">
+      <li>$y = 3\cdot 5 + 12 = 27$</li>
+      <li>$e = 30 - 27 = +3 > 0$</li>
+    </ol>
+    <div class="mz-ans">Javob: bashorat 27 ball; nuqta chiziqdan yuqorida, qoldiq +3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">y = 1,5x + 4 tenglamada qiyalik va ozod had nimani bildiradi (x — kun, y — o'simlik bo'yi, sm)?</p>
+    <ol class="mz-steps">
+      <li><span>m = 1,5: o'simlik har kuni o'rtacha 1,5 sm o'sadi.</span></li>
+      <li><span>b = 4: kuzatuv boshlanganda (x = 0) bo'yi taxminan 4 sm.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: kuniga 1,5 sm o'sish; boshlang'ich bo'y 4 sm.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Chiziq (2; 11) va (6; 23) nuqtalardan o'tadi. Tenglamasini yozing va Oy o'qi bilan kesishish nuqtasini toping.</p>
+    <ol class="mz-steps">
+      <li>$m = \dfrac{23 - 11}{6 - 2} = \dfrac{12}{4} = 3$</li>
+      <li>$b = 11 - 3\cdot 2 = 5$</li>
+    </ol>
+    <div class="mz-ans">Javob: y = 3x + 5; Oy o'qini (0; 5) da kesadi.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">y = 4x + 1 chiziq va (3; 10) nuqta. Qoldiqni toping.</p>
+    <ol class="mz-steps">
+      <li>$y_{\text{bashorat}} = 4\cdot 3 + 1 = 13$</li>
+      <li>$e = 10 - 13 = -3$</li>
+    </ol>
+    <div class="mz-ans">Javob: −3, nuqta chiziqdan pastda.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Ma'lumotlar: (1; 2), (2; 4), (3; 5), (4; 4), (5; 5). Eng kichik kvadratlar usulida eng yaxshi moslik chizig'ini toping.</p>
+    <ol class="mz-steps">
+      <li><span>n = 5, Σx = 15, Σy = 20, Σxy = 2 + 8 + 15 + 16 + 25 = 66, Σx² = 55.</span></li>
+      <li>$m = \dfrac{5\cdot 66 - 15\cdot 20}{5\cdot 55 - 15^2} = \dfrac{330 - 300}{275 - 225} = \dfrac{30}{50} = 0{,}6$</li>
+      <li>$b = \bar{y} - m\bar{x} = 4 - 0{,}6\cdot 3 = 2{,}2$</li>
+    </ol>
+    <div class="mz-ans">Javob: y = 0,6x + 2,2 (chiziq (3; 4) — o'rtachalar nuqtasidan o'tadi).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Ikki chiziq: y = 2x + 3 va y = 2,5x + 1. (1; 5), (3; 10), (5; 12) nuqtalar uchun qaysi chiziq yaxshiroq? (Qoldiqlar kvadratlari yig'indisini taqqoslang.)</p>
+    <ol class="mz-steps">
+      <li><span>1-chiziq bashoratlari: 5, 9, 13 → qoldiqlar 0, 1, −1 → kvadratlar yig'indisi 0 + 1 + 1 = 2.</span></li>
+      <li><span>2-chiziq bashoratlari: 3,5; 8,5; 13,5 → qoldiqlar 1,5; 1,5; −1,5 → 2,25 · 3 = 6,75.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: y = 2x + 3 yaxshiroq (2 &lt; 6,75).</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Qiyalikda x va y ni almashtirish.</b> m = (y₂ − y₁)/(x₂ − x₁): «vertikal o'zgarish / gorizontal o'zgarish».</li>
+    <li><b>Qoldiqni teskari olish.</b> e = haqiqiy − bashorat, aksincha emas.</li>
+    <li><b>Teskari masalada noto'g'ri qo'yish.</b> y = 3x + 5 da y = 20 berilsa: 20 = 3x + 5 ⇒ x = 5; «x = 3 · 20 + 5» emas.</li>
+    <li><b>Ekstrapolyatsiyaga ishonish.</b> Ma'lumotlar 1–10 soat oralig'ida bo'lsa, 100 soat uchun bashorat ma'nosiz bo'lishi mumkin.</li>
+    <li><b>Bog'liqlikni sabab deb o'ylash.</b> Muzqaymoq savdosi va cho'kish holatlari birga oshadi — sababi issiq havo, bir-biri emas.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>m ning ishorasi bog'liqlik yo'nalishini ko'rsatadi: m &gt; 0 — musbat, m &lt; 0 — manfiy.</li>
+    <li>Chiziqni qo'lda chizganda nuqtalarning taxminan yarmi yuqorida, yarmi pastda qolsin.</li>
+    <li>Tekshiruv: eng kichik kvadratlar chizig'i (x̄; ȳ) dan o'tadi.</li>
+    <li>m ni har doim birlik bilan izohlang: «har 1 kg uchun 2000 so'm» kabi.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>y = 2x + 5 da x = 3 uchun bashorat? &nbsp;A) 8 &nbsp;B) 11 &nbsp;C) 10 &nbsp;D) 13</li>
+    <li>(1; 3) va (3; 7) dan o'tuvchi chiziq qiyaligi? &nbsp;A) 2 &nbsp;B) 3 &nbsp;C) 4 &nbsp;D) 1</li>
+    <li>y = 3x + 2 chiziq va (2; 9) nuqta. Qoldiq? &nbsp;A) 1 &nbsp;B) −1 &nbsp;C) 0 &nbsp;D) 2</li>
+    <li>(0; 5) va (2; 9) dan o'tuvchi chiziq? &nbsp;A) y = 2x + 5 &nbsp;B) y = 4x + 5 &nbsp;C) y = 2x + 9 &nbsp;D) y = 5x + 2</li>
+    <li>Avtomobil yoshi (x) va narxi (y) sochilma diagrammasi uchun qaysi chiziq mosroq? &nbsp;A) y = 2x + 80 &nbsp;B) y = −6x + 120 &nbsp;C) y = 100 &nbsp;D) x = 5</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> 6 + 5 = 11.</p>
+    <p><b>2) A.</b> (7 − 3)/(3 − 1) = 2.</p>
+    <p><b>3) A.</b> Bashorat 8, qoldiq 9 − 8 = 1.</p>
+    <p><b>4) A.</b> m = 4/2 = 2, b = 5.</p>
+    <p><b>5) B.</b> Yosh oshsa narx tushadi — manfiy qiyalik.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>y = −2x + 40 da x = 8 uchun bashoratni toping.</li>
+        <li>y = 4x + 3 da x = 2 uchun bashoratni toping.</li>
+        <li>(1; 5) va (3; 9) dan o'tuvchi chiziq qiyaligini toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>(1; 7) va (4; 16) dan o'tuvchi chiziq Oy o'qini qaysi nuqtada kesadi?</li>
+        <li>y = 2x + 7 chiziq va (3; 12) nuqta. Qoldiqni toping.</li>
+        <li>y = 3x + 5 da y = 20 bo'lsa, x ni toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>(1; 3), (2; 5), (3; 6), (4; 8) nuqtalar uchun eng kichik kvadratlar chizig'ini toping.</li>
+        <li>y = 5x − 8 chiziq va (2; 3) nuqta: qoldiq va joylashuv?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 24; 2) 11; 3) 2.</p>
+    <p><b>B:</b> 1) m = 3, b = 4 → (0; 4); 2) 12 − 13 = −1; 3) x = 5.</p>
+    <p><b>C:</b> 1) Σx = 10, Σy = 22, Σxy = 63, Σx² = 30: m = (252 − 220)/(120 − 100) = 1,6; b = 5,5 − 1,6 · 2,5 = 1,5 → y = 1,6x + 1,5; 2) bashorat 2, qoldiq +1 — yuqorida.</p>
+  </details>
+</div>
+
+</div>
