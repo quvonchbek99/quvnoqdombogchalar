@@ -2,8 +2,8 @@
 # Har yakshanba 03:00 (Toshkent) va qo'lda (Actions → Zaxira nusxa → Run workflow).
 # Sayt zip qilinib GitHub Releases'ga «zaxira-YYYY-MM-DD» nomi bilan qo'yiladi.
 # Oxirgi 6 ta zaxira saqlanadi, eskilari o'chiriladi.
-# Google Drive: repo Settings → Secrets → Actions'ga RCLONE_CONF (rclone.conf matni,
-# «gdrive» nomli remote) qo'shilsa, zip Drive'dagi «kuvonch.uz zaxira» papkasiga ham yuboriladi.
+# Google Drive: zip saytning uyga-vazifa Apps Script'i orqali Drive'dagi «kuvonch.uz zaxira»
+# papkasiga ham yuboriladi (tools/zaxira-drive.py, 450 MB lik qismlarga bo'lib).
 
 name: Zaxira nusxa
 
@@ -42,12 +42,5 @@ jobs:
             -q '[.[] | select(.tagName | startswith("zaxira-"))] | sort_by(.createdAt) | reverse | .[6:] | .[].tagName' \
             | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
 
-      - name: Google Drive'ga yuborish (ixtiyoriy)
-        env:
-          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
-        if: env.RCLONE_CONF != ''
-        run: |
-          curl -fsSL https://rclone.org/install.sh | sudo bash
-          mkdir -p ~/.config/rclone
-          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          rclone copy "/tmp/kuvonch-uz-zaxira-$SANA.zip" "gdrive:kuvonch.uz zaxira" --progress
+      - name: Google Drive'ga yuborish
+        run: python3 tools/zaxira-drive.py "/tmp/kuvonch-uz-zaxira-$SANA.zip" "$SANA"
