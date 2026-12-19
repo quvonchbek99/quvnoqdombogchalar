@@ -1,12 +1,15 @@
 /*!
  * Kuvonch Academy — VIRTUAL o'yinlar (kamera + qo'l kuzatuvi)
- * 67 ta o'yin (47 matematik + poyga + grafik doskasi + 10 ta fizika + 4 ta yugurish + 4 ta mavzuli poyga — ka-yugurish.js). Kamera bir nechta qo'lni (1–4) bir vaqtda sezadi.
+ * 67 ta o'yin: 56 ta matematik (47 + poyga + grafik doskasi + ka-yugurish.js dagi 7 ta) va 11 ta fizika (10 + 1 ta yugurish). Soni SANOQ da. Kamera bir nechta qo'lni (1–4) bir vaqtda sezadi.
  * Qo'l kuzatuvi: MediaPipe Hands (brauzerda ishlaydi, video hech qayerga yuborilmaydi).
  * O'yin sahifasi:  <script>window.KAV_ID=5</script><script src="ka-virtual.js"></script>
  * Ro'yxat sahifasi: <script>window.KAV_HUB=1</script><script src="ka-virtual.js"></script>
  */
 (function () {
   "use strict";
+  var KV_BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*(\?.*)?$/, "");
+  // o'yinlar soni — hamma sahifada bir xil ko'rinsin (ka-yugurish.js yuklanmagan sahifada ham)
+  var SANOQ = { mat: 56, fizika: 11 };
 
   /* ======================= YORDAMCHI ======================= */
   var R = function (a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; };
@@ -68,7 +71,7 @@
     qoshish: { n: "Qo'shish", g: 1, q: function (l) {
       l = lv(l); var a, b, c, t = typ(l, { 1: ["d", "d", "m"], 2: ["d", "d", "m", "s"], 3: ["d", "m", "s", "d"], 4: ["d", "m", "s", "3"], 5: ["d", "s", "3", "m"] });
       if (l === 1) { a = R(1, 10); b = R(1, 10); }
-      else if (l === 2) { a = R(11, 89); b = a % 10 ? R(10 - a % 10, 9) : R(1, 9); }
+      else if (l === 2) { do { a = R(11, 89); } while (a % 10 === 0); b = R(10 - a % 10, 9); }   // har doim o'nlikdan o'tadi (38 + 7)
       else if (l === 3) { a = R(12, 89); b = R(12, 89); }
       else if (l === 4) { a = R(105, 899); b = R(16, 399); }
       else { a = R(1050, 8900); b = R(105, 999); }
@@ -932,9 +935,12 @@
       { id: "km", n: function () { return "Kamera bilan (qo'l bilan) o'ynang"; }, k: [1] },
       { id: "ko", n: function (k, g) { return "Kun o'yini: «" + g.t + "»"; }, k: [1] }
     ];
+    // sahifa fizika o'yinlarinikimi (ro'yxat ?fan=fizika yoki fizika o'yini)
+    function fizPage() { if (window.KAV_ID) { var g0 = GAMES[(window.KAV_ID | 0) - 1]; return !!(g0 && fz(g0)); } if (/\/virtual(\.html)?$/.test(location.pathname)) return !/[?&]fan=mat(&|$)/i.test(location.search); return /fizika/.test(location.pathname); } // ro'yxatda ?fan=mat bo'lmasa — fizika
     function tasks(dstr) {
-      var rnd = seed("kav" + (dstr || day())), pool = POOL.slice(), out = [];
-      while (out.length < 3) { var i = Math.floor(rnd() * pool.length), t = pool.splice(i, 1)[0], k = t.k[Math.floor(rnd() * t.k.length)], g = GAMES[Math.floor(rnd() * GAMES.length)]; out.push({ id: t.id, k: k, g: g.id, n: t.n(k, g) }); }
+      var rnd = seed("kav" + (dstr || day())), fiz = fizPage(), pool = POOL.filter(function (t) { return t.id !== "fz" || fiz; }), out = [];
+      var gs = GAMES.filter(function (g) { return !!fz(g) === fiz; }); if (!gs.length) gs = GAMES;
+      while (out.length < 3) { var i = Math.floor(rnd() * pool.length), t = pool.splice(i, 1)[0], k = t.k[Math.floor(rnd() * t.k.length)], g = gs[Math.floor(rnd() * gs.length)]; out.push({ id: t.id, k: k, g: g.id, n: t.n(k, g) }); }
       return out;
     }
     function dayData(d) { var t = day(); if (!d.dy || d.dy.d !== t) d.dy = { d: t, v: { tj: 0, oy: {}, y2: 0, bs: 0, sr: 0, fz: 0, lv: 0, km: 0, ko: {} }, done: {}, all: 0 }; return d.dy; }
@@ -1045,8 +1051,17 @@
   var ctx = cv.getContext("2d");
   var video = document.createElement("video"); video.id = "kv-v"; video.setAttribute("playsinline", ""); video.muted = true; video.autoplay = true; body.appendChild(video);
   var hud = document.createElement("div"); hud.className = "kv-hud";
-  hud.innerHTML = '<a class="kv-pill" href="' + hubUrl(G) + '">← Virtual</a><span class="kv-pill" id="kv-s">⭐ 0</span><span class="kv-pill lv" id="kv-lv" title="Daraja: 3 ta to\'g\'ri javob — yuqoriga, 2 ta xato — pastga">📶 1/5</span><span class="kv-pill cb" id="kv-cb" style="display:none"></span><span class="kv-pill" id="kv-t">⏱ 60</span><span class="kv-pill" id="kv-h">✋ 0</span><span class="kv-pill" id="kv-mus" style="cursor:pointer">🎵</span>';
+  hud.innerHTML = '<a class="kv-pill" href="' + hubUrl(G) + '">← Virtual</a><span class="kv-pill" id="kv-s">⭐ 0</span><span class="kv-pill lv" id="kv-lv" title="Daraja: 3 ta to\'g\'ri javob — yuqoriga, 2 ta xato — pastga">📶 1/5</span><span class="kv-pill cb" id="kv-cb" style="display:none"></span><span class="kv-pill" id="kv-t">⏱ 60</span><span class="kv-pill" id="kv-h">✋ 0</span><span class="kv-pill" id="kv-mus" style="cursor:pointer">🎵</span><span class="kv-pill" id="kv-kuvi" style="cursor:pointer" title="Kuvi ovozi: dalda va maqtov">🗣 Kuvi</span>';
   body.appendChild(hud);
+  /* --- 🗣 Kuvi: xato qilganda dalda va pand-nasihat, yutuqlarda maqtov (ka-kuvi-dalda.js, ovozlar ovoz/k/ kutubxonasidan) --- */
+  (function () { if (window.KuviDalda) return; var sc = document.createElement("script"); sc.src = KV_BASE + "ka-kuvi-dalda.js"; sc.async = true; document.head.appendChild(sc); })();
+  function kuvi(tur, o) { try { if (window.KuviDalda) KuviDalda.ayt(tur, o); } catch (e) {} }
+  setTimeout(function () {
+    var kb = document.getElementById("kv-kuvi"); if (!kb) return;
+    var on = function () { try { return localStorage.getItem("kav.kuvi") !== "0"; } catch (e) { return true; } };
+    var upd = function () { kb.textContent = on() ? "🗣 Kuvi" : "🔇 Kuvi"; }; upd();
+    kb.onclick = function () { var v = !on(); try { localStorage.setItem("kav.kuvi", v ? "1" : "0"); } catch (e) {} if (window.KuviDalda) KuviDalda.yoq(v); upd(); };
+  }, 0);
   setTimeout(function () { var mb = document.getElementById("kv-mus"); if (!mb) return; if (G.m === "poyga") { mb.style.display = "none"; return; } var upd = function () { mb.textContent = MUS ? "🎵 Musiqa" : "🔇 Musiqa"; }; upd(); mb.onclick = function () { MUS = !MUS; try { localStorage.setItem("kav.music", MUS ? "1" : "0"); } catch (e) {} upd(); if (MUS) musicStart(); else musicStop(); }; }, 0);
   var qEl = document.createElement("div"); qEl.className = "kv-q"; body.appendChild(qEl);
   // Til tanlagichi va 🎓 IELTS (ka-til.js, ka-ielts.js) chap yuqorida qotirilgan — ⭐ ochko va boshqa yozuvlar ular ostida qolmasin:
@@ -1091,7 +1106,8 @@
     } catch (e) {}
   }
   var sGood = function () { beep(660, 0.1, "triangle"); setTimeout(function () { beep(990, 0.16, "triangle"); }, 80); };
-  var sBad = function () { beep(523, 0.18, "sine", 0.12); setTimeout(function () { beep(440, 0.32, "sine", 0.1); }, 130); };
+  // Xato ovozi: qo'rqitmaydigan, multfilmdagidek «voy-voy-voy» — yumshoq, pastga tushuvchi uch nota
+  var sBad = function () { tone(392, 370, 0.13, "triangle", 0.085); tone(330, 311, 0.13, "triangle", 0.08, 0.14); tone(294, 220, 0.34, "triangle", 0.075, 0.28); tone(587, 523, 0.09, "sine", 0.02, 0.28); };
   var sTick = function (f) { beep(f || 520, 0.06, "square", 0.05); };
   function ac() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; } }
   // f0→f1 chastota siljishi bilan ton
@@ -1388,7 +1404,7 @@
   var OPTM = { pufak: 1, yomgir: 1, orbita: 1, nishon: 1 };
   function bossSfx() { tone(110, 55, 0.6, "sawtooth", 0.12); tone(220, 110, 0.5, "square", 0.06, 0.1); }
   // Har 5-topshiriq — 👑 BOSS: bir daraja qiyinroq, to'g'ri javob ×3 ochko va +10 soniya
-  function bossTurn() { S.qn = (S.qn || 0) + 1; var b = S.qn % 5 === 0; S.curQ = { boss: b }; S.qT = performance.now(); if (b) { banner("👑 BOSS RAUND!", "#ffd479"); bossSfx(); } return b; }
+  function bossTurn() { S.qn = (S.qn || 0) + 1; var b = S.qn % 5 === 0; S.curQ = { boss: b }; S.qT = performance.now(); if (b) { banner("👑 BOSS RAUND!", "#ffd479"); bossSfx(); kuvi("boss"); } return b; }
   function bossLv(b) { return b ? Math.min(5, lvl() + 1) : lvl(); }
   // Qiyinlik: harakatlanuvchi o'yinlarda tezlik ko'paytuvchisi
   var MOVE = { yomgir: 1, orbita: 1, kesish: 1, tutish: 1, pufak: 1, nishon: 1 };
@@ -1525,11 +1541,19 @@
     if (q) q.boss = false;
     if (boss) { S.bosses++; S.left += 10; banner("👑 Boss yengildi! +10 soniya", "#ffd479"); arp([0, 4, 7, 12, 16, 19], 10, "square"); award("boss"); if (S.bosses === 3) award("boss3"); }
     S.up++; S.dn = 0;
-    if (S.up >= 3 && S.lv < 5) { S.lv++; S.up = 0; S.maxLv = Math.max(S.maxLv, S.lv); banner("⬆ " + S.lv + "-daraja! Qiyinroq misollar", TH.acc2); arp([0, 5, 9, 12]); if (S.lv === 5) award("lv5"); }
+    if (S.up >= 3 && S.lv < 5) { S.lv++; S.up = 0; S.kup = 1; S.maxLv = Math.max(S.maxLv, S.lv); banner("⬆ " + S.lv + "-daraja! Qiyinroq misollar", TH.acc2); arp([0, 5, 9, 12]); if (S.lv === 5) award("lv5"); }
     if (S.streak % 5 === 0) { S.freeze = 5; banner("❄️ Vaqt muzladi — 5 soniya", "#7fdcff"); tone(1200, 2400, 0.3, "sine", 0.08); }
     if (STREAK_TXT[S.streak]) { banner(STREAK_TXT[S.streak], TH.acc); arp([0, 4, 7, 12, 16]); }
     else if (S.streak === 3 || S.streak === 6) banner("🔥 Kombo ×" + mult + "!", "#ff9a3d");
     if (S.streak === 10) award("s10"); if (S.streak === 20) award("s20");
+    // Kuvi: eng muhim voqea aytiladi (boss > daraja > seriya), aks holda ba'zan qisqa maqtov
+    var kup = S.kup; S.kup = 0;
+    if (boss) kuvi("bossYut", { muhim: true });
+    else if (kup) kuvi("dUp", { muhim: true });
+    else if (S.streak >= 10 && S.streak % 5 === 0) kuvi("seriya10", { muhim: true });
+    else if (S.streak === 5) kuvi("seriya5", { muhim: true });
+    else if (S.streak === 3) kuvi("seriya3");
+    else if (Math.random() < 0.3) kuvi("togri");
   }
   function bad(x, y, pl, lesson, q) {
     S.bad++; S.streak = 0; S.score[pl || 0] = Math.max(0, S.score[pl || 0] - 5);
@@ -1537,10 +1561,13 @@
     S.dn++; S.up = 0;
     if (S.dn >= 2) {
       S.dn = 0;
-      if (S.lv > 1) { S.lv--; banner("⬇ " + S.lv + "-daraja — biroz osonroq", "#ffb36b"); }
+      if (S.lv > 1) { S.lv--; banner("⬇ " + S.lv + "-daraja — biroz osonroq", "#ffb36b"); S.kdn = 1; }
       if (OPTM[G.m] && !S.fifty) { S.fifty = 1; banner("🛟 Yordam: keyingi savolda variantlar kamroq", "#7fdcff"); }
     }
     if (lesson || q) { logMiss(q, lesson); teach(lesson || q.e, false); }
+    // Kuvi: dalda; har 3-xatoda pand-nasihat yoki maqol, qo'shishda — maslahat
+    if (S.kdn) { S.kdn = 0; kuvi("dDown", { muhim: true }); }
+    else kuvi("xato", { muhim: true, ustiga: S.bad % 3 === 0 ? ["pand"] : /^qoshish/.test(G.k) && Math.random() < 0.45 ? ["maslahat"] : [] });
   }
   function updHud() {
     $("kv-s").textContent = mech && mech.hud ? mech.hud() : CFG.duel ? "🔵 " + S.score[0] + " : " + S.score[1] + " 🔴" : "⭐ " + S.score[0];
@@ -1574,6 +1601,14 @@
   }
   function fitFont(txt, r, max) { return Math.min(max || r * 0.8, (r * 1.7) / Math.max(1.6, String(txt).length * 0.62)); }
 
+  // O'yin maydonining bo'sh zonasi: savol matni (yuqorida) va javob maydoni (pastda) orasi, ekran koordinatalarida
+  function safeZone() {
+    var t = 0, bt = H;
+    try { var r = qEl.getBoundingClientRect(); if (r.height && qEl.textContent) t = r.bottom + 6; } catch (e) {}
+    try { if (ansBar.style.display !== "none") { var a = ansBar.getBoundingClientRect(); if (a.height) bt = a.top - 6; } } catch (e) {}
+    if (bt - t < H * 0.4) { t = Math.min(t, H * 0.3); bt = Math.max(bt, H * 0.85); }   // juda kichik ekranda — chegarani yumshatamiz
+    return { t: t, b: bt };
+  }
   // Nishonga barmoq tekkizib turish / chimdash
   function holdPick(t, dt, inside, needPinch, holdT) {
     var hit = null;
@@ -1645,23 +1680,28 @@
   // ---------- Pufaklar ----------
   M.pufak = function () {
     var tp = TOPICS[G.k], b = [], q;
+    // pufaklar faqat savol matni va pastdagi javob maydoni orasidagi bo'sh zonada uchadi — ularni yopib qo'ymaydi
+    function zone() { var z = safeZone(); return { t: z.t, b: z.b, h: Math.max(1, z.b - z.t) }; }
     function nq() {
       q = askQ(tp); showQ(q);
-      var o = makeOpts(q, 4), lanes = shuffle([0, 1, 2, 3]), r = Math.max(34, Math.min(W / 10, H / 7.5));
-      b = o.map(function (op, i) { var bx = W * (0.14 + lanes[i] * 0.24); return { x: bx, bx: bx, y: H + r + Math.random() * H * 0.35, r: r, s: op.s, ok: op.ok, ph: Math.random() * 6, v: H / (7 - Math.min(3, lvl() * 0.3)) * (0.8 + Math.random() * 0.4) }; });
+      var z = zone(), o = makeOpts(q, 4), lanes = shuffle([0, 1, 2, 3]), r = Math.max(30, Math.min(W / 10, H / 7.5, z.h / 4.2));
+      // darhol ko'rinadi: zonaning pastki yarmida, har biri biroz boshqa balandlikda (avval ekran tagidan chiqib kelguncha ~4 s bo'sh turardi)
+      b = o.map(function (op, i) { var bx = W * (0.14 + lanes[i] * 0.24); return { x: bx, bx: bx, y: z.b - r - z.h * (0.05 + i * 0.12 + Math.random() * 0.1), r: r, s: op.s, ok: op.ok, ph: Math.random() * 6, a: 0, v: z.h / (7 - Math.min(3, lvl() * 0.3)) * (0.8 + Math.random() * 0.4) }; });
     }
     return {
       answer: function (v) { return genericAnswer(q, v, nq); },
       start: nq,
       update: function (dt) {
+        var z = zone();
         for (var i = b.length - 1; i >= 0; i--) {
-          var t = b[i]; t.y -= t.v * dt; t.x = t.bx + Math.sin(tGlobal * 1.6 + t.ph) * U * 3;
-          if (t.y < -t.r) t.y = H + t.r;
+          var t = b[i]; t.y -= t.v * dt; t.x = t.bx + Math.sin(tGlobal * 1.6 + t.ph) * U * 3; t.a = Math.min(1, t.a + dt * 4);
+          if (t.y < z.t + t.r) { t.y = z.b - t.r; t.a = 0; }   // tepaga yetsa — pastdan qayta (savol ustiga chiqmaydi)
+          if (t.y > z.b - t.r) t.y = z.b - t.r;                 // javob maydoni ustiga tushmaydi
           var p = holdPick(t, dt, inCircle(t));
           if (p) { if (t.ok) { good(t.x, t.y, p.player, 0, qDone(q, t.s)); nq(); return; } bad(t.x, t.y, p.player, null, q); b.splice(i, 1); }
         }
       },
-      draw: function (dt) { b.forEach(function (t) { var sx = shx(t, dt); drawBall(t.x + sx, t.y, t.r, t.s); drawHoldRing(t.x, t.y, t.r, t.hold); }); }
+      draw: function (dt) { b.forEach(function (t) { var sx = shx(t, dt); ctx.globalAlpha = t.a; drawBall(t.x + sx, t.y, t.r, t.s); drawHoldRing(t.x, t.y, t.r, t.hold); ctx.globalAlpha = 1; }); }
     };
   };
 
@@ -2873,7 +2913,7 @@
     buildPointers(dt);
     if (S.run && mech) {
       if (S.pause > 0) { S.pause -= rdt; }
-      else { if (S.freeze > 0) S.freeze -= rdt; else S.left -= rdt; if (S.left <= 0) { S.left = 0; endGame(); } else mech.update(dt * spd()); }
+      else { if (S.freeze > 0) S.freeze -= rdt; else S.left -= rdt; if (!S.v10 && S.left <= 10 && S.left > 0 && CFG.time > 20) { S.v10 = 1; kuvi("vaqt", { muhim: true }); } if (S.left <= 0) { S.left = 0; endGame(); } else mech.update(dt * spd()); }
     }
     if (mech && (S.run || S.cd > 0)) mech.draw(dt);
     drawHands(); drawPointers(); drawParts(dt);
@@ -2907,7 +2947,7 @@
   function showStart(err) {
     ov.style.display = "flex";
     ov.innerHTML = '<div class="kv-card">' +
-      '<span class="kv-tag">Virtual · ' + G.id + '/' + GAMES.length + '</span><span class="kv-tag">' + MK.e + " " + MK.n + '</span><span class="kv-tag">' + G.topic + "</span>" +
+      '<span class="kv-tag">Virtual · #' + G.id + ' · ' + (fz(G) ? SANOQ.fizika + " ta fizika" : SANOQ.mat + " ta matematik") + ' o\'yin</span><span class="kv-tag">' + MK.e + " " + MK.n + '</span><span class="kv-tag">' + G.topic + "</span>" +
       "<h1>" + G.t + "</h1>" +
       (function () { var bst = PR.load().st[G.id] || 0; return '<div class="kv-st" style="font-size:22px;letter-spacing:3px" title="Eng yaxshi natija">' + starsHTML(bst) + "</div>"; })() +
       skStartHTML(G) +
@@ -2950,6 +2990,8 @@
     musicStart();
     mech = M[G.m](); mech.start(); subEl.innerHTML = G.m === "grafik" ? "" : MK.how;
     setTimeout(syncAnsBar, 3300);
+    S.v10 = 0; S.kdn = 0; try { if (window.KuviDalda) KuviDalda.tayyorla(); } catch (e) {}
+    setTimeout(function () { if (S.run || S.cd > 0) kuvi("start"); }, 3400);
     setTimeout(function () { subEl.textContent = ""; }, 9000);
     beep(440, 0.1); setTimeout(function () { beep(440, 0.1); }, 1000); setTimeout(function () { beep(440, 0.1); }, 2000); setTimeout(function () { beep(880, 0.3); }, 3000);
   }
@@ -3065,6 +3107,7 @@
     if (my > b) { rec = true; try { localStorage.setItem(LS_BEST, my); } catch (e) {} }
     // --- yulduzlar, kunlik topshiriqlar, nishonlar ---
     var nAns = S.ok + S.bad, acc = nAns ? S.ok / nAns : 0, stars = 0;
+    setTimeout(function () { kuvi(acc >= 0.8 && S.ok >= 5 ? "yakunA" : acc >= 0.5 ? "yakunB" : "yakunC", { muhim: true }); }, 900);
     if (G.m === "grafik") stars = S.ok >= 5 && acc >= 0.8 ? 3 : S.ok >= 3 ? 2 : S.ok >= 1 ? 1 : 0;
     else stars = acc >= 0.9 && S.ok >= 10 && S.maxLv >= 3 ? 3 : acc >= 0.75 && S.ok >= 6 ? 2 : acc >= 0.5 && S.ok >= 3 ? 1 : 0;
     var PD = PR.load(), prevSt = PD.st[G.id] || 0; if (stars > prevSt) PD.st[G.id] = stars;

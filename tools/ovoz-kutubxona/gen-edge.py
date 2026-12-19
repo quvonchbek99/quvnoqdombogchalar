@@ -49,6 +49,13 @@ def wanted():
             if x == 'Robot' and t.startswith('Navbat'): continue  # «Endi navbat robotga!» — umumiy ro'yxatda
             out.append({'t': t.format(x=x), 'n': 0, 'm': 'happy' if t.startswith('Navbat') else 'love' if "g'olib" in t else 'wow', 'e': 1})
     for m, a in GENERAL.items(): out += [{'t': t, 'n': 0, 'm': m, 'e': 1} for t in a]
+    # o'yinlardagi Kuvi dalda gaplari — ro'yxat ka-kuvi-dalda.js ning o'zidan olinadi (bitta manba)
+    js = open(os.path.join(HERE, '..', '..', 'ka-kuvi-dalda.js'), encoding='utf-8').read()
+    seen = {norm(p['t']) for p in out}
+    for t, m in re.findall(r'\["((?:[^"\\]|\\.)+)", "(\w+)"\]', js):
+        for s in re.findall(r'[^.!?…]+[.!?…]*["»”]?\s*', t):  # bir nechta gapli yozuv — har gap alohida
+            s = s.strip()
+            if s and norm(s) not in seen: seen.add(norm(s)); out.append({'t': s, 'n': 0, 'm': m, 'e': 1})
     return out
 
 def norm(t): return re.sub(r'\s+', ' ', re.sub(r'\.\.\.', '…', re.sub(r"[ʻʼ‘’`´]", "'", t.lower()))).strip()
