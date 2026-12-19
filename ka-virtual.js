@@ -2919,7 +2919,7 @@
       '<div class="kv-opt" style="grid-column:1/-1"><b>🎓 Sinf — savollar shunga moslab boshlanadi (o\'yin davomida 1–5-daraja o\'zi o\'zgaradi)</b>' + segHTML("sinf", [0, 3, 5, 6, 7, 8, 9, 10, 11], ["Umumiy", "1–4", "5", "6", "7", "8", "9", "10–11", "Texnikum"]) + "</div>" +
       (G.m === "poyga" ? '<div class="kv-opt"><b>🏎 O\'yinchilar soni</b>' + segHTML("racers", [1, 2, 3, 4], ["1", "2", "3", "4"]) + "</div>" : G.m === "grafik" ? '<div class="kv-opt"><b>📝 Doska rejimi</b>' + segHTML("gmode", ["vazifa", "erkin"], ["Vazifa", "Erkin doska"]) + "</div>" : '<div class="kv-opt"><b>👥 Rejim</b>' + segHTML("duel", [false, true], ["Yakka", "Duel (2 kishi)"]) + "</div>") +
       '<div class="kv-opt"><b>📷 Kamera tasviri</b>' + segHTML("video", [true, false], ["Ko'rinsin", "Faqat skelet"]) + "</div>" +
-      '<div class="kv-opt"><b>⏱ Vaqt</b>' + (G.m === "poyga" ? segHTML("time", [60, 120, 180], ["60 s", "120 s", "180 s"]) : G.m === "grafik" ? segHTML("time", [120, 180, 300], ["2 daq", "3 daq", "5 daq"]) : segHTML("time", [60, 90, 120], ["60 s", "90 s", "120 s"])) + "</div>" +
+      '<div class="kv-opt"><b>⏱ Vaqt</b>' + (G.m === "poyga" ? segHTML("time", [60, 120, 180, 300, 600], ["1 daq", "2 daq", "3 daq", "5 daq", "10 daq"]) : G.m === "grafik" ? segHTML("time", [120, 180, 300], ["2 daq", "3 daq", "5 daq"]) : segHTML("time", [60, 90, 120], ["60 s", "90 s", "120 s"])) + "</div>" +
       "</div>" +
       (err ? '<div class="kv-err">' + err + "</div>" : "") +
       '<button class="kv-btn" id="kv-go">▶ Kamera bilan boshlash</button>' +
