@@ -14,7 +14,7 @@
       o: ["🫧 Kolba pufaklari", "🔥 Reaksiya poygasi", "⚗️ Element juftliklari", "🧪 Laboratoriya minorasi", "💥 Portlash blits"], v: ["🔥", "💨"] },
     { k: "biologiya", nom: "Biologiya", i: "🧬", c: "rs", fans: ["biologiya", "ekologiya"], bolim: /^(biologiya|tabiiy)/, extra: [["daraja-daraxti.html?fan=biologiya", "🌳 Daraja daraxti (1–11-sinf)"]],
       o: ["🦠 Hujayra pufaklari", "🐆 Gepard poygasi", "🌿 Tabiat juftliklari", "🌳 Hayot daraxti", "🐝 Ari blits"], v: ["🐆", "🐢"] },
-    { k: "geografiya", nom: "Geografiya", i: "🌍", c: "bl", fans: ["geografiya"], bolim: /^geografiya/, extra: [["daraja-daraxti.html?fan=geografiya", "🌳 Daraja daraxti (1–11-sinf)"], ["kamera-olchov.html", "📏 Kamera bilan o'lchash"]],
+    { k: "geografiya", nom: "Geografiya", i: "🌍", c: "bl", fans: ["geografiya"], bolim: /^geografiya/, extra: [["daraja-daraxti.html?fan=geografiya", "🌳 Daraja daraxti (1–11-sinf)"], ["umumiy-bilim.html?k=davlat", "🏳️ Davlatlar: bayroq, poytaxt, pul birligi"], ["kamera-olchov.html", "📏 Kamera bilan o'lchash"]],
       o: ["🎈 Havo sharlari", "🧭 Sayohat poygasi", "🗺️ Xarita juftliklari", "🏔️ Cho'qqiga chiqish", "🌋 Vulqon blits"], v: ["🚙", "🐫"] },
     { k: "tarix", nom: "Tarix", i: "📜", c: "gd", fans: ["tarix"], bolim: /^(tarix[a-z]$|jahon|uztarix|dinlar|ibrohim)/, extra: [["daraja-daraxti.html?fan=tarix", "🌳 Daraja daraxti (1–11-sinf)"], ["ibrohim-tarix.html", "🏛️ Ibrohim tarix"], ["gipertarix.html", "🔥 Gipertarix"], ["ibrohim.html", "📚 Tarix va Tarbiya"]],
       o: ["🏺 Xazina pufaklari", "🐎 Chopqir poygasi", "📜 Davr juftliklari", "🏰 Qal'a minorasi", "⏳ Vaqt mashinasi blits"], v: ["🐎", "🐪"] },
