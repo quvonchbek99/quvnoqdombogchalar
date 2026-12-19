@@ -1,0 +1,212 @@
+<!-- 94-mavzu: To'plamlar nazariyasi asoslari va mulohazalar (DeepSeek + Gemini + Qwen variantlari asosida, Claude tahriri va tekshiruvi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>To'plam</b> — aniq belgilangan, bir-biridan farqli obyektlar yig'indisi; obyektlar uning <b>elementlari</b> deyiladi. To'plamlar katta harflar (A, B, C), elementlar kichik harflar bilan belgilanadi. |A| — A ning elementlari soni.</p>
+  <ul class="mz-list">
+    <li><b>Ro'yxat bilan berish:</b> A = {1, 2, 3, 4}.</li>
+    <li><b>Xossa bilan berish:</b> A = {x | x — juft natural son, x &lt; 10} = {2, 4, 6, 8}.</li>
+    <li><b>Bo'sh to'plam</b> ∅ — birorta ham elementi yo'q. <b>Universal to'plam</b> U — masaladagi barcha elementlar.</li>
+    <li><b>Chekli</b> va <b>cheksiz</b> to'plamlar: hafta kunlari — 7 ta; natural sonlar ℕ = {1, 2, 3, …} — cheksiz.</li>
+  </ul>
+  <p><b>Mulohaza</b> — rost (R) yoki yolg'onligini (Y) aniq aytish mumkin bo'lgan darak gap. «7 — tub son» — rost, «3 &gt; 5» — yolg'on. «Soat necha?» (savol) va «x + 3 = 5» (x ga bog'liq) mulohaza emas.</p>
+  <p><b>Nima uchun kerak?</b> Sonlar to'plamlari, tenglamalar yechimlari, ma'lumotlar bazasidagi so'rovlar, kompyuter mantiqiy sxemalari va matematik isbotlar shu ikki tushunchaga tayanadi. Hayotiy misol: telefoningizdagi kontaktlar — to'plam; «ham sinfdoshim, ham qo'shnim» — kesishma; Google'da «matematika AND test» qidiruvi — konyunksiya.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 To'plamlar: belgilar, amallar, formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Tegishlilik</span>$$a \in A,\qquad b \notin A$$</div>
+    <div class="mz-f"><span class="mz-fl">Qism to'plam</span>$$A \subset B \iff (x \in A \Rightarrow x \in B)$$</div>
+    <div class="mz-f"><span class="mz-fl">Birlashma («yoki»)</span>$$A \cup B = \{x \mid x \in A \text{ yoki } x \in B\}$$</div>
+    <div class="mz-f"><span class="mz-fl">Kesishma («va»)</span>$$A \cap B = \{x \mid x \in A \text{ va } x \in B\}$$</div>
+    <div class="mz-f"><span class="mz-fl">Ayirma</span>$$A \setminus B = \{x \mid x \in A,\ x \notin B\}$$</div>
+    <div class="mz-f"><span class="mz-fl">To'ldiruvchi</span>$$\overline{A} = U \setminus A$$</div>
+    <div class="mz-f"><span class="mz-fl">Qism to'plamlar soni</span>$$2^n,\qquad k \text{ elementlilari: } C_n^k$$</div>
+    <div class="mz-f"><span class="mz-fl">Dekart ko'paytma</span>$$|A \times B| = |A|\cdot|B|$$</div>
+    <div class="mz-f"><span class="mz-fl">Birlashma elementlari soni</span>$$|A \cup B| = |A| + |B| - |A \cap B|$$</div>
+    <div class="mz-f"><span class="mz-fl">De Morgan (to'plamlar)</span>$$\overline{A \cup B} = \overline{A} \cap \overline{B},\quad \overline{A \cap B} = \overline{A} \cup \overline{B}$$</div>
+  </div>
+  <p class="mz-note">Nega 2ⁿ? Har bir element uchun ikki tanlov bor: qism to'plamga kiradi yoki kirmaydi — 2 · 2 · … · 2 = 2ⁿ. Bunga ∅ va to'plamning o'zi ham kiradi; xos (∅ va o'zidan farqli) qism to'plamlar 2ⁿ − 2 ta. Har qanday A uchun ∅ ⊂ A va A ⊂ A. Ayirma o'rin almashtirmaydi: A \ B ≠ B \ A.</p>
+  <div class="mz-table"><table>
+    <tr><th>Qonun</th><th>Ifoda</th></tr>
+    <tr><td>O'rin almashtirish</td><td>A ∪ B = B ∪ A; A ∩ B = B ∩ A</td></tr>
+    <tr><td>Guruhlash</td><td>(A ∪ B) ∪ C = A ∪ (B ∪ C)</td></tr>
+    <tr><td>Taqsimot</td><td>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</td></tr>
+    <tr><td>Bo'sh to'plam bilan</td><td>A ∪ ∅ = A; A ∩ ∅ = ∅</td></tr>
+    <tr><td>Yutilish</td><td>A ∪ (A ∩ B) = A; A ∩ (A ∪ B) = A</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🧠 Mulohazalar: mantiqiy amallar</h3>
+  <div class="mz-table"><table>
+    <tr><th>Amal</th><th>Belgi</th><th>O'qilishi</th><th>Qachon rost</th></tr>
+    <tr><td>Inkor</td><td>¬A</td><td>«A emas»</td><td>A yolg'on bo'lsa</td></tr>
+    <tr><td>Konyunksiya</td><td>A ∧ B</td><td>«A va B»</td><td>ikkalasi ham rost bo'lsa</td></tr>
+    <tr><td>Dizyunksiya</td><td>A ∨ B</td><td>«A yoki B»</td><td>kamida bittasi rost bo'lsa</td></tr>
+    <tr><td>Implikatsiya</td><td>A → B</td><td>«agar A, u holda B»</td><td>faqat R → Y holda yolg'on</td></tr>
+    <tr><td>Ekvivalensiya</td><td>A ↔ B</td><td>«A faqat va faqat B bo'lsa»</td><td>qiymatlari bir xil bo'lsa</td></tr>
+  </table></div>
+  <div class="mz-table"><table>
+    <tr><th>A</th><th>B</th><th>A ∧ B</th><th>A ∨ B</th><th>A → B</th><th>A ↔ B</th></tr>
+    <tr><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td></tr>
+    <tr><td>R</td><td>Y</td><td>Y</td><td>R</td><td>Y</td><td>Y</td></tr>
+    <tr><td>Y</td><td>R</td><td>Y</td><td>R</td><td>R</td><td>Y</td></tr>
+    <tr><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>R</td><td>R</td></tr>
+  </table></div>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Ikki karra inkor</span>$$\neg(\neg A) = A$$</div>
+    <div class="mz-f"><span class="mz-fl">De Morgan (mantiq)</span>$$\neg(A \wedge B) = \neg A \vee \neg B,\quad \neg(A \vee B) = \neg A \wedge \neg B$$</div>
+    <div class="mz-f"><span class="mz-fl">Kvantorlar inkori</span>$$\neg(\forall x\, P(x)) = \exists x\, \neg P(x),\quad \neg(\exists x\, P(x)) = \forall x\, \neg P(x)$$</div>
+    <div class="mz-f"><span class="mz-fl">Rostlik jadvali qatorlari</span>$$n \text{ ta mulohaza} \Rightarrow 2^n \text{ qator}$$</div>
+  </div>
+  <p class="mz-note">∀ — «barcha», ∃ — «mavjud (kamida bitta)». Mantiq va to'plamlar bir-biriga mos: ∧ ↔ ∩, ∨ ↔ ∪, ¬ ↔ to'ldiruvchi. Yolg'on asosdan har qanday xulosa «rost» implikatsiya beradi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">A = {1, 2, 3, 4}, B = {3, 4, 5}. A ∪ B, A ∩ B, A \ B va B \ A ni toping.</p>
+    <ol class="mz-steps">
+      <li><span>A ∪ B — ikkalasidagi barcha elementlar, takrorlanmasdan: {1, 2, 3, 4, 5}.</span></li>
+      <li><span>A ∩ B — umumiy elementlar: {3, 4}.</span></li>
+      <li><span>A \ B = {1, 2}; B \ A = {5}.</span></li>
+      <li>$\text{Tekshiruv: } |A \cup B| = 4 + 3 - 2 = 5$</li>
+    </ol>
+    <div class="mz-ans">Javob: {1, 2, 3, 4, 5}; {3, 4}; {1, 2}; {5}.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">A: «7 — tub son», B: «15 — juft son». A → B va A ↔ B ning qiymatini toping.</p>
+    <ol class="mz-steps">
+      <li><span>A — rost, B — yolg'on (15 toq).</span></li>
+      <li><span>A → B: rost asosdan yolg'on xulosa — yolg'on.</span></li>
+      <li><span>A ↔ B: qiymatlar har xil — yolg'on.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: ikkalasi ham yolg'on.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">5 elementli to'plamning nechta qism to'plami bor? Ulardan nechtasi aynan 2 elementli?</p>
+    <ol class="mz-steps">
+      <li>$2^5 = 32$</li>
+      <li>$C_5^2 = \dfrac{5\cdot 4}{2} = 10$</li>
+      <li>$\text{Tekshiruv: } 1 + 5 + 10 + 10 + 5 + 1 = 32$</li>
+    </ol>
+    <div class="mz-ans">Javob: 32 ta, ulardan 10 tasi 2 elementli.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">1 dan 30 gacha natural sonlar orasida 3 ga yoki 5 ga karralilari nechta?</p>
+    <ol class="mz-steps">
+      <li><span>A — 3 ga karralilar: 30 : 3 = 10 ta; B — 5 ga karralilar: 30 : 5 = 6 ta.</span></li>
+      <li><span>A ∩ B — 15 ga karralilar: 15 va 30, ya'ni 2 ta.</span></li>
+      <li>$|A \cup B| = 10 + 6 - 2 = 14$</li>
+    </ol>
+    <div class="mz-ans">Javob: 14 ta.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">U = {1, 2, …, 12}, A — juft sonlar, B — 3 ga karralilar. |A ∪ B|, |A ∩ B|, |Ā ∩ B̄| va |A \ B| ni toping.</p>
+    <ol class="mz-steps">
+      <li><span>A = {2, 4, 6, 8, 10, 12}, B = {3, 6, 9, 12}; A ∩ B = {6, 12}.</span></li>
+      <li>$|A \cup B| = 6 + 4 - 2 = 8$</li>
+      <li><span>De Morgan: Ā ∩ B̄ = (A ∪ B) ning to'ldiruvchisi: 12 − 8 = 4 ta — {1, 5, 7, 11}.</span></li>
+      <li><span>A \ B = {2, 4, 8, 10} — 4 ta.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 8; 2; 4; 4.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">F = (A ∧ ¬B) ∨ (¬A ∧ B) ifodaning rostlik jadvalini tuzing va uni soddaroq yozing.</p>
+    <ol class="mz-steps">
+      <li><span>RR: Y ∨ Y = Y; RY: R ∨ Y = R; YR: Y ∨ R = R; YY: Y ∨ Y = Y.</span></li>
+      <li><span>F faqat A va B har xil bo'lganda rost — bu A ↔ B ning aksi («istisno qiluvchi yoki», XOR).</span></li>
+      <li>$F = \neg(A \leftrightarrow B)$</li>
+    </ol>
+    <div class="mz-ans">Javob: F = ¬(A ↔ B); jadvalda 2 ta R va 2 ta Y.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Birlashmada elementni takrorlash.</b> {1, 2} ∪ {2, 3} = {1, 2, 3}, {1, 2, 2, 3} emas.</li>
+    <li><b>∅ va to'plamning o'zini unutish.</b> {a, b, c} ning qism to'plamlari 8 ta, 6 ta emas.</li>
+    <li><b>|A ∪ B| = |A| + |B| deb yozish.</b> Umumiy elementlar ikki marta sanaladi — kesishmani ayiring.</li>
+    <li><b>Implikatsiyani noto'g'ri baholash.</b> A → B faqat «rost → yolg'on» holda yolg'on; Y → Y va Y → R — rost.</li>
+    <li><b>Kvantor inkorida xato.</b> «Barcha tub sonlar toq» ning inkori «hech bir tub son toq emas» emas, balki «toq bo'lmagan tub son mavjud» (2 soni).</li>
+    <li><b>∈ va ⊂ ni adashtirish.</b> 2 ∈ {1, 2}, lekin {2} ⊂ {1, 2}: element — ∈, to'plam — ⊂.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Masalada to'plamlarni avval ro'yxat bilan yozib oling yoki Eyler–Venn doiralarini chizing.</li>
+    <li>Tez tekshiruv: |A ∩ B| ≤ min(|A|, |B|) ≤ max(|A|, |B|) ≤ |A ∪ B|.</li>
+    <li>«n gacha k ga karralilar soni» = n ni k ga bo'lishdagi butun qism; «a ga ham, b ga ham» — EKUK(a, b) ga karralilar.</li>
+    <li>Rostlik jadvalini to'ldirishda har bir oraliq ustunni (¬A, A ∧ ¬B …) alohida yozing.</li>
+    <li>2 ning darajalarini yodlang: 2⁵ = 32, 2⁶ = 64, 2⁷ = 128, 2⁸ = 256, 2¹⁰ = 1024.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>A = {1, 2, 3, 4, 5}, B = {3, 4, 5, 6}. |A ∪ B| = ? &nbsp;A) 6 &nbsp;B) 7 &nbsp;C) 8 &nbsp;D) 9</li>
+    <li>6 elementli to'plamning nechta qism to'plami bor? &nbsp;A) 32 &nbsp;B) 64 &nbsp;C) 36 &nbsp;D) 12</li>
+    <li>A — rost, B — yolg'on. ¬(A ∧ B) ∨ A ning qiymati? &nbsp;A) rost &nbsp;B) yolg'on &nbsp;C) aniqlab bo'lmaydi &nbsp;D) B ga bog'liq</li>
+    <li>«Barcha natural sonlar juft» mulohazasining inkori qaysi? &nbsp;A) Barcha natural sonlar toq &nbsp;B) Hech bir natural son juft emas &nbsp;C) Kamida bitta natural son juft emas &nbsp;D) Barcha natural sonlar juft emas</li>
+    <li>|A| = 4, |B| = 6, |A ∩ B| = 2. |A \ B| = ? &nbsp;A) 2 &nbsp;B) 3 &nbsp;C) 4 &nbsp;D) 5</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) A.</b> A ∩ B = {3, 4, 5}: 5 + 4 − 3 = 6.</p>
+    <p><b>2) B.</b> 2⁶ = 64.</p>
+    <p><b>3) A.</b> A ∧ B = Y ⇒ ¬(A ∧ B) = R ⇒ R ∨ R = R.</p>
+    <p><b>4) C.</b> ¬(∀x P(x)) = ∃x ¬P(x).</p>
+    <p><b>5) A.</b> |A \ B| = |A| − |A ∩ B| = 4 − 2 = 2.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>{a, b, c} to'plamning barcha qism to'plamlarini yozing.</li>
+        <li>A = {2, 4, 6, 8}, B = {4, 6, 10}. A ∪ B, A ∩ B, A \ B ni toping.</li>
+        <li>|A| = 3, |B| = 5 bo'lsa, |A × B| ni toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>4 elementli to'plamning nechta 2 elementli qism to'plami bor?</li>
+        <li>1 dan 40 gacha sonlar orasida 4 ga yoki 6 ga karralilari nechta?</li>
+        <li>«9 — tub son» mulohazasining inkorini yozing va ikkalasining qiymatini aniqlang.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>A — yolg'on, B — rost, C — yolg'on. (A ∨ B) → (B ∧ ¬C) qiymatini toping.</li>
+        <li>U = {1, …, 20}. Na 2 ga, na 3 ga karrali bo'lmagan sonlar nechta?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) ∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c} — 8 ta; 2) {2, 4, 6, 8, 10}, {4, 6}, {2, 8}; 3) 15.</p>
+    <p><b>B:</b> 1) C₄² = 6; 2) 10 + 6 − 3 = 13 (12 ga karralilar: 12, 24, 36); 3) «9 — tub son emas»: asl mulohaza yolg'on, inkori rost.</p>
+    <p><b>C:</b> 1) R → R = rost; 2) 10 + 6 − 3 = 13, 20 − 13 = 7 (1, 5, 7, 11, 13, 17, 19).</p>
+  </details>
+</div>
+
+</div>

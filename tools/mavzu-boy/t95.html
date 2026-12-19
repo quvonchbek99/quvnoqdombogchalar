@@ -1,0 +1,170 @@
+<!-- 95-mavzu: Eyler–Venn doiralari va kiritish-chiqarish formulasi (Gemini + DeepSeek + Qwen variantlari asosida, Claude tahriri va tekshiruvi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Eyler–Venn doiralari</b> — to'plamlar va ular orasidagi munosabatlarni (birlashma, kesishma, ayirma, to'ldiruvchi) tekislikda doiralar bilan ko'rsatish usuli. Tashqi to'rtburchak — <b>universal to'plam U</b> (masaladagi barcha elementlar), ichidagi doiralar — A, B, C to'plamlar. Doiralar ustma-ust tushgan qism — kesishma.</p>
+  <p><b>Kiritish-chiqarish formulasi</b> (inklyuziya–eksklyuziya prinsipi) — kesishuvchi to'plamlar birlashmasidagi elementlarni <b>hech birini ikki marta sanamasdan va tushirib qoldirmasdan</b> hisoblash qoidasi.</p>
+  <p><b>Hayotiy misol.</b> Guruhda 15 kishi futbol, 12 kishi shaxmat o'ynaydi. Jami sport bilan shug'ullanuvchilar 27 ta emas: agar 5 kishi ikkalasini ham o'ynasa, ular ikki marta sanalgan. To'g'ri javob: 15 + 12 − 5 = 22. So'rovnomalar, statistika, ma'lumotlar bazasi so'rovlari va «nechta son bo'linadi» masalalari shu formula bilan yechiladi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Ikki to'plam</span>$$|A \cup B| = |A| + |B| - |A \cap B|$$</div>
+    <div class="mz-f"><span class="mz-fl">Kesishmani topish</span>$$|A \cap B| = |A| + |B| - |A \cup B|$$</div>
+    <div class="mz-f"><span class="mz-fl">Faqat A</span>$$|A \setminus B| = |A| - |A \cap B|$$</div>
+    <div class="mz-f"><span class="mz-fl">Aynan bittasiga</span>$$|A| + |B| - 2|A \cap B|$$</div>
+    <div class="mz-f"><span class="mz-fl">Hech biriga tegishli emas</span>$$|\overline{A \cup B}| = |U| - |A \cup B|$$</div>
+    <div class="mz-f"><span class="mz-fl">1 dan N gacha k ga karralilar</span>$$\left\lfloor \frac{N}{k} \right\rfloor$$</div>
+  </div>
+  <div class="mz-f"><span class="mz-fl">Uch to'plam</span>$$|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |B \cap C| - |A \cap C| + |A \cap B \cap C|$$</div>
+  <p class="mz-note">Mantiq: yakka to'plamlarni <b>qo'shamiz</b>, juft kesishmalarni <b>ayiramiz</b>. Uchala to'plamga tegishli element avval 3 marta qo'shilib, keyin 3 marta ayiriladi — shuning uchun uni yana bir marta <b>qo'shamiz</b>. «Ham a ga, ham b ga bo'linadi» degani EKUK(a, b) ga bo'linadi (4 va 6 uchun 12, 24 emas).</p>
+  <div class="mz-table"><table>
+    <tr><th>Uch doiradagi soha</th><th>Qanday topiladi</th></tr>
+    <tr><td>Markaz (uchalasi)</td><td>|A ∩ B ∩ C|</td></tr>
+    <tr><td>Faqat A va B (C siz)</td><td>|A ∩ B| − |A ∩ B ∩ C|</td></tr>
+    <tr><td>Faqat A</td><td>|A| − |A ∩ B| − |A ∩ C| + |A ∩ B ∩ C|</td></tr>
+    <tr><td>Doiralardan tashqari</td><td>|U| − |A ∪ B ∪ C|</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Sinfda 30 o'quvchi bor: 18 tasi ingliz tilini, 15 tasi rus tilini, 8 tasi ikkalasini ham o'rganadi. Hech birini o'rganmaydiganlar nechta?</p>
+    <ol class="mz-steps">
+      <li>$|I \cup R| = 18 + 15 - 8 = 25$</li>
+      <li>$30 - 25 = 5$</li>
+    </ol>
+    <div class="mz-ans">Javob: 5 ta.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">|A| = 14, |B| = 11, |A ∩ B| = 5. |A ∪ B| va faqat A ga tegishli elementlar sonini toping.</p>
+    <ol class="mz-steps">
+      <li>$|A \cup B| = 14 + 11 - 5 = 20$</li>
+      <li>$|A \setminus B| = 14 - 5 = 9$</li>
+    </ol>
+    <div class="mz-ans">Javob: 20 va 9.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">1 dan 120 gacha sonlar orasida 3 ga yoki 5 ga bo'linadiganlari nechta?</p>
+    <ol class="mz-steps">
+      <li><span>3 ga: 120 : 3 = 40; 5 ga: 120 : 5 = 24.</span></li>
+      <li><span>Ikkalasiga — EKUK(3, 5) = 15 ga: 120 : 15 = 8.</span></li>
+      <li>$40 + 24 - 8 = 56$</li>
+    </ol>
+    <div class="mz-ans">Javob: 56 ta.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">Guruhda 32 talaba bor: 20 tasi matematika, 17 tasi informatika to'garagiga qatnashadi, 4 tasi hech biriga qatnashmaydi. Nechtasi faqat bitta to'garakka qatnashadi?</p>
+    <ol class="mz-steps">
+      <li><span>Kamida bittasiga: 32 − 4 = 28.</span></li>
+      <li>$|M \cap I| = 20 + 17 - 28 = 9$</li>
+      <li><span>Faqat matematika: 20 − 9 = 11; faqat informatika: 17 − 9 = 8.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 11 + 8 = 19 ta.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">100 talabadan 45 tasi futbol, 40 tasi voleybol, 35 tasi basketbol o'ynaydi; 15 tasi F va V, 12 tasi V va B, 10 tasi F va B, 5 tasi uchalasini ham o'ynaydi. Nechtasi hech birini o'ynamaydi?</p>
+    <ol class="mz-steps">
+      <li>$|F \cup V \cup B| = 45 + 40 + 35 - 15 - 12 - 10 + 5 = 88$</li>
+      <li>$100 - 88 = 12$</li>
+    </ol>
+    <div class="mz-ans">Javob: 12 ta.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">1 dan 210 gacha sonlar orasida 2, 3 va 5 dan hech biriga bo'linmaydiganlari nechta?</p>
+    <ol class="mz-steps">
+      <li><span>Yakka: 2 ga — 105, 3 ga — 70, 5 ga — 42.</span></li>
+      <li><span>Juft: 6 ga — 35, 15 ga — 14, 10 ga — 21. Uchalasiga (30 ga) — 7.</span></li>
+      <li>$105 + 70 + 42 - 35 - 14 - 21 + 7 = 154$</li>
+      <li>$210 - 154 = 56$</li>
+    </ol>
+    <div class="mz-ans">Javob: 56 ta.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Kesishmani ayirmaslik.</b> |A ∪ B| = |A| + |B| deb yozilsa, umumiy elementlar ikki marta sanaladi.</li>
+    <li><b>Uch to'plamda oxirgi ishorani adashtirish.</b> |A ∩ B ∩ C| qo'shiladi, ayirilmaydi.</li>
+    <li><b>«A» va «faqat A»ni aralashtirish.</b> «20 kishi ingliz tilini biladi» — butun A doirasi, ikkala tilni biladiganlar bilan birga.</li>
+    <li><b>U dan ayirishni unutish.</b> «Hech biri…» so'ralganda |A ∪ B| ni topib to'xtab qolish.</li>
+    <li><b>EKUK o'rniga ko'paytma olish.</b> 4 va 6 ga bo'linadiganlar — 12 ga, 24 ga emas.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Uch doirali diagrammani <b>markazdan</b> to'ldiring: avval uchalasi, keyin «faqat ikkitasi», so'ng «faqat bittasi», oxirida tashqi soha.</li>
+    <li>Barcha sohalar yig'indisi |U| ga teng bo'lishi kerak — bu eng yaxshi tekshiruv.</li>
+    <li>«a ga bo'linadi, lekin b ga bo'linmaydi»: ⌊N/a⌋ − ⌊N/EKUK(a, b)⌋.</li>
+    <li>Kesishma hech qachon eng kichik to'plamdan katta bo'lmaydi: |A ∩ B| ≤ min(|A|, |B|).</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>|A| = 24, |B| = 19, |A ∪ B| = 35 bo'lsa, |A ∩ B| = ? &nbsp;A) 6 &nbsp;B) 8 &nbsp;C) 10 &nbsp;D) 11</li>
+    <li>1 dan 100 gacha sonlar orasida 4 ga yoki 6 ga bo'linadiganlari nechta? &nbsp;A) 33 &nbsp;B) 35 &nbsp;C) 37 &nbsp;D) 41</li>
+    <li>28 o'quvchidan 18 tasi suzish, 14 tasi shaxmat to'garagida; 3 tasi hech birida emas. Nechtasi faqat bitta to'garakda? &nbsp;A) 15 &nbsp;B) 16 &nbsp;C) 18 &nbsp;D) 20</li>
+    <li>50 talabadan 26 tasi fizika, 22 tasi kimyo, 19 tasi biologiyaga tayyorlanmoqda; 10 tasi F va K, 8 tasi K va B, 7 tasi F va B, 3 tasi uchalasiga. Nechtasi hech biriga tayyorlanmayapti? &nbsp;A) 4 &nbsp;B) 5 &nbsp;C) 6 &nbsp;D) 7</li>
+    <li>1 dan 60 gacha sonlar orasida 2 ga bo'linadigan, lekin 3 ga ham, 5 ga ham bo'linmaydiganlari nechta? &nbsp;A) 14 &nbsp;B) 16 &nbsp;C) 18 &nbsp;D) 20</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> 24 + 19 − 35 = 8.</p>
+    <p><b>2) A.</b> 25 + 16 − 8 = 33 (EKUK(4, 6) = 12, 100 : 12 → 8).</p>
+    <p><b>3) C.</b> Birlashma 25, kesishma 18 + 14 − 25 = 7; faqat bittasi: 11 + 7 = 18.</p>
+    <p><b>4) B.</b> 26 + 22 + 19 − 10 − 8 − 7 + 3 = 45; 50 − 45 = 5.</p>
+    <p><b>5) B.</b> Juftlar 30 ta; ulardan 6 ga — 10, 10 ga — 6, 30 ga — 2: 30 − (10 + 6 − 2) = 16.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>|A| = 12, |B| = 9, |A ∩ B| = 4. |A ∪ B| ni toping.</li>
+        <li>|A ∪ B| = 20, |A| = 12, |B| = 11. |A ∩ B| ni toping.</li>
+        <li>1 dan 100 gacha sonlar orasida 2 ga yoki 5 ga bo'linadiganlari nechta?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>1 dan 60 gacha sonlar orasida 2 ga ham, 3 ga ham bo'linmaydiganlari nechta?</li>
+        <li>35 talabadan 21 tasi ingliz, 19 tasi nemis tilini, 9 tasi ikkalasini biladi. Faqat nemis tilini biladiganlar va hech birini bilmaydiganlar nechta?</li>
+        <li>1 dan 150 gacha sonlar orasida 3 ga bo'linadigan, ammo 5 ga bo'linmaydiganlari nechta?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>|A| = 15, |B| = 18, |C| = 12, |A ∩ B| = 6, |B ∩ C| = 5, |A ∩ C| = 4, |A ∩ B ∩ C| = 2. |A ∪ B ∪ C| ni toping.</li>
+        <li>1 dan 100 gacha sonlar orasida 2, 3 va 5 dan hech biriga bo'linmaydiganlari nechta?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 17; 2) 3; 3) 50 + 20 − 10 = 60.</p>
+    <p><b>B:</b> 1) 60 − (30 + 20 − 10) = 20; 2) faqat nemis 19 − 9 = 10, hech biri 35 − 31 = 4; 3) 50 − 10 = 40.</p>
+    <p><b>C:</b> 1) 45 − 15 + 2 = 32; 2) 100 − (50 + 33 + 20 − 16 − 6 − 10 + 3) = 100 − 74 = 26.</p>
+  </details>
+</div>
+
+</div>
