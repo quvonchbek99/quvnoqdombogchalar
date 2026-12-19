@@ -14,6 +14,8 @@ function dis(right, pool, n) {
   return out;
 }
 function col(arr, i) { return arr.map(function (x) { return x[i]; }); }
+// teskari savol (belgi → nom): chalg'ituvchilar shu belgiga ega bo'lmagan narsalardan olinadi — javob bir ma'noli bo'lsin
+function rev(q, x, arr, nameI, attrI, izoh, extra) { return mk(q, x[nameI], arr.filter(function (r) { return low(r[attrI]) !== low(x[attrI]); }).map(function (r) { return r[nameI]; }), izoh, extra); }
 function mk(q, a, pool, izoh, extra) { var w = dis(a, pool); if (w.length < 3) return null; var o = { q: q, a: String(a), w: w, e: izoh || "" }; for (var k in extra) o[k] = extra[k]; return o; }
 // Eng katta qiymat (son) bo'yicha taqqoslash savoli
 function eng(arr, nameI, valI, q, unit) {
@@ -31,7 +33,7 @@ var KAT = [
       var D = DAVLATLAR, x = rnd(D), t = Math.floor(Math.random() * 7);
       if (t === 0) return mk(bayroq(x[1]) + "\n\nBu qaysi davlat (hudud) bayrog‘i?", x[0], col(D, 0), "Poytaxti — " + x[2], { big: bayroq(x[1]), iso: x[1] });
       if (t === 1) return mk(x[0] + "ning poytaxti qaysi shahar?", x[2], col(D, 2), bayroq(x[1]) + " " + x[0] + " — " + x[2]);
-      if (t === 2) return mk("Poytaxti " + x[2] + " bo‘lgan davlat qaysi?", x[0], col(D, 0), bayroq(x[1]) + " " + x[0]);
+      if (t === 2) return rev("Poytaxti " + x[2] + " bo‘lgan davlat qaysi?", x, D, 0, 2, bayroq(x[1]) + " " + x[0]);
       if (t === 3) return mk(x[0] + "ning pul birligi qanday ataladi?", x[3], col(D, 3), bayroq(x[1]) + " " + x[0] + " — " + x[3]);
       if (t === 4) { var u = rnd(uniqBy(D, 3)); return mk("Pul birligi «" + u[3] + "» bo‘lgan davlat qaysi?", u[0], col(D, 0), bayroq(u[1]) + " " + u[0]); }
       if (t === 5 && x[5]) return mk(x[0] + "ning davlat tili qaysi?", x[5], col(D, 5), bayroq(x[1]) + " " + x[0]);
@@ -44,7 +46,7 @@ var KAT = [
       if (t === 0) return mk(x[0] + " tili qaysi til oilasiga (guruhiga) mansub?", x[1], col(T, 1), x[0] + " — " + x[1]);
       if (t === 1) return mk(x[0] + " tili asosan qayerda so‘zlashiladi?", x[3], col(T, 3), "");
       if (t === 2) return eng(T, 0, 2, "Qaysi tilda so‘zlashuvchilar eng ko‘p (ona tili + ikkinchi til)?", " mln");
-      return mk("Quyidagi hududlarda so‘zlashiladigan til qaysi: " + x[3] + "?", x[0], col(T, 0), "Til oilasi: " + x[1]);
+      return rev("Quyidagi hududlarda so‘zlashiladigan til qaysi: " + x[3] + "?", x, T, 0, 3, "Til oilasi: " + x[1]);
     } },
   { k: "daryo", n: "Daryolar", e: "🏞️", d: DARYOLAR,
     card: function (x) { return [x[0], "Materik: " + x[1], "Davlatlar: " + x[2], "Uzunligi: ≈" + x[3] + " km", "Quyiladi: " + x[4]]; },
@@ -53,14 +55,14 @@ var KAT = [
       if (t === 0) return mk(x[0] + " daryosi qayerga quyiladi?", x[4], col(R, 4), x[0] + " — " + x[3] + " km");
       if (t === 1) return mk(x[0] + " daryosi qaysi davlat(lar) hududidan oqib o‘tadi?", x[2], col(R, 2), "");
       if (t === 2) return eng(R, 0, 3, "Qaysi daryo eng uzun?", " km");
-      return mk("Qaysi daryo bu davlatlar hududidan oqadi: " + x[2] + "?", x[0], col(R, 0), "Quyiladi: " + x[4]);
+      return rev("Qaysi daryo bu davlatlar hududidan oqadi: " + x[2] + "?", x, R, 0, 2, "Quyiladi: " + x[4]);
     } },
   { k: "kol", n: "Ko‘llar", e: "💧", d: KOLLAR,
     card: function (x) { return [x[0], "Joyi: " + x[1], x[2]]; },
-    gen: function () { var K = KOLLAR, x = rnd(K); return Math.random() < .5 ? mk("Qaysi ko‘l haqida gap ketmoqda: " + x[2] + "?", x[0], col(K, 0), "Joyi: " + x[1]) : mk(x[0] + " qayerda joylashgan?", x[1], col(K, 1), x[2]); } },
+    gen: function () { var K = KOLLAR, x = rnd(K); return Math.random() < .5 ? rev("Qaysi ko‘l haqida gap ketmoqda: " + x[2] + "?", x, K, 0, 2, "Joyi: " + x[1]) : mk(x[0] + " qayerda joylashgan?", x[1], col(K, 1), x[2]); } },
   { k: "suv", n: "Okean, dengiz, bo‘g‘oz va kanallar", e: "🌊", d: SUVLAR,
     card: function (x) { return [x[0] + " (" + x[1] + ")", "Joyi: " + x[2], x[3]]; },
-    gen: function () { var S = SUVLAR, x = rnd(S); return Math.random() < .5 ? mk("Ta’rif: " + x[3] + ". Bu nima?", x[0], col(S, 0), x[2]) : mk(x[0] + " qayerda joylashgan?", x[2], col(S, 2), x[3]); } },
+    gen: function () { var S = SUVLAR, x = rnd(S); return Math.random() < .5 ? rev("Ta’rif: " + x[3] + ". Bu nima?", x, S, 0, 3, x[2]) : mk(x[0] + " qayerda joylashgan?", x[2], col(S, 2), x[3]); } },
   { k: "tog", n: "Tog‘lar va cho‘qqilar", e: "⛰️", d: TOGLAR,
     card: function (x) { return [x[0], "Balandligi: " + x[1] + (typeof x[1] === "number" ? " m" : ""), "Tizma: " + x[2], "Davlat: " + x[3]]; },
     gen: function () {
@@ -71,29 +73,29 @@ var KAT = [
     } },
   { k: "chol", n: "Cho‘llar va sharsharalar", e: "🏜️", d: CHOLLAR.concat(SHARSHARALAR),
     card: function (x) { return [x[0], "Joyi: " + x[1], x[2]]; },
-    gen: function () { var A = CHOLLAR.concat(SHARSHARALAR), x = rnd(A); return Math.random() < .5 ? mk("Qaysi biri haqida gap ketmoqda: " + x[2] + "?", x[0], col(A, 0), "Joyi: " + x[1]) : mk(x[0] + " qayerda joylashgan?", x[1], col(A, 1), x[2]); } },
+    gen: function () { var A = CHOLLAR.concat(SHARSHARALAR), x = rnd(A); return Math.random() < .5 ? rev("Qaysi biri haqida gap ketmoqda: " + x[2] + "?", x, A, 0, 2, "Joyi: " + x[1]) : mk(x[0] + " qayerda joylashgan?", x[1], col(A, 1), x[2]); } },
   { k: "daraxt", n: "Daraxtlar", e: "🌳", d: DARAXTLAR,
     card: function (x) { return [x[1] + " " + x[0], "Turi: " + x[2], "Vatani: " + x[3], x[4]]; },
     gen: function () { var T = DARAXTLAR, x = rnd(T), t = Math.floor(Math.random() * 3);
-      if (t === 0) return mk("Qaysi daraxt haqida gap ketmoqda: " + x[4] + "?", x[0], col(T, 0), x[1] + " " + x[0] + " — " + x[3]);
+      if (t === 0) return rev("Qaysi daraxt haqida gap ketmoqda: " + x[4] + "?", x, T, 0, 4, x[1] + " " + x[0] + " — " + x[3]);
       if (t === 1) return mk(x[1] + " " + x[0] + "ning vatani (asosiy tarqalgan joyi) qayer?", x[3], col(T, 3), x[4]);
       return mk(x[0] + " qanday daraxt?", x[2], col(T, 2), x[4]); } },
   { k: "gul", n: "Gullar, ekinlar va ziravorlar", e: "🌸", d: GULLAR,
     card: function (x) { return [x[1] + " " + x[0], "Vatani: " + x[2], x[3]]; },
-    gen: function () { var G = GULLAR, x = rnd(G); return Math.random() < .5 ? mk("Qaysi o‘simlik haqida gap ketmoqda: " + x[3] + "?", x[0], col(G, 0), x[1] + " Vatani: " + x[2]) : mk(x[1] + " " + x[0] + "ning vatani qayer?", x[2], col(G, 2), x[3]); } },
+    gen: function () { var G = GULLAR, x = rnd(G); return Math.random() < .5 ? rev("Qaysi o‘simlik haqida gap ketmoqda: " + x[3] + "?", x, G, 0, 3, x[1] + " Vatani: " + x[2]) : mk(x[1] + " " + x[0] + "ning vatani qayer?", x[2], col(G, 2), x[3]); } },
   { k: "meva", n: "Mevalar va ularning vatani", e: "🍎", d: MEVALAR,
     card: function (x) { return [x[1] + " " + x[0], "Vatani: " + x[2]]; },
-    gen: function () { var M = MEVALAR, x = rnd(M); return Math.random() < .7 ? mk(x[1] + " " + x[0] + "ning vatani qayer?", x[2], col(M, 2), "") : mk("Vatani «" + x[2] + "» bo‘lgan meva qaysi?", x[0], col(M, 0), x[1]); } },
+    gen: function () { var M = MEVALAR, x = rnd(M); return Math.random() < .7 ? mk(x[1] + " " + x[0] + "ning vatani qayer?", x[2], col(M, 2), "") : rev("Vatani «" + x[2] + "» bo‘lgan meva qaysi?", x, M, 0, 2, x[1]); } },
   { k: "sabzavot", n: "Sabzavot, poliz va dukkaklilar", e: "🥕", d: SABZAVOT,
     card: function (x) { return [x[1] + " " + x[0], "Vatani: " + x[2]]; },
-    gen: function () { var M = SABZAVOT, x = rnd(M); return Math.random() < .7 ? mk(x[1] + " " + x[0] + "ning vatani qayer?", x[2], col(M, 2), "") : mk("Vatani «" + x[2] + "» bo‘lgan ekin qaysi?", x[0], col(M, 0), x[1]); } },
+    gen: function () { var M = SABZAVOT, x = rnd(M); return Math.random() < .7 ? mk(x[1] + " " + x[0] + "ning vatani qayer?", x[2], col(M, 2), "") : rev("Vatani «" + x[2] + "» bo‘lgan ekin qaysi?", x, M, 0, 2, x[1]); } },
   { k: "avto", n: "Avtomobil markalari va turlari", e: "🚗", d: AVTOLAR,
     card: function (x) { return [x[0], "Davlati: " + x[1], "Asos solingan: " + x[2] + "-yil", x[3]]; },
     extra: { t: "Avtomobil turlari", d: AVTO_TUR, card: function (x) { return ["🚙 " + x[0], x[1]]; } },
     gen: function () { var A = AVTOLAR, x = rnd(A), t = Math.floor(Math.random() * 4);
       if (t === 0) return mk(x[0] + " qaysi davlatning avtomobil markasi?", x[1], col(A, 1), x[3]);
-      if (t === 1) return mk("Qaysi marka haqida gap ketmoqda: " + x[3] + "?", x[0], col(A, 0), x[1] + ", " + x[2] + "-yil");
-      if (t === 2) { var y = rnd(AVTO_TUR); return mk("Ta’rif: " + y[1] + ". Bu qanday avtomobil turi?", y[0], col(AVTO_TUR, 0), ""); }
+      if (t === 1) return rev("Qaysi marka haqida gap ketmoqda: " + x[3] + "?", x, A, 0, 3, x[1] + ", " + x[2] + "-yil");
+      if (t === 2) { var y = rnd(AVTO_TUR); return rev("Ta’rif: " + y[1] + ". Bu qanday avtomobil turi?", y, AVTO_TUR, 0, 1, ""); }
       var c4 = shf(A).slice(0, 4), ys = c4.map(function (r) { return r[2]; }); if (new Set(ys).size < 4) return mk(x[0] + " qaysi davlatniki?", x[1], col(A, 1), "");
       var old = c4.slice().sort(function (p, q) { return p[2] - q[2]; })[0];
       return { q: "Qaysi avtomobil markasi eng oldin asos solingan?", a: old[0], w: c4.filter(function (r) { return r !== old; }).map(function (r) { return r[0]; }), e: c4.map(function (r) { return r[0] + " — " + r[2]; }).join("; ") };
@@ -103,21 +105,21 @@ var KAT = [
     gen: function () { var K = KOMPANIYALAR, x = rnd(K), t = Math.floor(Math.random() * 4);
       if (t === 0) return mk(x[0] + " kompaniyasi qaysi davlatniki?", x[1], col(K, 1), x[2]);
       if (t === 1) return mk(x[0] + " qaysi soha bilan shug‘ullanadi?", x[2], col(K, 2), x[1] + ", " + x[3] + "-yil");
-      if (t === 2) return mk("Asoschisi " + x[4] + " bo‘lgan kompaniya qaysi?", x[0], col(K, 0), x[2]);
+      if (t === 2) return rev("Asoschisi " + x[4] + " bo‘lgan kompaniya qaysi?", x, K, 0, 4, x[2]);
       return mk("Qaysi kompaniya haqida gap ketmoqda: " + x[2] + " (" + x[1] + ")?", x[0], col(K.filter(function (r) { return r[1] !== x[1]; }), 0), ""); } },
   { k: "olim", n: "Olimlar, allomalar va kashfiyotchilar", e: "🔬", d: OLIMLAR,
     card: function (x) { return [x[0], "Sohasi: " + x[1], x[2], "Vatani: " + x[3], "Davri: " + x[4]]; },
     gen: function () { var O = OLIMLAR, x = rnd(O), t = Math.floor(Math.random() * 4);
-      if (t === 0) return mk("Kim: " + x[2] + "?", x[0], col(O, 0), x[0] + " — " + x[3] + ", " + x[4]);
+      if (t === 0) return rev("Kim: " + x[2] + "?", x, O, 0, 2, x[0] + " — " + x[3] + ", " + x[4]);
       if (t === 1) return mk(x[0] + " qaysi soha vakili?", x[1], col(O, 1), x[2]);
       if (t === 2) return mk(x[0] + "ning vatani qayer?", x[3], col(O, 3), x[2]);
       return mk(x[0] + " qaysi davrda yashagan?", x[4], col(O, 4), x[2]); } },
   { k: "urf", n: "Urf-odatlar va bayramlar", e: "🎎", d: URFLAR,
     card: function (x) { return [x[0], "Xalqi/davlati: " + x[1], x[2]]; },
-    gen: function () { var U = URFLAR, x = rnd(U); return Math.random() < .6 ? mk("Qaysi urf-odat yoki bayram: " + x[2] + "?", x[0], col(U, 0), x[1]) : mk("«" + x[0] + "» qaysi xalq (davlat)ning an’anasi?", x[1], col(U, 1), x[2]); } },
+    gen: function () { var U = URFLAR, x = rnd(U); return Math.random() < .6 ? rev("Qaysi urf-odat yoki bayram: " + x[2] + "?", x, U, 0, 2, x[1]) : mk("«" + x[0] + "» qaysi xalq (davlat)ning an’anasi?", x[1], col(U, 1), x[2]); } },
   { k: "obida", n: "Jahon obidalari", e: "🏛️", d: OBIDALAR,
     card: function (x) { return [x[0], "Joyi: " + x[1], x[2]]; },
-    gen: function () { var B = OBIDALAR, x = rnd(B); return Math.random() < .5 ? mk(x[0] + " qayerda joylashgan?", x[1], col(B, 1), x[2]) : mk("Qaysi obida: " + x[2] + "?", x[0], col(B, 0), x[1]); } }
+    gen: function () { var B = OBIDALAR, x = rnd(B); return Math.random() < .5 ? mk(x[0] + " qayerda joylashgan?", x[1], col(B, 1), x[2]) : rev("Qaysi obida: " + x[2] + "?", x, B, 0, 2, x[1]); } }
 ];
 function savol(k) {
   var K = k ? KAT.filter(function (c) { return c.k === k; })[0] : rnd(KAT);

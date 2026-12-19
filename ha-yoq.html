@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ha yoki Yo'q — AI bilan bellashuv (3 rejim) | Kuvonch Academy</title>
+<meta name="description" content="Gapiradigan AI bilan «Ha yoki Yo'q» o'yini: AI o'ylaganingizni topadi, siz AI sirini topasiz yoki tezlik bellashuvi. G'olib 5 ball + vaqt bonusi.">
+<meta name="theme-color" content="#5b3fd6">
+<link rel="icon" href="icon-192.png">
+<link rel="canonical" href="https://kuvonch.uz/ha-yoq.html">
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--bd:#e2dcfb;--tx:#1d1640;--dim:#6b6590;--v:#5b3fd6;--b:#2f7bf6;--o:#ff8a2a;--g:#14a86b;--bad:#e5484d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 80px}
+header{display:flex;justify-content:space-between;gap:10px;padding:14px 0;flex-wrap:wrap}
+header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
+h1{margin:4px 0 2px;font-size:clamp(24px,5vw,34px)}
+.sub{color:var(--dim);margin:0 0 12px}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.score div{flex:1;min-width:140px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 12px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.score b{font-size:22px;color:var(--v)}
+.stage{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.stage{grid-template-columns:1fr}.face-wrap{max-width:240px;margin:0 auto}}
+.face-wrap{background:linear-gradient(160deg,#ece7ff,#dff1ff);border-radius:26px;padding:10px;position:relative;border:1px solid var(--bd)}
+.face-wrap svg{display:block;width:100%;height:auto}
+.bubble{position:relative;background:#fff;border:2px solid var(--v);border-radius:18px;padding:12px 14px;font-size:17px;font-weight:600;min-height:64px;margin-bottom:12px}
+.bubble:before{content:"";position:absolute;left:-12px;top:22px;border:10px solid transparent;border-right-color:var(--v)}
+@media(max-width:760px){.bubble:before{left:50%;top:-20px;border-right-color:transparent;border-bottom-color:var(--v)}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.mode{border:2px solid var(--bd);background:#fff;border-radius:16px;padding:12px;text-align:left;font:inherit;cursor:pointer;color:var(--tx)}
+.mode:hover{border-color:var(--v)}.mode b{display:block;font-size:16px;margin-bottom:2px}.mode small{color:var(--dim)}
+.mode .i{font-size:30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 16px;font:800 15px/1 inherit;cursor:pointer;background:var(--v);color:#fff}
+.btn.ha{background:var(--g);font-size:20px;flex:1;padding:16px}.btn.yoq{background:var(--bad);font-size:20px;flex:1;padding:16px}
+.btn.bil{background:#e9e5fb;color:var(--v)}.btn.l{background:#eeeafd;color:var(--v)}.btn.o{background:var(--o)}
+.btn.s{padding:8px 11px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto;padding:2px}
+.chips button{border:1px solid var(--bd);background:#faf9ff;border-radius:999px;padding:7px 11px;font:600 13px inherit;cursor:pointer;color:var(--tx);text-align:left}
+.chips button:hover{border-color:var(--v)}
+.log{font-size:13.5px;color:#3b3360;max-height:170px;overflow:auto;border-top:1px dashed var(--bd);margin-top:10px;padding-top:6px}
+.log div{padding:2px 0}.log .h{color:var(--g);font-weight:800}.log .y{color:var(--bad);font-weight:800}
+select,input[type=search]{font:600 15px inherit;padding:9px 11px;border-radius:12px;border:1px solid var(--bd);background:#fff}
+input[type=search]{width:100%}
+.big{font-size:42px;font-weight:900;color:var(--v);text-align:center}
+.timer{font-weight:800;color:var(--dim);font-size:14px}
+.st{white-space:pre-wrap;font-size:17px;font-weight:700;margin:6px 0 10px}
+.mic.on{background:var(--o);color:#fff;animation:p 1.2s infinite}@keyframes p{50%{opacity:.6}}
+/* yuz */
+#mouth{transition:d .08s}
+.blink{animation:bl 5s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.eye{transform-box:fill-box;transform-origin:center}
+.think .pup{transform:translate(4px,-6px)}.pup{transition:transform .3s}
+.face-wrap.happy{background:linear-gradient(160deg,#e3fff0,#fff6d6)}.face-wrap.sad{background:linear-gradient(160deg,#e7ecf5,#dfe3ff)}.face-wrap.surprised{background:linear-gradient(160deg,#fff1e0,#ffe3f1)}
+.note{font-size:12.5px;color:var(--dim);margin-top:14px}
+</style>
+<script async src="statistika.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html">← Kuvonch Academy</a><span><a href="umumiy-bilim.html">🌐 Umumiy bilimlar</a></span></header>
+<h1>🤔 Ha yoki Yo‘q</h1>
+<p class="sub">Gapiradigan AI bilan bellashing! G‘olib <b>5 ball</b> oladi, tezroq yutsangiz yana <b>+5 gacha vaqt bonusi</b>.</p>
+<div class="score"><div>🧑 Siz <b id="sYou">0</b></div><div>🤖 AI <b id="sAi">0</b></div><div>🏆 G‘alabalar <span id="sW">0 : 0</span></div></div>
+<div class="stage">
+  <div class="face-wrap" id="fw">
+    <svg viewBox="0 0 200 220" aria-label="AI yuzi">
+      <defs><radialGradient id="sk" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#b8f3e6"/><stop offset="1" stop-color="#5ed6c0"/></radialGradient></defs>
+      <rect x="92" y="6" width="16" height="22" rx="6" fill="#7b6ae6"/><circle cx="100" cy="8" r="8" fill="#ff8a2a" id="ant"/>
+      <rect x="22" y="26" width="156" height="150" rx="60" fill="url(#sk)" stroke="#2c8f7f" stroke-width="4"/>
+      <rect x="10" y="84" width="16" height="40" rx="8" fill="#7b6ae6"/><rect x="174" y="84" width="16" height="40" rx="8" fill="#7b6ae6"/>
+      <path id="browL" d="M52 70 Q70 60 86 68" stroke="#1d1640" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path id="browR" d="M114 68 Q130 60 148 70" stroke="#1d1640" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g class="eye blink"><ellipse cx="70" cy="92" rx="17" ry="19" fill="#fff"/><circle class="pup" cx="72" cy="94" r="9" fill="#1d1640"/><circle cx="75" cy="90" r="3" fill="#fff"/></g>
+      <g class="eye blink"><ellipse cx="130" cy="92" rx="17" ry="19" fill="#fff"/><circle class="pup" cx="132" cy="94" r="9" fill="#1d1640"/><circle cx="135" cy="90" r="3" fill="#fff"/></g>
+      <ellipse cx="50" cy="122" rx="11" ry="7" fill="#ff8fa8" opacity=".55"/><ellipse cx="150" cy="122" rx="11" ry="7" fill="#ff8fa8" opacity=".55"/>
+      <path id="mouth" d="M72 132 Q100 150 128 132 Q100 140 72 132Z" fill="#7a1f3d" stroke="#1d1640" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="60" y="178" width="80" height="34" rx="14" fill="#7b6ae6"/><text x="100" y="201" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="system-ui">KUVI</text>
+    </svg>
+  </div>
+  <div>
+    <div class="bubble" id="say">Salom! Men Kuvi. Keling, «Ha yoki Yo‘q» o‘ynaymiz. Rejimni tanlang!</div>
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+<p class="note">Ovoz: brauzeringiz nutq sintezidan foydalanadi (o‘zbekcha ovoz bo‘lmasa, eng yaqin til). 🎤 tugmasini bossangiz «ha», «yo‘q», «bilmayman» deb ovoz bilan javob berishingiz mumkin. Bilim bazasi — <a href="umumiy-bilim.html">Umumiy bilimlar</a> bo‘limi.</p>
+</div>
+
+<script src="ka-fan-umumiy.js"></script>
+<script src="ka-bulut.js"></script>
+<script src="akkount.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var U = window.UB; function kat(k) { return U.KAT.filter(function (c) { return c.k === k; })[0].d; }
+
+  /* =============== Yuz: his-tuyg'u va gapirganda og'iz harakati =============== */
+  var M = {
+    smile: "M72 132 Q100 150 128 132 Q100 140 72 132Z", flat: "M76 136 Q100 138 124 136 Q100 140 76 136Z",
+    o1: "M84 130 Q100 124 116 130 Q118 146 100 150 Q82 146 84 130Z", o2: "M78 128 Q100 120 122 128 Q124 154 100 158 Q76 154 78 128Z",
+    o3: "M88 132 Q100 128 112 132 Q112 142 100 144 Q88 142 88 132Z", grin: "M66 128 Q100 168 134 128 Q100 146 66 128Z",
+    sad: "M76 144 Q100 128 124 144 Q100 136 76 144Z", wow: "M90 128 Q100 120 110 128 Q114 146 100 150 Q86 146 90 128Z"
+  };
+  var mood = "smile", talkT = null;
+  function setMouth(k) { $("#mouth").setAttribute("d", M[k] || M.smile); }
+  function emo(e) {
+    mood = { happy: "grin", sad: "sad", surprised: "wow", think: "flat", neutral: "smile" }[e] || "smile";
+    $("#fw").className = "face-wrap " + (e === "think" ? "think" : e);
+    $("#browL").setAttribute("d", e === "sad" ? "M52 64 Q70 66 86 74" : e === "surprised" ? "M52 62 Q70 50 86 60" : e === "think" ? "M52 66 Q70 64 86 66" : "M52 70 Q70 60 86 68");
+    $("#browR").setAttribute("d", e === "sad" ? "M114 74 Q130 66 148 64" : e === "surprised" ? "M114 60 Q130 50 148 62" : e === "think" ? "M114 62 Q130 54 148 66" : "M114 68 Q130 60 148 70");
+    if (!talkT) setMouth(mood);
+  }
+  function talkAnim(on) {
+    clearInterval(talkT); talkT = null;
+    if (on) { var seq = ["o1", "o2", "o3", "o2", "flat", "o1", "o3"], i = 0; talkT = setInterval(function () { setMouth(seq[i++ % seq.length]); $("#ant").setAttribute("fill", i % 2 ? "#ff8a2a" : "#ffd166"); }, 110); }
+    else setMouth(mood);
+  }
+  var voices = [], muted = false;
+  function lv() { try { voices = speechSynthesis.getVoices() || []; } catch (e) {} }
+  if (window.speechSynthesis) { lv(); speechSynthesis.onvoiceschanged = lv; }
+  function voice() { var pref = ["uz", "tr", "kk", "az", "ru"]; for (var i = 0; i < pref.length; i++) { var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(pref[i]) === 0; })[0]; if (v) return v; } return null; }
+  // gapirish: matn pufakchada chiqadi, og'iz gap tugaguncha qimirlaydi
+  function say(text, e) {
+    $("#say").textContent = text; if (e) emo(e);
+    var plain = text.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF]/gu, "").replace(/«|»/g, "");
+    var dur = Math.min(9000, 600 + plain.length * 55);
+    try {
+      if (!muted && window.speechSynthesis) {
+        speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(plain), v = voice();
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "uz-UZ";
+        u.rate = 1.02; u.pitch = 1.15;
+        u.onstart = function () { talkAnim(true); }; u.onend = u.onerror = function () { talkAnim(false); };
+        speechSynthesis.speak(u); talkAnim(true); setTimeout(function () { if (!speechSynthesis.speaking) talkAnim(false); }, dur + 800); return;
+      }
+    } catch (er) {}
+    talkAnim(true); setTimeout(function () { talkAnim(false); }, dur);
+  }
+  setInterval(function () { var p = document.querySelectorAll(".pup"); if ($("#fw").classList.contains("think")) return; var dx = Math.round(Math.random() * 6 - 3), dy = Math.round(Math.random() * 4 - 2); p.forEach(function (x) { x.style.transform = "translate(" + dx + "px," + dy + "px)"; }); }, 2200);
+
+  /* =============== Bilim bazasi: narsalar va «ha/yo'q» savollari =============== */
+  function has(s, w) { return String(s).toLowerCase().indexOf(w) > -1; }
+  function asr(s) { if (has(s, "mil. av")) return 0; var m = String(s).match(/\b([IVX]+)\b/); if (!m) return 99; var r = { I: 1, V: 5, X: 10 }, n = 0, a = m[1]; for (var i = 0; i < a.length; i++) { var c = r[a[i]], d = r[a[i + 1]] || 0; n += c < d ? -c : c; } return n; }
+  var OO = ["o‘zbekiston", "xorazm", "buxoro", "samarqand", "farg‘ona", "termiz", "andijon", "o‘tror", "koshg‘ar", "bolasog‘un", "hirot"];
+  var SETS = {
+    davlat: { n: "Davlat", e: "🏳️", items: function () { return kat("davlat").map(function (x) { return { n: x[0], x: x }; }); }, P: [
+      ["Bu davlat Osiyodami?", function (x) { return x[4] === "Osiyo"; }], ["Yevropadami?", function (x) { return x[4] === "Yevropa"; }], ["Afrikadami?", function (x) { return x[4] === "Afrika"; }],
+      ["Shimoliy Amerikadami?", function (x) { return x[4] === "Shimoliy Amerika"; }], ["Janubiy Amerikadami?", function (x) { return x[4] === "Janubiy Amerika"; }], ["Okeaniyadami?", function (x) { return x[4] === "Okeaniya"; }],
+      ["Davlat tili arab tilimi?", function (x) { return has(x[5], "arab"); }], ["Davlat tillaridan biri ingliz tilimi?", function (x) { return has(x[5], "ingliz"); }], ["Davlat tili ispan tilimi?", function (x) { return has(x[5], "ispan"); }],
+      ["Davlat tillaridan biri fransuz tilimi?", function (x) { return has(x[5], "fransuz"); }], ["Davlat tili portugal tilimi?", function (x) { return has(x[5], "portugal"); }],
+      ["Davlat tili turkiy tilmi (o‘zbek, turk, qozoq…)?", function (x) { return /o‘zbek|turk|qozoq|qirg‘iz|ozarbayjon/.test(x[5]); }], ["Rus tili davlat tilimi?", function (x) { return has(x[5], "rus"); }],
+      ["Pul birligi «dollar»mi?", function (x) { return has(x[3], "dollar"); }], ["Pul birligi yevromi?", function (x) { return has(x[3], "yevro"); }], ["Pul birligi frankmi?", function (x) { return has(x[3], "frank"); }],
+      ["Pul birligi funtmi?", function (x) { return has(x[3], "funt"); }], ["Pul birligi rupiyami?", function (x) { return has(x[3], "rupiya"); }], ["Pul birligi dinormi?", function (x) { return has(x[3], "dinor"); }],
+      ["Nomi «-iston» bilan tugaydimi?", function (x) { return /iston$/.test(x[0]); }], ["Nomi ikki yoki undan ko‘p so‘zdan iboratmi?", function (x) { return /\s|-/.test(x[0].trim()); }],
+      ["Bu BMTga a’zo mustaqil davlatmi?", function (x) { return x[6] === "BMT a’zosi"; }], ["Nomida «orol» so‘zi bormi?", function (x) { return has(x[0], "orol"); }]] },
+    olim: { n: "Olim yoki alloma", e: "🔬", items: function () { return kat("olim").map(function (x) { return { n: x[0], x: x }; }); }, P: [
+      ["U matematik edimi?", function (x) { return has(x[1], "matematika"); }], ["U fizikmi?", function (x) { return has(x[1], "fizika"); }], ["U kimyogarmi?", function (x) { return has(x[1], "kimyo"); }],
+      ["U tibbiyot yoki biologiya bilan shug‘ullanganmi?", function (x) { return /tibbiyot|biolog|fiziolog/.test(x[1]); }], ["U astronommi?", function (x) { return has(x[1], "astronom"); }],
+      ["U informatika yoki kompyuter bilan bog‘liqmi?", function (x) { return /informatika|sun’iy/.test(x[1]); }], ["U adabiyot yoki tilshunoslik bilan shug‘ullanganmi?", function (x) { return /adabiyot|tilshunos/.test(x[1]); }],
+      ["U sayohatchi yoki kashfiyotchimi?", function (x) { return /sayohat|kashfiyot|geograf/.test(x[1]); }], ["U koinot yoki raketa bilan bog‘liqmi?", function (x) { return /kosmo|raketa/.test(x[1]); }], ["U ixtirochimi?", function (x) { return /ixtiro|muhandis/.test(x[1]); }],
+      ["U O‘rta Osiyoda tug‘ilganmi?", function (x) { return OO.some(function (w) { return has(x[3], w); }); }], ["U Angliya yoki Shotlandiyadanmi?", function (x) { return /angliya|shotlandiya/.test(x[3].toLowerCase()); }],
+      ["U Germaniyadanmi?", function (x) { return has(x[3], "germaniya"); }], ["U AQShdanmi?", function (x) { return has(x[3], "aqsh"); }], ["U Rossiya yoki SSSRdanmi?", function (x) { return /rossiya|sssr/.test(x[3].toLowerCase()); }],
+      ["U Fransiyadanmi?", function (x) { return has(x[3], "fransiya"); }], ["U Italiya yoki Gretsiyadanmi?", function (x) { return /italiya|gretsiya|sitsiliya|iskandariya/.test(x[3].toLowerCase()); }],
+      ["U eramizdan avval yashaganmi?", function (x) { return asr(x[4]) === 0; }], ["U XV asrgacha yashaganmi?", function (x) { return asr(x[4]) <= 15; }], ["U XX asrda yashaganmi?", function (x) { return /XX/.test(x[4]); }],
+      ["U XIX asrda yashaganmi?", function (x) { return /XIX/.test(x[4]); }], ["U ayolmi?", function (x) { return /Mariya Kyuri|Ada Lavleys|Rozalind|Grace|Emmi Noter/.test(x[0]); }]] },
+    meva: { n: "Meva yoki sabzavot", e: "🍎", items: function () { return kat("meva").map(function (x) { return { n: x[0], x: x, m: 1 }; }).concat(kat("sabzavot").map(function (x) { return { n: x[0], x: x, m: 0 }; })); }, P: [
+      ["Bu mevami?", function (x, it) { return it.m === 1; }], ["Uning vatani Osiyodami?", function (x) { return /osiyo|xitoy|hindiston|eron|kavkaz|afg‘on|birma|malayziya|indoneziya|turkiya|mesopotamiya|arabiston/.test(x[2].toLowerCase()); }],
+      ["Uning vatani Amerikadami?", function (x) { return /amerika|meksika|braziliya|peru|paragvay|barbados/.test(x[2].toLowerCase()); }], ["Uning vatani Afrikadami?", function (x) { return has(x[2], "afrika"); }],
+      ["Uning vatani O‘rta Osiyomi?", function (x) { return has(x[2], "o‘rta osiyo") || has(x[2], "qozog‘iston"); }], ["Uning vatani Xitoymi?", function (x) { return has(x[2], "xitoy"); }], ["Uning vatani Hindistonmi?", function (x) { return has(x[2], "hindiston"); }],
+      ["Uning vatani O‘rta Yer dengizi atrofimi?", function (x) { return has(x[2], "o‘rta yer"); }], ["Bu yong‘oq turimi?", function (x) { return /yong‘oq|bodom|pista|fundiq|kashyu/.test(x[0].toLowerCase()); }],
+      ["Bu sitrus (limon oilasi)mi?", function (x) { return /limon|apelsin|mandarin|greypfrut|laym|pomelo/.test(x[0].toLowerCase()); }], ["Bu tropik mevami?", function (x) { return /banan|ananas|mango|kokos|papayya|durian|litchi|pitayya|guava|avokado|kivi|granadilla|feyxoa/.test(x[0].toLowerCase()); }],
+      ["Bu dukkakli ekinmi (no‘xat, mosh…)?", function (x) { return /no‘xat|mosh|loviya|yasmiq|soya/.test(x[0].toLowerCase()); }], ["Bu ko‘kat (barg, o‘t)mi?", function (x) { return /ukrop|kashnich|petrushka|ismaloq|salat|selderey/.test(x[0].toLowerCase()); }],
+      ["U yer ostida o‘sadimi (ildizmeva, tugunak)?", function (x) { return /kartoshka|sabzi|lavlagi|turp|sholg‘om|rediska|batat|topinambur|piyoz|sarimsoq|zanjabil/.test(x[0].toLowerCase()); }], ["Bu poliz ekinimi (qovun, tarvuz, qovoq)?", function (x) { return /qovun|tarvuz|qovoq|kabachki|patisson/.test(x[0].toLowerCase()); }]] },
+    avto: { n: "Avtomobil markasi", e: "🚗", items: function () { return kat("avto").map(function (x) { return { n: x[0], x: x }; }); }, P: [
+      ["Bu nemis markasimi?", function (x) { return x[1] === "Germaniya"; }], ["Bu yapon markasimi?", function (x) { return x[1] === "Yaponiya"; }], ["Bu Amerika markasimi?", function (x) { return x[1] === "AQSh"; }],
+      ["Bu italyan markasimi?", function (x) { return x[1] === "Italiya"; }], ["Bu fransuz markasimi?", function (x) { return x[1] === "Fransiya"; }], ["Bu ingliz markasimi?", function (x) { return x[1] === "Buyuk Britaniya"; }],
+      ["Bu Xitoy markasimi?", function (x) { return x[1] === "Xitoy"; }], ["Bu Koreya markasimi?", function (x) { return x[1] === "Janubiy Koreya"; }], ["Bu Rossiya markasimi?", function (x) { return x[1] === "Rossiya"; }],
+      ["Bu Yevropa markasimi?", function (x) { return /Germaniya|Italiya|Fransiya|Buyuk Britaniya|Shvetsiya|Chexiya|Ispaniya|Ruminiya/.test(x[1]); }], ["Kompaniya 1920-yildan oldin tashkil topganmi?", function (x) { return x[2] < 1920; }],
+      ["Kompaniya 1960-yildan keyin tashkil topganmi?", function (x) { return x[2] > 1960; }], ["U yuk mashinalari bilan mashhurmi?", function (x) { return /yuk/.test(x[3]); }], ["U elektromobillar bilan mashhurmi?", function (x) { return /elektr/.test(x[3]); }],
+      ["U hashamatli yoki sport avtomobillar markasimi?", function (x) { return /hashamat|sport|superkar|giperkar|Ferrari|Lamborghini|Porsche|Bugatti|Bentley|Rolls|Aston|McLaren|Maserati|Lotus|Koenigsegg|Lexus|Cadillac|Lincoln/.test(x[3] + x[0]); }]] }
+  };
+  function letterQ(items) { // zaxira savol: harflar guruhi bilan teng ikkiga bo'lish
+    var L = {}; items.forEach(function (it) { var c = it.n.charAt(0).toUpperCase(); L[c] = (L[c] || 0) + 1; });
+    var ks = Object.keys(L).sort(), half = items.length / 2, acc = 0, g = [];
+    for (var i = 0; i < ks.length - 1; i++) { if (acc + L[ks[i]] > half && g.length) break; acc += L[ks[i]]; g.push(ks[i]); }
+    if (!g.length || g.length === ks.length) return null;
+    return ["Nomi shu harflardan biri bilan boshlanadimi: " + g.join(", ") + "?", function (x, it) { return g.indexOf(it.n.charAt(0).toUpperCase()) > -1; }];
+  }
+
+  /* =============== Umumiy: ball, vaqt, natija =============== */
+  var ST = (function () { try { return JSON.parse(localStorage.getItem("ka.hayoq") || "{}"); } catch (e) { return {}; } })(); ST.you = ST.you | 0; ST.ai = ST.ai | 0; ST.w = ST.w || [0, 0];
+  function saveST() { try { localStorage.setItem("ka.hayoq", JSON.stringify(ST)); } catch (e) {} $("#sYou").textContent = ST.you; $("#sAi").textContent = ST.ai; $("#sW").textContent = ST.w[0] + " : " + ST.w[1]; }
+  saveST();
+  var G = null, tick = null;
+  function timer() { clearInterval(tick); G.t0 = Date.now(); tick = setInterval(function () { var e = $("#tm"); if (e && G) e.textContent = "⏱ " + fmtT(sec()); }, 500); }
+  function sec() { return G ? Math.round((Date.now() - G.t0) / 1000) : 0; }
+  function fmtT(s) { return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  function bonus(s) { return Math.max(0, 5 - Math.floor(s / 30)); } // har 30 soniyada bonus 1 taga kamayadi
+  function finish(youWon, title, extra) {
+    clearInterval(tick); var s = sec(), b = bonus(s), pts = 5 + b;
+    if (youWon) { ST.you += pts; ST.w[0]++; } else { ST.ai += pts; ST.w[1]++; }
+    saveST(); stopMic();
+    try { if (youWon && window.kaAccount && kaAccount.me && kaAccount.me()) kaAccount.addCoins(pts * 2, "Ha yoki Yo'q"); } catch (e) {}
+    try { if (window.kaOyinSert) kaOyinSert.done("Ha yoki Yo'q · " + title, youWon ? pts : 0, 10, { silent: !youWon }); } catch (e) {}
+    say(youWon ? rnd(["Voy, siz yutdingiz! Zo‘r o‘ynadingiz! 🎉", "Qoyil! Bu safar g‘alaba sizniki!", "Ofarin! Men yengildim, lekin keyingi safar ko‘ramiz!"]) : rnd(["Ha-ha, bu safar men yutdim! 😄", "G‘alaba meniki! Yana bir o‘yin?", "Men yutdim, lekin siz ham yaxshi o‘ynadingiz!"]), youWon ? "sad" : "happy");
+    $("#panel").innerHTML = '<div class="big">' + (youWon ? "🏆 Siz yutdingiz!" : "🤖 AI yutdi!") + '</div><p style="text-align:center">' + (extra || "") + "<br>Vaqt: <b>" + fmtT(s) + "</b> · G‘olibga: <b>5 + " + b + " = " + pts + " ball</b></p>" +
+      '<div class="row" style="justify-content:center"><button class="btn" type="button" data-again="1">🔄 Yana o‘ynash</button><button class="btn l" type="button" data-menu="1">☰ Rejimlar</button></div>';
+    G.over = true;
+  }
+  function menu() {
+    clearInterval(tick); stopMic(); G = null; emo("neutral");
+    $("#panel").innerHTML = '<div class="modes">' +
+      '<button class="mode" type="button" data-mode="1"><span class="i">🔮</span><b>1. AI topadi</b><small>Bir narsani o‘ylang — AI «ha/yo‘q» savollari bilan topadi. 20 savolda topolmasa, siz yutasiz.</small></button>' +
+      '<button class="mode" type="button" data-mode="2"><span class="i">🕵️</span><b>2. Siz toping</b><small>AI bir narsani sir tutadi. Savol bering, AI «ha» yoki «yo‘q» deydi. 20 savol ichida toping!</small></button>' +
+      '<button class="mode" type="button" data-mode="3"><span class="i">⚡</span><b>3. Tezlik bellashuvi</b><small>AI tasdiq aytadi — to‘g‘rimi? Siz va AI bellashasiz, kim birinchi 5 ochko to‘plasa, o‘sha yutadi.</small></button></div>' +
+      '<div class="row"><button class="btn s l" type="button" id="mute">' + (muted ? "🔇 Ovoz o‘chiq" : "🔊 Ovoz yoniq") + "</button></div>";
+    say("Rejimni tanlang: men topaman, siz topasiz yoki tezlik bellashuvi!", "neutral");
+  }
+  function pickSet(mode) {
+    $("#panel").innerHTML = "<b>Qaysi mavzuda o‘ynaymiz?</b>" + '<div class="modes" style="margin-top:8px">' + Object.keys(SETS).map(function (k) { var s = SETS[k]; return '<button class="mode" type="button" data-set="' + k + '" data-m="' + mode + '"><span class="i">' + s.e + "</span><b>" + s.n + "</b><small>" + s.items().length + " ta</small></button>"; }).join("") + "</div>" +
+      '<div class="row"><button class="btn s l" type="button" data-menu="1">← Orqaga</button></div>';
+    say(mode === 1 ? "Mavzuni tanlang, keyin bir narsani o‘ylang. Men topaman!" : "Mavzuni tanlang — men bir narsani sir tutaman.", "neutral");
+  }
+
+  /* =============== 1-rejim: AI topadi =============== */
+  function m1(setK) {
+    var S = SETS[setK]; G = { mode: 1, set: setK, cand: S.items().map(function (it) { return { it: it, miss: 0 }; }), asked: {}, q: 0, log: [] };
+    $("#panel").innerHTML = "<p>🤫 Ro‘yxatdan bir <b>" + S.n.toLowerCase() + "</b> tanlang (o‘ylang, lekin aytmang). Tayyor bo‘lsangiz — boshlaymiz!</p>" +
+      '<input type="search" id="see" placeholder="Ro‘yxatni ko‘rish uchun qidiring…"><div class="chips" id="seeL" style="margin-top:6px"></div><div class="row"><button class="btn o" type="button" id="go1">▶ O‘yladim, boshlaymiz!</button><button class="btn s l" type="button" data-menu="1">← Orqaga</button></div>';
+    var drawL = function () { var s = $("#see").value.toLowerCase(); $("#seeL").innerHTML = S.items().filter(function (i) { return !s || i.n.toLowerCase().indexOf(s) > -1; }).slice(0, 80).map(function (i) { return '<button type="button" disabled>' + esc(i.n) + "</button>"; }).join(""); };
+    $("#see").oninput = drawL; drawL();
+    $("#go1").onclick = function () { timer(); m1ask(); };
+    say("Bir " + S.n.toLowerCase() + " o‘ylang. Ro‘yxatni ko‘rib olishingiz mumkin.", "neutral");
+  }
+  function alive() { var min = Math.min.apply(null, G.cand.map(function (c) { return c.miss; })); return G.cand.filter(function (c) { return c.miss <= min; }); }
+  function m1ask() {
+    var A = alive(), S = SETS[G.set];
+    if (G.q >= 20) return finish(true, "AI topadi", "20 savolda topolmadim. Siz nimani o‘ylagan edingiz?");
+    if (A.length <= 2 || G.q >= 17) return m1guess(A);
+    var best = null, bs = 1e9, items = A.map(function (c) { return c.it; });
+    S.P.concat([letterQ(items)]).filter(Boolean).forEach(function (p) {
+      if (G.asked[p[0]]) return; var y = A.filter(function (c) { return p[1](c.it.x, c.it); }).length, d = Math.abs(y - A.length / 2);
+      if (/harflardan/.test(p[0])) d += A.length * 0.2; // harf savoli — oxirgi chora
+      if (y > 0 && y < A.length && d < bs) { bs = d; best = p; }
+    });
+    if (!best) return m1guess(A);
+    G.cur = best; G.asked[best[0]] = 1; G.q++;
+    $("#panel").innerHTML = '<div class="row" style="justify-content:space-between"><b>' + G.q + "-savol / 20</b><span class=\"timer\" id=\"tm\">⏱ " + fmtT(sec()) + "</span></div>" +
+      '<div class="st">' + esc(best[0]) + '</div><div class="row"><button class="btn ha" type="button" data-ans="1">✅ Ha</button><button class="btn yoq" type="button" data-ans="0">❌ Yo‘q</button></div>' +
+      '<div class="row"><button class="btn s bil" type="button" data-ans="2">🤷 Bilmayman</button><button class="btn s l mic" type="button" id="mic">🎤 Ovoz bilan</button><button class="btn s l" type="button" data-menu="1">✕ Tugatish</button></div><div class="log" id="log">' + logH() + "</div>";
+    say(best[0], "think");
+  }
+  function logH() { return G.log.slice().reverse().map(function (l) { return "<div>" + esc(l[0]) + ' — <span class="' + (l[1] ? "h" : "y") + '">' + (l[1] === 2 ? "bilmayman" : l[1] ? "Ha" : "Yo‘q") + "</span></div>"; }).join(""); }
+  function m1answer(a) {
+    if (!G || G.mode !== 1 || !G.cur) return;
+    var p = G.cur; G.cur = null; G.log.push([p[0], a]);
+    if (a !== 2) G.cand.forEach(function (c) { if (!!p[1](c.it.x, c.it) !== !!a) c.miss++; });
+    var left = alive().length;
+    if (left > 30 && Math.random() < .3) say(rnd(["Hmm, qiziq…", "Tushundim!", "Yaxshi, davom etamiz."]), "think");
+    setTimeout(m1ask, 450);
+  }
+  function m1guess(A) {
+    var c = A.filter(function (x) { return !G.tried || G.tried.indexOf(x.it.n) < 0; })[0];
+    if (!c) return finish(true, "AI topadi", "Taslim bo‘ldim! Siz meni chalg‘itdingiz 😅");
+    G.q++; G.guess = c.it.n;
+    $("#panel").innerHTML = '<div class="row" style="justify-content:space-between"><b>Taxmin (' + G.q + "/20)</b><span class=\"timer\" id=\"tm\">⏱ " + fmtT(sec()) + '</span></div><div class="st">🤖 Siz o‘ylagan narsa — <b>' + esc(c.it.n) + '</b>mi?</div>' +
+      '<div class="row"><button class="btn ha" type="button" data-gs="1">✅ Ha, topding!</button><button class="btn yoq" type="button" data-gs="0">❌ Yo‘q</button></div><div class="row"><button class="btn s l" type="button" data-menu="1">✕ Tugatish</button></div><div class="log">' + logH() + "</div>";
+    say("Topdim! Siz o‘ylagan narsa — " + c.it.n + "! To‘g‘rimi?", "surprised");
+  }
+  function m1gs(ok) {
+    if (ok) { var n = G.q; finish(false, "AI topadi", "AI " + n + " ta savolda topdi: <b>" + esc(G.guess) + "</b>"); return; }
+    G.tried = (G.tried || []).concat([G.guess]); G.cand = G.cand.filter(function (c) { return c.it.n !== G.guess; });
+    say(rnd(["Eh, adashdim! Yana savol beraman.", "Hmm… unda boshqa narsa ekan."]), "sad"); setTimeout(m1ask, 900);
+  }
+
+  /* =============== 2-rejim: Siz toping =============== */
+  function m2(setK) {
+    var S = SETS[setK], items = S.items(), secret = rnd(items);
+    G = { mode: 2, set: setK, secret: secret, items: items, q: 0, wrong: 0, log: [] }; timer();
+    say("Men bir " + S.n.toLowerCase() + " o‘yladim. Savol bering — men faqat «ha» yoki «yo‘q» deyman!", "happy"); m2draw();
+  }
+  function m2draw() {
+    var S = SETS[G.set], asked = {}; G.log.forEach(function (l) { asked[l[0]] = 1; });
+    $("#panel").innerHTML = '<div class="row" style="justify-content:space-between"><b>Savollar: ' + G.q + ' / 20 · Xato taxmin: ' + G.wrong + ' / 3</b><span class="timer" id="tm">⏱ ' + fmtT(sec()) + "</span></div>" +
+      "<b>Savol tanlang:</b><div class=\"chips\" style=\"margin:6px 0 10px\">" + S.P.map(function (p, i) { return asked[p[0]] ? "" : '<button type="button" data-q="' + i + '">' + esc(p[0]) + "</button>"; }).join("") + "</div>" +
+      '<b>Taxmin qiling:</b><input type="search" id="gsI" placeholder="Nomini yozing…" style="margin-top:6px"><div class="chips" id="gsL" style="margin-top:6px"></div>' +
+      '<div class="row"><button class="btn s l" type="button" data-menu="1">✕ Tugatish</button></div><div class="log">' + G.log.slice().reverse().map(function (l) { return "<div>" + esc(l[0]) + ' — <span class="' + (l[1] ? "h" : "y") + '">' + (l[1] ? "Ha" : "Yo‘q") + "</span></div>"; }).join("") + "</div>";
+    var f = function () { var s = $("#gsI").value.toLowerCase(); $("#gsL").innerHTML = s.length < 1 ? "" : G.items.filter(function (i) { return i.n.toLowerCase().indexOf(s) > -1; }).slice(0, 30).map(function (i) { return '<button type="button" data-g2="' + esc(i.n) + '">' + esc(i.n) + "</button>"; }).join(""); };
+    $("#gsI").oninput = f;
+  }
+  function m2ask(i) {
+    var S = SETS[G.set], p = S.P[i], yes = !!p[1](G.secret.x, G.secret); G.q++; G.log.push([p[0], yes]);
+    say((yes ? "Ha! " : "Yo‘q. ") + rnd(["", "Yaxshi savol.", "Hmm, o‘ylab ko‘ring.", "", "Davom eting!"]), yes ? "happy" : "neutral");
+    if (G.q >= 20) return finish(false, "Siz toping", "20 savol tugadi. Men o‘ylagan edim: <b>" + esc(G.secret.n) + "</b>");
+    m2draw();
+  }
+  function m2guess(n) {
+    if (n === G.secret.n) return finish(true, "Siz toping", "To‘g‘ri! Men <b>" + esc(n) + "</b>ni o‘ylagan edim. " + G.q + " ta savol berdingiz.");
+    G.wrong++; G.log.push(["Taxmin: " + n, false]);
+    if (G.wrong >= 3) return finish(false, "Siz toping", "3 marta adashdingiz. Men o‘ylagan edim: <b>" + esc(G.secret.n) + "</b>");
+    say("Yo‘q, bu " + n + " emas! Yana " + (3 - G.wrong) + " ta imkoniyatingiz bor.", "surprised"); m2draw();
+  }
+
+  /* =============== 3-rejim: Tezlik bellashuvi =============== */
+  var LVL = { oson: { p: .6, t: [5500, 8000], n: "Oson" }, orta: { p: .75, t: [3500, 5500], n: "O‘rta" }, qiyin: { p: .9, t: [2000, 3500], n: "Qiyin" } };
+  function m3pick() {
+    $("#panel").innerHTML = "<b>AI qanchalik kuchli bo‘lsin?</b><div class=\"modes\" style=\"margin-top:8px\">" + Object.keys(LVL).map(function (k) { var L = LVL[k]; return '<button class="mode" type="button" data-lv="' + k + '"><b>' + L.n + "</b><small>AI ≈" + Math.round(L.p * 100) + "% to‘g‘ri, " + (L.t[0] / 1000) + "–" + (L.t[1] / 1000) + " soniyada javob beradi</small></button>"; }).join("") + "</div>" +
+      '<div class="row"><button class="btn s l" type="button" data-menu="1">← Orqaga</button></div>';
+    say("Qiyinlikni tanlang. Men tasdiq aytaman — to‘g‘ri bo‘lsa «Ha», noto‘g‘ri bo‘lsa «Yo‘q» bosing. Kim tezroq va to‘g‘riroq!", "neutral");
+  }
+  function m3(lv) { G = { mode: 3, lv: LVL[lv], you: 0, ai: 0, r: 0 }; timer(); m3round(); }
+  function m3round() {
+    if (G.you >= 5 || G.ai >= 5) return finish(G.you >= 5, "Tezlik bellashuvi (" + G.lv.n + ")", "Hisob: siz " + G.you + " — AI " + G.ai);
+    var q = U.savol(); if (!q) return m3round();
+    var truth = Math.random() < .5, shown = truth ? q.a : q.w[0]; G.r++; G.cur = { truth: truth, q: q, shown: shown, done: false };
+    $("#panel").innerHTML = '<div class="row" style="justify-content:space-between"><b>' + G.r + "-raund · Siz " + G.you + " : " + G.ai + " AI</b><span class=\"timer\" id=\"tm\">⏱ " + fmtT(sec()) + '</span></div>' +
+      '<div class="st">' + esc(q.q.replace(/\n+/g, " ")) + "\n➜ Javob: «" + esc(shown) + "»\n\nShu to‘g‘rimi?</div>" +
+      '<div class="row"><button class="btn ha" type="button" data-r3="1">✅ Ha</button><button class="btn yoq" type="button" data-r3="0">❌ Yo‘q</button></div><div class="row"><button class="btn s l mic" type="button" id="mic">🎤 Ovoz bilan</button><button class="btn s l" type="button" data-menu="1">✕ Tugatish</button></div><div id="r3f"></div>';
+    say("Javob: " + shown + ". To‘g‘rimi?", "think");
+    var L = G.lv, d = L.t[0] + Math.random() * (L.t[1] - L.t[0]), r = G.r;
+    G.aiT = setTimeout(function () { if (!G || G.r !== r || G.cur.done) return; var right = Math.random() < L.p; m3resolve("ai", right ? G.cur.truth : !G.cur.truth); }, d);
+  }
+  function m3resolve(who, ans) {
+    var c = G.cur; if (!c || c.done) return; c.done = true; clearTimeout(G.aiT);
+    var ok = ans === c.truth, pt = who === "you" ? (ok ? "you" : "ai") : (ok ? "ai" : "you"); G[pt]++;
+    var msg = (who === "you" ? "Siz birinchi javob berdingiz — " : "AI birinchi javob berdi («" + (ans ? "Ha" : "Yo‘q") + "») — ") + (ok ? "to‘g‘ri! " : "noto‘g‘ri! ") + "Ochko: " + (pt === "you" ? "sizga" : "AI ga") + ".";
+    $("#r3f").innerHTML = '<p class="' + (pt === "you" ? "h" : "y") + '" style="font-weight:700">' + esc(msg) + "<br>To‘g‘ri javob: «" + esc(c.q.a) + "»" + (c.q.e ? " · " + esc(c.q.e) : "") + "</p>";
+    document.querySelectorAll("[data-r3]").forEach(function (b) { b.disabled = true; });
+    say(pt === "ai" ? rnd(["Ochko meniki!", "Men tezroq bo‘ldim!", "Bu safar men!"]) : rnd(["Ochko sizga!", "Barakalla!", "Tez ekansiz!"]), pt === "ai" ? "happy" : "surprised");
+    setTimeout(m3round, 2300);
+  }
+
+  /* =============== Ovoz bilan javob (mikrofon) =============== */
+  var REC = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+  function stopMic() { try { if (rec) rec.stop(); } catch (e) {} rec = null; }
+  function mic(btn) {
+    if (!REC) { say("Bu brauzerda ovozni tanib olish yo‘q. Tugmalardan foydalaning.", "sad"); return; }
+    if (rec) { stopMic(); btn.classList.remove("on"); return; }
+    rec = new REC(); rec.lang = "uz-UZ"; rec.continuous = false; rec.interimResults = false; btn.classList.add("on");
+    rec.onresult = function (e) { var t = (e.results[0][0].transcript || "").toLowerCase().replace(/[’'`‘]/g, ""); btn.classList.remove("on"); rec = null;
+      var a = /\b(ha|xa|yes|da|haa|albatta)\b|^ha/.test(t) ? 1 : /yoq|yo q|no|нет|net|yuq/.test(t) ? 0 : /bilmay|bilmadim/.test(t) ? 2 : -1;
+      if (a < 0) { say("Tushunmadim: «" + t + "». «Ha» yoki «yo‘q» deng.", "think"); return; }
+      if (G && G.mode === 1) m1answer(a); else if (G && G.mode === 3 && a !== 2) m3resolve("you", !!a); };
+    rec.onerror = rec.onend = function () { btn.classList.remove("on"); rec = null; };
+    try { rec.start(); } catch (e) { rec = null; btn.classList.remove("on"); }
+  }
+
+  /* =============== Hodisalar =============== */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "mute") { muted = !muted; try { speechSynthesis.cancel(); } catch (er) {} t.textContent = muted ? "🔇 Ovoz o‘chiq" : "🔊 Ovoz yoniq"; return; }
+    if (t.id === "mic") return mic(t);
+    if (t.hasAttribute("data-menu")) return menu();
+    if (t.hasAttribute("data-mode")) { var m = +t.getAttribute("data-mode"); return m === 3 ? m3pick() : pickSet(m); }
+    if (t.hasAttribute("data-set")) { var k = t.getAttribute("data-set"); return +t.getAttribute("data-m") === 1 ? m1(k) : m2(k); }
+    if (t.hasAttribute("data-ans")) return m1answer(+t.getAttribute("data-ans"));
+    if (t.hasAttribute("data-gs")) return m1gs(t.getAttribute("data-gs") === "1");
+    if (t.hasAttribute("data-q")) return m2ask(+t.getAttribute("data-q"));
+    if (t.hasAttribute("data-g2")) return m2guess(t.getAttribute("data-g2"));
+    if (t.hasAttribute("data-lv")) return m3(t.getAttribute("data-lv"));
+    if (t.hasAttribute("data-r3")) return m3resolve("you", t.getAttribute("data-r3") === "1");
+    if (t.hasAttribute("data-again")) { var o = G; if (o.mode === 1) return m1(o.set); if (o.mode === 2) return m2(o.set); return m3pick(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!G || G.over || e.target.tagName === "INPUT") return;
+    var k = e.key.toLowerCase(); if (k !== "h" && k !== "y" && k !== "b") return;
+    if (G.mode === 1 && G.cur) m1answer(k === "h" ? 1 : k === "y" ? 0 : 2); else if (G.mode === 3 && k !== "b") m3resolve("you", k === "h");
+  });
+  window.KUVI_KONTEKST = "Sahifa: «Ha yoki Yo'q» o'yini — AI bilan 3 rejim (AI topadi, siz topasiz, tezlik bellashuvi).";
+  try { if (window.kaOyinSert && !kaOyinSert.full()) kaOyinSert.ask(function () {}); } catch (e) {}
+  menu();
+})();
+</script>
+<script src="ka-effektlar.js"></script>
+</body>
+</html>
