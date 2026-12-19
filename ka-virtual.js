@@ -2969,6 +2969,7 @@
     qaror: ["🚦", "Qaror qabul qilish", "#fbbf24", "Xavf va foydani bir zumda tortib ko'rish"],
     fizika: ["🔬", "Fizik tafakkur", "#818cf8", "Tabiat qonunlarini formulalar orqali tushunish"]
   };
+  var SK_LINK = { xotira: ["xotira.html", "Xotira akademiyasi: mnemonika va trenajyorlar"], hisob: ["mental-arifmetika.html", "Mental arifmetika: abakus va flesh-anzan"], fazo: ["rubik-formulalar.html", "Rubik formulalari: fazoviy tasavvur"], tezlik: ["mental-arifmetika.html", "Mental arifmetika: tezkor hisob"] };
   var SK_MECH = {
     pufak: { koord: 2, reaksiya: 1, tezlik: 2 }, yomgir: { reaksiya: 3, tezlik: 2, diqqat: 1 }, orbita: { diqqat: 2, koord: 2, reaksiya: 1 },
     nishon: { koord: 3, diqqat: 2, tezlik: 1 }, pianino: { diqqat: 2, koord: 1, tezlik: 1 }, barmoq: { koord: 3, tezlik: 1 },
@@ -3014,7 +3015,8 @@
   function skTile(sk, w, xp, gain, oldXp) {
     var d = SK[sk], L = skLv(xp), L0 = skLv(oldXp == null ? xp : oldXp), up = gain != null && L.l > L0.l;
     var dots = ""; for (var i = 1; i <= 3; i++) dots += i <= w ? "●" : "<i>●</i>";
-    return '<div class="kv-skt" style="--c:' + d[2] + '"><div class="kv-ske">' + d[0] + '</div><div class="kv-skn"><b>' + d[1] + (up ? '<span class="kv-sku">⬆ ' + L.l + "-daraja</span>" : "") + "</b>" +
+    var lnk = SK_LINK[sk];
+    return '<div class="kv-skt" style="--c:' + d[2] + '"><div class="kv-ske">' + d[0] + '</div><div class="kv-skn"><b>' + (lnk ? '<a href="' + lnk[0] + '" style="color:inherit;text-decoration:none" title="' + lnk[1] + '">' + d[1] + ' <span style="color:var(--c)">↗</span></a>' : d[1]) + (up ? '<span class="kv-sku">⬆ ' + L.l + "-daraja</span>" : "") + "</b>" +
       (gain != null ? "<em>" + L.l + "-daraja · " + L.cur + "/" + L.need + " XP</em>" : '<em title="' + d[3] + '">' + d[3] + "</em>") +
       '<div class="kv-skw" title="Rivojlantirish kuchi">' + dots + (gain == null ? ' <span style="color:#9fb0d6;letter-spacing:0">· sizda ' + L.l + "-daraja</span>" : "") + "</div>" +
       '<div class="kv-skb"><s data-w="' + Math.round(L.p * 100) + '" style="width:' + (gain != null ? (up ? 0 : Math.round(L0.p * 100)) : Math.round(L.p * 100)) + '%"></s></div></div>' +

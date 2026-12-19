@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mental arifmetika — virtual abakus (soroban), formulalar va flesh-anzan | Kuvonch Academy</title>
+<meta name="description" content="Mental arifmetika: virtual abakus (soroban), «kichik do'st» va «katta do'st» formulalari, abakusda son terish, flesh-anzan trenajyori va tezkor hisob usullari. Natija sertifikat bilan.">
+<link rel="canonical" href="https://kuvonch.uz/mental-arifmetika.html">
+<meta property="og:title" content="Mental arifmetika — virtual abakus va flesh-anzan">
+<meta property="og:description" content="Soroban, formulalar, flesh-anzan trenajyori va sertifikat.">
+<meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#060a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="ka-akademiya.css?v=20261220a">
+<script async src="statistika.js"></script>
+<style>
+.sb{background:linear-gradient(180deg,#6b3f1d,#4a2a12);border-radius:22px;padding:16px 14px;box-shadow:inset 0 0 0 6px #3a200c,0 20px 40px -20px #000;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sb-in{display:flex;justify-content:center;gap:clamp(4px,1.2vw,12px);background:#f3e7cf;border-radius:12px;padding:8px 10px;position:relative}
+.rod{position:relative;width:clamp(30px,6vw,52px);height:300px}
+.rod::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#8a6a44;border-radius:2px}
+.beam{position:absolute;left:-14px;right:-14px;top:84px;height:10px;background:#3a200c;z-index:2}
+.bead{position:absolute;left:0;right:0;height:34px;border-radius:50%/60%;background:radial-gradient(circle at 35% 30%,#ffb36b,#c4561a 60%,#7a2e08);box-shadow:0 2px 3px #0006;transition:top .16s ease;cursor:pointer;z-index:3}
+.bead.h{background:radial-gradient(circle at 35% 30%,#9fd3ff,#2b6fd6 60%,#123a80)}
+.rodv{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font:800 16px var(--display);color:#3a200c}
+.rod.unit .rodv{color:#c4561a}
+.dot{position:absolute;top:85px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#ffd23f;z-index:4}
+.sbv{text-align:center;font:800 40px var(--display);color:var(--amber);margin:30px 0 4px}
+.ftbl td,.ftbl th{text-align:center}.ftbl td:first-child{font-weight:800;color:var(--amber)}
+.flash{height:260px;display:grid;place-items:center;font:800 clamp(80px,16vw,150px)/1 var(--display);background:#070c1c;border-radius:22px;border:1px solid var(--line)}
+.flash.neg{color:#ff7a8a}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="knav-mini">
+  <a class="brand" href="index.html"><i>K</i>Kuvonch Academy</a>
+  <nav><a href="xotira.html">🧠 Xotira</a><a class="on" href="mental-arifmetika.html">🧮 Mental arifmetika</a><a href="rubik-formulalar.html">🧩 Rubik formulalari</a><a href="rubik.html">🧊 Rubik 3D lab</a><a href="chempionat.html?oyin=mental">🏆 Chempionat</a></nav>
+</div>
+<section class="hero">
+<div>
+  <span class="kicker">🧮 Soroban · abakus · flesh-anzan</span>
+  <h1>Mental <span>arifmetika</span></h1>
+  <p class="lead">Mental arifmetika — hisobni xayolda, ko'z oldiga abakus (soroban) keltirib bajarish. Avval haqiqiy abakusda munchoqlarni surib hisoblaysiz, keyin abakusni tasavvur qilib, katta sonlarni bir zumda qo'shasiz. Bu usul diqqat, xotira va tezkor fikrlashni birga rivojlantiradi.</p>
+  <ul class="chips"><li>🧮 Virtual soroban</li><li>🤝 Kichik do'st formulalari</li><li>🔟 Katta do'st formulalari</li><li>⚡ Flesh-anzan</li><li>🎯 Abakusda son terish</li><li>🎓 Sertifikat</li></ul>
+  <div class="stat" id="my-stat"></div>
+</div>
+<div class="card">
+  <h3 style="margin:0 0 8px;font:800 17px var(--display)">🧮 Soroban qanday tuzilgan?</h3>
+  <ul style="margin:0;padding-left:20px;color:#cdd6f5;font-size:15px">
+    <li>Har bir sim — bitta xona: o'ngdan birlar, o'nlar, yuzlar…</li>
+    <li>Ko'ndalang to'siq ustidagi <b style="color:#7fb8ff">ko'k munchoq = 5</b>, pastdagi har bir <b style="color:#ffb36b">to'q sariq munchoq = 1</b>.</li>
+    <li>Munchoq to'siqqa tegib tursa — hisobga kiradi. Masalan, 7 = 5 + 2: ko'k munchoq pastga, ikkita to'q sariq tepaga suriladi.</li>
+    <li>Sariq nuqta birlar xonasini ko'rsatadi.</li>
+  </ul>
+</div>
+</section>
+
+<div class="tabs">
+  <button class="tab on" data-t="abakus">🧮 Abakus</button>
+  <button class="tab" data-t="formula">🤝 Formulalar</button>
+  <button class="tab" data-t="ter">🎯 Son terish</button>
+  <button class="tab" data-t="anzan">⚡ Flesh-anzan</button>
+  <button class="tab" data-t="tezkor">🚀 Tezkor usullar</button>
+</div>
+
+<div class="pane on" id="p-abakus">
+  <div class="sb"><div class="sb-in" id="sb"></div></div>
+  <div class="sbv" id="sbv">0</div>
+  <div class="row" style="justify-content:center"><button class="btn gh" id="sb0">🧹 Tozalash</button><input class="inp" id="sbin" inputmode="numeric" placeholder="Son yozing → abakusda ko'rasiz" style="width:260px"></div>
+  <p class="note" style="text-align:center">Munchoqni bosing — u to'siq tomonga yoki undan uzoqqa suriladi.</p>
+</div>
+
+<div class="pane" id="p-formula">
+  <div class="grid g2">
+    <div class="card"><h3 style="margin:0 0 6px;font:800 18px var(--display)">🤝 Kichik do'stlar (5 orqali)</h3><p class="note">Pastki munchoqlar yetmasa, 5 dan foydalanamiz: n ning «kichik do'sti» — 5 gacha to'ldiruvchi son (n + do'st = 5).</p><table class="t ftbl"><thead><tr><th>Amal</th><th>Formula</th><th>Misol</th></tr></thead><tbody id="kd"></tbody></table></div>
+    <div class="card"><h3 style="margin:0 0 6px;font:800 18px var(--display)">🔟 Katta do'stlar (10 orqali)</h3><p class="note">Xonada joy yetmasa, keyingi xonadan 10 olamiz yoki unga 10 beramiz: n ning «katta do'sti» — 10 gacha to'ldiruvchi son (n + do'st = 10).</p><table class="t ftbl"><thead><tr><th>Amal</th><th>Formula</th><th>Misol</th></tr></thead><tbody id="kt"></tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px;font:800 18px var(--display)">🧪 Formulani abakusda ko'ring</h3><div class="row"><input class="inp" id="fa" value="4" style="width:90px" inputmode="numeric"><select class="inp" id="fo"><option>+</option><option>−</option></select><input class="inp" id="fb" value="3" style="width:90px" inputmode="numeric"><button class="btn" id="fgo">▶ Ko'rsat</button></div><p id="fexp" style="font-size:16px;margin:10px 0 0"></p></div>
+</div>
+
+<div class="pane" id="p-ter"><div class="card" id="ter"></div></div>
+<div class="pane" id="p-anzan"><div class="card" id="anz"></div></div>
+<div class="pane" id="p-tezkor">
+  <div class="grid g3" id="tips"></div>
+  <div class="card" style="margin-top:14px" id="drill"></div>
+</div>
+
+<footer><div>© <span id="year">2026</span> Kuvonch Academy · Mental arifmetika</div><div><a href="xotira.html">🧠 Xotira akademiyasi</a> · <a href="rubik-formulalar.html">🧩 Rubik formulalari</a> · <a href="index.html">Bosh sahifa</a></div></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+"use strict";
+function $(id) { return document.getElementById(id); }
+function R(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove("on"); }, 2400); }
+var LS = { get: function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+var REC = LS.get("ma.rec", {});
+function myStat() { $("my-stat").innerHTML = [["anzan", "Flesh-anzan"], ["ter", "Son terish"], ["tez", "Tezkor hisob"]].map(function (k) { var r = REC[k[0]]; return "<div><b>" + (r ? r : "—") + "</b><span>" + k[1] + " rekordi</span></div>"; }).join(""); }
+function rec(k, v) { if (!REC[k] || v > REC[k]) { REC[k] = v; LS.set("ma.rec", REC); toast("🎉 Yangi rekord: " + v); } myStat(); }
+function xp(n) { try { var P = JSON.parse(localStorage.getItem("kav.skills") || "{}"); P.hisob = (P.hisob || 0) + n; P.tezlik = (P.tezlik || 0) + Math.round(n / 2); P.diqqat = (P.diqqat || 0) + Math.round(n / 3); localStorage.setItem("kav.skills", JSON.stringify(P)); } catch (e) {} }
+function send(n, ok, tot) { try { if (tot > 0 && window.kaAccount) window.kaAccount.sendResult("Mental arifmetika: " + n, ok, tot); } catch (e) {} }
+
+/* ---------- 🧮 Soroban ---------- */
+function Soroban(el, rods, onChange) {
+  var st = []; for (var i = 0; i < rods; i++) st.push({ h: 0, e: 0 });
+  var H = 300, BEAM = 84, BH = 34;
+  function render() {
+    el.innerHTML = '<div class="beam"></div>' + st.map(function (r, i) {
+      var tops = ['<div class="bead h" data-r="' + i + '" data-b="h" style="top:' + (r.h ? BEAM - BH : 6) + 'px"></div>'];
+      for (var k = 0; k < 4; k++) { var on = k < r.e, top = on ? BEAM + 10 + k * BH : H - (4 - k) * BH - 4; tops.push('<div class="bead" data-r="' + i + '" data-b="' + k + '" style="top:' + top + 'px"></div>'); }
+      return '<div class="rod' + (i === rods - 1 ? " unit" : "") + '">' + tops.join("") + (i === rods - 1 || (rods - 1 - i) % 3 === 0 ? '<div class="dot"></div>' : "") + '<div class="rodv">' + (r.h * 5 + r.e) + "</div></div>";
+    }).join("");
+    if (onChange) onChange(val());
+  }
+  function val() { return st.reduce(function (a, r) { return a * 10 + r.h * 5 + r.e; }, 0); }
+  el.addEventListener("click", function (e) {
+    var b = e.target.closest(".bead"); if (!b) return; var r = st[+b.getAttribute("data-r")], k = b.getAttribute("data-b");
+    if (k === "h") r.h = r.h ? 0 : 1; else { k = +k; r.e = k < r.e ? k : k + 1; }
+    render();
+  });
+  this.set = function (n) { n = Math.max(0, Math.floor(n)); for (var i = rods - 1; i >= 0; i--) { var d = n % 10; n = Math.floor(n / 10); st[i] = { h: d >= 5 ? 1 : 0, e: d % 5 }; } render(); };
+  this.val = val; render();
+}
+var SB = new Soroban($("sb"), 7, function (v) { $("sbv").textContent = v.toLocaleString("uz-UZ"); });
+$("sb0").onclick = function () { SB.set(0); };
+$("sbin").addEventListener("input", function () { var v = parseInt(this.value.replace(/\D/g, ""), 10); SB.set(isNaN(v) ? 0 : Math.min(9999999, v)); });
+
+/* ---------- 🤝 Formulalar ---------- */
+var kd = "", kt = "", n;
+// Kichik do'st: n + d = 5
+for (n = 1; n <= 4; n++) kd += "<tr><td>+" + n + "</td><td>+5 − " + (5 - n) + "</td><td>4 + " + n + " = " + (4 + n) + "</td></tr>";
+for (n = 1; n <= 4; n++) kd += "<tr><td>−" + n + "</td><td>+" + (5 - n) + " − 5</td><td>5 − " + n + " = " + (5 - n) + "</td></tr>";
+// Katta do'st: n + d = 10
+for (n = 1; n <= 9; n++) kt += "<tr><td>+" + n + "</td><td>−" + (10 - n) + " + 10</td><td>9 + " + n + " = " + (9 + n) + "</td></tr>";
+for (n = 1; n <= 9; n++) kt += "<tr><td>−" + n + "</td><td>+" + (10 - n) + " − 10</td><td>" + (9 + n) + " − " + n + " = 9</td></tr>";
+$("kd").innerHTML = kd; $("kt").innerHTML = kt;
+function explain(a, op, b) {
+  var res = op === "+" ? a + b : a - b; if (res < 0) return "Natija manfiy — abakusda faqat musbat sonlar teriladi.";
+  // birlar xonasi bo'yicha qaysi formula
+  var u = a % 10, steps = [];
+  if (op === "+") {
+    var bu = b % 10, lowA = u % 5, hiA = u >= 5;
+    if (bu === 0) steps.push("Birlar xonasi o'zgarmaydi.");
+    else if (u + bu <= 9 && ((bu <= 4 && lowA + bu <= 4) || (bu >= 5 && !hiA && lowA + bu - 5 <= 4))) steps.push("To'g'ridan-to'g'ri: " + bu + " munchoqni qo'shamiz.");
+    else if (u + bu <= 9) steps.push("🤝 Kichik do'st: +" + bu + " = +5 − " + (5 - bu));
+    else steps.push("🔟 Katta do'st: +" + bu + " = −" + (10 - bu) + " va keyingi xonaga +1 (ya'ni +10)");
+  } else {
+    var bu2 = b % 10, low = u % 5;
+    if (bu2 === 0) steps.push("Birlar xonasi o'zgarmaydi.");
+    else if (u >= bu2 && ((bu2 <= 4 && low >= bu2) || (bu2 >= 5 && u >= 5 && low >= bu2 - 5))) steps.push("To'g'ridan-to'g'ri: " + bu2 + " munchoqni olib tashlaymiz.");
+    else if (u >= bu2) steps.push("🤝 Kichik do'st: −" + bu2 + " = +" + (5 - bu2) + " − 5");
+    else steps.push("🔟 Katta do'st: −" + bu2 + " = +" + (10 - bu2) + " va keyingi xonadan −1 (ya'ni −10)");
+  }
+  return a + " " + op + " " + b + " = <b>" + res + "</b> · " + steps.join(" ");
+}
+$("fgo").onclick = function () {
+  var a = parseInt($("fa").value, 10) || 0, b = parseInt($("fb").value, 10) || 0, op = $("fo").value === "+" ? "+" : "−", res = op === "+" ? a + b : a - b;
+  document.querySelector('.tab[data-t="abakus"]').click(); SB.set(a); $("fexp").innerHTML = explain(a, op === "+" ? "+" : "-", b);
+  toast("Abakusda " + a + " terildi. 1,5 soniyadan keyin natija: " + Math.max(0, res));
+  setTimeout(function () { SB.set(Math.max(0, res)); }, 1500);
+  setTimeout(function () { document.querySelector('.tab[data-t="formula"]').click(); }, 3500);
+};
+
+/* ---------- 🎯 Abakusda son terish ---------- */
+var tSB = null, tQ = 0, tOk = 0, tTarget = 0, tStart = 0;
+function terStart() {
+  tQ = 0; tOk = 0; tStart = Date.now();
+  $("ter").innerHTML = '<div class="row" style="justify-content:space-between"><span class="tag" id="tq"></span><span class="big-t" style="font:800 36px var(--display);color:var(--amber)" id="tt"></span><button class="btn" id="tchk">✅ Tayyor</button></div><div class="sb" style="margin-top:12px"><div class="sb-in" id="tsb"></div></div><p class="note" id="tmsg" style="text-align:center;margin-top:30px"></p>';
+  tSB = new Soroban($("tsb"), 5); $("tchk").onclick = terCheck; terNext();
+}
+function terNext() { if (tQ >= 10) return terEnd(); tQ++; tTarget = R(1, tQ < 4 ? 99 : tQ < 8 ? 999 : 9999); tSB.set(0); $("tq").textContent = "Topshiriq " + tQ + " / 10 · to'g'ri: " + tOk; $("tt").textContent = "Abakusda tering: " + tTarget; $("tmsg").textContent = ""; }
+function terCheck() { var ok = tSB.val() === tTarget; if (ok) tOk++; $("tmsg").innerHTML = ok ? "✅ To'g'ri!" : "❌ Abakusda " + tSB.val() + " turibdi, kerak edi " + tTarget + "."; setTimeout(terNext, ok ? 500 : 1600); }
+function terEnd() { var t = Math.round((Date.now() - tStart) / 1000), score = Math.max(0, tOk * 10 - Math.floor(t / 10)); rec("ter", score); xp(tOk * 2); send("Abakusda son terish", tOk, 10); $("ter").innerHTML = '<div class="stat"><div><b>' + tOk + ' / 10</b><span>to\'g\'ri</span></div><div><b>' + t + ' s</b><span>vaqt</span></div><div><b>' + score + '</b><span>ochko</span></div></div><button class="btn" id="tag">🔁 Qayta</button>'; $("tag").onclick = terStart; }
+
+/* ---------- ⚡ Flesh-anzan ---------- */
+var AZ = { n: 5, d: 1, sp: 1000, neg: 0 };
+function anzSetup() {
+  function seg(k, arr, lbl) { return '<div class="row" style="margin:8px 0"><span class="note" style="min-width:150px">' + lbl + '</span>' + arr.map(function (v) { return '<button class="fchip disc' + (AZ[k] == v[0] ? " on" : "") + '" style="padding:8px 12px;font-size:13px;border:1px solid #ffffff22;background:' + (AZ[k] == v[0] ? "var(--violet)" : "#ffffff0c") + ';color:#fff;border-radius:999px;font-weight:800;cursor:pointer" data-k="' + k + '" data-v="' + v[0] + '">' + v[1] + "</button>"; }).join("") + "</div>"; }
+  $("anz").innerHTML = '<h3 style="margin:0 0 6px;font:800 19px var(--display)">⚡ Flesh-anzan</h3><p class="note">Ekranda sonlar birin-ketin chaqnaydi. Ularni xayolingizdagi abakusda qo\'shib boring va oxirida yig\'indini yozing. 10 ta raund o\'tadi.</p>' +
+    seg("n", [[3, "3"], [5, "5"], [7, "7"], [10, "10"], [15, "15"]], "Nechta son") + seg("d", [[1, "1 xonali"], [2, "2 xonali"], [3, "3 xonali"]], "Sonlar") + seg("sp", [[2000, "2 s"], [1200, "1,2 s"], [800, "0,8 s"], [500, "0,5 s"], [300, "0,3 s"]], "Tezlik") + seg("neg", [[0, "Faqat qo'shish"], [1, "Ayirish ham"]], "Amallar") +
+    '<div class="row" style="margin-top:12px"><button class="btn big" id="ago">▶ Boshlash</button></div>';
+  $("anz").onclick = function (e) { var b = e.target.closest("[data-k]"); if (!b) return; var k = b.getAttribute("data-k"), v = b.getAttribute("data-v"); AZ[k] = +v; anzSetup(); };
+  $("ago").onclick = function (e) { e.stopPropagation(); $("anz").onclick = null; anzRun(); };
+}
+var ar = 0, aok = 0;
+function anzRun() { ar = 0; aok = 0; anzRound(); }
+function anzRound() {
+  if (ar >= 10) return anzEnd(); ar++;
+  var lo = Math.pow(10, AZ.d - 1), hi = Math.pow(10, AZ.d) - 1, sum = 0, seq = [];
+  for (var i = 0; i < AZ.n; i++) { var v = R(Math.max(1, lo), hi); if (AZ.neg && i > 0 && sum - v >= 0 && Math.random() < 0.4) v = -v; sum += v; seq.push(v); }
+  $("anz").innerHTML = '<div class="row" style="justify-content:space-between"><span class="tag">Raund ' + ar + " / 10 · ✅ " + aok + '</span><span class="note">' + AZ.n + " ta son</span></div><div class=\"flash\" id=\"fl\" style=\"margin-top:12px\">⏳</div>";
+  var k = -1, fl = $("fl");
+  setTimeout(function step() {
+    k++; if (k >= seq.length) { fl.textContent = "?"; ask(); return; }
+    fl.classList.toggle("neg", seq[k] < 0); fl.textContent = (seq[k] < 0 ? "−" : "") + Math.abs(seq[k]);
+    setTimeout(function () { fl.textContent = ""; setTimeout(step, Math.max(80, AZ.sp * 0.15)); }, AZ.sp * 0.85);
+  }, 900);
+  function ask() {
+    var w = document.createElement("div"); w.className = "row"; w.style.cssText = "justify-content:center;margin-top:14px";
+    w.innerHTML = '<input class="inp" id="aans" inputmode="numeric" style="width:180px;font-size:24px;text-align:center" autocomplete="off"><button class="btn big" id="achk">Javob</button>';
+    $("anz").appendChild(w); $("aans").focus();
+    function chk() { var v = parseInt(($("aans").value || "").replace(/[^\d-]/g, ""), 10), ok = v === sum; if (ok) aok++; fl.classList.remove("neg"); fl.innerHTML = ok ? "✅" : "<span style='font-size:.4em'>❌ " + seq.map(function (x, i) { return (i && x >= 0 ? "+" : "") + (x < 0 ? "−" + (-x) : x); }).join(" ") + " = " + sum + "</span>"; w.remove(); setTimeout(anzRound, ok ? 700 : 2600); }
+    $("achk").onclick = chk; $("aans").addEventListener("keydown", function (e) { if (e.key === "Enter") chk(); });
+  }
+}
+function anzEnd() {
+  var lvl = AZ.n * AZ.d * Math.round(2000 / AZ.sp) * (AZ.neg ? 2 : 1), score = aok * lvl; rec("anzan", score); xp(aok * 2 + AZ.d * 2); send("Flesh-anzan (" + AZ.n + " ta " + AZ.d + " xonali son)", aok, 10);
+  $("anz").innerHTML = '<div class="stat"><div><b>' + aok + ' / 10</b><span>to\'g\'ri</span></div><div><b>' + score + '</b><span>ochko (qiyinlikka qarab)</span></div></div><p class="note">' + (aok >= 9 ? "🚀 Zo'r! Tezlikni oshirib ko'ring." : aok >= 6 ? "👍 Yaxshi. Shu darajada yana mashq qiling." : "🌱 Sonlar sonini kamaytirib yoki tezlikni pasaytirib mashq qiling.") + '</p><button class="btn" id="aag">🔁 Sozlamalar</button>';
+  $("aag").onclick = anzSetup;
+}
+
+/* ---------- 🚀 Tezkor usullar ---------- */
+var TIPS = [
+  ["✖ 11 ga ko'paytirish", "Ikki xonali sonning raqamlari orasiga ularning yig'indisini yozing: 36 × 11 → 3 (3+6) 6 = <b>396</b>. Yig'indi 10 dan oshsa, 1 ni chapga o'tkazing: 78 × 11 = 858.", function () { var a = R(12, 99); return [a + " × 11", a * 11]; }],
+  ["²5 bilan tugagan son kvadrati", "Masalan, 35²: 3 × (3+1) = 12, oxiriga 25 qo'shiladi → <b>1225</b>.", function () { var a = R(1, 9) * 10 + 5; return [a + "²", a * a]; }],
+  ["✖ 5 ga ko'paytirish", "Sonni 10 ga ko'paytirib, 2 ga bo'ling: 46 × 5 = 460 : 2 = <b>230</b>.", function () { var a = R(12, 98); return [a + " × 5", a * 5]; }],
+  ["➕ To'ldirib qo'shish", "47 + 38 = 47 + 40 − 2 = <b>85</b>. 10 ga yaqin sonni yaxlitlab, farqini olib tashlang.", function () { var a = R(21, 89), b = R(11, 79); return [a + " + " + b, a + b]; }],
+  ["➖ To'ldirib ayirish", "83 − 29 = 83 − 30 + 1 = <b>54</b>.", function () { var a = R(50, 99), b = R(11, a - 5); return [a + " − " + b, a - b]; }],
+  ["✖ 9 ga ko'paytirish", "Sonni 10 ga ko'paytirib, o'zini ayiring: 27 × 9 = 270 − 27 = <b>243</b>.", function () { var a = R(12, 99); return [a + " × 9", a * 9]; }]
+];
+$("tips").innerHTML = TIPS.map(function (t) { return '<div class="card"><h3 style="margin:0 0 6px;font:800 16px var(--display)">' + t[0] + '</h3><p style="margin:0;color:#cdd6f5;font-size:15px">' + t[1] + "</p></div>"; }).join("");
+var dq = 0, dok = 0, dT = 0, dA = 0;
+function drill() { dq = 0; dok = 0; dT = Date.now(); dNext(); }
+function dNext() {
+  if (dq >= 15) return dEnd(); dq++; var t = TIPS[R(0, TIPS.length - 1)][2](); dA = t[1];
+  $("drill").innerHTML = '<div class="row" style="justify-content:space-between"><span class="tag">Tezkor hisob · ' + dq + " / 15 · ✅ " + dok + '</span></div><div style="font:800 44px var(--display);text-align:center;margin:16px 0">' + t[0] + ' = ?</div><div class="row" style="justify-content:center"><input class="inp" id="dans" inputmode="numeric" style="width:180px;font-size:24px;text-align:center" autocomplete="off"><button class="btn big" id="dchk">Javob</button></div><p class="note" id="dmsg" style="text-align:center"></p>';
+  $("dans").focus(); function chk() { var ok = parseInt($("dans").value, 10) === dA; if (ok) dok++; $("dmsg").innerHTML = ok ? "✅" : "❌ To'g'ri javob: " + dA; setTimeout(dNext, ok ? 350 : 1400); }
+  $("dchk").onclick = chk; $("dans").addEventListener("keydown", function (e) { if (e.key === "Enter") chk(); });
+}
+function dEnd() { var t = Math.round((Date.now() - dT) / 1000), sc = Math.max(0, dok * 20 - t); rec("tez", sc); xp(dok * 2); send("Tezkor hisob usullari", dok, 15); $("drill").innerHTML = '<div class="stat"><div><b>' + dok + ' / 15</b><span>to\'g\'ri</span></div><div><b>' + t + ' s</b><span>vaqt</span></div><div><b>' + sc + '</b><span>ochko</span></div></div><button class="btn" id="dag">🔁 Qayta</button>'; $("dag").onclick = drill; }
+$("drill").innerHTML = '<h3 style="margin:0 0 6px;font:800 18px var(--display)">🚀 Tezkor hisob mashqi</h3><p class="note">15 ta misol, yuqoridagi usullar bo\'yicha. Vaqt va aniqlik hisoblanadi.</p><button class="btn big" id="dgo">▶ Boshlash</button>'; $("dgo").onclick = drill;
+
+/* ---------- tablar ---------- */
+var inited = {};
+document.querySelector(".tabs").addEventListener("click", function (e) {
+  var b = e.target.closest(".tab"); if (!b) return; var t = b.getAttribute("data-t");
+  [].forEach.call(document.querySelectorAll(".tab"), function (x) { x.classList.toggle("on", x === b); });
+  [].forEach.call(document.querySelectorAll(".pane"), function (p) { p.classList.toggle("on", p.id === "p-" + t); });
+  if (!inited[t]) { inited[t] = 1; if (t === "ter") terStart(); if (t === "anzan") anzSetup(); }
+});
+myStat();
+try { $("year").textContent = new Date().getFullYear(); } catch (e) {}
+})();
+</script>
+<script src="akkount.js"></script>
+<script src="ka-til.js"></script>
+</body>
+</html>

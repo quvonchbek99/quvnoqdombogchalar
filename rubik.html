@@ -2179,6 +2179,23 @@ try { $("year").textContent = new Date().getFullYear(); } catch (e) {}
 initIntro();
 renderKub(); renderLesson(); renderTimed();
 (function () { var t = lsGet("tab"); try { var h = (location.hash || "").replace("#", ""); if (TABS[h]) t = h; } catch (e) {} setTab(TABS[t] ? t : "kub", true); })();
+/* rubik-formulalar.html dan: ?alg=... — kubni shu formula holatiga keltirib, formulani 3D da bajarib ko'rsatish */
+(function () {
+  var a = null; try { a = new URLSearchParams(location.search).get("alg"); } catch (e) {}
+  if (!a) return; var pr = parseAlg(a), mv = pr && pr.moves; if (!mv || !mv.length) return;
+  setTimeout(function () {
+    try {
+      setTab("kub"); initLab(); flushAnim();
+      setCube(applyMoves(solvedArr(), invAlg(mv))); ENG.hist = []; KUB.scr = null; SOL = null; renderKub();
+      try { $("lab-sec").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+      ENG.lock = true; hud("🧩 Formula holati: <b>" + esc(mv.join(" ")) + "</b><br>2 soniyadan keyin formula bajariladi…");
+      camTo(.62, .5, 600); qWait(2000);
+      qFn(function () { hud("▶ <b>" + esc(mv.join(" ")) + "</b>"); });
+      enqueue(mv, { play: true, dur: 420, arrow: true });
+      qFn(function () { ENG.lock = false; hud(isSolvedS(ENG.s) ? "✅ Yig'ildi! Endi o'zingiz takrorlab ko'ring." : ""); });
+    } catch (e) { try { console.warn("rubik alg:", e); } catch (e2) {} }
+  }, 500);
+})();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { MINIS.list.forEach(function (m) { m.dirty = true; }); MINIS.wake(); if (curTab === "usul") renderLesson(); if (G.q && curTab === "oyin") renderQ(); }).catch(function () {});
 
 window.kaRubik = {
