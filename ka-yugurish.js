@@ -88,9 +88,9 @@
       { t: "Daryo bo'yi: oqim bo'ylab va qarshi", m: "yugurish", k: "daryo", th: "suv", i: "River Run" },
       { t: "Kosmik yugurish: tezlanish", m: "yugurish", k: "tezlanish", th: "galaktika", i: "Space Run" },
       /* Mavzuli poyga (ka-virtual.js dagi poyga mexanikasi, darvozalarda savol javoblari) */
-      { t: "Poyga: ko'paytirish jadvali", m: "poyga", k: "kopaytirish", th: "olov", i: "Poyga" },
+      { t: "Poyga: foizlar va chegirma", m: "poyga", k: "foiz", th: "olov", i: "Poyga" },
       { t: "Poyga: tenglamalar", m: "poyga", k: "tenglama", th: "neon", i: "Poyga" },
-      { t: "Poyga: kasrlar", m: "poyga", k: "kasr", th: "suv", i: "Poyga" },
+      { t: "Poyga: nisbat va proporsiya", m: "poyga", k: "proporsiya", th: "suv", i: "Poyga" },
       { t: "Poyga: manfiy sonlar", m: "poyga", k: "manfiy", th: "galaktika", i: "Poyga" }
     ],
     install: function (M, X) {

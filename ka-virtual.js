@@ -398,7 +398,7 @@
       zichlik: { n: "Fizika: zichlik ρ = m/V", g: 7, q: function (l) {
         l = lv(l); var MAT = [["Suv", 1000], ["Muz", 900], ["Alyuminiy", 2700], ["Temir", 7800], ["Mis", 8900], ["Kerosin", 800]];
         if (l === 1) { var r = pick([1, 2, 3, 5]), V = R(2, 6); return Qz("m = " + (r * V) + " kg, V = " + V + " m³. ρ = ? (kg/m³)", r, [r * V * V, r * V - V, r + 1, V], "ρ = m / V = " + (r * V) + " / " + V + " = " + r + " kg/m³"); }
-        var M = pick(MAT), V2 = R(2, 5);
+        var M = pick(MAT), V2 = R(2, 5), tr = 0; while (M[0] === TOPICS.zichlik.oxirgi && tr++ < 5) M = pick(MAT); TOPICS.zichlik.oxirgi = M[0];   // bir xil modda ketma-ket chiqmasin
         if (l === 2) return Qz("m = " + (M[1] * V2) + " kg, V = " + V2 + " m³. ρ = ? (kg/m³)", M[1], [M[1] * V2 * V2, M[1] / 10, M[1] + 100, M[1] * 2], "ρ = " + (M[1] * V2) + " / " + V2 + " = " + M[1] + " kg/m³ (" + M[0].toLowerCase() + ")");
         if (l === 3) return Qz(M[0] + " (ρ = " + M[1] + " kg/m³), V = " + V2 + " m³. m = ? (kg)", M[1] * V2, [M[1] / V2 === Math.round(M[1] / V2) ? M[1] / V2 : null, M[1] + V2, M[1] * V2 * 10, M[1]], "m = ρ · V = " + M[1] + " · " + V2 + " = " + (M[1] * V2) + " kg");
         if (l === 4) { if (R(0, 1)) { var gV = pick([100, 200, 300, 400, 500]), dd = pick([[2.7, "alyuminiy"], [7.8, "temir"], [1, "suv"], [0.9, "muz"], [8.9, "mis"]]); var mg = Math.round(gV * dd[0]); return Qz("m = " + mg + " g, V = " + gV + " cm³. ρ = ? (g/cm³)", dec(dd[0], 1), [dec(dd[0] * 10, 1), dec(gV / mg, 2), dec(dd[0] * 1000, 0), dec(dd[0] + 1, 1)], "ρ = " + mg + " / " + gV + " = " + dec(dd[0], 1) + " g/cm³ (" + dd[1] + ")"); } var M2 = pick(MAT); return Qz("ρ = " + dec(M2[1] / 1000, 1) + " g/cm³ = ? kg/m³", M2[1], [M2[1] / 10, M2[1] / 1000, M2[1] * 10, M2[1] + 1000], "1 g/cm³ = 1000 kg/m³ → " + dec(M2[1] / 1000, 1) + " · 1000 = " + M2[1] + " kg/m³"); }
@@ -748,10 +748,10 @@
     } },
     trig: { n: "Trigonometriya", g: 9, gen: function (l) {
       l = lv(l);
-      var T1 = [{ a: 30, q: "sin α = 1/2" }, { a: 60, q: "cos α = 1/2" }, { a: 90, q: "sin α = 1" }, { a: 0, q: "sin α = 0" }, { a: 45, q: "sin α = √2/2" }, { a: 60, q: "sin α = √3/2" }, { a: 30, q: "cos α = √3/2" }],
+      var T1 = [{ a: 30, q: "sin α = 1/2, α < 90°" }, { a: 60, q: "cos α = 1/2" }, { a: 90, q: "sin α = 1" }, { a: 0, q: "sin α = 0, α < 90°" }, { a: 45, q: "sin α = √2/2, α < 90°" }, { a: 60, q: "sin α = √3/2, α < 90°" }, { a: 30, q: "cos α = √3/2" }],
         T2 = [{ a: 45, q: "tg α = 1" }, { a: 60, q: "tg α = √3" }, { a: 30, q: "tg α = √3/3" }, { a: 45, q: "ctg α = 1" }, { a: 30, q: "ctg α = √3" }, { a: 90, q: "cos α = 0" }],
         T3 = [{ a: 120, q: "cos α = −1/2" }, { a: 135, q: "tg α = −1" }, { a: 150, q: "cos α = −√3/2" }, { a: 135, q: "cos α = −√2/2" }, { a: 120, q: "tg α = −√3" }, { a: 150, q: "tg α = −√3/3" }],
-        T4 = [{ a: 60, q: "sin α = cos 30°" }, { a: 30, q: "cos α = sin 60°" }, { a: 45, q: "sin α = cos α" }, { a: 60, q: "tg α = ctg 30°" }, { a: 120, q: "cos α = −sin 30°" }],
+        T4 = [{ a: 60, q: "sin α = cos 30°, α < 90°" }, { a: 30, q: "cos α = sin 60°" }, { a: 45, q: "sin α = cos α" }, { a: 60, q: "tg α = ctg 30°" }, { a: 120, q: "cos α = −sin 30°" }],
         T5 = [{ a: 60, q: "2·cos α = 1" }, { a: 45, q: "√2·cos α = 1" }, { a: 135, q: "tg α + 1 = 0" }, { a: 120, q: "2·cos α + 1 = 0" }, { a: 30, q: "√3·tg α = 1" }, { a: 150, q: "2·cos α + √3 = 0" }, { a: 90, q: "sin²α = 1" }];
       return pick([T1, T1.concat(T2), T2.concat(T3), T3.concat(T4), T4.concat(T5)][l - 1]);
     } }
@@ -819,52 +819,52 @@
   var GAMES = [
     { t: "Zarra pufaklari", m: "pufak", k: "qoshish", th: "zarra", i: "3D Particle & Bone Gestures" },
     { t: "Ayirish yomg'iri", m: "yomgir", k: "ayirish", th: "neon", i: "3D Particle & Bone Gestures II" },
-    { t: "Terminal: ko'paytirish", m: "pianino", k: "kopaytirish", th: "terminal", i: "Terminal Animation" },
-    { t: "Xaker: tenglama", m: "pianino", k: "tenglama", th: "terminal", i: "Terminal Animation II" },
-    { t: "Kod buzish: bo'lish", m: "pianino", k: "bolish", th: "terminal", i: "Terminal Animation III" },
-    { t: "Globus: foizlar", m: "orbita", k: "foiz", th: "galaktika", i: "Komandali 3D dunyo" },
-    { t: "Barmoq qushi", m: "barmoq", k: "kichik", th: "neon", i: "Barmoq qushi — skelet" },
-    { t: "Birlashtirish: ko'paytma juftlari", m: "xotira", k: "kopaytirish", th: "oltin", i: "Tezkor birlashish tizimi" },
-    { t: "Parchalanish: tub sonlar", m: "kesish", k: "tub", th: "zarra", i: "Zarralar parchalanishi" },
-    { t: "Magnit sharlar: juft-toq", m: "savat", k: "juftToq", th: "neon", i: "Magnit sharlar" },
-    { t: "Chat-bot: qisqa ko'paytirish", m: "pufak", k: "qisqaKop", th: "terminal", i: "Anonim chat" },
-    { t: "Saturn: standart shakl", m: "orbita", k: "standart", th: "saturn", i: "Saturn 3D" },
-    { t: "Qo'l-qurol: ko'paytirish", m: "nishon", k: "kopaytirish", th: "olov", i: "Hand Tracking Gun Game" },
-    { t: "Nur bilan chizish: karralilar", m: "tutash", k: "karrali", th: "neon", i: "3D nuqtali rasm" },
-    { t: "Xaker avatar: ildizlar", m: "barmoq", k: "ildizKichik", th: "terminal", i: "Xaker koder avatar" },
-    { t: "Neon klaviatura: progressiya", m: "pianino", k: "progressiya", th: "neon", i: "Neon skelet klaviatura" },
-    { t: "Ko'k Saturn: EKUB", m: "orbita", k: "ekub", th: "saturn", i: "3D Ko'k Saturn" },
-    { t: "Tashish: tub yoki murakkab", m: "savat", k: "tubMurakkab", th: "galaktika", i: "Qo'l bilan boshqariladigan 3D dunyo" },
-    { t: "Shakl almashinuvi: kasrlar", m: "pufak", k: "kasr", th: "zarra", i: "3D Particle Morphing" },
-    { t: "Kelajak: o'nli kasrlar o'qi", m: "sonoq", k: "onli", th: "terminal", i: "Kelajakka nazar" },
-    { t: "Fragmentlar: kasr son o'qida", m: "sonoq", k: "kasr", th: "oltin", i: "Cinematic Fragments" },
-    { t: "Yashirin daraja: aralash", m: "yomgir", k: "aralash", th: "galaktika", i: "Yashirin sahifa" },
-    { t: "Energiya: manfiy sonlar", m: "tutish", k: "manfiy", th: "olov", i: "Qo'l energiya effekti" },
-    { t: "Kiborg: burchak yasash", m: "burchak", k: "burchak", th: "neon", i: "Cybernetic Symbiote" },
-    { t: "Neon zarralar: tartiblash", m: "tartib", k: "butun", th: "zarra", i: "3D Neon zarrachalar" },
-    { t: "Ko'k tutun: 3 ga karrali", m: "kesish", k: "karra3", th: "tutun", i: "Realistik ko'k tutun" },
-    { t: "Suv tomchilari: 5 ga karrali", m: "tutish", k: "karra5", th: "suv", i: "Suv simulyatsiyasi" },
-    { t: "Lazer: tenglamalar", m: "nishon", k: "tenglama", th: "neon", i: "Neon Blue Skeleton Laser" },
-    { t: "Neon pufak: proporsiya", m: "pufak", k: "proporsiya", th: "neon", i: "Neon Hand Interaction" },
-    { t: "Olov uchqunlari: kvadrat tenglama", m: "yomgir", k: "kvTenglama", th: "olov", i: "Realistic Fire Spark" },
-    { t: "AR zarralar: yuzalar", m: "pufak", k: "yuza", th: "zarra", i: "Zarrachalar AR" },
-    { t: "Kvant galaktika: logarifmlar", m: "orbita", k: "logarifm", th: "galaktika", i: "Quantum Galaxy Pro" },
-    { t: "Neon pianino: ketma-ketlik", m: "pianino", k: "ketma", th: "neon", i: "AI Neon Piano" },
-    { t: "Neon yurak: barmoq bilan ko'paytirish", m: "barmoq", k: "barmoqKop", th: "yurak", i: "3D Neon yurak" },
-    { t: "Oltin skelet: Rim raqamlari", m: "pufak", k: "rim", th: "oltin", i: "Realistic 2D Skeleton — Gold" },
-    { t: "Ko'k skelet: kasrlarni tartibla", m: "tartib", k: "kasr", th: "saturn", i: "Realistic 2D Skeleton — Blue" },
-    { t: "Kamalak: ½ bilan taqqosla", m: "savat", k: "yarim", th: "kamalak", i: "Kamalak — sezgir tutish" },
-    { t: "Rangli lazer: darajalar", m: "nishon", k: "daraja", th: "kamalak", i: "Neon Multi-Color Laser" },
-    { t: "Yurak juftlari: kasr = foiz", m: "xotira", k: "kasrFoiz", th: "yurak", i: "Neon yurak animatsiyasi" },
-    { t: "Galaktika matni: EKUK", m: "pufak", k: "ekuk", th: "galaktika", i: "3D Galaxy Text Morph" },
-    { t: "3D trigonometriya", m: "burchak", k: "trig", th: "zarra", i: "3D qo'l kuzatuvi effekti" },
-    { t: "Oltin Saturn: yaxlitlash", m: "orbita", k: "yaxlitlash", th: "oltin", i: "Oltin Saturn" },
-    { t: "Neon chang: kvadrat sonlar", m: "kesish", k: "kvadratSon", th: "zarra", i: "Neon chang zarrachalari" },
-    { t: "AG: modul son o'qida", m: "sonoq", k: "modul", th: "neon", i: "AG" },
-    { t: "Kosmik sayohat: ildiz son o'qida", m: "sonoq", k: "ildiz", th: "galaktika", i: "Kinematik 3D" },
-    { t: "Zarra matn: tenglama juftlari", m: "xotira", k: "tenglama", th: "zarra", i: "Particle Text Effect" },
-    { t: "Final duel: o'nli kasrlar tartibi", m: "tartib", k: "onli", th: "kamalak", i: "Final", duel: 1 },
-    { t: "Sport mashina poygasi", m: "poyga", k: "poyga", th: "olov", i: "Poyga" },
+    { t: "Ko'paytirish klaviaturasi", m: "pianino", k: "kopaytirish", th: "terminal", i: "Terminal Animation" },
+    { t: "Tenglama klaviaturasi", m: "pianino", k: "tenglama", th: "terminal", i: "Terminal Animation II" },
+    { t: "Bo'lish klaviaturasi", m: "pianino", k: "bolish", th: "terminal", i: "Terminal Animation III" },
+    { t: "Foizlar orbitasi", m: "orbita", k: "foiz", th: "galaktika", i: "Komandali 3D dunyo" },
+    { t: "Barmoqda qo'shish", m: "barmoq", k: "kichik", th: "neon", i: "Barmoq qushi — skelet" },
+    { t: "Ko'paytma juftlari", m: "xotira", k: "kopaytirish", th: "oltin", i: "Tezkor birlashish tizimi" },
+    { t: "Tub sonlarni kes", m: "kesish", k: "tub", th: "zarra", i: "Zarralar parchalanishi" },
+    { t: "Juft va toq savati", m: "savat", k: "juftToq", th: "neon", i: "Magnit sharlar" },
+    { t: "Qisqa ko'paytirish formulalari", m: "pufak", k: "qisqaKop", th: "terminal", i: "Anonim chat" },
+    { t: "Standart shakl orbitasi", m: "orbita", k: "standart", th: "saturn", i: "Saturn 3D" },
+    { t: "Kvadratlar nishoni", m: "nishon", k: "kvadrat", th: "olov", i: "Hand Tracking Gun Game" },
+    { t: "Karralilarni tutashtir", m: "tutash", k: "karrali", th: "neon", i: "3D nuqtali rasm" },
+    { t: "Barmoqda ildiz", m: "barmoq", k: "ildizKichik", th: "terminal", i: "Xaker koder avatar" },
+    { t: "Progressiya klaviaturasi", m: "pianino", k: "progressiya", th: "neon", i: "Neon skelet klaviatura" },
+    { t: "EKUB orbitasi", m: "orbita", k: "ekub", th: "saturn", i: "3D Ko'k Saturn" },
+    { t: "Tub yoki murakkab", m: "savat", k: "tubMurakkab", th: "galaktika", i: "Qo'l bilan boshqariladigan 3D dunyo" },
+    { t: "Kasr pufaklari", m: "pufak", k: "kasr", th: "zarra", i: "3D Particle Morphing" },
+    { t: "O'nli kasrlar son o'qida", m: "sonoq", k: "onli", th: "terminal", i: "Kelajakka nazar" },
+    { t: "Kasrlar son o'qida", m: "sonoq", k: "kasr", th: "oltin", i: "Cinematic Fragments" },
+    { t: "Aralash amallar yomg'iri", m: "yomgir", k: "aralash", th: "galaktika", i: "Yashirin sahifa" },
+    { t: "Manfiy sonlarni tut", m: "tutish", k: "manfiy", th: "olov", i: "Qo'l energiya effekti" },
+    { t: "Burchak yasash", m: "burchak", k: "burchak", th: "neon", i: "Cybernetic Symbiote" },
+    { t: "Butun sonlarni tartibla", m: "tartib", k: "butun", th: "zarra", i: "3D Neon zarrachalar" },
+    { t: "3 ga karralilarni kes", m: "kesish", k: "karra3", th: "tutun", i: "Realistik ko'k tutun" },
+    { t: "5 ga karralilarni tut", m: "tutish", k: "karra5", th: "suv", i: "Suv simulyatsiyasi" },
+    { t: "Tenglama nishoni", m: "nishon", k: "tenglama", th: "neon", i: "Neon Blue Skeleton Laser" },
+    { t: "Proporsiya pufaklari", m: "pufak", k: "proporsiya", th: "neon", i: "Neon Hand Interaction" },
+    { t: "Viyet yomg'iri", m: "yomgir", k: "kvTenglama", th: "olov", i: "Realistic Fire Spark" },
+    { t: "Yuza va perimetr", m: "pufak", k: "yuza", th: "zarra", i: "Zarrachalar AR" },
+    { t: "Logarifm orbitasi", m: "orbita", k: "logarifm", th: "galaktika", i: "Quantum Galaxy Pro" },
+    { t: "Ketma-ketlik klaviaturasi", m: "pianino", k: "ketma", th: "neon", i: "AI Neon Piano" },
+    { t: "Barmoqda ko'paytirish (6–10)", m: "barmoq", k: "barmoqKop", th: "yurak", i: "3D Neon yurak" },
+    { t: "Rim raqamlari", m: "pufak", k: "rim", th: "oltin", i: "Realistic 2D Skeleton — Gold" },
+    { t: "Kasrlarni tartibla", m: "tartib", k: "kasr", th: "saturn", i: "Realistic 2D Skeleton — Blue" },
+    { t: "Kasrni ½ bilan solishtir", m: "savat", k: "yarim", th: "kamalak", i: "Kamalak — sezgir tutish" },
+    { t: "Daraja nishoni", m: "nishon", k: "daraja", th: "kamalak", i: "Neon Multi-Color Laser" },
+    { t: "Kasr va foiz juftlari", m: "xotira", k: "kasrFoiz", th: "yurak", i: "Neon yurak animatsiyasi" },
+    { t: "EKUK pufaklari", m: "pufak", k: "ekuk", th: "galaktika", i: "3D Galaxy Text Morph" },
+    { t: "Trigonometrik burchak", m: "burchak", k: "trig", th: "zarra", i: "3D qo'l kuzatuvi effekti" },
+    { t: "Yaxlitlash orbitasi", m: "orbita", k: "yaxlitlash", th: "oltin", i: "Oltin Saturn" },
+    { t: "Kvadrat sonlarni kes", m: "kesish", k: "kvadratSon", th: "zarra", i: "Neon chang zarrachalari" },
+    { t: "Modul son o'qida", m: "sonoq", k: "modul", th: "neon", i: "AG" },
+    { t: "Ildiz son o'qida", m: "sonoq", k: "ildiz", th: "galaktika", i: "Kinematik 3D" },
+    { t: "Tenglama va yechim juftlari", m: "xotira", k: "tenglama", th: "zarra", i: "Particle Text Effect" },
+    { t: "O'nli kasrlarni tartibla", m: "tartib", k: "onli", th: "kamalak", i: "Final", duel: 1 },
+    { t: "Qo'shish-ayirish poygasi", m: "poyga", k: "poyga", th: "olov", i: "Poyga" },
     { t: "Grafik doskasi", m: "grafik", k: "grafik", th: "neon", i: "Grafik doska" },
     /* ---- Fizika o'yinlari (50–59) ---- */
     { t: "Raketa: tezlik v = s/t", m: "pufak", k: "tezlik", th: "galaktika", i: "Fizika — kinematika", fan: "fizika" },
@@ -1060,7 +1060,8 @@
   body.appendChild(hud);
   /* --- 🗣 Kuvi: xato qilganda dalda va pand-nasihat, yutuqlarda maqtov (ka-kuvi-dalda.js, ovozlar ovoz/k/ kutubxonasidan) --- */
   (function () { if (window.KuviDalda) return; var sc = document.createElement("script"); sc.src = KV_BASE + "ka-kuvi-dalda.js"; sc.async = true; document.head.appendChild(sc); })();
-  function kuvi(tur, o) { try { if (window.KuviDalda) KuviDalda.ayt(tur, o); } catch (e) {} }
+  var KUVI_TOP = { savat: 1, xotira: 1, poyga: 1, pianino: 1, barmoq: 1, tutish: 1, grafik: 1, yugurish: 1 };   // pastida savat/klaviatura/tugmalar bor
+  function kuvi(tur, o) { try { if (window.KuviDalda) { o = o || {}; if (KUVI_TOP[G.m]) o.joy = "top"; KuviDalda.ayt(tur, o); } } catch (e) {} }
   setTimeout(function () {
     var kb = document.getElementById("kv-kuvi"); if (!kb) return;
     var on = function () { try { return localStorage.getItem("kav.kuvi") !== "0"; } catch (e) { return true; } };
@@ -1749,13 +1750,13 @@
   // ---------- Orbita (Saturn) ----------
   M.orbita = function () {
     var tp = TOPICS[G.k], b = [], q, ang = 0;
-    function geo() { var cx = W / 2, cy = H * 0.56, R0 = Math.min(W * 0.42, H * 0.62), rx = R0, ry = R0 * 0.36, pr = Math.min(W, H) * 0.12; return { cx: cx, cy: cy, rx: rx, ry: ry, pr: pr }; }
+    function geo() { var z = safeZone(), zh = Math.max(1, z.b - z.t), cx = W / 2, cy = (z.t + z.b) / 2, R0 = Math.min(W * 0.42, H * 0.62), rx = R0, ry = Math.min(R0 * 0.36, zh / 2 - Math.min(W, H) * 0.08), pr = Math.min(Math.min(W, H) * 0.12, zh * 0.22); return { cx: cx, cy: cy, rx: rx, ry: Math.max(40, ry), pr: pr }; }
     function nq() { q = askQ(tp); showQ(q); var o = makeOpts(q, 5); b = o.map(function (op, i) { return { s: op.s, ok: op.ok, a0: i * Math.PI * 2 / 5, x: 0, y: 0, r: 30 }; }); }
     function planet(g) {
       var gr = ctx.createRadialGradient(g.cx - g.pr * 0.4, g.cy - g.pr * 0.4, g.pr * 0.1, g.cx, g.cy, g.pr);
       gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.25, TH.acc); gr.addColorStop(1, TH.acc2 + "44");
       ctx.fillStyle = gr; ctx.shadowColor = TH.acc; ctx.shadowBlur = 50; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.pr, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.fillStyle = "#000"; ctx.globalAlpha = 0.65; ctx.font = "900 " + Math.min(g.pr * 0.42, g.pr * 2.4 / Math.max(3, q.q.length * 0.6)) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(q.q, g.cx, g.cy); ctx.globalAlpha = 1;
+      ctx.fillStyle = "#000"; ctx.globalAlpha = 0.65; ctx.font = "900 " + Math.min(g.pr * 0.42, g.pr * 1.55 / Math.max(3, q.q.length * 0.6)) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(q.q, g.cx, g.cy); ctx.globalAlpha = 1;
     }
     function ring(g, front) {
       ctx.lineWidth = 3; for (var k = 0; k < 3; k++) { ctx.strokeStyle = TH.acc + (k ? "33" : "77"); ctx.beginPath(); ctx.ellipse(g.cx, g.cy, g.rx * (1 - k * 0.07), g.ry * (1 - k * 0.07), 0, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2); ctx.stroke(); }
@@ -1764,7 +1765,9 @@
       answer: function (v) { return genericAnswer(q, v, nq); },
       start: nq,
       update: function (dt) {
-        ang += dt * (0.35 + lvl() * 0.05); var g = geo();
+        // barmoq biror javobga yaqinlashsa — aylanish sekinlashadi (tanlashga ulgurish uchun)
+        var near = b.some(function (t) { return pointers.some(function (p) { return Math.hypot(p.x - t.x, p.y - t.y) < t.r * 1.8; }); });
+        ang += dt * (0.35 + lvl() * 0.05) * (near ? 0.25 : 1); var g = geo();
         for (var i = 0; i < b.length; i++) {
           var t = b[i], a = ang + t.a0; t.x = g.cx + Math.cos(a) * g.rx; t.y = g.cy + Math.sin(a) * g.ry; t.z = Math.sin(a); t.r = Math.max(26, Math.min(W, H) * 0.075) * (0.8 + 0.25 * (t.z + 1) / 2);
           var p = holdPick(t, dt, inCircle(t, 1.1));
@@ -1784,8 +1787,10 @@
   M.nishon = function () {
     var tp = TOPICS[G.k], b = [], q, lasers = [];
     function nq() {
-      q = askQ(tp); showQ(q, "🎯 "); var o = makeOpts(q, 5), r = Math.max(32, Math.min(W / 11, H / 9));
-      b = o.map(function (op, i) { var row = i % 3, dir = row % 2 ? -1 : 1; return { s: op.s, ok: op.ok, r: r, x: Math.random() * W, y: H * (0.32 + row * 0.2), v: dir * (W / 9) * (0.7 + Math.random() * 0.6) * (1 + lvl() * 0.08) }; });
+      q = askQ(tp); showQ(q, "🎯 "); var o = makeOpts(q, 5), z = safeZone(), zh = Math.max(1, z.b - z.t), r = Math.max(30, Math.min(W / 11, H / 9, zh / 6.5));
+      // 3 qator savol va javob maydoni orasida; bir qatordagi nishonlar bir xil tezlikda, yarim ekran oralig'ida — ustma-ust tushmaydi
+      var rv = [0, 1, 2].map(function (k) { return (k % 2 ? -1 : 1) * (W / 9) * (0.7 + Math.random() * 0.6) * (1 + lvl() * 0.08); }), x0 = Math.random() * W;
+      b = o.map(function (op, i) { var row = i % 3, col = Math.floor(i / 3); return { s: op.s, ok: op.ok, r: r, x: (x0 + row * W * 0.31 + col * (W + 2 * r) / 2) % (W + 2 * r) - r, y: z.t + r * 1.25 + row * (zh - r * 2.5) / 2, v: rv[row] }; });
     }
     return {
       answer: function (v) { return genericAnswer(q, v, nq); },
@@ -1970,7 +1975,7 @@
   M.kesish = function () {
     var rule = RULES[G.k], items = [], spawnT = 0, halves = [];
     function spawn() {
-      var v = rule.gen(lvl()), r = Math.max(30, Math.min(W / 13, H / 9)), g = H * 1.25, h = H * (0.5 + Math.random() * 0.3), x = W * (0.15 + Math.random() * 0.7);
+      var v = rule.gen(lvl()), r = Math.max(30, Math.min(W / 13, H / 9)), g = H * 1.25, h = Math.min(H * (0.5 + Math.random() * 0.3), H - safeZone().t - r * 1.2), x = W * (0.15 + Math.random() * 0.7);
       items.push({ v: v, s: (rule.s || String)(v), ok: rule.ok(v), x: x, y: H + r, vx: (W / 2 - x) * (0.2 + Math.random() * 0.3), vy: -Math.sqrt(2 * g * h), g: g, r: r, rot: 0, vr: (Math.random() - 0.5) * 3 });
     }
     function segDist(px, py, ax, ay, bx, by) { var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy || 1, t = clamp(((px - ax) * dx + (py - ay) * dy) / l, 0, 1); return Math.hypot(px - (ax + t * dx), py - (ay + t * dy)); }
@@ -2010,7 +2015,7 @@
     return {
       start: function () { setQ(rule.n); },
       update: function (dt) {
-        spawnT -= dt; if (spawnT <= 0) { var v = rule.gen(lvl()), r = Math.max(26, Math.min(W / 16, H / 11)); items.push({ v: v, s: (rule.s || String)(v), ok: rule.ok(v), x: W * (0.08 + Math.random() * 0.84), y: -r, r: r, vy: H / (4.8 - Math.min(2.2, lvl() * 0.2)) * (0.8 + Math.random() * 0.4) }); spawnT = Math.max(0.45, 1.1 - lvl() * 0.06); }
+        spawnT -= dt; if (spawnT <= 0) { var v = rule.gen(lvl()), r = Math.max(26, Math.min(W / 16, H / 11)); items.push({ v: v, s: (rule.s || String)(v), ok: rule.ok(v), x: W * (0.08 + Math.random() * 0.84), y: safeZone().t - r, r: r, vy: H / (4.8 - Math.min(2.2, lvl() * 0.2)) * (0.8 + Math.random() * 0.4) }); spawnT = Math.max(0.45, 1.1 - lvl() * 0.06); }
         var by = H - 9 * U - 40, bw = basketW();
         for (var i = items.length - 1; i >= 0; i--) {
           var t = items[i], py = t.y; t.y += t.vy * dt;
@@ -2022,7 +2027,8 @@
         }
       },
       draw: function () {
-        items.forEach(function (t) { drawBall(t.x, t.y, t.r, t.s); });
+        var zt = safeZone().t; ctx.save(); ctx.beginPath(); ctx.rect(0, zt, W, H - zt); ctx.clip();   // savol matni ustidan o'tmaydi
+        items.forEach(function (t) { drawBall(t.x, t.y, t.r, t.s); }); ctx.restore();
         var by = H - 9 * U - 40, bw = basketW();
         pointers.forEach(function (p) {
           var x = clamp(p.palm.x, bw / 2, W - bw / 2); ctx.strokeStyle = p.col; ctx.shadowColor = p.col; ctx.shadowBlur = 20; ctx.lineWidth = 5; ctx.fillStyle = p.col + "22";
@@ -2125,7 +2131,7 @@
             c.st = 1; open.push(c); sTick(600);
             if (open.length === 2) {
               if (open[0].id === open[1].id) { open.forEach(function (o) { o.st = 2; }); good(c.x + c.w / 2, c.y + c.h / 2, p.player, 0, open[0].s + "  =  " + open[1].s); teach(open[0].s + "  =  " + open[1].s, true, 1500); open = []; matched++; if (matched === 6) { ftext(W / 2, H / 2, "ZO'R! +20", TH.acc); S.score[p.player] += 20; setTimeout(nq, 900); } }
-              else { waitT = 1.1; S.streak = 0; tone(300, 200, 0.2, "triangle", 0.07); teach(open[0].s + "  ≠  " + open[1].s + " — eslab qoling, qayerda turganini!", "hint", 1500); }
+              else { waitT = 1.8; S.streak = 0; tone(300, 200, 0.2, "triangle", 0.07); teach(open[0].s + "  ≠  " + open[1].s + " — eslab qoling, qayerda turganini!", "hint", 1500); }
             }
           }
         });
