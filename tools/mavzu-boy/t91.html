@@ -1,0 +1,175 @@
+<!-- 91-mavzu: O'rin almashtirish, o'rinlashtirish va guruhlash (Gemini + DeepSeek variantlari asosida, Claude tahriri va tekshiruvi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p>Kombinatorikaning uchta asosiy tushunchasi bir-biridan <b>tartib muhimligi</b> va <b>nechta element qatnashishi</b> bilan farq qiladi:</p>
+  <ul class="mz-list">
+    <li><b>O'rin almashtirish (Pₙ)</b> — n ta elementning <b>hammasi</b> qatnashadi, faqat tartibi o'zgaradi. 3 ta kitob: ABC, ACB, BAC, BCA, CAB, CBA — 6 usul.</li>
+    <li><b>O'rinlashtirish (Aₙᵏ)</b> — n tadan k tasi tanlanadi va <b>tartib muhim</b>. «Ali — sardor, Vali — o'rinbosar» bilan «Vali — sardor, Ali — o'rinbosar» ikki xil natija.</li>
+    <li><b>Guruhlash (Cₙᵏ)</b> — n tadan k tasi tanlanadi, <b>tartib muhim emas</b>. {Ali, Vali, Hasan} va {Hasan, Ali, Vali} — bitta komissiya.</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> Oshxonada 5 xil taom bor. 3 tasini birinchi, ikkinchi, uchinchi taom qilib tartib bilan bersangiz — o'rinlashtirish (A₅³ = 60). Shunchaki 3 tasini tanlab bir laganga qo'ysangiz — guruhlash (C₅³ = 10). Beshalasini ketma-ket bersangiz — o'rin almashtirish (P₅ = 120).</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va xossalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">O'rin almashtirish</span>$$P_n = n!$$</div>
+    <div class="mz-f"><span class="mz-fl">O'rinlashtirish (tartib muhim)</span>$$A_n^k = \frac{n!}{(n-k)!} = n(n-1)\cdots(n-k+1)$$</div>
+    <div class="mz-f"><span class="mz-fl">Guruhlash (tartib muhim emas)</span>$$C_n^k = \frac{n!}{k!\,(n-k)!} = \frac{A_n^k}{k!}$$</div>
+    <div class="mz-f"><span class="mz-fl">Simmetriya</span>$$C_n^k = C_n^{n-k}$$</div>
+    <div class="mz-f"><span class="mz-fl">Chegaraviy qiymatlar</span>$$C_n^0 = C_n^n = 1,\quad C_n^1 = n$$</div>
+    <div class="mz-f"><span class="mz-fl">Paskal ayniyati</span>$$C_n^k + C_n^{k+1} = C_{n+1}^{k+1}$$</div>
+    <div class="mz-f"><span class="mz-fl">Dumaloq stol</span>$$P_n^{\circ} = (n-1)!$$</div>
+    <div class="mz-f"><span class="mz-fl">Takrorlanuvchi elementlar</span>$$P = \frac{n!}{n_1!\,n_2!\cdots n_m!}$$</div>
+  </div>
+  <p class="mz-note">Cₙᵏ ni hisoblash qulay usuli: suratga n dan boshlab k ta kamayuvchi son, maxrajga k! yoziladi. Masalan, C₈³ = (8 · 7 · 6)/(1 · 2 · 3) = 56. Katta k uchun simmetriyadan foydalaning: C₂₀¹⁸ = C₂₀² = 190.</p>
+  <div class="mz-table"><table>
+    <tr><th>Savol</th><th>Formula</th><th>Kalit so'zlar</th></tr>
+    <tr><td>Hammasi qatnashadi, tartib o'zgaradi</td><td>Pₙ = n!</td><td>qatorga terish, joylashtirish</td></tr>
+    <tr><td>k tasi tanlanadi, tartib muhim</td><td>Aₙᵏ</td><td>sardor, o'rinbosar, 1-o'rin, kod</td></tr>
+    <tr><td>k tasi tanlanadi, tartib muhim emas</td><td>Cₙᵏ</td><td>komissiya, guruh, jamoa, navbatchi</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">5 ta turli kitobni javonga necha usulda joylashtirish mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Hamma kitob qatnashadi, faqat tartib o'zgaradi — o'rin almashtirish.</span></li>
+      <li>$P_5 = 5! = 1\cdot 2\cdot 3\cdot 4\cdot 5 = 120$</li>
+    </ol>
+    <div class="mz-ans">Javob: 120 usul.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">8 kishidan 3 kishilik guruhni necha usulda tanlash mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Guruhda tartib muhim emas — guruhlash.</span></li>
+      <li>$C_8^3 = \dfrac{8\cdot 7\cdot 6}{1\cdot 2\cdot 3} = \dfrac{336}{6} = 56$</li>
+    </ol>
+    <div class="mz-ans">Javob: 56 usul.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">10 o'quvchidan sardor va o'rinbosarni necha usulda tanlash mumkin? 2 kishilik komissiyani-chi?</p>
+    <ol class="mz-steps">
+      <li><span>Sardor va o'rinbosar — turli lavozimlar, tartib muhim:</span> $A_{10}^2 = 10\cdot 9 = 90$</li>
+      <li><span>Komissiyada lavozim yo'q, tartib muhim emas:</span> $C_{10}^2 = \dfrac{90}{2!} = 45$</li>
+    </ol>
+    <div class="mz-ans">Javob: 90 va 45 usul — bir xil tanlovda tartib ahamiyati javobni 2! = 2 marta o'zgartiradi.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">6 yigit va 4 qizdan 2 yigit va 1 qizdan iborat guruhni necha usulda tanlash mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Yigitlar:</span> $C_6^2 = \dfrac{6\cdot 5}{2} = 15$; <span>qizlar:</span> $C_4^1 = 4$</li>
+      <li><span>Ikkalasi birga tanlanadi («va») — ko'paytirish qoidasi:</span> $15\cdot 4 = 60$</li>
+    </ol>
+    <div class="mz-ans">Javob: 60 usul.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Tenglamani yeching (x — natural son, x ≥ 2):</p>
+    $$C_x^2 + A_x^2 = 63$$
+    <ol class="mz-steps">
+      <li><span>Formulalar:</span> $C_x^2 = \dfrac{x(x-1)}{2},\quad A_x^2 = x(x-1)$</li>
+      <li><span>Qo'shamiz:</span> $\dfrac{3}{2}\,x(x-1) = 63 \;\Rightarrow\; x(x-1) = 42$</li>
+      <li>$x^2 - x - 42 = 0 \;\Rightarrow\; (x-7)(x+6) = 0$, <span>shart x ≥ 2 bo'lgani uchun x = 7.</span></li>
+      <li><span>Tekshirish:</span> $C_7^2 + A_7^2 = 21 + 42 = 63$ ✓</li>
+    </ol>
+    <div class="mz-ans">Javob: x = 7.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">«MATEMATIKA» so'zining harflaridan (har birini bir marta ishlatib) nechta turli harflar ketma-ketligi tuzish mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Jami 10 ta harf: M — 2 marta, A — 3 marta, T — 2 marta, E, I, K — bir martadan.</span></li>
+      <li><span>Bir xil harflar o'rin almashsa, so'z o'zgarmaydi — takrorlanuvchi elementli o'rin almashtirish:</span> $P = \dfrac{10!}{2!\cdot 3!\cdot 2!} = \dfrac{3\,628\,800}{24}$</li>
+      <li>$P = 151\,200$</li>
+    </ol>
+    <div class="mz-ans">Javob: 151 200 ta.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Aₙᵏ va Cₙᵏ ni adashtirish.</b> «2 ta navbatchi tanlang» — C₁₀² = 45, A₁₀² = 90 emas: «Ali va Vali» bilan «Vali va Ali» bitta juftlik.</li>
+    <li><b>«Va» hamda «yoki»ni chalkashtirish.</b> 2 yigit VA 1 qiz — C₆² · C₄¹ (ko'paytirish); 2 yigit YOKI 2 qiz — C₆² + C₄² (qo'shish).</li>
+    <li><b>Dumaloq stolda n! ishlatish.</b> Qatorda n kishi n! usulda, dumaloq stolda esa (n − 1)! usulda o'tiradi — burilish yangi joylashuv bermaydi.</li>
+    <li><b>Takroriy harflarni hisobga olmaslik.</b> «ANA» so'zidan 3! = 6 emas, 3!/2! = 3 ta so'z chiqadi: ANA, AAN, NAA.</li>
+    <li><b>Katta k da uzoq hisoblash.</b> C₂₀¹⁸ uchun 18 ta sonni ko'paytirmang: C₂₀¹⁸ = C₂₀² = 190.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Asosiy savol: <b>«Tanlanganlarning o'rnini almashtirsam, natija o'zgaradimi?»</b> Ha — Aₙᵏ, yo'q — Cₙᵏ, hamma qatnashsa — Pₙ.</li>
+    <li>«Kamida bitta…» shartida barcha variantlardan «birortasi ham yo'q» holatini ayirish tezroq.</li>
+    <li>n ta nuqtadan (hech uchtasi bir chiziqda emas) Cₙ² ta kesma, Cₙ³ ta uchburchak; ko'pburchak diagonallari soni Cₙ² − n.</li>
+    <li>Cₙᵏ da avval qisqartiring, ko'paytirishni oxiriga qoldiring.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>$\dfrac{C_{10}^8 + A_5^2}{P_3}$ ni hisoblang. &nbsp;A) 10 &nbsp;B) 11 &nbsp;C) 65/6 &nbsp;D) 12</li>
+    <li>10 o'quvchidan 2 kishilik navbatchilar guruhini necha usulda tuzish mumkin? &nbsp;A) 90 &nbsp;B) 45 &nbsp;C) 20 &nbsp;D) 100</li>
+    <li>6 kishi dumaloq stol atrofiga necha usulda o'tiradi (burilishlar farqlanmaydi)? &nbsp;A) 720 &nbsp;B) 120 &nbsp;C) 36 &nbsp;D) 60</li>
+    <li>Muntazam sakkizburchakning nechta diagonali bor? &nbsp;A) 28 &nbsp;B) 20 &nbsp;C) 16 &nbsp;D) 24</li>
+    <li>$C_n^1 + C_n^2 = 21$ bo'lsa, n ni toping. &nbsp;A) 5 &nbsp;B) 6 &nbsp;C) 7 &nbsp;D) 8</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) C.</b> C₁₀⁸ = C₁₀² = 45, A₅² = 20, P₃ = 6: (45 + 20)/6 = 65/6.</p>
+    <p><b>2) B.</b> Tartib muhim emas: C₁₀² = 45.</p>
+    <p><b>3) B.</b> (6 − 1)! = 5! = 120.</p>
+    <p><b>4) B.</b> Barcha kesmalar C₈² = 28, ulardan 8 tasi tomon: 28 − 8 = 20.</p>
+    <p><b>5) B.</b> n + n(n − 1)/2 = 21 ⇒ n(n + 1) = 42 = 6 · 7 ⇒ n = 6.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>$A_7^2$ ni hisoblang.</li>
+        <li>$C_{10}^2$ ni hisoblang.</li>
+        <li>$C_6^0 + C_6^6$ ni hisoblang.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>«KINO» so'zining harflaridan nechta turli harflar ketma-ketligi tuzish mumkin?</li>
+        <li>9 futbolchidan sardor va darvozabonni (bir kishi ikkala vazifani bajarmaydi) necha usulda tanlash mumkin?</li>
+        <li>7 ta olma va 5 ta nokdan 2 ta olma va 2 ta nokni necha usulda tanlash mumkin?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>5 kishi dumaloq stol atrofiga necha usulda o'tiradi (burilishlar farqlanmaydi)?</li>
+        <li>$C_x^2 = 36$ tenglamani yeching.</li>
+        <li>Tekislikda hech uchtasi bir to'g'ri chiziqda yotmaydigan 10 ta nuqta bor. Uchlari shu nuqtalarda bo'lgan nechta uchburchak bor?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 7 · 6 = 42; 2) 45; 3) 1 + 1 = 2.</p>
+    <p><b>B:</b> 1) 4! = 24; 2) A₉² = 9 · 8 = 72; 3) C₇² · C₅² = 21 · 10 = 210.</p>
+    <p><b>C:</b> 1) 4! = 24; 2) x(x − 1) = 72 ⇒ x = 9; 3) C₁₀³ = 120.</p>
+  </details>
+</div>
+
+</div>

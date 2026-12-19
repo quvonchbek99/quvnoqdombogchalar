@@ -1,0 +1,176 @@
+<!-- 90-mavzu: Kombinatorikaning asosiy qoidalari (Gemini + DeepSeek variantlari asosida, Claude tahriri va tekshiruvi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Kombinatorika</b> — berilgan to'plam elementlaridan necha xil tanlash, tartiblash yoki guruh tuzish mumkinligini <b>hamma variantlarni yozib chiqmasdan</b> sanash usullarini o'rganadigan bo'lim. U «Necha usulda?» degan savolga javob beradi.</p>
+  <ul class="mz-list">
+    <li><b>Qayerda kerak?</b> Ehtimollar nazariyasida (avval barcha natijalar sonini bilish kerak), parollar va kodlar xavfsizligida, jadval, yo'nalish va menyu tuzishda.</li>
+    <li>Deyarli barcha masalalar ikkita asosiy qoidaga tayanadi: <b>qo'shish qoidasi («YOKI»)</b> va <b>ko'paytirish qoidasi («VA»)</b>.</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> Telefonga 4 xonali PIN-kod qo'ymoqchisiz. Har xonaga 10 ta raqamdan biri tushadi. Barcha kodlarni bittalab sanash juda uzoq, ko'paytirish qoidasi esa bir zumda beradi: 10 · 10 · 10 · 10 = <b>10 000</b> ta kod.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy qoidalar va formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Qo'shish qoidasi (YOKI)</span>$$N = m + n$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'paytirish qoidasi (VA)</span>$$N = m \cdot n$$</div>
+    <div class="mz-f"><span class="mz-fl">k ta bosqich</span>$$N = n_1 \cdot n_2 \cdot \ldots \cdot n_k$$</div>
+    <div class="mz-f"><span class="mz-fl">Takrorlash mumkin (k marta)</span>$$N = n^k$$</div>
+    <div class="mz-f"><span class="mz-fl">Takrorlanmaydi (k ta har xil)</span>$$N = n(n-1)\cdots(n-k+1)$$</div>
+    <div class="mz-f"><span class="mz-fl">Kesishuvchi guruhlar</span>$$|A\cup B| = |A| + |B| - |A\cap B|$$</div>
+  </div>
+  <ul class="mz-list">
+    <li><b>Qo'shish qoidasi:</b> A ni m usulda, B ni n usulda tanlash mumkin bo'lsa va ularda <b>umumiy variant yo'q</b> bo'lsa, «A yoki B» ni tanlash m + n usulda bo'ladi. Faqat <b>bitta</b> narsa tanlanadi.</li>
+    <li><b>Ko'paytirish qoidasi:</b> avval A ni m usulda, <b>keyin</b> B ni n usulda tanlasak, «A va B» birgalikda m · n usulda tanlanadi. Bosqichlar <b>ketma-ket</b> bajariladi.</li>
+    <li>Guruhlar kesishsa (umumiy elementi bo'lsa), oddiy qo'shish ularni ikki marta sanaydi — shuning uchun kesishma bir marta ayiriladi (kiritish-chiqarish prinsipi).</li>
+  </ul>
+  <div class="mz-table"><table>
+    <tr><th>Savolda</th><th>Qoida</th><th>Amal</th></tr>
+    <tr><td>«…yoki…», bittasi tanlanadi</td><td>Qo'shish</td><td>m + n</td></tr>
+    <tr><td>«…va…», hammasi tanlanadi</td><td>Ko'paytirish</td><td>m · n</td></tr>
+    <tr><td>Takrorlash mumkin</td><td>Ko'paytirish</td><td>nᵏ</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Do'konda 5 xil daftar va 8 xil ruchka bor. O'quvchi bitta daftar <b>yoki</b> bitta ruchkani necha usulda tanlay oladi?</p>
+    <ol class="mz-steps">
+      <li><span>Faqat bitta buyum tanlanadi, daftar va ruchkaning umumiy turi yo'q — qo'shish qoidasi.</span></li>
+      <li><span>Hisoblaymiz:</span> $N = 5 + 8 = 13$</li>
+    </ol>
+    <div class="mz-ans">Javob: 13 usulda.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">3 xil ko'ylak va 4 xil shimdan bitta ko'ylak <b>va</b> bitta shimdan iborat nechta jamlanma tuzish mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Ikki bosqich ketma-ket bajariladi: ko'ylak (3 usul), keyin shim (4 usul).</span></li>
+      <li><span>Ko'paytirish qoidasi:</span> $N = 3 \cdot 4 = 12$</li>
+    </ol>
+    <div class="mz-ans">Javob: 12 xil jamlanma.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">1, 2, 3, 4 raqamlaridan raqamlari takrorlanmaydigan nechta uch xonali son tuzish mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Yuzlar xonasi: 4 ta raqamdan biri — 4 usul.</span></li>
+      <li><span>O'nlar xonasi: bitta raqam ishlatildi — 3 usul; birlar xonasi — 2 usul.</span></li>
+      <li><span>Ko'paytiramiz:</span> $N = 4 \cdot 3 \cdot 2 = 24$</li>
+    </ol>
+    <div class="mz-ans">Javob: 24 ta son.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">4 ta savolning har biriga «ha» yoki «yo'q» deb javob beriladi. Javoblar ketma-ketligi necha xil bo'lishi mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Har bir savolda 2 xil tanlov bor, javoblar takrorlanishi mumkin.</span></li>
+      <li><span>4 ta bosqich:</span> $N = 2 \cdot 2 \cdot 2 \cdot 2 = 2^4 = 16$</li>
+    </ol>
+    <div class="mz-ans">Javob: 16 xil.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">0, 1, 2, 3 raqamlaridan raqamlari takrorlanmaydigan nechta uch xonali son tuzish mumkin?</p>
+    <ol class="mz-steps">
+      <li><span>Yuzlar xonasida 0 tura olmaydi: 1, 2, 3 dan biri — 3 usul.</span></li>
+      <li><span>O'nlar xonasi: endi 0 ham mumkin, lekin yuzlardagi raqam qatnashmaydi — 3 usul.</span></li>
+      <li><span>Birlar xonasi: qolgan 2 raqamdan biri — 2 usul.</span> $N = 3 \cdot 3 \cdot 2 = 18$</li>
+      <li><span>Tekshirish: barcha tartiblar 4 · 3 · 2 = 24 ta, ulardan 0 bilan boshlanadiganlari 3 · 2 = 6 ta:</span> $24 - 6 = 18$ ✓</li>
+    </ol>
+    <div class="mz-ans">Javob: 18 ta son.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">1 dan 100 gacha bo'lgan sonlar orasida 2 ga <b>yoki</b> 5 ga bo'linadiganlari nechta?</p>
+    <ol class="mz-steps">
+      <li><span>2 ga bo'linadiganlar:</span> $|A| = 100 : 2 = 50$; <span>5 ga bo'linadiganlar:</span> $|B| = 100 : 5 = 20$</li>
+      <li><span>Ikkala guruhda ham bor sonlar (10 ga bo'linadiganlar):</span> $|A\cap B| = 100 : 10 = 10$</li>
+      <li><span>Kiritish-chiqarish prinsipi:</span> $|A\cup B| = 50 + 20 - 10 = 60$</li>
+    </ol>
+    <div class="mz-ans">Javob: 60 ta son.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Qo'shish va ko'paytirishni adashtirish.</b> «3 ko'ylak va 4 shimdan jamlanma» — 3 + 4 = 7 emas, 3 · 4 = 12. O'zingizdan so'rang: bitta narsa tanlab to'xtaymanmi (qo'shish) yoki keyingisini ham tanlashim kerakmi (ko'paytirish)?</li>
+    <li><b>Nolni birinchi xonaga qo'yib yuborish.</b> 012 — uch xonali son emas. Raqamlar masalasida avval eng cheklangan xonani to'ldiring.</li>
+    <li><b>Takrorlanish shartiga e'tibor bermaslik.</b> 4 xonali PIN-kodda raqamlar takrorlanadi: 10⁴ = 10 000, 10 · 9 · 8 · 7 = 5040 emas.</li>
+    <li><b>Kesishuvchi guruhlarni oddiy qo'shish.</b> 1–20 da 2 ga yoki 3 ga bo'linadiganlar 10 + 6 = 16 emas: 6, 12, 18 ikki marta sanalgan, to'g'risi 10 + 6 − 3 = 13.</li>
+    <li><b>Juft son tuzishda 0 ni alohida ko'rmaslik.</b> Oxiri 0 bo'lgan va oxiri boshqa juft raqam bo'lgan hollarni alohida sanab, keyin qo'shing.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li><b>Katakchalar chizing:</b> son nechta xonali bo'lsa, shuncha katak chizib, har biriga nechta variant borligini yozing — keyin ko'paytiring.</li>
+    <li>Shartdagi «yoki», «va», «takrorlanmaydi», «kamida bitta» so'zlarining tagiga chizib oling.</li>
+    <li>«Kamida bitta…» masalalarida ko'pincha <b>teskari hisob</b> qulay: barcha variantlardan keraksizlarini ayiring.</li>
+    <li>Javobni ikkinchi usul bilan tekshiring (5-misoldagidek) yoki sonlarni kichraytirib, variantlarni qo'lda sanab ko'ring.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>6 xil kitob va 4 xil daftardan bitta kitob yoki bitta daftar necha usulda tanlanadi? &nbsp;A) 10 &nbsp;B) 24 &nbsp;C) 12 &nbsp;D) 2</li>
+    <li>1, 2, 3, 4, 5 raqamlaridan raqamlari takrorlanmaydigan nechta ikki xonali son tuzish mumkin? &nbsp;A) 10 &nbsp;B) 20 &nbsp;C) 25 &nbsp;D) 15</li>
+    <li>3 xonali kodning har xonasiga 0–9 raqamlaridan biri yoziladi (takrorlash mumkin). Nechta kod bor? &nbsp;A) 720 &nbsp;B) 1000 &nbsp;C) 30 &nbsp;D) 900</li>
+    <li>0, 1, 2, 3, 4 raqamlaridan raqamlari takrorlanmaydigan nechta uch xonali son tuzish mumkin? &nbsp;A) 60 &nbsp;B) 48 &nbsp;C) 100 &nbsp;D) 24</li>
+    <li>1, 2, 3, 4, 5 raqamlaridan raqamlari takrorlanmaydigan va 400 dan kichik nechta uch xonali son tuzish mumkin? &nbsp;A) 24 &nbsp;B) 36 &nbsp;C) 48 &nbsp;D) 60</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) A.</b> «Yoki», guruhlar kesishmaydi: 6 + 4 = 10.</p>
+    <p><b>2) B.</b> O'nlar — 5, birlar — 4 variant: 5 · 4 = 20.</p>
+    <p><b>3) B.</b> Takrorlash mumkin: 10³ = 1000.</p>
+    <p><b>4) B.</b> Yuzlar — 4 (0 dan boshqa), o'nlar — 4, birlar — 3: 4 · 4 · 3 = 48.</p>
+    <p><b>5) B.</b> Yuzlar faqat 1, 2 yoki 3 — 3 usul; o'nlar — 4; birlar — 3: 3 · 4 · 3 = 36.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>5 xil qalam va 3 xil ruchkadan bitta yozuv qurolini necha usulda tanlash mumkin?</li>
+        <li>Oshxonada 3 xil birinchi taom, 4 xil ikkinchi taom va 2 xil ichimlik bor. Bittadan olib, necha xil tushlik buyurtma qilish mumkin?</li>
+        <li>5 ta turli kitobni javonga necha xil tartibda qo'yish mumkin?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>1, 2, 3, 4, 5, 6 raqamlaridan raqamlari takrorlanmaydigan nechta to'rt xonali son tuzish mumkin?</li>
+        <li>6 ta savolning har birida 4 ta javob varianti (A, B, C, D) bor. Testni necha xil usulda belgilash mumkin?</li>
+        <li>1 dan 200 gacha sonlar orasida 4 ga yoki 5 ga bo'linadiganlari nechta?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>0, 1, 2, 3, 4 raqamlaridan raqamlari takrorlanmaydigan nechta uch xonali <b>juft</b> son tuzish mumkin?</li>
+        <li>0, 1, 2, 3, 4, 5 raqamlaridan raqamlari takrorlanmaydigan nechta to'rt xonali juft son tuzish mumkin?</li>
+        <li>4 ta o'g'il va 2 ta qizdan 3 kishilik komissiya tuziladi, unda kamida bitta qiz bo'lishi shart. Nechta usul bor?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 5 + 3 = 8; 2) 3 · 4 · 2 = 24; 3) 5 · 4 · 3 · 2 · 1 = 120.</p>
+    <p><b>B:</b> 1) 6 · 5 · 4 · 3 = 360; 2) 4⁶ = 4096; 3) 50 + 40 − 10 = 80.</p>
+    <p><b>C:</b> 1) oxiri 0: 4 · 3 = 12; oxiri 2 yoki 4: 2 · (3 · 3) = 18; jami 30. 2) oxiri 0: 5 · 4 · 3 = 60; oxiri 2 yoki 4: 2 · (4 · 4 · 3) = 96; jami 156. 3) barcha komissiyalar 20 ta, qizsizlari 4 ta: 20 − 4 = 16.</p>
+  </details>
+</div>
+
+</div>
