@@ -1,0 +1,171 @@
+<!-- 99-mavzu: O'rtacha kvadratik chetlanish, tanlanma va xatolik chegarasi (Qwen varianti asosida, Claude tahriri; barcha σ qiymatlari Python statistics bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>O'rtacha kvadratik (standart) chetlanish σ</b> — qiymatlar o'rta arifmetik atrofida qanchalik <b>tarqoq</b> yoki <b>zich</b> joylashganini ko'rsatuvchi son. Qiymatlar bir-biriga yaqin bo'lsa, σ kichik; tarqoq bo'lsa, σ katta; hammasi teng bo'lsa, σ = 0.</p>
+  <p><b>Hayotiy misol.</b> Ikki mergan 5 tadan o'q uzdi. A: 8, 9, 10, 9, 9; B: 5, 10, 9, 12, 9. Ikkalasining ham o'rtachasi 9 ball. Lekin A barqaror (σ ≈ 0,63), B esa notekis (σ ≈ 2,28). O'rtacha bir xil — barqarorlik har xil. σ aynan shuni o'lchaydi.</p>
+  <p><b>Bosh to'plam</b> — biz haqimizda xulosa chiqarmoqchi bo'lgan butun guruh (masalan, shahar aholisi). <b>Tanlanma</b> — undan o'rganish uchun olingan kichik qism. Tanlanma <b>tasodifiy</b> bo'lishi kerak: har bir kishining tanlanish imkoniyati teng. Natija «p% ± m%» ko'rinishida beriladi: m — <b>xatolik chegarasi</b>.</p>
+  <p><b>Misol.</b> 20 million saylovchidan 2000 kishi so'raldi: 45% ± 3%. Demak, butun mamlakatda haqiqiy ulush katta ehtimollik bilan 42% dan 48% gacha.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va xossalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">O'rta arifmetik</span>$$\bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n}$$</div>
+    <div class="mz-f"><span class="mz-fl">Dispersiya</span>$$D = \frac{(x_1-\bar{x})^2 + \dots + (x_n-\bar{x})^2}{n}$$</div>
+    <div class="mz-f"><span class="mz-fl">Standart chetlanish</span>$$\sigma = \sqrt{D}$$</div>
+    <div class="mz-f"><span class="mz-fl">Qisqa formula</span>$$D = \overline{x^2} - \bar{x}^2$$</div>
+    <div class="mz-f"><span class="mz-fl">Son qo'shish</span>$$\sigma(x + c) = \sigma(x)$$</div>
+    <div class="mz-f"><span class="mz-fl">Songa ko'paytirish</span>$$\sigma(kx) = |k|\cdot\sigma(x)$$</div>
+    <div class="mz-f"><span class="mz-fl">Chiziqli almashtirish</span>$$y = ax + b \Rightarrow \sigma_y = |a|\,\sigma_x,\ D_y = a^2 D_x$$</div>
+    <div class="mz-f"><span class="mz-fl">Xatolik oralig'i</span>$$p\% \pm m\% \Rightarrow [\,p - m;\ p + m\,]\%$$</div>
+    <div class="mz-f"><span class="mz-fl">Butun guruhga taxmin</span>$$N\cdot p\%$$</div>
+    <div class="mz-f"><span class="mz-fl">Hajm va xatolik</span>$$m \sim \frac{1}{\sqrt{n}}$$</div>
+  </div>
+  <p class="mz-note">Qo'shish barcha qiymatlarni bir xil siljitadi — ular orasidagi masofa o'zgarmaydi, shuning uchun σ o'zgarmaydi. Xatolik chegarasi tanlanma hajmining kvadrat ildiziga teskari proporsional: xatolikni 2 marta kamaytirish uchun tanlanmani 4 marta kattalashtirish kerak. Maktab dasturida dispersiya n ga bo'linadi (oliy matematikada tanlanma uchun n − 1 ham ishlatiladi).</p>
+  <div class="mz-table"><table>
+    <tr><th>Tanlanma</th><th>Xolis yoki noxolis</th><th>Sabab</th></tr>
+    <tr><td>Ro'yxatdan qur'a bilan 100 o'quvchi</td><td>xolis</td><td>har kimning imkoniyati teng</td></tr>
+    <tr><td>Faqat sport to'garagi a'zolari</td><td>noxolis</td><td>bir guruh vakillari</td></tr>
+    <tr><td>Internetda ixtiyoriy so'rovnoma</td><td>noxolis</td><td>faqat qiziqqanlar qatnashadi</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">{2; 4; 6; 8; 10} qatorining standart chetlanishini toping.</p>
+    <ol class="mz-steps">
+      <li>$\bar{x} = \dfrac{30}{5} = 6$</li>
+      <li><span>Chetlanishlar: −4, −2, 0, 2, 4; kvadratlari: 16, 4, 0, 4, 16 — yig'indi 40.</span></li>
+      <li>$D = \dfrac{40}{5} = 8,\qquad \sigma = \sqrt{8} = 2\sqrt{2} \approx 2{,}83$</li>
+    </ol>
+    <div class="mz-ans">Javob: 2√2.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">A = {10; 11; 11; 12} va B = {2; 8; 14; 20}. Qaysi qatorning σ si katta?</p>
+    <ol class="mz-steps">
+      <li><span>Ikkalasining o'rta arifmetigi 11.</span></li>
+      <li><span>A ning qiymatlari 11 ga juda yaqin, B niki uzoq: σ_A ≈ 0,71, σ_B ≈ 6,71.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: B ning σ si katta.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">{10; 15; 20} qatorning σ si a ga teng. {30; 35; 40} va {20; 30; 40} qatorlarning σ larini a orqali ifodalang.</p>
+    <ol class="mz-steps">
+      <li><span>{30; 35; 40} — har biriga 20 qo'shilgan: σ o'zgarmaydi → a.</span></li>
+      <li><span>{20; 30; 40} — har biri 2 ga ko'paytirilgan: σ 2 marta ortadi → 2a.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: a va 2a.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">Maktabdagi 2000 o'quvchidan tasodifan 100 tasi so'raldi, natija 35% ± 4%. Butun maktabda bunday o'quvchilar soni qaysi oraliqda?</p>
+    <ol class="mz-steps">
+      <li><span>Foizlar oralig'i: 35 − 4 = 31% dan 35 + 4 = 39% gacha.</span></li>
+      <li>$2000\cdot 0{,}31 = 620,\qquad 2000\cdot 0{,}39 = 780$</li>
+    </ol>
+    <div class="mz-ans">Javob: 620 dan 780 gacha o'quvchi (eng ehtimolli taxmin 700).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">X qatorning σ_X = 4, D_X = 16. Y qator yᵢ = 3xᵢ − 7 qoidasi bilan tuzilgan. σ_Y va D_Y ni toping.</p>
+    <ol class="mz-steps">
+      <li><span>−7 qo'shish σ ga ta'sir qilmaydi; 3 ga ko'paytirish σ ni 3 marta oshiradi.</span></li>
+      <li>$\sigma_Y = 3\cdot 4 = 12,\qquad D_Y = 3^2\cdot 16 = 144$</li>
+    </ol>
+    <div class="mz-ans">Javob: σ_Y = 12, D_Y = 144.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">{1; 2; 2; 3; 3; 3; 4; 4; 5} qatorining standart chetlanishini toping.</p>
+    <ol class="mz-steps">
+      <li>$\bar{x} = \dfrac{27}{9} = 3$</li>
+      <li><span>Kvadrat chetlanishlar: 4; 1 · 2 = 2; 0; 1 · 2 = 2; 4 — yig'indi 12.</span></li>
+      <li>$D = \dfrac{12}{9} = \dfrac{4}{3},\qquad \sigma = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3} \approx 1{,}15$</li>
+    </ol>
+    <div class="mz-ans">Javob: 2√3/3.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Ildizni unutish.</b> D = 8 ni topib, σ = 8 deb yozish. σ = √D.</li>
+    <li><b>Kvadratsiz qo'shish.</b> Chetlanishlarning o'zini qo'shsangiz, doim 0 chiqadi — avval kvadratga ko'taring.</li>
+    <li><b>Son qo'shish σ ni o'zgartiradi deb o'ylash.</b> Hammasiga 100 qo'shilsa ham, σ o'zgarmaydi.</li>
+    <li><b>Xatolik oralig'ini kishilar soni deb tushunish.</b> 35% ± 4% — bu 31–39 <b>foiz</b>, 31–39 kishi emas.</li>
+    <li><b>Noxolis tanlanmani butun guruhga tatbiq etish.</b> Faqat a'lochilarni so'rab, butun maktab haqida xulosa chiqarib bo'lmaydi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Hisobni jadvalda bajaring: xᵢ | xᵢ − x̄ | (xᵢ − x̄)².</li>
+    <li>Katta sonlarda avval hammasidan bir xil son ayiring (σ o'zgarmaydi): {160; 165; 170; 175; 180} → {−10; −5; 0; 5; 10}, σ = √50 ≈ 7,07.</li>
+    <li>Ikki qatorni taqqoslashda ko'pincha hisoblash shart emas — qaysi biri o'rtachadan uzoqroq tarqalganiga qarang.</li>
+    <li>Tanlanmani 4 marta kattalashtirsangiz, xatolik chegarasi 2 marta kamayadi.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>{5; 5; 5; 5; 5} qatorining standart chetlanishi? &nbsp;A) 0 &nbsp;B) 1 &nbsp;C) 5 &nbsp;D) 25</li>
+    <li>{2; 4; 6} ning σ si a. {12; 14; 16} ning σ si? &nbsp;A) a &nbsp;B) 2a &nbsp;C) 3a &nbsp;D) a + 10</li>
+    <li>So'rov natijasi 60% ± 5%. Haqiqiy qiymat oralig'i? &nbsp;A) 50–70% &nbsp;B) 55–65% &nbsp;C) 60–65% &nbsp;D) 55–60%</li>
+    <li>{1; 2; 3} ning σ si √(2/3). {10; 20; 30} ning σ si? &nbsp;A) √(2/3) &nbsp;B) 10√(2/3) &nbsp;C) 100√(2/3) &nbsp;D) √(20/3)</li>
+    <li>Tanlanma 100 kishidan 400 kishiga oshirildi. Xatolik chegarasi qanday o'zgaradi? &nbsp;A) 2 marta ortadi &nbsp;B) 2 marta kamayadi &nbsp;C) 4 marta kamayadi &nbsp;D) o'zgarmaydi</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) A.</b> Barcha qiymatlar teng — chetlanish yo'q.</p>
+    <p><b>2) A.</b> Har biriga 10 qo'shilgan.</p>
+    <p><b>3) B.</b> 60 − 5 = 55, 60 + 5 = 65.</p>
+    <p><b>4) B.</b> 10 ga ko'paytirilgan — σ ham 10 marta.</p>
+    <p><b>5) B.</b> √400 / √100 = 20 / 10 = 2.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>{5; 5; 5; 5} va {1; 5; 5; 9}: qaysi birining σ si katta?</li>
+        <li>{20; 22; 24; 26} ning har biriga 10 qo'shilsa, σ qanday o'zgaradi?</li>
+        <li>So'rov natijasi 48% ± 3%. Haqiqiy qiymat oralig'i?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>{7; 7; 13; 13} qatorining standart chetlanishini toping.</li>
+        <li>{2; 4; 6; 8} ning σ si a. {6; 12; 18; 24} ning σ sini a orqali ifodalang.</li>
+        <li>5000 aholidan so'rov: 72% ± 4%. Haqiqiy son qaysi oraliqda?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>{a; a + 1; a + 2; a + 3; a + 4} qatorining standart chetlanishini toping.</li>
+        <li>{160; 165; 170; 175; 180} (sm) bo'ylar qatorining σ sini toping.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) ikkinchisiniki (birinchisida σ = 0); 2) o'zgarmaydi; 3) 45% dan 51% gacha.</p>
+    <p><b>B:</b> 1) x̄ = 10, D = (9 + 9 + 9 + 9)/4 = 9, σ = 3; 2) 3a; 3) 3400 dan 3800 gacha.</p>
+    <p><b>C:</b> 1) x̄ = a + 2, D = (4 + 1 + 0 + 1 + 4)/5 = 2, σ = √2; 2) x̄ = 170, D = 50, σ = 5√2 ≈ 7,07 sm.</p>
+  </details>
+</div>
+
+</div>
