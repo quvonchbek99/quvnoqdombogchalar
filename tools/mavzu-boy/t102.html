@@ -1,0 +1,172 @@
+<!-- 102-mavzu: Kompleks sonlar (DeepSeek varianti asosida, Claude tahriri; «i² = 1 xatosi» misolidagi teskari yozilgan javob tuzatildi; barcha amallar Python complex bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Kompleks son</b> — z = a + bi ko'rinishidagi son, bunda a, b — haqiqiy sonlar, i — <b>mavhum birlik</b>: i² = −1. a — <b>haqiqiy qism</b> (Re z), b — <b>mavhum qism</b> (Im z). b = 0 bo'lsa, z oddiy haqiqiy son; a = 0 bo'lsa, z «sof mavhum» son.</p>
+  <ul class="mz-list">
+    <li><b>Nima uchun kerak?</b> Haqiqiy sonlarda x² + 1 = 0 ning yechimi yo'q (har qanday sonning kvadrati manfiy emas). Kompleks sonlarda yechim bor: x = ±i. Endi har qanday kvadrat tenglamaning ildizi mavjud.</li>
+    <li><b>Qayerda ishlatiladi:</b> o'zgaruvchan tok zanjirlari (qarshilik Z = R + Xi), signal va tovush qayta ishlash, kompyuter grafikasi (burish), kvant fizikasi.</li>
+  </ul>
+  <p><b>Geometrik ma'no.</b> z = a + bi — koordinata tekisligidagi (a; b) nuqta: gorizontal o'q — haqiqiy, vertikal o'q — mavhum o'q. Modul |z| — shu nuqtadan koordinata boshigacha masofa.</p>
+  <p><b>Tenglik:</b> a + bi = c + di faqat a = c va b = d bo'lganda.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">i ning darajalari</span>$$i^1 = i,\ i^2 = -1,\ i^3 = -i,\ i^4 = 1$$</div>
+    <div class="mz-f"><span class="mz-fl">Qoldiq bo'yicha</span>$$i^{4k+r} = i^r$$</div>
+    <div class="mz-f"><span class="mz-fl">Qo'shish / ayirish</span>$$(a+bi) \pm (c+di) = (a \pm c) + (b \pm d)i$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'paytirish</span>$$(a+bi)(c+di) = (ac - bd) + (ad + bc)i$$</div>
+    <div class="mz-f"><span class="mz-fl">Qo'shma son</span>$$\overline{a+bi} = a - bi,\quad z\bar{z} = a^2 + b^2$$</div>
+    <div class="mz-f"><span class="mz-fl">Modul</span>$$|a+bi| = \sqrt{a^2 + b^2}$$</div>
+    <div class="mz-f"><span class="mz-fl">Bo'lish</span>$$\frac{a+bi}{c+di} = \frac{(a+bi)(c-di)}{c^2 + d^2}$$</div>
+    <div class="mz-f"><span class="mz-fl">Kvadrat tenglama (D &lt; 0)</span>$$x = \frac{-b \pm i\sqrt{-D}}{2a}$$</div>
+  </div>
+  <p class="mz-note">Xossalar: z + z̄ = 2a (haqiqiy son), z − z̄ = 2bi; |z₁ · z₂| = |z₁| · |z₂|; |z|² = z · z̄. Bo'lishda surat va maxraj maxrajning qo'shmasiga ko'paytiriladi — maxraj haqiqiy songa aylanadi. Haqiqiy koeffitsiyentli kvadrat tenglamaning kompleks ildizlari doim o'zaro qo'shma bo'ladi.</p>
+  <div class="mz-table"><table>
+    <tr><th>n ni 4 ga bo'lgandagi qoldiq</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>iⁿ</td><td>1</td><td>i</td><td>−1</td><td>−i</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">i²³ ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li><span>23 = 4 · 5 + 3, qoldiq 3.</span></li>
+      <li>$i^{23} = i^3 = -i$</li>
+    </ol>
+    <div class="mz-ans">Javob: −i.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">(4 + 3i) + (2 − 5i) va (4 + 3i) − (2 − 5i) ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li><span>Qo'shish: haqiqiy 4 + 2 = 6, mavhum 3 + (−5) = −2 → 6 − 2i.</span></li>
+      <li><span>Ayirish: haqiqiy 4 − 2 = 2, mavhum 3 − (−5) = 8 → 2 + 8i.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 6 − 2i; 2 + 8i.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">(2 + 3i)(4 − i) ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li>$8 - 2i + 12i - 3i^2$</li>
+      <li>$= 8 + 10i + 3 = 11 + 10i$</li>
+    </ol>
+    <div class="mz-ans">Javob: 11 + 10i.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">$\dfrac{5 + 2i}{3 - i}$ ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li><span>Surat va maxrajni 3 + i ga ko'paytiramiz.</span></li>
+      <li>$(5+2i)(3+i) = 15 + 5i + 6i + 2i^2 = 13 + 11i,\quad (3-i)(3+i) = 10$</li>
+      <li>$\dfrac{13 + 11i}{10} = 1{,}3 + 1{,}1i$</li>
+    </ol>
+    <div class="mz-ans">Javob: 1,3 + 1,1i.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">x² − 2x + 5 = 0 tenglamani kompleks sonlarda yeching.</p>
+    <ol class="mz-steps">
+      <li>$D = (-2)^2 - 4\cdot 5 = -16,\quad \sqrt{-16} = 4i$</li>
+      <li>$x = \dfrac{2 \pm 4i}{2} = 1 \pm 2i$</li>
+      <li><span>Tekshiruv: (1 + 2i)² − 2(1 + 2i) + 5 = (1 + 4i − 4) − 2 − 4i + 5 = 0.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: x₁ = 1 + 2i, x₂ = 1 − 2i.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">$z = \dfrac{3 + 4i}{1 - 2i}$ sonini a + bi ko'rinishiga keltiring, |z| va z · z̄ ni toping.</p>
+    <ol class="mz-steps">
+      <li>$z = \dfrac{(3+4i)(1+2i)}{1 + 4} = \dfrac{3 + 10i - 8}{5} = -1 + 2i$</li>
+      <li>$|z| = \sqrt{1 + 4} = \sqrt{5}$</li>
+      <li><span>z · z̄ = |z|² = 5. Tekshiruv: |3 + 4i| / |1 − 2i| = 5/√5 = √5.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: z = −1 + 2i, |z| = √5, z · z̄ = 5.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>i² ni 1 deb olish.</b> (2 + i)(3 + i) = 6 + 5i + i² = 5 + 5i. i² = 1 deb olinsa, xato javob 7 + 5i chiqadi.</li>
+    <li><b>Haqiqiy va mavhum qismlarni aralashtirish.</b> Faqat «haqiqiy + haqiqiy», «mavhum + mavhum».</li>
+    <li><b>Bo'lishni qismlab bajarish.</b> (a + bi)/(c + di) ≠ a/c + (b/d)i — maxrajning qo'shmasiga ko'paytirish shart.</li>
+    <li><b>Modulda i ni kvadratga ko'tarish.</b> |3 + 4i| = √(9 + 16) = 5, √(9 + (4i)²) = √(−7) emas.</li>
+    <li><b>Mavhum qismga i ni qo'shib yozish.</b> Im(3 − 2i) = −2, «−2i» emas.</li>
+    <li><b>i⁰ yoki qoldiq 0 holati.</b> i⁸ = i⁰ = 1, 0 emas.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Javobni har doim standart a + bi ko'rinishida yozing.</li>
+    <li>(1 + i)² = 2i va (1 − i)² = −2i — yodlab oling, darajalar tez hisoblanadi: (1 + i)⁸ = (2i)⁴ = 16.</li>
+    <li>Bo'lish natijasini tekshirish: javobni maxrajga ko'paytirsangiz, surat chiqishi kerak.</li>
+    <li>Modulni tekshirish: |z₁ / z₂| = |z₁| / |z₂|.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>i¹⁷ = ? &nbsp;A) 1 &nbsp;B) i &nbsp;C) −1 &nbsp;D) −i</li>
+    <li>(3 − 2i)(1 + 4i) ning haqiqiy qismi? &nbsp;A) 11 &nbsp;B) 10 &nbsp;C) −5 &nbsp;D) 5</li>
+    <li>|5 − 12i| = ? &nbsp;A) 7 &nbsp;B) 13 &nbsp;C) 17 &nbsp;D) 12</li>
+    <li>$\dfrac{2 + i}{1 - i}$ = ? &nbsp;A) 1/2 + (3/2)i &nbsp;B) 3/2 + (1/2)i &nbsp;C) 1 + 2i &nbsp;D) 1/2 − (3/2)i</li>
+    <li>(1 − i)² ning mavhum qismi? &nbsp;A) 2 &nbsp;B) −2 &nbsp;C) 0 &nbsp;D) −2i</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> 17 = 4 · 4 + 1 ⇒ i.</p>
+    <p><b>2) A.</b> 3 + 12i − 2i − 8i² = 11 + 10i.</p>
+    <p><b>3) B.</b> √(25 + 144) = √169 = 13.</p>
+    <p><b>4) A.</b> (2 + i)(1 + i)/2 = (1 + 3i)/2.</p>
+    <p><b>5) B.</b> 1 − 2i − 1 = −2i ⇒ Im = −2.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>i³⁰ ni hisoblang.</li>
+        <li>(7 − 2i) + (3 + 5i) ni hisoblang.</li>
+        <li>(6 + i)(6 − i) ni hisoblang.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>(3 + 2i)(4 − 3i) ni hisoblang.</li>
+        <li>$\dfrac{4 + 3i}{2 + i}$ ni hisoblang.</li>
+        <li>z = 3 − 4i uchun |z| va z̄ ni toping.</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>x² + 4x + 13 = 0 tenglamani yeching.</li>
+        <li>$z = \dfrac{1 + i}{1 - i}$ ni soddalashtiring va z²⁰²⁴ ni toping.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 30 = 4 · 7 + 2 ⇒ −1; 2) 10 + 3i; 3) 36 + 1 = 37.</p>
+    <p><b>B:</b> 1) 12 − 9i + 8i + 6 = 18 − i; 2) (11 + 2i)/5 = 2,2 + 0,4i; 3) |z| = 5, z̄ = 3 + 4i.</p>
+    <p><b>C:</b> 1) D = 16 − 52 = −36, x = (−4 ± 6i)/2 = −2 ± 3i; 2) z = 2i/2 = i, i²⁰²⁴ = 1 (2024 = 4 · 506).</p>
+  </details>
+</div>
+
+</div>
