@@ -43,6 +43,23 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;word-break:break-all}
 [hidden]{display:none!important}
 body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{display:none!important}
+.an{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.an{grid-template-columns:1fr}}
+.alist{display:flex;flex-direction:column;gap:6px}.alist div{display:flex;justify-content:space-between;gap:8px;background:#0e1628;border:1px solid var(--bd);border-radius:10px;padding:7px 10px;font-size:13.5px;cursor:pointer}.alist div:hover{border-color:var(--ac2)}
+.alist small{color:var(--dim)}
+#t1 tbody tr{cursor:pointer}#t1 tbody tr:hover td{background:#ffffff08}
+.mx td{text-align:center;font-weight:700;font-size:12.5px}.mx td:first-child{text-align:left}.mx th{white-space:normal;max-width:96px;font-size:11.5px;cursor:default}
+.mx .c0{background:#5ee6c733}.mx .c1{background:#ffd47933}.mx .c2{background:#ff858540}.mx .ce{color:#55627e}
+.sdh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.legend{font-size:12px;color:var(--dim)}
+.printonly{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:12px}header,#login,#noadmin,#needpro,#pay,#pm,#hm,#pt,#tc,.noprint,#modeb{display:none!important}
+  .card{border:1px solid #000;border-radius:6px;background:#fff;break-inside:avoid;padding:10px;margin:8px 0}.stat{background:#fff;border:1px solid #000}
+  .tw{max-height:none!important;overflow:visible!important;border:none}.stat span,.stat b{color:#000!important}h1,h3,b{color:#000}th{position:static;background:#fff;color:#000;border-bottom:2px solid #000}td,th{border-bottom:1px solid #000;color:#000!important}
+  .hi,.mid,.lo,.sub,.hint,.alist small,.legend{color:#000!important}.bar{display:none}.alist div{background:#fff;border:1px solid #000}
+  .mx .c0,.mx .c1,.mx .c2{background:#fff}.mx .c2{font-weight:900;text-decoration:underline}.printonly{display:block}
+  svg *{stroke:#000!important}svg text{fill:#000!important;stroke:none!important}svg .fillbar{fill:#bbb!important;stroke:#000!important}
+}
 .mode{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;border:1px solid #a78bfa;color:#e3d9ff;background:#1d1640;margin-left:8px;vertical-align:middle}
 </style>
 <script async src="statistika.js"></script>
@@ -80,7 +97,8 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
 </section>
 
 <div id="app" hidden>
-  <section class="card">
+  <div class="printonly"><h2 style="margin:0">📊 Natijalar hisoboti — Kuvonch Academy</h2><p id="prinfo" style="margin:2px 0 8px"></p></div>
+  <section class="card noprint">
     <div class="row">
       <label>Guruh<select id="fg"><option value="">Barcha guruhlar</option></select></label>
       <label>Mavzu / o'yin<input id="ft" placeholder="so'z bo'yicha qidirish"></label>
@@ -88,9 +106,10 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
       <label>Davr<select id="fd"><option value="0">Hammasi</option><option value="1">Bugun</option><option value="7" selected>So'nggi 7 kun</option><option value="30">So'nggi 30 kun</option></select></label>
       <label>O'quvchi<input id="fn" placeholder="ism bo'yicha"></label>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
       <button id="reload" type="button">🔄 Yangilash</button>
       <button id="csv" type="button">⬇️ CSV (Excel)</button>
+      <button id="prn" type="button">🖨 Hisobotni chop etish</button>
       <button id="out2" type="button">🚪 Chiqish</button>
       <span class="hint" id="status" style="align-self:center"></span>
     </div>
@@ -99,13 +118,48 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
   <section class="card"><div class="stats" id="stats"></div></section>
 
   <section class="card">
-    <h3 style="margin:0 0 10px">👥 O'quvchilar bo'yicha</h3>
+    <h3 style="margin:0 0 4px">📈 Kunlar bo'yicha faollik</h3>
+    <p class="legend">Ustun — urinishlar soni, chiziq — o'rtacha foiz (so'nggi 14 kun, filtr bo'yicha).</p>
+    <div id="trend"></div>
+  </section>
+
+  <div class="an">
+    <section class="card" style="margin:0">
+      <h3 style="margin:0 0 4px">📚 Mavzular bo'yicha (eng qiyinlari tepada)</h3>
+      <p class="legend noprint">Mavzuni bossangiz — faqat shu mavzu natijalari qoladi.</p>
+      <div class="tw" style="max-height:360px"><table id="t7"><thead><tr><th>Mavzu</th><th>Urinish</th><th>O'quvchi</th><th>O'rtacha</th><th>&lt;50%</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="card" style="margin:0">
+      <h3 style="margin:0 0 4px">🆘 Yordam kerak</h3>
+      <p class="legend">O'rtachasi 60% dan past yoki natijasi pasayayotgan o'quvchilar. Bossangiz — batafsil.</p>
+      <div class="alist" id="help"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3 style="margin:0 0 4px">🧩 O'zlashtirish jadvali (o'quvchi × mavzu)</h3>
+    <p class="legend">Eng ko'p ishlangan 8 ta mavzu bo'yicha o'rtacha foiz. Yashil ≥80%, sariq 50–79%, qizil &lt;50% (chop etilganda tagiga chizilgan), «·» — ishlamagan.</p>
+    <div class="tw" style="max-height:460px"><table class="mx" id="t8"></table></div>
+  </section>
+
+  <section class="card" id="sd" hidden>
+    <div class="sdh"><h3 style="margin:0" id="sdt"></h3><span class="noprint"><button type="button" id="sdp">🖨 Faqat shu o'quvchi</button> <button type="button" id="sdx">✕ Yopish</button></span></div>
+    <div class="stats" id="sds" style="margin-top:10px"></div>
+    <div class="an" style="margin-top:12px">
+      <div><b>📉 Natijalar dinamikasi</b> <span class="legend">(so'nggi 20 urinish)</span><div id="sdg"></div></div>
+      <div><b>📚 Mavzular — zaiflari tepada</b><div class="tw" style="max-height:260px;margin-top:6px"><table id="sdm"><thead><tr><th>Mavzu</th><th>Urinish</th><th>O'rtacha</th><th>Oxirgi</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+    <p id="sdr" style="margin:12px 0 0"></p>
+  </section>
+
+  <section class="card">
+    <h3 style="margin:0 0 10px">👥 O'quvchilar bo'yicha <span class="legend noprint">— qatorni bossangiz o'quvchi tahlili ochiladi</span></h3>
     <div class="tw"><table id="t1"><thead><tr>
       <th data-k="name">O'quvchi</th><th data-k="group">Guruh</th><th data-k="tries">Urinish</th><th data-k="avg">O'rtacha %</th><th data-k="best">Eng yaxshi</th><th data-k="last">Oxirgi</th>
     </tr></thead><tbody></tbody></table></div>
   </section>
 
-  <section class="card">
+  <section class="card noprint">
     <h3 style="margin:0 0 10px">🕘 So'nggi urinishlar</h3>
     <div class="tw"><table id="t2"><thead><tr><th>Vaqt</th><th>O'quvchi</th><th>Guruh</th><th>Mavzu</th><th>Natija</th></tr></thead><tbody></tbody></table></div>
   </section>
@@ -224,6 +278,7 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
       td(tr, s.name); td(tr, s.group || "—"); td(tr, String(s.tries), "n");
       var c = td(tr, s.avg + "%", "n pct " + cls(s.avg)); var b = document.createElement("i"); b.className = "bar"; b.style.width = Math.max(4, s.avg * 0.6) + "px"; c.appendChild(b);
       td(tr, s.best + "%", "n"); td(tr, fmtT(s.last));
+      (function (k) { tr.onclick = function () { openStu(k); }; })((s.name || "") + "|" + (s.group || ""));
       tb.appendChild(tr);
     });
     if (!list.length) { var e = document.createElement("tr"); td(e, "Tanlangan davr/guruh uchun natija yo'q."); tb.appendChild(e); }
@@ -234,6 +289,101 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
       t2.appendChild(tr);
     });
     $("#status").textContent = "Jami yuklangan: " + ALL.length + " ta natija";
+    try { analytics(rows); } catch (e) { console.warn(e); }
+  }
+
+
+  /* ===== Tahlil: trend, mavzular, yordam kerak, o'zlashtirish jadvali, o'quvchi kartasi ===== */
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dkey(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function topicName(t) { return String(t || "—").replace(/^Virtual:\s*/, "🖐 "); }
+  function stuKey(r) { return (r.name || "") + "|" + (r.group || ""); }
+  var SEL = null;
+  function trendSVG(rows) {
+    var days = [], by = {}, W = 640, H = 170, pl = 30, pb = 26, i;
+    for (i = 13; i >= 0; i--) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); days.push(dkey(d)); }
+    rows.forEach(function (r) { if (!r.at) return; var k = dkey(r.at), b = by[k] || (by[k] = { n: 0, s: 0 }); b.n++; b.s += pctOf(r); });
+    var mx = Math.max(1, Math.max.apply(null, days.map(function (k) { return by[k] ? by[k].n : 0; }))), bw = (W - pl - 10) / 14, out = "", pts = [];
+    out += '<line x1="' + pl + '" y1="' + (H - pb) + '" x2="' + W + '" y2="' + (H - pb) + '" stroke="#3a4766"/>';
+    [0, 50, 100].forEach(function (v) { var y = 10 + (H - pb - 10) * (1 - v / 100); out += '<text x="' + (pl - 4) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#9fb0d0">' + v + '%</text><line x1="' + pl + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#ffffff10"/>'; });
+    days.forEach(function (k, j) {
+      var b = by[k], x = pl + 5 + j * bw, h = b ? (H - pb - 10) * b.n / mx : 0;
+      if (b) out += '<rect class="fillbar" x="' + (x + 3).toFixed(1) + '" y="' + (H - pb - h).toFixed(1) + '" width="' + (bw - 6).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="#7c9bff55"/><text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - pb - h - 3).toFixed(1) + '" text-anchor="middle" font-size="9.5" fill="#cfd8ef">' + b.n + "</text>";
+      if (b) pts.push([x + bw / 2, 10 + (H - pb - 10) * (1 - b.s / b.n / 100)]);
+      out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="9.5" fill="#9fb0d0">' + k.slice(8) + "." + k.slice(5, 7) + "</text>";
+    });
+    if (pts.length > 1) out += '<polyline points="' + pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '" fill="none" stroke="#ffd479" stroke-width="2.5"/>';
+    pts.forEach(function (q) { out += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5" fill="#ffd479"/>'; });
+    return '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" style="max-width:' + W + 'px" role="img" aria-label="Kunlik faollik">' + out + "</svg>";
+  }
+  function lineSVG(list) {
+    var W = 420, H = 150, pl = 30, n = list.length; if (n < 2) return '<p class="hint">Dinamika uchun kamida 2 ta urinish kerak.</p>';
+    var out = "", pts = list.map(function (r, i) { return [pl + 8 + i * (W - pl - 16) / (n - 1), 8 + (H - 30) * (1 - pctOf(r) / 100)]; });
+    [0, 50, 100].forEach(function (v) { var y = 8 + (H - 30) * (1 - v / 100); out += '<line x1="' + pl + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#ffffff14"/><text x="' + (pl - 4) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#9fb0d0">' + v + "%</text>"; });
+    out += '<polyline points="' + pts.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '" fill="none" stroke="#5ee6c7" stroke-width="2.5"/>';
+    pts.forEach(function (q, i) { var p = pctOf(list[i]); out += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.5" fill="' + (p >= 80 ? "#5ee6c7" : p >= 50 ? "#ffd479" : "#ff8585") + '"><title>' + esc(fmtT(list[i].at) + " · " + list[i].topic + " · " + p + "%") + "</title></circle>"; });
+    out += '<text x="' + pl + '" y="' + (H - 6) + '" font-size="10" fill="#9fb0d0">' + esc(fmtT(list[0].at)) + '</text><text x="' + W + '" y="' + (H - 6) + '" text-anchor="end" font-size="10" fill="#9fb0d0">' + esc(fmtT(list[n - 1].at)) + "</text>";
+    return '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" style="max-width:' + W + 'px">' + out + "</svg>";
+  }
+  function trendOf(arr) { // vaqt bo'yicha tartiblangan: oxirgi yarmi − birinchi yarmi
+    if (arr.length < 4) return 0; var h = Math.floor(arr.length / 2), a = 0, b = 0;
+    arr.slice(0, h).forEach(function (r) { a += pctOf(r); }); arr.slice(arr.length - h).forEach(function (r) { b += pctOf(r); });
+    return Math.round(b / h - a / h);
+  }
+  function analytics(rows) {
+    $("#trend").innerHTML = rows.length ? trendSVG(rows) : '<p class="hint">Natija yo\'q.</p>';
+    // mavzular
+    var T = {}; rows.forEach(function (r) { var k = r.topic || "—", t = T[k] || (T[k] = { k: k, n: 0, s: 0, st: {}, low: {} }); t.n++; t.s += pctOf(r); t.st[stuKey(r)] = 1; if (pctOf(r) < 50) t.low[stuKey(r)] = 1; });
+    var tl = Object.keys(T).map(function (k) { var t = T[k]; t.avg = Math.round(t.s / t.n); t.ns = Object.keys(t.st).length; t.nl = Object.keys(t.low).length; return t; }).sort(function (a, b) { return a.avg - b.avg || b.n - a.n; });
+    var tb = $("#t7 tbody"); tb.innerHTML = "";
+    tl.forEach(function (t) { var tr = document.createElement("tr"); tr.style.cursor = "pointer"; tr.title = "Faqat shu mavzu"; tr.onclick = function () { $("#ft").value = t.k; render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      td(tr, topicName(t.k)); td(tr, String(t.n), "n"); td(tr, String(t.ns), "n"); td(tr, t.avg + "%", "n pct " + cls(t.avg)); td(tr, t.nl ? String(t.nl) : "—", "n" + (t.nl ? " lo" : "")); tb.appendChild(tr); });
+    if (!tl.length) { var e = document.createElement("tr"); td(e, "—"); tb.appendChild(e); }
+    // o'quvchilar
+    var S = {}; rows.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).forEach(function (r) { var k = stuKey(r); (S[k] || (S[k] = { k: k, name: r.name, group: r.group, a: [] })).a.push(r); });
+    var sl = Object.keys(S).map(function (k) { var x = S[k]; x.avg = Math.round(x.a.reduce(function (q, r) { return q + pctOf(r); }, 0) / x.a.length); x.tr = trendOf(x.a); return x; });
+    var help = sl.filter(function (x) { return (x.avg < 60 && x.a.length >= 2) || x.tr <= -15; }).sort(function (a, b) { return a.avg - b.avg; }).slice(0, 15), hb = $("#help"); hb.innerHTML = "";
+    help.forEach(function (x) { var d = document.createElement("div"); d.innerHTML = "<span><b>" + esc(x.name) + "</b> <small>" + esc(x.group || "") + " · " + x.a.length + " urinish</small></span><span>" + (x.tr <= -15 ? '<small class="lo">📉 ' + x.tr + "%</small> " : "") + '<b class="pct ' + cls(x.avg) + '">' + x.avg + "%</b></span>"; d.onclick = function () { openStu(x.k); }; hb.appendChild(d); });
+    if (!help.length) hb.innerHTML = '<p class="hint">👍 Hozircha alohida e\'tibor talab qiladigan o\'quvchi yo\'q.</p>';
+    // o'zlashtirish jadvali
+    var top = tl.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 8), mx = $("#t8");
+    if (!top.length || !sl.length) { mx.innerHTML = ""; return; }
+    var h = "<thead><tr><th>O'quvchi</th>" + top.map(function (t) { return "<th title=\"" + esc(t.k) + '">' + esc(topicName(t.k).slice(0, 28)) + "</th>"; }).join("") + "<th>Jami</th></tr></thead><tbody>";
+    sl.sort(function (a, b) { return (a.name || "").localeCompare(b.name || "", "uz"); }).forEach(function (x) {
+      h += '<tr data-k="' + esc(x.k) + '" style="cursor:pointer"><td>' + esc(x.name) + (x.group ? " <small class=\"legend\">" + esc(x.group) + "</small>" : "") + "</td>";
+      top.forEach(function (t) { var a = x.a.filter(function (r) { return (r.topic || "—") === t.k; }); if (!a.length) { h += '<td class="ce">·</td>'; return; } var v = Math.round(a.reduce(function (q, r) { return q + pctOf(r); }, 0) / a.length); h += '<td class="' + (v >= 80 ? "c0" : v >= 50 ? "c1" : "c2") + '">' + v + "</td>"; });
+      h += '<td class="pct ' + cls(x.avg) + '">' + x.avg + "</td></tr>";
+    });
+    mx.innerHTML = h + "</tbody>";
+    Array.prototype.forEach.call(mx.querySelectorAll("tbody tr"), function (tr) { tr.onclick = function () { openStu(tr.getAttribute("data-k")); }; });
+    if (SEL) openStu(SEL, true);
+  }
+  function openStu(k, quiet) {
+    var a = filtered().filter(function (r) { return stuKey(r) === k; }).sort(function (x, y) { return (x.at || 0) - (y.at || 0); });
+    if (!a.length) { $("#sd").hidden = true; SEL = null; return; }
+    SEL = k; var nm = a[0].name, gr = a[0].group, avg = Math.round(a.reduce(function (q, r) { return q + pctOf(r); }, 0) / a.length), tr = trendOf(a);
+    $("#sdt").textContent = "👤 " + nm + (gr ? " · " + gr : "");
+    var M = {}; a.forEach(function (r) { var t = M[r.topic || "—"] || (M[r.topic || "—"] = { k: r.topic || "—", n: 0, s: 0, last: 0 }); t.n++; t.s += pctOf(r); t.last = pctOf(r); });
+    var ml = Object.keys(M).map(function (x) { var t = M[x]; t.avg = Math.round(t.s / t.n); return t; }).sort(function (x, y) { return x.avg - y.avg; });
+    $("#sds").innerHTML = "";
+    [[a.length, "Urinish"], [avg + "%", "O'rtacha"], [ml.length, "Mavzu"], [(tr > 0 ? "+" : "") + tr + "%", "O'zgarish"]].forEach(function (x) { var d = document.createElement("div"); d.className = "stat"; d.innerHTML = "<b></b><span></span>"; d.firstChild.textContent = x[0]; d.lastChild.textContent = x[1]; $("#sds").appendChild(d); });
+    $("#sdg").innerHTML = lineSVG(a.slice(-20));
+    var tb = $("#sdm tbody"); tb.innerHTML = "";
+    ml.forEach(function (t) { var r = document.createElement("tr"); td(r, topicName(t.k)); td(r, String(t.n), "n"); td(r, t.avg + "%", "n pct " + cls(t.avg)); td(r, t.last + "%", "n"); tb.appendChild(r); });
+    var weak = ml.filter(function (t) { return t.avg < 60; }).slice(0, 3), strong = ml.filter(function (t) { return t.avg >= 85; }).slice(-3);
+    $("#sdr").innerHTML = "<b>💡 Tavsiya:</b> " + (weak.length ? "takrorlash kerak — " + weak.map(function (t) { return "<b>" + esc(topicName(t.k)) + "</b> (" + t.avg + "%)"; }).join(", ") + ". " : "zaif mavzu topilmadi. ") +
+      (strong.length ? "Yaxshi o'zlashtirilgan: " + strong.map(function (t) { return esc(topicName(t.k)); }).join(", ") + ". " : "") +
+      (tr <= -15 ? "⚠️ So'nggi natijalari pasaygan — suhbatlashib ko'ring." : tr >= 15 ? "📈 Natijalari o'smoqda — rag'batlantiring!" : "");
+    $("#sd").hidden = false; if (!quiet) $("#sd").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function prInfo() {
+    var g = $("#fg").value, d = $("#fd"), t = $("#ft").value.trim();
+    $("#prinfo").textContent = "Guruh: " + (g || "barchasi") + " · Davr: " + d.options[d.selectedIndex].text + (t ? " · Mavzu: " + t : "") + " · Sana: " + new Date().toLocaleDateString("uz-UZ");
+  }
+  function printAll(onlyStu) {
+    prInfo(); var hide = [];
+    if (onlyStu) Array.prototype.forEach.call(document.querySelectorAll("#app > section, #app > .an"), function (el) { if (el.id !== "sd" && !el.contains($("#sd"))) { hide.push(el); el.classList.add("noprint"); } });
+    window.print(); setTimeout(function () { hide.forEach(function (el) { el.classList.remove("noprint"); }); }, 500);
   }
 
   function fillGroups() {
@@ -280,7 +430,8 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
 
   ["#fg", "#fd"].forEach(function (s) { $(s).onchange = render; });
   ["#ft", "#fn"].forEach(function (s) { $(s).oninput = render; });
-  $("#reload").onclick = load; $("#csv").onclick = exportCsv; $("#out1").onclick = signOut; $("#out2").onclick = signOut; $("#out3").onclick = signOut;
+  $("#reload").onclick = load; $("#csv").onclick = exportCsv; $("#prn").onclick = function () { printAll(false); };
+  $("#sdx").onclick = function () { $("#sd").hidden = true; SEL = null; }; $("#sdp").onclick = function () { printAll(true); }; $("#out1").onclick = signOut; $("#out2").onclick = signOut; $("#out3").onclick = signOut;
   $("#uidCopy").onclick = function () { var t = $("#uid").textContent; try { navigator.clipboard.writeText(t).then(function () { $("#uidCopy").textContent = "Nusxalandi ✓"; }); } catch (e) {} };
   Array.prototype.forEach.call(document.querySelectorAll("#t1 th"), function (th) {
     th.onclick = function () { var k = th.getAttribute("data-k"); if (sortK === k) sortDir = -sortDir; else { sortK = k; sortDir = (k === "name" || k === "group") ? 1 : -1; } render(); };
