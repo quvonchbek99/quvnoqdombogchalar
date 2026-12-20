@@ -14744,63 +14744,427 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <section class="topic" id="t81">
   <h2><span class="t-num">81.</span> Jismlar kombinatsiyasi (shar, silindr, konus, prizma)</h2>
 <template class="mz-tb">
-  <div class="xossa">
-    <h3>Formula 1 — kubga ichki va tashqi chizilgan sharlar</h3>
-    <svg viewBox="0 0 220 140" width="220" height="140" style="max-width:100%;display:block;margin:8px auto" fill="none" stroke="#6a5af9" stroke-width="2" font-family="sans-serif" font-size="12"><circle cx="110" cy="70" r="45"/><rect x="65" y="25" width="90" height="90" stroke="#e67e22"/></svg>
-    <p class="formula">Kubga ichki chizilgan shar: r = a/2. Kubga tashqi chizilgan shar: R = a√3/2 (shar diametri kubning fazoviy diagonaliga teng). Sharga tashqi chizilgan kub: a = 2r. Sharga ichki chizilgan kub: a = 2R/√3.</p>
-    <div class="namunaviy">
-      <span class="tag">Namunaviy yechim</span>
-      <p class="savol">1-misol: Qirrasi 8 ga teng kubga ichki va tashqi chizilgan sharlarning radiuslarini toping.</p>
-      <p class="yechim">r = 8/2 = 4, R = 8√3/2 = 4√3</p>
-    </div>
-    <p>Mustaqil ishlash uchun:</p>
-    <ol class="mashqlar" start="2"><li>Qirrasi 10 ga teng kubga ichki chizilgan sharning radiusi r ni toping.</li><li>Radiusi 5 ga teng sharga tashqi chizilgan kubning qirrasini toping.</li><li>Shar diametri 12 ga teng. Sharga ichki chizilgan kubning fazoviy diagonalini toping.</li><li>Kubga tashqi chizilgan sharning radiusi R = 6√3. Kubning qirrasini toping.</li></ol>
+  <div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Jismlar kombinatsiyasi</b> — bir jism ikkinchisiga ichki yoki tashqi chizilgan holatlar: kubga shar, sharga kub, silindrga shar, konusga shar va h.k. Bunday masalalarning kaliti — ikki jismni bog'laydigan <b>umumiy o'lcham</b>ni topish (diametr = qirra, diametr = diagonal, radius = apofema…).</p>
+  <div class="mz-fig" style="text-align:center;margin:10px 0"><svg viewBox="0 0 220 140" width="220" height="140" style="max-width:100%;display:block;margin:8px auto" fill="none" stroke="#6a5af9" stroke-width="2" font-family="sans-serif" font-size="12"><circle cx="110" cy="70" r="45"/><rect x="65" y="25" width="90" height="90" stroke="#e67e22"/></svg></div>
+  <ul class="mz-list">
+    <li><b>Ichki chizilgan shar</b> jismning barcha yoqlariga (sirtlariga) urinadi.</li>
+    <li><b>Tashqi chizilgan shar</b> jismning barcha uchlaridan (asos aylanalaridan) o'tadi.</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> Qirrasi 10 sm kub shaklidagi qutiga eng katta to'p — diametri 10 sm (r = 5). To'p qutining ⁴⁄₃π · 125 / 1000 ≈ 52% hajmini egallaydi — qolgani bo'sh. Qadoqlashda aynan shu hisoblanadi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy bog'lanishlar</h3>
+  <div class="mz-table"><table>
+    <tr><th>Kombinatsiya</th><th>Bog'lanish</th></tr>
+    <tr><td>Kubga ichki chizilgan shar</td><td>r = a/2</td></tr>
+    <tr><td>Kubga tashqi chizilgan shar</td><td>R = a√3/2 (diametr = kub diagonali)</td></tr>
+    <tr><td>Kubning qirralariga urinuvchi shar</td><td>ρ = a√2/2 (diametr = yoq diagonali)</td></tr>
+    <tr><td>Parallelepipedga tashqi shar</td><td>2R = √(a² + b² + c²)</td></tr>
+    <tr><td>Silindrga ichki shar</td><td>r_sil = R, H = 2R</td></tr>
+    <tr><td>Silindrga tashqi shar</td><td>R² = r² + (H/2)²</td></tr>
+    <tr><td>Konusga tashqi shar</td><td>R = l²/(2H)</td></tr>
+    <tr><td>Konusga ichki shar</td><td>ρ = r·H/(r + l) (o'q kesimi uchburchagining r = S/p)</td></tr>
+  </table></div>
+  <p class="mz-note">Fazoviy masalani tekislikka keltiring: <b>o'q kesimini</b> chizing. Silindr + shar → kvadrat/to'g'ri to'rtburchak va aylana; konus + shar → teng yonli uchburchak va unga ichki/tashqi aylana; kub + shar → diagonal kesim.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">Qirrasi 8 kubga ichki va tashqi chizilgan sharlar radiuslari.</p>
+    <ol class="mz-steps">
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2702em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5842em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">4</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: 4 va 4√3.</div>
   </div>
-  <div class="xossa">
-    <h3>Xossa 2 — shar va silindr, konus, piramida, prizma</h3>
-    
-    <p class="formula">Sharga tashqi chizilgan silindrning o'q kesimi kvadrat: H = 2R, r = R. Konusga ichki chizilgan sharning markazi konus balandligida yotadi, radiusi esa o'q kesimi uchburchagiga ichki chizilgan aylana radiusiga teng: r = S/p (S — o'q kesimining yuzi, p — uning yarim perimetri). Piramidaga tashqi shar chizish uchun uning asosiga tashqi aylana chizish mumkin bo'lishi kerak; prizmaga tashqi shar chizish uchun esa prizma to'g'ri bo'lishi va asosiga tashqi aylana chizish mumkin bo'lishi kerak.</p>
-    <div class="namunaviy">
-      <span class="tag">Namunaviy yechim</span>
-      <p class="savol">1-misol: Konusning asos radiusi 3, balandligi H = 4. Yasovchisini va konusga ichki chizilgan sharning radiusini toping.</p>
-      <p class="yechim">l = √(9 + 16) = 5
-O'q kesimi: S = ½·6·4 = 12, p = (5 + 5 + 6)/2 = 8
-r = S/p = 12/8 = 1,5</p>
-    </div>
-    <p>Mustaqil ishlash uchun:</p>
-    <ol class="mashqlar" start="2"><li>Radiusi R = 7 bo'lgan sharga tashqi chizilgan silindrning balandligini toping.</li><li>Konusning asos radiusi r = 6, balandligi H = 8. Yasovchisini toping.</li><li>Muntazam tetraedrning qirrasi 6 ga teng. Uning balandligini toping.</li><li>Shar diametri 10 ga teng. Sharga ichki chizilgan kubning fazoviy diagonalini toping.</li></ol>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">Radiusi 5 sharga tashqi chizilgan kub qirrasi va hajmi.</p>
+    <ol class="mz-steps">
+      <li><span>a = 2r = 10, V = 1000.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 10; 1000.</div>
   </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">Shar diametri 12. Sharga ichki chizilgan kub qirrasi va hajmi.</p>
+    <ol class="mz-steps">
+      <li><span>Kub diagonali = shar diametri: a√3 = 12 ⇒ a = 4√3.</span></li>
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">4</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">3</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord">192</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: 4√3; 192√3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">r = 3, H = 8 silindrga tashqi chizilgan shar radiusi.</p>
+    <ol class="mz-steps">
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1266em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9134em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.8734em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1266em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: 5.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">Konusda r = 6, H = 8. Unga ichki chizilgan shar radiusi.</p>
+    <ol class="mz-steps">
+      <li><span>O'q kesimi: asos 12, yon tomonlar l = 10. S = ½ · 12 · 8 = 48, p = (10 + 10 + 12)/2 = 16.</span></li>
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2408em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">p</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">16</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">48</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: 3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Qirrasi 10 kubga ichki chizilgan shar. Shar kub hajmining necha foizini egallaydi (π ≈ 3,14)?</p>
+    <ol class="mz-steps">
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">shar</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">125</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">523</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">3</span></span></span></span></li>
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1000</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">523</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9444em;vertical-align:-0.1944em;"></span><span class="mord">52</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">3%</span></span></span></span> (aniq: π/6)</li>
+    </ol>
+    <div class="mz-ans">Javob: ≈ 52%.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Kubga tashqi sharda yoq diagonalini olish.</b> Kerakli — fazoviy diagonal a√3.</li>
+    <li><b>Diametr va radiusni adashtirish.</b> Diagonal = <b>diametr</b> = 2R.</li>
+    <li><b>Silindrga tashqi sharda H ni yarmiga bo'lmaslik.</b> R² = r² + (H/2)².</li>
+    <li><b>Chizmasiz yechishga urinish.</b> O'q kesimi masalani tekislikdagi masalaga aylantiradi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>«Ichki chizilgan shar — urinadi», «tashqi chizilgan shar — uchlardan o'tadi» deb yozib oling.</li>
+    <li>Kub uchun uchta radius: a/2 (yoqlarga), a√2/2 (qirralarga), a√3/2 (uchlarga).</li>
+    <li>Konusga ichki shar = o'q kesimi uchburchagiga ichki aylana: ρ = S/p.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>Qirrasi 10 kubga ichki chizilgan shar radiusi? &nbsp;A) 10 &nbsp;B) 5 &nbsp;C) 5√3 &nbsp;D) 5√2</li>
+    <li>Kubga tashqi chizilgan shar radiusi 3√3. Kub qirrasi? &nbsp;A) 3 &nbsp;B) 6 &nbsp;C) 9 &nbsp;D) 3√3</li>
+    <li>Shar silindrga ichki chizilgan, R = 4. Silindr hajmi? &nbsp;A) 64π &nbsp;B) 128π &nbsp;C) 32π &nbsp;D) 256π/3</li>
+    <li>O'lchamlari 2, 3, 6 parallelepipedga tashqi shar radiusi? &nbsp;A) 7 &nbsp;B) 3,5 &nbsp;C) 11 &nbsp;D) 6</li>
+    <li>Kubga ichki va tashqi sharlar radiuslari nisbati? &nbsp;A) 1 : 2 &nbsp;B) 1 : √2 &nbsp;C) 1 : √3 &nbsp;D) 1 : 3</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b></p>
+    <p><b>2) B.</b> a√3/2 = 3√3.</p>
+    <p><b>3) B.</b> r = 4, H = 8: π · 16 · 8.</p>
+    <p><b>4) B.</b> diagonal 7, R = 3,5.</p>
+    <p><b>5) C.</b> (a/2) : (a√3/2).</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>Qirrasi 6 kubga ichki chizilgan shar hajmi?</li>
+        <li>R = 7 sharga tashqi chizilgan kub qirrasi?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>Qirrasi 2 kubga tashqi chizilgan shar sirti?</li>
+        <li>r = 5, H = 24 silindrga tashqi shar radiusi?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>Konus r = 5, H = 12. Ichki chizilgan shar radiusi?</li>
+        <li>Konus r = 6, H = 8. Tashqi chizilgan shar radiusi?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) r = 3, V = 36π; 2) 14.</p>
+    <p><b>B:</b> 1) R = √3, S = 12π; 2) √(25 + 144) = 13.</p>
+    <p><b>C:</b> 1) l = 13, S = 60, p = 18 ⇒ ρ = 10/3; 2) R = l²/(2H) = 100/16 = 6,25.</p>
+  </details>
+</div>
+
+</div>
 </template>
   <a class="back-top" href="#toc5">&uarr; Mundarijaga qaytish</a>
 </section>
 <section class="topic" id="t82">
   <h2><span class="t-num">82.</span> Dekart koordinatalari (tekislikda)</h2>
 <template class="mz-tb">
-  <div class="xossa">
-    <h3>Formula 1 — ikki nuqta orasidagi masofa, kesma o'rtasi, simmetrik nuqtalar</h3>
-    <svg viewBox="0 0 220 140" width="220" height="140" style="max-width:100%;display:block;margin:8px auto" fill="none" stroke="#6a5af9" stroke-width="2" font-family="sans-serif" font-size="12"><line x1="20" y1="70" x2="200" y2="70"/><line x1="110" y1="10" x2="110" y2="130"/><circle cx="160" cy="35" r="3" fill="#e67e22"/><line x1="110" y1="70" x2="160" y2="35" stroke="#e67e22"/><text x="204" y="66" fill="#333" stroke="none">x</text><text x="114" y="14" fill="#333" stroke="none">y</text><text x="164" y="34" fill="#333" stroke="none">A(x; y)</text></svg>
-    <p class="formula">Nuqtaning koordinatalari (x; y); koordinata o'qlari tekislikni I–IV choraklarga ajratadi. Ikki nuqta orasidagi masofa: d = √((x₂ − x₁)² + (y₂ − y₁)²). Kesma o'rtasi: ((x₁ + x₂)/2; (y₁ + y₂)/2). (x; y) nuqtaga simmetrik nuqtalar: Ox o'qiga nisbatan (x; −y), Oy o'qiga nisbatan (−x; y), koordinata boshiga nisbatan (−x; −y).</p>
-    <div class="namunaviy">
-      <span class="tag">Namunaviy yechim</span>
-      <p class="savol">1-misol: A(1; 2) va B(4; 6) nuqtalar orasidagi masofani va AB kesmaning o'rtasini toping.</p>
-      <p class="yechim">d = √((4 − 1)² + (6 − 2)²) = √(9 + 16) = 5
-Kesma o'rtasi: ((1 + 4)/2; (2 + 6)/2) = (2,5; 4)</p>
-    </div>
-    <p>Mustaqil ishlash uchun:</p>
-    <ol class="mashqlar" start="2"><li>A(0; 0) va B(5; 12) nuqtalar orasidagi masofani toping.</li><li>A(−2; 4) va B(6; 0) bo'lsa, AB kesmaning o'rtasini toping.</li><li>(3; −5) nuqtaga Ox o'qiga nisbatan simmetrik nuqtani toping.</li><li>(−4; 2) nuqtaga koordinata boshiga nisbatan simmetrik nuqtani toping.</li></ol>
+  <div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Dekart koordinatalar sistemasi</b> — kesishish nuqtasi O (koordinata boshi) bo'lgan ikki o'zaro perpendikulyar son o'qi: Ox (abssissa) va Oy (ordinata). Har bir nuqta juft son (x; y) bilan aniqlanadi. O'qlar tekislikni to'rtta chorakka bo'ladi.</p>
+  <div class="mz-fig" style="text-align:center;margin:10px 0"><svg viewBox="0 0 220 140" width="220" height="140" style="max-width:100%;display:block;margin:8px auto" fill="none" stroke="#6a5af9" stroke-width="2" font-family="sans-serif" font-size="12"><line x1="20" y1="70" x2="200" y2="70"/><line x1="110" y1="10" x2="110" y2="130"/><circle cx="160" cy="35" r="3" fill="#e67e22"/><line x1="110" y1="70" x2="160" y2="35" stroke="#e67e22"/><text x="204" y="66" fill="#333" stroke="none">x</text><text x="114" y="14" fill="#333" stroke="none">y</text><text x="164" y="34" fill="#333" stroke="none">A(x; y)</text></svg></div>
+  <div class="mz-table"><table>
+    <tr><th>Chorak</th><th>I</th><th>II</th><th>III</th><th>IV</th></tr>
+    <tr><td>Ishoralar (x; y)</td><td>(+; +)</td><td>(−; +)</td><td>(−; −)</td><td>(+; −)</td></tr>
+  </table></div>
+  <p><b>Hayotiy misol.</b> Xaritadagi joylashuv (GPS), shaxmat taxtasi (e4), kinoteatrdagi o'rin (qator, joy), kompyuter ekranidagi piksel — hammasi koordinatalar. Ikki shahar orasidagi to'g'ri masofa xaritada masofa formulasi bilan topiladi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Ikki nuqta orasidagi masofa</span><div class="mz-m"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.2561em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9839em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9439em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2561em;"><span></span></span></span></span></span></span></span></span></span></div></div>
+    <div class="mz-f"><span class="mz-fl">Kesma o'rtasi</span><div class="mz-m"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">;</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></span></div></div>
+    <div class="mz-f"><span class="mz-fl">Koordinata boshigacha</span><div class="mz-m"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.2333em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0067em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9667em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2333em;"><span></span></span></span></span></span></span></span></span></span></div></div>
+    <div class="mz-f"><span class="mz-fl">Aylana tenglamasi</span><div class="mz-m"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div></div>
+    <div class="mz-f"><span class="mz-fl">To'g'ri chiziq</span><div class="mz-m"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div></div>
+    <div class="mz-f"><span class="mz-fl">Kesmani λ nisbatda bo'lish</span><div class="mz-m"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">λ</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">λ</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div></div>
   </div>
-  <div class="xossa">
-    <h3>Formula 2 — to'g'ri chiziq va aylana tenglamalari</h3>
-    
-    <p class="formula">To'g'ri chiziq tenglamasi: y = kx + b (k — burchak koeffitsiyenti, b — to'g'ri chiziqning Oy o'qi bilan kesishish nuqtasi ordinatasi). Markazi (a; b) nuqtada, radiusi r bo'lgan aylana tenglamasi: (x − a)² + (y − b)² = r². Parallel to'g'ri chiziqlarning burchak koeffitsiyentlari teng: k₁ = k₂; perpendikulyar to'g'ri chiziqlarda k₁·k₂ = −1.</p>
-    <div class="namunaviy">
-      <span class="tag">Namunaviy yechim</span>
-      <p class="savol">1-misol: y = 2x − 3 to'g'ri chiziqda x = 4 bo'lsa, y ni toping.</p>
-      <p class="yechim">y = 2·4 − 3 = 8 − 3 = 5</p>
-    </div>
-    <p>Mustaqil ishlash uchun:</p>
-    <ol class="mashqlar" start="2"><li>(x − 1)² + (y + 2)² = 25 aylananing markazi va radiusini toping.</li><li>y = 3x + 1 to'g'ri chiziqqa parallel to'g'ri chiziqning burchak koeffitsiyenti k ni toping.</li><li>y = 2x to'g'ri chiziqqa perpendikulyar to'g'ri chiziqning burchak koeffitsiyenti k ni toping.</li><li>Uchlari (0; 0), (6; 0) va (0; 4) nuqtalarda bo'lgan uchburchakning yuzini toping.</li></ol>
+  <div class="mz-table"><table>
+    <tr><th>A(x; y) ga simmetrik nuqta</th><th>Natija</th></tr>
+    <tr><td>Ox o'qiga nisbatan</td><td>(x; −y)</td></tr>
+    <tr><td>Oy o'qiga nisbatan</td><td>(−x; y)</td></tr>
+    <tr><td>Koordinata boshiga nisbatan</td><td>(−x; −y)</td></tr>
+    <tr><td>y = x to'g'ri chiziqqa nisbatan</td><td>(y; x)</td></tr>
+  </table></div>
+  <p class="mz-note">Parallel to'g'ri chiziqlarning k lari teng; perpendikulyar to'g'ri chiziqlarda k₁ · k₂ = −1. Ox o'qidagi nuqta: y = 0; Oy o'qidagi: x = 0.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">A(1; 2) va B(4; 6). AB uzunligi va o'rtasi.</p>
+    <ol class="mz-steps">
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1744em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8656em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">16</span></span></span><span style="top:-2.8256em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1744em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">;</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: 5; M(2,5; 4).</div>
   </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">A(3; −5) nuqtaga Ox, Oy va O ga nisbatan simmetrik nuqtalar.</p>
+    <ol class="mz-steps">
+      <li><span>Ox: (3; 5); Oy: (−3; −5); O: (−3; 5).</span></li>
+    </ol>
+    <div class="mz-ans">Javob: (3; 5), (−3; −5), (−3; 5).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">M(2; 3) — AB kesma o'rtasi, A(−1; 7). B ni toping.</p>
+    <ol class="mz-steps">
+      <li><span>x_B = 2 · 2 − (−1) = 5; y_B = 2 · 3 − 7 = −1.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: B(5; −1).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">(2; 5) va (6; 13) nuqtalardan o'tuvchi to'g'ri chiziq tenglamasi.</p>
+    <ol class="mz-steps">
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">13</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: y = 2x + 1.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">A(0; 0), B(4; 0), C(0; 3) uchburchak perimetri va yuzi.</p>
+    <ol class="mz-steps">
+      <li><span>AB = 4, AC = 3, BC = √(16 + 9) = 5.</span></li>
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">12</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: 12; 6.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Diametri uchlari A(−2; 1) va B(4; 9) bo'lgan aylana tenglamasi.</p>
+    <ol class="mz-steps">
+      <li><span>Markaz — o'rta nuqta (1; 5); diametr √(36 + 64) = 10 ⇒ R = 5.</span></li>
+      <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">5</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">25</span></span></span></span></li>
+    </ol>
+    <div class="mz-ans">Javob: (x − 1)² + (y − 5)² = 25.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Masofada ildizni unutish.</b> d² = 25 ⇒ d = 5.</li>
+    <li><b>Manfiy koordinatada ishora xatosi.</b> x₂ − x₁ = 4 − (−2) = 6.</li>
+    <li><b>O'rtada yig'indini 2 ga bo'lmaslik.</b></li>
+    <li><b>Ox ga simmetriyada x ni o'zgartirish.</b> Ox ga nisbatan faqat y ishorasi o'zgaradi.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Har doim kichik chizma chizing — chorak va ishoralar xatosi kamayadi.</li>
+    <li>Kesma uchini topish: B = 2M − A (har bir koordinata uchun).</li>
+    <li>Uchburchak turini tomonlar uzunligi bilan aniqlang (Pifagor teskari teoremasi).</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>A(0; 0) va B(5; 12) orasidagi masofa? &nbsp;A) 13 &nbsp;B) 17 &nbsp;C) 7 &nbsp;D) 12</li>
+    <li>(−4; 7) nuqta qaysi chorakda? &nbsp;A) I &nbsp;B) II &nbsp;C) III &nbsp;D) IV</li>
+    <li>A(2; −3), B(−6; 5). AB o'rtasi? &nbsp;A) (−2; 1) &nbsp;B) (4; −4) &nbsp;C) (−4; 4) &nbsp;D) (−2; −1)</li>
+    <li>(2; −5) ga koordinata boshiga nisbatan simmetrik nuqta? &nbsp;A) (−2; 5) &nbsp;B) (2; 5) &nbsp;C) (−2; −5) &nbsp;D) (−5; 2)</li>
+    <li>(x − 3)² + (y + 2)² = 16 aylana markazi va radiusi? &nbsp;A) (3; −2), 4 &nbsp;B) (−3; 2), 4 &nbsp;C) (3; −2), 16 &nbsp;D) (−3; 2), 16</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) A.</b> √(25 + 144).</p>
+    <p><b>2) B.</b> (−; +).</p>
+    <p><b>3) A.</b> ((2 − 6)/2; (−3 + 5)/2).</p>
+    <p><b>4) A.</b></p>
+    <p><b>5) A.</b> R = √16.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>A(−3; 4) va O orasidagi masofa?</li>
+        <li>A(1; 1), B(7; 9). AB o'rtasi?</li>
+        <li>(5; −2) ga Oy o'qiga simmetrik nuqta?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>A(2; 3), B(10; 9). AB uzunligi?</li>
+        <li>(1; 4) va (3; 10) dan o'tuvchi to'g'ri chiziq tenglamasi?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>Ox o'qida A(1; 4) va B(7; 2) dan teng uzoqlikdagi nuqta?</li>
+        <li>Markazi (2; −1), (5; 3) nuqtadan o'tuvchi aylana tenglamasi?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 5; 2) (4; 5); 3) (−5; −2).</p>
+    <p><b>B:</b> 1) √(64 + 36) = 10; 2) y = 3x + 1.</p>
+    <p><b>C:</b> 1) (x − 1)² + 16 = (x − 7)² + 4 ⇒ 12x = 36 ⇒ (3; 0); 2) R² = 9 + 16 = 25: (x − 2)² + (y + 1)² = 25.</p>
+  </details>
+</div>
+
+</div>
 </template>
   <a class="back-top" href="#toc5">&uarr; Mundarijaga qaytish</a>
 </section>
