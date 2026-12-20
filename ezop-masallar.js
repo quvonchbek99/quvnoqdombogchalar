@@ -2682,5 +2682,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Yerni mehnat bilan ekib, undan hosil olishda", "Tuproq ostidan eski oltin tangalarni qazib olishda", "Akasining topgan oltinini meros qilib olishda"],
     javob: 0,
     izoh: "Dehqon 'oltin' deganda mehnat bilan olinadigan hosilni nazarda tutgan. Kichik o'g'il yerni haydab, ekin ekkani uchun boylikka erishdi, katta aka esa faqat qazish bilan ovora bo'lib, hosil olmadi."
+  },
+  {
+    id: "ez-327", mavzu: "ahloq", sarlavha: "Ikki sayohatchi va bolta",
+    matn: "Ikki do'st yo'lda ketayotib, yerdan bolta topib olishdi. Birinchisi quvonchdan: \"Biz bolta topdik!\" deb baqirdi. Ikkinchisi esa: \"Egasi topilguncha uni o'zimizniki deb da'vo qilmaymiz\" dedi. Ko'p o'tmay bolta egasi yetib kelib, boltani kim olganini so'radi. Birinchi do'st darhol do'stini ko'rsatib: \"Bu bolta u oldi, men emas!\" dedi.",
+    savol: "Birinchi do'st nima uchun yomon ish qildi?",
+    variantlar: ["Chunki u o'z aybini do'stiga yuklab, qiyin paytda haqiqatni yashirdi", "Chunki u boltani juda yaxshi ko'rardi", "Chunki u bolta egasidan qo'rqmasdi"],
+    javob: 0,
+    izoh: "Birinchi do'st quvonchda do'stini sherik qilib olgani holda, qiyin paytda uni himoya qilmay, aybni unga ag'dardi. Haqiqatni yashirish va boshqani gunohkor qilish do'stlikni buzadi."
   }
 ];
