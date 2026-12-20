@@ -93,9 +93,25 @@ function boshla(d) {
   if (r.getResponseCode() !== 200) throw new Error('Drive sessiyasi ochilmadi (' + r.getResponseCode() + ')');
   var h = r.getAllHeaders(), loc = h.Location || h.location;
   if (!loc) throw new Error('Drive sessiya manzilini bermadi');
+  if (/ zaxira$/.test(String(d.guruh || ''))) zaxiraTozala(String(d.guruh));
   var kalit = Utilities.getUuid();
   CacheService.getScriptCache().put('s_' + kalit, JSON.stringify({ loc: loc, hajm: hajm, tur: d.tur || '' }), 21600);
   return { ok: true, sessiya: kalit, bolak: 8 * 1024 * 1024 };
+}
+
+/** Sayt zaxiralari (masalan «kuvonch.uz zaxira»): eng yangi ZAXIRA_SONI ta sana papkasi qoladi,
+ *  eskilari savatga (Trash) tashlanadi — u yerdan 30 kun ichida qaytarish mumkin. */
+var ZAXIRA_SONI = 12;
+function zaxiraTozala(guruh) {
+  try {
+    var it = ildiz().getFoldersByName(toza(guruh));
+    if (!it.hasNext()) return 0;
+    var p = it.next(), f = p.getFolders(), r = [];
+    while (f.hasNext()) r.push(f.next());
+    r.sort(function (a, b) { return b.getDateCreated() - a.getDateCreated(); });
+    r.slice(ZAXIRA_SONI).forEach(function (x) { x.setTrashed(true); });
+    return Math.max(0, r.length - ZAXIRA_SONI);
+  } catch (e) { return 0; }
 }
 
 function bolak(d) {
