@@ -1239,9 +1239,9 @@ async function viaKey(h, onPart, xo) {
 }
 function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 /* ---- Saytning tayyor savollar bazasi (viktorina bilan umumiy): har fan, har sinf ---- */
-var FANLAR = [["mix", "🎲 Aralash fanlar"], ["fizika", "⚛️ Fizika"], ["kimyo", "🧪 Kimyo"], ["biologiya", "🧬 Biologiya"], ["geografiya", "🌍 Geografiya"], ["tarix", "📜 Tarix"], ["informatika", "💻 Informatika"], ["ona", "📝 Ona tili"], ["adabiyot", "📖 Adabiyot"], ["huquq", "⚖️ Huquq"], ["iqtisod", "💰 Iqtisodiyot"], ["astronomiya", "🔭 Astronomiya"], ["ekologiya", "🌱 Ekologiya"], ["tarbiya", "🤝 Tarbiya"], ["chqbt", "🎖️ ChQBT"], ["sport", "🏃 Jismoniy tarbiya"]];
+var FANLAR = [["mix", "🎲 Aralash fanlar"], ["fizika", "⚛️ Fizika"], ["kimyo", "🧪 Kimyo"], ["biologiya", "🧬 Biologiya"], ["geografiya", "🌍 Geografiya"], ["tarix", "📜 Tarix"], ["informatika", "💻 Informatika"], ["ona", "📝 Ona tili"], ["adabiyot", "📖 Adabiyot"], ["huquq", "⚖️ Huquq"], ["iqtisod", "💰 Iqtisodiyot"], ["astronomiya", "🔭 Astronomiya"], ["ekologiya", "🌱 Ekologiya"], ["tarbiya", "🤝 Tarbiya"], ["chqbt", "🎖️ ChQBT"], ["sport", "🏃 Jismoniy tarbiya"], ["chizma", "✏️ Chizmachilik"], ["texnologiya", "🛠️ Texnologiya"], ["sanat", "🎨 San'at va musiqa"], ["nemis", "🇩🇪 Nemis tili"], ["fransuz", "🇫🇷 Fransuz tili"]];
 function rng(p, a, b) { var o = []; for (var i = a; i <= b; i++) o.push(p + i); return o; }
-var FAN_T = { fizika: rng("f", 1, 5), kimyo: rng("k", 1, 3), biologiya: rng("b", 1, 3), geografiya: rng("g", 1, 3), tarix: rng("h", 1, 3), informatika: rng("i", 1, 5), ona: rng("o", 1, 3), adabiyot: rng("ad", 1, 3), huquq: rng("hq", 1, 3), iqtisod: rng("iq", 1, 3), astronomiya: rng("as", 1, 3), ekologiya: rng("ek", 1, 3), tarbiya: rng("tb", 1, 3), chqbt: rng("cq", 1, 3), sport: rng("jt", 1, 3) };
+var FAN_T = { fizika: rng("f", 1, 5), kimyo: rng("k", 1, 3), biologiya: rng("b", 1, 3), geografiya: rng("g", 1, 3), tarix: rng("h", 1, 3), informatika: rng("i", 1, 5), ona: rng("o", 1, 3), adabiyot: rng("ad", 1, 3), huquq: rng("hq", 1, 3), iqtisod: rng("iq", 1, 3), astronomiya: rng("as", 1, 3), ekologiya: rng("ek", 1, 3), tarbiya: rng("tb", 1, 3), chqbt: rng("cq", 1, 3), sport: rng("jt", 1, 3), chizma: rng("cz", 1, 3) };
 var FAN_F = { f: "ka-fan-tabiiy.js", k: "ka-fan-tabiiy.js", i: "ka-fan-tabiiy.js", b: "ka-fan-ijtimoiy.js", g: "ka-fan-ijtimoiy.js", h: "ka-fan-ijtimoiy.js", o: "ka-fan-ijtimoiy.js" };
 function sinfN() { return C.sinf.charAt(0) === "t" ? 12 : +C.sinf || 7; }
 /* ---- Matematika: saytdagi BARCHA mavzular (A1–A8, 1–102-mavzular, 1–11-sinf modullari) — viktorina bilan bir xil generatorlar ---- */
@@ -1279,14 +1279,14 @@ function bankSpec() {
   else if (m === "en") { t = k <= 6 ? ["e1"] : k <= 9 ? ["e1", "e2"] : ["e2", "e3"]; f.push("ka-savollar-fanlar.js"); }
   else if (m === "ru") { t = rng("r", 1, 6); f.push("ka-savollar-fanlar.js"); }
   else if (m === "free") {
-    var keys = C.fan && FAN_T[C.fan] ? [C.fan] : Object.keys(FAN_T);
+    var keys = C.fan && FAN_T[C.fan] ? [C.fan] : C.fan && C.fan !== "mix" ? [] : Object.keys(FAN_T); // bazasi yo'q fan (nemis, fransuz…) — savollarni AI o'zi tuzadi
     keys.forEach(function (x) { t = t.concat(FAN_T[x]); });
     t.forEach(function (id) { var pre = id.replace(/\d+$/, ""), file = FAN_F[pre] || "ka-fan-maktab.js"; if (f.indexOf(file) < 0) f.push(file); });
   }
   return { t: t, f: f };
 }
 var BANK = { key: "", ids: [], p: null };
-if (Q.get("fan") && (FAN_T[Q.get("fan")] || Q.get("fan") === "mix")) C.fan = Q.get("fan");
+if (Q.get("fan") && FANLAR.some(function (x) { return x[0] === Q.get("fan"); })) C.fan = Q.get("fan");
 function loadJs(src) { return new Promise(function (res) { var el = document.createElement("script"); el.src = src + "?v=20261110k"; el.async = false; el.onload = res; el.onerror = res; setTimeout(res, 20000); document.head.appendChild(el); }); }
 var LOADED = {};
 function bankKey() { return C.mode + "|" + C.sinf + "|" + C.fan + "|" + (C.mode === "math" && C.mt ? C.mt.id : ""); }
@@ -1485,9 +1485,10 @@ function sysPrompt(xo) {
     if (shv) base.push(KuviSheva.gapir(shv));
     else { try { var su = cur().h.filter(function (x) { return x.r === "u"; }).slice(-2).map(function (x) { return x.t; }).join("\n"), sid = KuviSheva.aniqla(su.slice(-1200)); if (sid) base.push(KuviSheva.yordam(sid)); } catch (e) {} }
   }
+  base.push("XAVFSIZLIK: yong'in, tok urishi, zaharlanish, jarohat kabi savollarda faqat rasmiy xavfsizlik qoidalarini ayt (darhol xavfsiz joyga chiq, kattalarga xabar ber, 101 — yong'in, 103 — tez yordam, 102 — militsiya, 112 — yagona xizmat). Xavfli maslahat berma. ANIQLIK: muallif, sana, joy, raqamni aniq bilmasang — to'qima, «aniq bilmayman, darslikdan tekshiraylik» de.");
   if (C.name) base.push("O'quvchining ismi: " + C.name + ". Unga ba'zan ismi bilan murojaat qil (har gal emas).");
   else base.push("O'quvchining ismini hali bilmaysan. Mos paytda ismini so'ra. Ismini aytsa, javobing boshida, kayfiyat tegidan keyin [ism:ISMI] tegini yoz (masalan: [happy] [ism:Ali] Tanishganimdan xursandman, Ali!).");
-  if (C.mode === "free" && C.fan && C.fan !== "mix") { var fn = FANLAR.filter(function (x) { return x[0] === C.fan; })[0]; if (fn) base.push("Tanlangan fan: " + fn[1].replace(/^\S+\s/, "") + " — misollarni ko'proq shu fandan ber, lekin o'quvchi boshqa narsa so'rasa ham to'liq javob ber."); }
+  if (C.mode === "free" && C.fan && C.fan !== "mix") { var fn = FANLAR.filter(function (x) { return x[0] === C.fan; })[0]; if (fn) base.push("Tanlangan fan: " + fn[1].replace(/^\S+\s/, "") + " — misollarni ko'proq shu fandan ber, lekin o'quvchi boshqa narsa so'rasa ham to'liq javob ber." + (FAN_T[C.fan] ? "" : " Bu fan uchun tayyor savollar bazasi yo'q: mashq so'ralsa, shu fandan sinfga mos savolni o'zing tuz.")); }
   var cq = cur().st && cur().st.cur; if (cq && cq.q) base.push("Hozir o'quvchiga berilgan savol: " + cq.q + (cq.k === "mc" ? " (to'g'ri javob: " + cq.a + ")" : cq.a != null ? " (to'g'ri javob: " + (Array.isArray(cq.a) ? cq.a[0] : cq.a) + ")" : "") + ". Javobni o'quvchi o'zi topishiga yordam ber: to'g'ri javobni o'quvchi topmaguncha yoki «bilmayman» demaguncha uni hech qanday shaklda aytma — tirnoq ichida ham, savol ichida ham, «… deb yoz» deb ham.");
   // Suhbat bosqichi: avval tanishuv va qiziqishlar, keyin ularga bog'langan dars
   var c0 = cur(), uN = c0.h.filter(function (x) { return x.r === "u"; }).length;
@@ -1503,11 +1504,12 @@ function sysPrompt(xo) {
 
 /* ================= Fikrlash bo'limi: Kuvi nimani o'ylayotgani va necha soniya o'ylagani ================= */
 // AI chuqur rejimda javobdan oldin [fikr] … [/fikr] yozadi — u ekranda ko'rinadi, ovozda o'qilmaydi
-var FK_OPEN = /^\s*(\[(?:neutral|happy|love|think|strict|jealous|sad|wow|laugh|cry|shy|wink)\]\s*)?[\[<]\s*fikr\s*[\]>]\s*/i, FK_CLOSE = /[\[<]\s*\/\s*fikr\s*[\]>]/i;
+var FK_OPEN = /^\s*(\[(?:neutral|happy|love|think|strict|jealous|sad|wow|laugh|cry|shy|wink)\]\s*)?[\[<]\s*fiki?r\s*[\]>]\s*/i, FK_CLOSE = /[\[<]\s*\/\s*fiki?r\s*[\]>]/i;
 var FK_MOOD = /\n\s*(\[(?:neutral|happy|love|think|strict|jealous|sad|wow|laugh|cry|shy|wink)\])/i;
 function splitFikr(full, final) {
   full = String(full || "");
-  var m = FK_OPEN.exec(full); if (!m) return { th: null, ans: full };
+  var m = FK_OPEN.exec(full);
+  if (!m) { var c0 = FK_CLOSE.exec(full); if (c0) return { th: full.slice(0, c0.index), ans: full.slice(c0.index + c0[0].length).replace(/^\s+/, "") }; return { th: null, ans: full }; } // ochuvchi teg unutilgan
   var rest = full.slice(m[0].length), c = FK_CLOSE.exec(rest);
   if (c) return { th: rest.slice(0, c.index), ans: (m[1] || "") + rest.slice(c.index + c[0].length).replace(/^\s+/, "") };
   // yopuvchi teg unutilgan: yangi qatordagi kayfiyat tegidan javob boshlanadi
@@ -1607,7 +1609,8 @@ async function send(text, o) {
     await ensureBank(); if (gen !== askGen) return;
     if (!/(tushuntir|o'rgat|nima\b|nima degani|haqida (gapir|ayt|ma'lumot)|ayt(ib)? ber|explain)/i.test(text.replace(/[ʻʼ‘’`´]/g, "'"))) { forceLoc = true; c.st.go = 1; }
   }
-  var dressed = dressFrom(text), loc = forceLoc || (!o.img && B.local(text, bctx(c)));
+  var aiFan = C.mode === "free" && C.fan && C.fan !== "mix" && !FAN_T[C.fan] && chain()[0] !== "off"; // bazasi yo'q fan — savolni AI tuzadi
+  var dressed = dressFrom(text), loc = forceLoc || (!o.img && !aiFan && B.local(text, bctx(c)));
   var lvl = loc ? 0 : o.img ? 2 : deepLvl(text);
   deepNow = lvl > 0;
   fkStart(deepNow);
