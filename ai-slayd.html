@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI slayd yaratish — Kuvonch Academy</title>
-<meta name="description" content="Mavzuni yozing — bepul AI dars slaydlari, test va uy vazifasini tayyorlaydi. Kalitsiz, cheksiz. PPTX, PDF va JSON qilib yuklab oling, slaydlarni tahrirlang va namoyish qiling.">
+<meta name="description" content="Kuvi AI: mavzu, ism-familiya va guruhni yozing — dars slaydlari, test va uy vazifasi tayyor. Kalitsiz, kirishsiz. PPTX, PDF va JSON qilib yuklab oling, slaydlarni tahrirlang va namoyish qiling.">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="icon-192.png">
 <link rel="canonical" href="https://kuvonch.uz/ai-slayd.html">
@@ -234,16 +234,25 @@ textarea{resize:vertical;min-height:64px}
 </header>
 
 <section class="hero">
-<h1>Mavzuni yozing — dars slaydlari tayyor</h1>
-<p>Bepul AI slaydlar, test va uy vazifasini tuzadi. Kalit kerak emas, cheklov yo'q. Keyin har bir slaydni tahrirlaysiz, sinfda namoyish qilasiz va PPTX, PDF yoki JSON qilib saqlaysiz.</p>
+<h1>Kuvi AI — mavzuni yozing, slaydlar tayyor</h1>
+<p>Mavzu, ism-familiya va guruh (sinf) — shu yetarli. Kuvi AI kerakli miqdorda slayd, test va uy vazifasini o'zi tuzadi. Kirish ham, kalit ham kerak emas. Keyin har bir slaydni tahrirlaysiz, sinfda namoyish qilasiz va PPTX, PDF yoki JSON qilib saqlaysiz.</p>
 </section>
 
 <section class="card" id="formCard" aria-label="Slayd buyurtmasi">
+<label class="lbl" for="mavzu">1. Mavzu</label>
+<input type="text" id="mavzu" list="mavzular" maxlength="160" autocomplete="off" placeholder="Masalan: Pifagor teoremasi, Fotosintez, Present Simple">
+<datalist id="mavzular"></datalist>
+<div class="row">
+ <div><label class="lbl" for="ism">2. Ism-familiya</label>
+  <input type="text" id="ism" maxlength="60" autocomplete="name" placeholder="Masalan: Aliyev Sardor"></div>
+ <div><label class="lbl" for="guruh">3. Guruh yoki sinf</label>
+  <input type="text" id="guruh" maxlength="40" autocomplete="off" placeholder="Masalan: 05-25 yoki 9-«A» sinf"></div>
+</div>
+<p class="hint" style="margin:8px 0 0;font-size:13px;color:var(--dim)">Ism va guruh birinchi slaydga «Tayyorladi: …» bo'lib yoziladi. Qolgan sozlamalarni Kuvi o'zi tanlaydi.</p>
+<details class="adv" id="advBox" style="margin-top:12px">
+<summary style="cursor:pointer;font-weight:700;color:var(--dim);min-height:36px;display:flex;align-items:center">⚙️ Qo'shimcha sozlamalar (ixtiyoriy)</summary>
 <div class="form-grid">
  <div>
-  <label class="lbl" for="mavzu">Mavzu</label>
-  <input type="text" id="mavzu" list="mavzular" maxlength="160" autocomplete="off" placeholder="Masalan: Pifagor teoremasi, Fotosintez, Present Simple">
-  <datalist id="mavzular"></datalist>
   <div class="row">
    <div><label class="lbl" for="fan">Fan</label>
     <select id="fan"><option>Matematika</option><option>Algebra</option><option>Geometriya</option><option>Fizika</option><option>Kimyo</option><option>Biologiya</option><option>Informatika</option><option>Tarix</option><option>Geografiya</option><option>Ona tili va adabiyot</option><option>Ingliz tili</option><option>Rus tili</option><option>Boshqa</option></select></div>
@@ -253,7 +262,8 @@ textarea{resize:vertical;min-height:64px}
     <select id="til"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select></div>
   </div>
   <label class="lbl" for="soni">Slaydlar soni</label>
-  <div class="rng"><input type="range" id="soni" min="5" max="20" value="10"><output id="soniV" for="soni">10</output></div>
+  <label class="chip" style="display:inline-block;margin-bottom:6px"><input type="checkbox" id="soniAuto" checked><span>Avto — Kuvi mavzuga qarab tanlaydi</span></label>
+  <div class="rng"><input type="range" id="soni" min="5" max="20" value="10" disabled><output id="soniV" for="soni">Avto</output></div>
  </div>
  <div>
   <span class="lbl" id="uslubL">Uslub</span>
@@ -276,8 +286,8 @@ textarea{resize:vertical;min-height:64px}
 
 <fieldset class="eng">
  <legend>Qaysi yordamchi tayyorlasin</legend>
- <label class="eng-o"><input type="radio" name="eng" value="puter" checked><b>Bepul AI (Puter)<span class="tag">tavsiya</span></b>
-  <small>Kalit kerak emas. Birinchi marta Puter bepul akkaunt ochishni so'raydi (karta kerak emas) — so'rovlar sizning bepul limitingizdan ketadi, saytga kalit kerak bo'lmaydi.</small></label>
+ <label class="eng-o"><input type="radio" name="eng" value="kuvi" checked><b>🤖 Kuvi AI<span class="tag">tavsiya</span></b>
+  <small>Kuvonch Academy'ning o'z AI'si. Kirish, akkaunt va kalit kerak emas — shunchaki bosing.</small></label>
  <label class="eng-o"><input type="radio" name="eng" value="gemini"><b>Gemini</b>
   <small>O'zingizning bepul Gemini kalitingiz yoki Worker manzili bilan ishlaydi.</small></label>
  <label class="eng-o"><input type="radio" name="eng" value="offline"><b>Oflayn<span class="tag off">AI'siz</span></b>
@@ -288,16 +298,16 @@ textarea{resize:vertical;min-height:64px}
   <label class="lbl" for="gWorker">Yoki Worker manzili</label>
   <input type="url" id="gWorker" autocomplete="off" placeholder="https://kuvonch-ai.xxx.workers.dev">
   <p>Bepul kalit: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
-  <p>⚠️ Kalit kuvonch.uz serveriga yuborilmaydi, faqat shu brauzer xotirasida turadi. Ammo bu mutlaq xavfsizlik emas: shu qurilmaga kira oladigan odam yoki zararli brauzer kengaytmasi uni o'qishi mumkin. Shuning uchun <b>umumiy kompyuterda kalit kiritmang</b>, ishingiz tugagach uni o'chiring va Google AI Studio'da kalitga kunlik limit qo'ying. Kalit kerak bo'lmasligi uchun «Bepul AI (Puter)» rejimini tanlang.</p>
+  <p>⚠️ Kalit kuvonch.uz serveriga yuborilmaydi, faqat shu brauzer xotirasida turadi. Ammo bu mutlaq xavfsizlik emas: shu qurilmaga kira oladigan odam yoki zararli brauzer kengaytmasi uni o'qishi mumkin. Shuning uchun <b>umumiy kompyuterda kalit kiritmang</b>, ishingiz tugagach uni o'chiring va Google AI Studio'da kalitga kunlik limit qo'ying. Kalit kerak bo'lmasligi uchun «Kuvi AI» rejimini tanlang.</p>
   <p><button type="button" id="gKeyDel" class="btn gh" style="padding:6px 10px;font-size:13px">Kalitni shu brauzerdan o'chirish</button></p>
   <p id="quota" hidden></p>
  </div>
 </fieldset>
+</details>
 
 <div class="go-row">
  <button class="btn" id="go" type="button">✨ Slaydlarni tayyorlash</button>
  <button class="btn gh" id="blank" type="button">Bo'sh slayddan boshlash</button>
- <button class="btn gh" id="loginPuter" type="button" hidden>Puter'ga kirish</button>
 </div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 </section>
@@ -348,7 +358,6 @@ textarea{resize:vertical;min-height:64px}
      <input type="text" id="imgQ" placeholder="Rasm uchun so'z (inglizcha yaxshiroq)" aria-label="Rasm qidiruvi">
      <button class="btn gh sm" id="imgFind" type="button">Rasm topish</button>
      <button class="btn gh sm" id="imgOff" type="button">Rasmsiz</button>
-     <button class="btn gh sm" id="imgAi" type="button">AI rasm (Puter)</button>
     </div>
     <label class="lbl" for="notes" style="margin:0">Ma'ruzachi izohi (namoyishda ko'rinmaydi)</label>
     <textarea id="notes" rows="3" placeholder="Bu slaydda nima deyishingiz kerak…"></textarea>
@@ -387,7 +396,7 @@ var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){ret
 var DEFAULT_WORKER="";
 var FREE=3, LS_USED="ka.ai.used", LS_CFG="ka.ai.cfg", LS_DECKS="ka.slayd.decks", LS_PREF="ka.slayd.pref";
 var PPTX_URLS=["https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js","https://unpkg.com/pptxgenjs@4.0.1/dist/pptxgen.bundle.js"];
-var PUTER_URL="https://js.puter.com/v2/";
+var KUVI_SERVER="https://kuvi-ovoz.quvonchmash12.workers.dev";
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -604,7 +613,7 @@ function normalize(j,opt){
   d.slides.push(s);
  });
  if(!d.slides.length||d.slides[0].layout!=="title")d.slides.unshift({id:uid(),layout:"title",title:d.title,subtitle:d.subtitle,bullets:[],notes:"",image_query:""});
- d.slides[0].meta=[opt.fan,opt.sinf].filter(Boolean).join(" · ");
+ d.slides[0].meta=metaLine(opt);
  (Array.isArray(j.test)?j.test:Array.isArray(j.quiz)?j.quiz:[]).forEach(function(q){
   if(!q||typeof q!=="object")return;
   var o=arr(q.options||q.variants||q.choices).map(function(t){return t.replace(/^[A-Da-d][\).:]\s+/,"")}).slice(0,4);
@@ -622,18 +631,19 @@ function normalize(j,opt){
  return d;
 }
 
+function metaLine(o){var a=[];if(o.ism)a.push((o.lang==="ru"?"Подготовил(а): ":o.lang==="en"?"By ":"Tayyorladi: ")+o.ism);if(o.guruh)a.push(o.guruh);else if(o.sinf)a.push(o.sinf);if(o.fan&&o.fan!=="Boshqa")a.push(o.fan);return a.join(" · ")}
 /* ---------- AI so'rovi ---------- */
 var LANGN={uz:"Uzbek (Latin script, use the ASCII apostrophe in o', g')",ru:"Russian",en:"English"};
 var STYLE={talimiy:"clear and educational, step by step",qiziqarli:"fun and engaging for teenagers: real-life hooks, surprising facts, light humour",ilmiy:"popular-science: precise facts, real examples, a bit of history"};
 function buildPrompt(o){
  var parts=[
  "You are an expert "+o.fan+" teacher. Make a lesson slide deck.",
- "Topic: \""+o.topic+"\". Audience: "+o.sinf+". Style: "+STYLE[o.style]+".",
+ "Topic: \""+o.topic+"\". Audience: "+(o.guruh?o.guruh+" ("+o.sinf+")":o.sinf)+". Style: "+STYLE[o.style]+".",
  "Write ALL text in "+LANGN[o.lang]+" (except image_query, which must be 2-4 English keywords for a Wikimedia Commons photo search).",
  o.extra?"Teacher's wish: "+o.extra:"",
  "Return ONLY one valid JSON object (no markdown, no code fences, no comments) with this schema:",
  '{"title":"","subtitle":"","slides":[{"layout":"title|bullets|two|image|formula|quote|summary|qa","title":"","bullets":["short point"],"notes":"","image_query":"","formula":"","left_title":"","left":[],"right_title":"","right":[],"quote":"","author":""}],"test":[{"q":"","options":["","","",""],"answer":0,"explain":""}],"homework":[""]}',
- "Rules: exactly "+o.n+" slides. Slide 1 layout \"title\". Last slide layout \"summary\". Mix layouts: use \"formula\" for key formulas (formula field, plain text with Unicode like x², √, π, ≤), \"two\" for comparisons (left/right lists), \"image\" where a photo helps, \"qa\" for a question (title=question, bullets=answer), \"quote\" for a famous saying. 3-5 bullets per slide, each under 14 words. Include at least one worked example with concrete numbers if the subject is math or science. Omit fields you do not use.",
+ "Rules: "+(o.n?"exactly "+o.n+" slides":"choose the number of slides the topic really needs, between 8 and 14")+". Slide 1 layout \"title\". Last slide layout \"summary\". Mix layouts: use \"formula\" for key formulas (formula field, plain text with Unicode like x², √, π, ≤), \"two\" for comparisons (left/right lists), \"image\" where a photo helps, \"qa\" for a question (title=question, bullets=answer), \"quote\" for a famous saying. 3-5 bullets per slide, each under 14 words. Include at least one worked example with concrete numbers if the subject is math or science. Omit fields you do not use.",
  o.notes?"notes: 1-3 sentences the teacher says on that slide.":"notes: empty string.",
  o.images?"Give image_query for title and image slides.":"image_query: empty string.",
  o.test?"test: exactly "+o.testN+" multiple-choice questions, 4 options each, answer = index 0-3 of the correct option, vary the correct position, explain in one sentence.":"test: [].",
@@ -642,52 +652,21 @@ function buildPrompt(o){
  return parts.filter(Boolean).join("\n");
 }
 
-/* ---------- 1) Puter (bepul, kalitsiz) ---------- */
-function puterText(r){
- if(r==null)return "";if(typeof r==="string")return r;
- var m=r.message||r, c=m&&m.content;
- if(typeof c==="string")return c;
- if(Array.isArray(c))return c.map(function(p){return typeof p==="string"?p:(p&&(p.text||(p.content&&String(p.content))))||""}).join("");
- if(typeof r.text==="string")return r.text;
- var s=String(r);return s==="[object Object]"?"":s;
-}
+/* ---------- 1) Kuvi AI (kuvi-ovoz Worker /chat — kalitsiz, kirishsiz) ---------- */
 function errText(e){return String(e&&(e.error&&(e.error.message||e.error)||e.message||e.code)||e)}
-async function puterReady(){
- if(!window.puter||!window.puter.ai){
-  setStatus("Bepul AI ulanmoqda…",1);
-  await loadScript(PUTER_URL);
-  for(var i=0;i<40&&!(window.puter&&window.puter.ai);i++)await wait(100);
-  if(!window.puter||!window.puter.ai)throw new Error("Puter yuklanmadi — internetni tekshiring");
- }
- var a=window.puter.auth;
- if(a&&a.isSignedIn){
-  var si=a.isSignedIn();if(si&&si.then)si=await si;
-  if(!si){
-   setStatus("Puter oynasida bepul akkaunt bilan kiring (bir marta)…",1);
-   try{await a.signIn({attempt_temp_user_creation:true})}
-   catch(e){$("#loginPuter").hidden=false;var m=errText(e);if(/KuvonchAcademyApp/.test(navigator.userAgent))throw new Error("ilovada Puter kirish oynasi ochilmadi — bepul AI uchun saytni Chrome'da oching");throw new Error(/popup|block/i.test(m)?"Brauzer kirish oynasini to'sdi. «Puter'ga kirish» tugmasini bosing.":"Puter'ga kirilmadi ("+m+"). «Puter'ga kirish» tugmasini bosing.")}
-  }
- }
- $("#loginPuter").hidden=true;
-}
-async function puterChat(prompt,onPart){
- var acc="";
- try{
-  var r=await window.puter.ai.chat(prompt,{stream:true});
-  if(r&&typeof r[Symbol.asyncIterator]==="function"){
-   var itr=r[Symbol.asyncIterator]();
-   for(;;){
-    var nx=await itr.next();if(nx.done)break;var part=nx.value;
-    if(part&&part.type==="error")throw new Error(errText(part));
-    var t=part&&(typeof part==="string"?part:part.text);
-    if(t){acc+=t;onPart&&onPart(acc)}
-   }
-   if(acc)return acc;
-  }else{acc=puterText(r);if(acc)return acc}
- }catch(e){if(acc)return acc;if(/auth|sign|401|403|insufficient|funds|limit|quota/i.test(errText(e)))throw e}
- var r2=await window.puter.ai.chat(prompt);
- acc=puterText(r2);onPart&&onPart(acc);
- if(!acc)throw new Error("Puter bo'sh javob qaytardi");
+async function kuviChat(prompt,onPart){
+ var body={messages:[{role:"system",content:"You are Kuvi, the AI teacher of Kuvonch Academy. You produce lesson slide decks as strict JSON only."},{role:"user",content:prompt}],deep:false,effort:"low",max:7000,fikr:false,stream:true};
+ var r=await fetch(KUVI_SERVER+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok){var j=await r.json().catch(function(){return {}});throw new Error((j&&j.error)||("server xatosi "+r.status))}
+ var ct=r.headers.get("Content-Type")||"";
+ if(!r.body||!r.body.getReader||!/event-stream/.test(ct)){var jj=await r.json();var t0=String(jj.text||"");onPart&&onPart(t0);if(!t0)throw new Error("Kuvi bo'sh javob qaytardi");return t0}
+ var rd=r.body.getReader(),dec=new TextDecoder(),buf="",acc="",err="";
+ function line(l){if(l.indexOf("data:")!==0)return;var d=l.slice(5).trim();if(!d||d==="[DONE]")return;var j;try{j=JSON.parse(d)}catch(e){return}
+  if(j.error){err=errText(j);return}var ch=j.choices&&j.choices[0],x=ch&&(ch.delta||ch.message);if(x&&typeof x.content==="string")acc+=x.content}
+ for(;;){var st=await rd.read();if(st.done)break;buf+=dec.decode(st.value,{stream:true});var L=buf.split(/\r?\n/);buf=L.pop();for(var i=0;i<L.length;i++)line(L[i]);onPart&&onPart(acc)}
+ if(buf)line(buf);
+ acc=acc.replace(/<think>[\s\S]*?<\/think>/g,"").trim();
+ if(!acc)throw new Error(err||"Kuvi bo'sh javob qaytardi");
  return acc;
 }
 
@@ -699,12 +678,12 @@ function usedN(){try{return +(localStorage.getItem(LS_USED)||0)}catch(e){return 
 function drawQuota(){
  var q=$("#quota");if(gMode()!=="owner"){q.hidden=true;return}
  q.hidden=false;var left=Math.max(0,FREE-usedN());
- q.innerHTML=pro?"💎 O'qituvchi Pro — cheksiz.":"Sayt kaliti bilan: <b>"+left+" ta</b> bepul urinish qoldi. Keyin <a href=\"premium.html#oqituvchi\">💎 O'qituvchi Pro</a> yoki o'z kalitingiz. Puter va Oflayn rejimlari doim bepul va cheksiz.";
+ q.innerHTML=pro?"💎 O'qituvchi Pro — cheksiz.":"Sayt kaliti bilan: <b>"+left+" ta</b> bepul urinish qoldi. Keyin <a href=\"premium.html#oqituvchi\">💎 O'qituvchi Pro</a> yoki o'z kalitingiz. Kuvi AI va Oflayn rejimlari doim bepul.";
 }
 async function geminiChat(prompt){
  var c=gcfg(),mode=gMode();
  if(!mode)throw new Error("Gemini sozlanmagan: kalit yoki Worker manzilini kiriting");
- if(mode==="owner"&&!pro&&usedN()>=FREE)throw new Error("Sayt kaliti bilan 3 ta bepul urinish tugadi. O'qituvchi Pro oling yoki Bepul AI (Puter) rejimidan foydalaning");
+ if(mode==="owner"&&!pro&&usedN()>=FREE)throw new Error("Sayt kaliti bilan 3 ta bepul urinish tugadi. O'qituvchi Pro oling yoki Kuvi AI rejimidan foydalaning");
  var body=JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.7,responseMimeType:"application/json"}});
  var r;
  if(mode==="key")r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key="+encodeURIComponent(c.key),{method:"POST",headers:{"Content-Type":"application/json"},body:body});
@@ -717,8 +696,8 @@ async function geminiChat(prompt){
  return t;
 }
 async function aiDeck(engine,o){
- var prompt=buildPrompt(o), chat=engine==="puter"?puterChat:geminiChat, live=function(t){showLive(t)};
- setStatus(engine==="puter"?"Bepul AI yozmoqda…":"Gemini yozmoqda…",1);
+ var prompt=buildPrompt(o), chat=engine==="kuvi"?kuviChat:geminiChat, live=function(t){showLive(t)};
+ setStatus(engine==="kuvi"?"🤖 Kuvi slaydlarni yozmoqda…":"Gemini yozmoqda…",1);
  var raw=await chat(prompt,live);
  try{return normalize(parseJSON(raw),o)}
  catch(e){
@@ -908,7 +887,7 @@ async function loadImages(d,onlyIdx){
 
 /* ---------- Holat va yordamchi UI ---------- */
 var deck=null,cur=0,busy=false;
-var ENG_N={puter:"Bepul AI (Puter)",gemini:"Gemini",offline:"Oflayn (AI'siz)",blank:"Qo'lda",file:"Fayldan"};
+var ENG_N={kuvi:"Kuvi AI",puter:"Bepul AI (Puter)",gemini:"Gemini",offline:"Oflayn (AI'siz)",blank:"Qo'lda",file:"Fayldan"};
 function setStatus(msg,isBusy,cls){
  var s=$("#status");s.className="status"+(cls?" "+cls:"");s.innerHTML="";
  var p=document.createElement("div");p.textContent=msg||"";s.appendChild(p);
@@ -924,16 +903,17 @@ function toast(msg,act,fn){
 }
 function readForm(){
  var g=function(id){return $("#"+id)};
- return{topic:str(g("mavzu").value),fan:g("fan").value,sinf:g("sinf").value,lang:g("til").value,n:+g("soni").value,style:($("input[name=uslub]:checked")||{}).value||"talimiy",
-  test:g("xTest").checked,testN:+g("testN").value,hw:g("xUy").checked,notes:g("xNotes").checked,images:g("xImg").checked,extra:str(g("izoh").value),engine:($("input[name=eng]:checked")||{}).value||"puter",theme:(deck&&deck.theme)||lsGet(LS_PREF,{}).theme||"tun"};
+ return{topic:str(g("mavzu").value),ism:str(g("ism").value),guruh:str(g("guruh").value),fan:g("fan").value,sinf:g("sinf").value,lang:g("til").value,n:g("soniAuto").checked?0:+g("soni").value,style:($("input[name=uslub]:checked")||{}).value||"talimiy",
+  test:g("xTest").checked,testN:+g("testN").value,hw:g("xUy").checked,notes:g("xNotes").checked,images:g("xImg").checked,extra:str(g("izoh").value),engine:($("input[name=eng]:checked")||{}).value||"kuvi",theme:(deck&&deck.theme)||lsGet(LS_PREF,{}).theme||"tun"};
 }
-function savePref(){var o=readForm();lsSet(LS_PREF,{fan:o.fan,sinf:o.sinf,lang:o.lang,n:o.n,style:o.style,test:o.test,testN:o.testN,hw:o.hw,notes:o.notes,images:o.images,engine:o.engine,theme:o.theme})}
+function savePref(){var o=readForm();lsSet(LS_PREF,{ism:o.ism,guruh:o.guruh,fan:o.fan,sinf:o.sinf,lang:o.lang,n:o.n,style:o.style,test:o.test,testN:o.testN,hw:o.hw,notes:o.notes,images:o.images,engine:o.engine,theme:o.theme})}
 function loadPref(){
  var p=lsGet(LS_PREF,null);if(!p)return;
  ["fan","sinf"].forEach(function(k){if(p[k])$("#"+k).value=p[k]});
- if(p.lang)$("#til").value=p.lang;if(p.n)$("#soni").value=p.n;$("#soniV").value=$("#soni").value;
+ if(p.ism)$("#ism").value=p.ism;if(p.guruh)$("#guruh").value=p.guruh;
+ if(p.lang)$("#til").value=p.lang;if(p.n){$("#soni").value=p.n;$("#soniAuto").checked=false}else $("#soniAuto").checked=true;
  if(p.style){var r=$("input[name=uslub][value="+p.style+"]");if(r)r.checked=true}
- if(p.engine){var e=$("input[name=eng][value="+p.engine+"]");if(e)e.checked=true}
+ if(p.engine&&p.engine!=="puter"){var e=$("input[name=eng][value="+p.engine+"]");if(e)e.checked=true}
  if(p.testN)$("#testN").value=p.testN;
  [["test","xTest"],["hw","xUy"],["notes","xNotes"],["images","xImg"]].forEach(function(x){if(typeof p[x[0]]==="boolean")$("#"+x[1]).checked=p[x[0]]});
 }
@@ -976,7 +956,7 @@ function openDeck(d,fromSaved){
  deck=d;cur=0;
  fitAll(deck);
  $("#studio").hidden=false;$("#deckTitle").value=deck.title||"";
- var p=$("#engPill");p.textContent=ENG_N[deck.engine]||"";p.className="pill "+(deck.engine==="offline"?"off":deck.engine==="puter"||deck.engine==="gemini"?"ai":"");
+ var p=$("#engPill");p.textContent=ENG_N[deck.engine]||"";p.className="pill "+(deck.engine==="offline"?"off":deck.engine==="kuvi"||deck.engine==="puter"||deck.engine==="gemini"?"ai":"");
  drawThemes();drawList();drawStage();drawQuiz();drawHW();drawImgBtn();
  saveDeck(true);
  if(deck.images!==false)loadImages(deck);
@@ -1253,12 +1233,11 @@ async function generate(){
  if(busy)return;var o=readForm();
  if(!o.topic){setStatus("Avval mavzuni yozing",0,"bad");$("#mavzu").focus();return}
  busy=true;$("#go").disabled=true;savePref();
- var chain=o.engine==="puter"?["puter"].concat(gMode()?["gemini"]:[],["offline"]):o.engine==="gemini"?["gemini","offline"]:["offline"];
+ var chain=o.engine==="kuvi"?["kuvi"].concat(gMode()?["gemini"]:[],["offline"]):o.engine==="gemini"?["gemini","kuvi","offline"]:["offline"];
  var d=null,why=[];
  for(var i=0;i<chain.length&&!d;i++){
   var e=chain[i];
   try{
-   if(e==="puter")await puterReady();
    d=e==="offline"?await offlineDeck(o):await aiDeck(e,o);d.engine=e;
   }catch(err){why.push(ENG_N[e]+": "+(err.message||err));if(i<chain.length-1)setStatus(ENG_N[e]+" ishlamadi — "+ENG_N[chain[i+1]]+" sinab ko'rilmoqda…",1)}
  }
@@ -1268,9 +1247,8 @@ async function generate(){
  openDeck(d);
  var msg="✅ "+d.slides.length+" ta slayd tayyor ("+ENG_N[d.engine]+").";
  if(why.length)msg+=" "+why[0]+".";
- if(d.engine==="offline"&&o.engine!=="offline")msg+=" AI bilan qayta urinish uchun «Puter'ga kirish» tugmasini bosing.";
+ if(d.engine==="offline"&&o.engine!=="offline")msg+=" Kuvi hozir band — birozdan keyin qayta bosib ko'ring.";
  setStatus(msg,0,why.length?"":"ok");
- if(d.engine==="offline"&&o.engine==="puter")$("#loginPuter").hidden=false;
  try{window.kaAccount&&window.kaAccount.sendResult&&window.kaAccount.sendResult("AI slayd: "+o.topic,1,1)}catch(x){}
 }
 
@@ -1278,21 +1256,17 @@ async function generate(){
 function init(){
  paintThemes();loadPref();drawSaved();
  (window.KA_MAVZULAR||[]).forEach(function(m){var op=document.createElement("option");op.value=String(m.n).replace(/^[A\d]+\.\s*/,"");$("#mavzular").appendChild(op)});
- $("#soni").oninput=function(){$("#soniV").value=this.value};
+ var sa=function(){var on=$("#soniAuto").checked;$("#soni").disabled=on;$("#soniV").value=on?"Avto":$("#soni").value};
+ $("#soni").oninput=sa;$("#soniAuto").onchange=function(){sa();savePref()};sa();
  var c=gcfg();$("#gKey").value=c.key||"";$("#gWorker").value=c.worker||"";
  var sc=function(){lsSet(LS_CFG,{key:str($("#gKey").value),worker:str($("#gWorker").value)});drawQuota()};
  $("#gKey").onchange=sc;$("#gWorker").onchange=sc;
  $("#gKeyDel").onclick=function(){$("#gKey").value="";sc();$("#gKeyDel").textContent="O'chirildi ✓";};
  var eng=function(){$("#gemCfg").hidden=(($("input[name=eng]:checked")||{}).value!=="gemini");drawQuota()};
  $$("input[name=eng]").forEach(function(r){r.onchange=function(){eng();savePref()}});eng();
- $("#go").addEventListener("pointerdown",function(){if(($("input[name=eng]:checked")||{}).value==="puter"&&!window.puter&&!init.pl){init.pl=1;loadScript(PUTER_URL).catch(function(){init.pl=0})}});
  $("#go").onclick=generate;
  $("#mavzu").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();generate()}};
- $("#loginPuter").onclick=async function(){
-  try{if(!window.puter)await loadScript(PUTER_URL);await window.puter.auth.signIn({attempt_temp_user_creation:true});$("#loginPuter").hidden=true;var r=$("input[name=eng][value=puter]");r.checked=true;eng();setStatus("Puter'ga kirdingiz. Endi «Slaydlarni tayyorlash» tugmasini bosing.",0,"ok")}
-  catch(e){setStatus("Puter'ga kirilmadi: "+errText(e),0,"bad")}
- };
- $("#blank").onclick=function(){var o=readForm();openDeck({id:uid(),v:2,title:o.topic||"Yangi taqdimot",lang:o.lang,theme:o.theme,images:o.images,engine:"blank",slides:[{id:uid(),layout:"title",title:o.topic||"",subtitle:"",meta:[o.fan,o.sinf].join(" · "),bullets:[]},blankSlide(),blankSlide("two")],test:[],homework:[]})};
+ $("#blank").onclick=function(){var o=readForm();openDeck({id:uid(),v:2,title:o.topic||"Yangi taqdimot",lang:o.lang,theme:o.theme,images:o.images,engine:"blank",slides:[{id:uid(),layout:"title",title:o.topic||"",subtitle:"",meta:metaLine(o),bullets:[]},blankSlide(),blankSlide("two")],test:[],homework:[]})};
  // muharrir
  var st=$("#stage");
  st.addEventListener("input",onEdit);
@@ -1322,15 +1296,6 @@ function init(){
  $("#addS").onclick=function(){deck.slides.splice(cur+1,0,blankSlide());cur++;drawList();drawStage();saveDeck();var f=$("#stage [data-f=title]");if(f)f.focus()};
  $("#imgFind").onclick=function(){var s=curS(),q=str($("#imgQ").value)||s.title;if(!q)return;s.image_query=q;delete s.img;delete s.wimg;s.noImg=false;if(s.layout!=="image"&&s.layout!=="title"){s.layout="image";delete s.fs}deck.images=true;drawImgBtn();refreshSlide(cur);loadImages(deck,cur)};
  $("#imgOff").onclick=function(){var s=curS();s.noImg=true;delete s.img;if(s.layout==="image")s.layout="bullets";delete s.fs;refreshSlide(cur);saveDeck()};
- $("#imgAi").onclick=async function(){
-  var s=curS(),q=str($("#imgQ").value)||s.image_query||s.title,b=this;if(!q)return;b.disabled=true;b.textContent="⏳ AI rasm…";
-  try{if(!window.puter)await loadScript(PUTER_URL);var im=await window.puter.ai.txt2img("Educational illustration for a school lesson slide: "+q+". Clean, no text.");
-   var u=im&&(im.src||im.url||im);if(typeof u!=="string")throw new Error("rasm kelmadi");
-   var dim=await new Promise(function(ok){var i2=new Image();i2.onload=function(){ok([i2.naturalWidth,i2.naturalHeight])};i2.onerror=function(){ok([4,3])};i2.src=u});
-   s.img={url:u,w:dim[0],h:dim[1],attr:"AI rasm (Puter)"};s.noImg=false;if(s.layout!=="image"&&s.layout!=="title"){s.layout="image";delete s.fs}deck.images=true;drawImgBtn();refreshSlide(cur);saveDeck();
-  }catch(e){setStatus("AI rasm chiqmadi: "+errText(e),0,"bad")}
-  b.disabled=false;b.textContent="AI rasm (Puter)";
- };
  $("#imgAll").onclick=function(){deck.images=deck.images===false;drawImgBtn();fitAll(deck);drawList();drawStage();drawThemes();saveDeck();if(deck.images)loadImages(deck)};
  $("#present").onclick=present;$("#pptx").onclick=exportPptx;
  $("#pdf").onclick=function(){printDeck(false)};$("#pdfBw").onclick=function(){printDeck(true)};
