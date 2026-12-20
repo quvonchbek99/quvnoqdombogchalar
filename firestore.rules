@@ -29,7 +29,8 @@ service cloud.firestore {
     function cost(days) { return days == 7 ? 15 : (days == 30 ? 50 : 1000000); }
     function tday(t) { return (t + duration.value(5, 'h')).date(); }
     function validProfile(d) {
-      return d.keys().hasOnly(['name','group','av','coins','correct','answered','tests','updated','bc','suv','streak','dailyAt','rol','jins','inv','frz'])
+      return d.keys().hasOnly(['name','group','av','coins','correct','answered','tests','updated','bc','suv','streak','dailyAt','rol','jins','inv','frz','bon','bonAt'])
+        && d.get('bon', 0) is int && d.get('bon', 0) >= 0 && d.get('bon', 0) <= 2 // kunlik topshiriq bonuslari
         && d.get('inv', '') is string && d.get('inv', '').size() <= 300 // Bilimcoin do'konidan olingan bezaklar
         && d.get('frz', 0) is int && d.get('frz', 0) >= 0 && d.get('frz', 0) <= 3 // seriya muzlatgichlar
         && d.get('rol', 'oquvchi') in ['oquvchi', 'oqituvchi']
@@ -56,14 +57,33 @@ service cloud.firestore {
     }
     function sameShop() {
       return request.resource.data.get('inv', '') == resource.data.get('inv', '')
-        && request.resource.data.get('frz', 0) == resource.data.get('frz', 0);
+        && request.resource.data.get('frz', 0) == resource.data.get('frz', 0)
+        && request.resource.data.get('bon', 0) == resource.data.get('bon', 0)
+        && request.resource.data.get('bonAt', null) == resource.data.get('bonAt', null);
+    }
+    // Kunlik topshiriq bonusi: shu kuni suv quyilgan bo'lsa, yana +1 ₿ (kuniga ko'pi bilan 2 marta)
+    function bonus() {
+      let d = request.resource.data;
+      let o = resource.data;
+      let bugunBon = ('bonAt' in o) && tday(o.bonAt) == tday(request.time);
+      return d.get('bc', 0) == o.get('bc', 0) + 1
+        && d.get('suv', 0) == o.get('suv', 0)
+        && d.get('streak', 0) == o.get('streak', 0)
+        && d.get('dailyAt', null) == o.get('dailyAt', null)
+        && ('dailyAt' in o) && tday(o.dailyAt) == tday(request.time)
+        && d.get('inv', '') == o.get('inv', '') && d.get('frz', 0) == o.get('frz', 0)
+        && d.bonAt == request.time
+        && ((bugunBon && d.bon == o.get('bon', 0) + 1) || (!bugunBon && d.bon == 1))
+        && d.bon <= 2;
     }
     // Bilimcoin do'koni: ₿ kamayadi, faqat inv/frz o'zgaradi (suv, seriya, kun o'zgarmaydi)
     function spend() {
       return request.resource.data.get('bc', 0) < resource.data.get('bc', 0)
         && request.resource.data.get('suv', 0) == resource.data.get('suv', 0)
         && request.resource.data.get('streak', 0) == resource.data.get('streak', 0)
-        && request.resource.data.get('dailyAt', null) == resource.data.get('dailyAt', null);
+        && request.resource.data.get('dailyAt', null) == resource.data.get('dailyAt', null)
+        && request.resource.data.get('bon', 0) == resource.data.get('bon', 0)
+        && request.resource.data.get('bonAt', null) == resource.data.get('bonAt', null);
     }
     // Kunlik suv quyish: +1 ₿, +1 suv, kuniga bir marta
     function dailyClaim() {
@@ -74,7 +94,9 @@ service cloud.firestore {
         && request.resource.data.dailyAt == request.time
         && (!('dailyAt' in resource.data) || tday(request.time) > tday(resource.data.dailyAt))
         && request.resource.data.get('inv', '') == resource.data.get('inv', '')
-        && request.resource.data.get('frz', 0) <= resource.data.get('frz', 0); // muzlatgich faqat sarflanadi
+        && request.resource.data.get('frz', 0) <= resource.data.get('frz', 0) // muzlatgich faqat sarflanadi
+        && request.resource.data.get('bon', 0) == resource.data.get('bon', 0)
+        && request.resource.data.get('bonAt', null) == resource.data.get('bonAt', null);
     }
     // Pro sotib olish: shu yozuvning o'zida premium hujjati ham yoziladi
     function purchase(uid) {
@@ -118,7 +140,7 @@ service cloud.firestore {
         && request.resource.data.tests >= resource.data.tests
         && (request.resource.data.coins == resource.data.coins
             || request.time > resource.data.updated + duration.value(2, 's'))
-        && (sameDaily() || dailyClaim() || purchase(uid) || spend());
+        && (sameDaily() || dailyClaim() || purchase(uid) || spend() || bonus());
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
@@ -135,8 +157,12 @@ service cloud.firestore {
     match /reyting/{uid} {
       allow read: if signedIn();
       allow create, update: if signedIn() && (request.auth.uid == uid || isAdmin())
-        && request.resource.data.keys().hasOnly(['name','group','av','coins'])
+        && request.resource.data.keys().hasOnly(['name','group','av','coins','suv','streak','dailyAt'])
         && exists(/databases/$(database)/documents/users/$(uid))
+        // Bilim bog'i: daraxt ko'rsatkichlari ham users/{uid} dagi bilan aynan teng
+        && request.resource.data.get('suv', 0) == get(/databases/$(database)/documents/users/$(uid)).data.get('suv', 0)
+        && request.resource.data.get('streak', 0) == get(/databases/$(database)/documents/users/$(uid)).data.get('streak', 0)
+        && request.resource.data.get('dailyAt', null) == get(/databases/$(database)/documents/users/$(uid)).data.get('dailyAt', null)
         && request.resource.data.name == get(/databases/$(database)/documents/users/$(uid)).data.name
         && request.resource.data.group == get(/databases/$(database)/documents/users/$(uid)).data.group
         && request.resource.data.av == get(/databases/$(database)/documents/users/$(uid)).data.av

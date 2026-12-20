@@ -80,6 +80,7 @@
     if (c === "kam-tanga") return "Bilimcoin yetmaydi" + (e.need ? " — yana " + e.need + " ₿ kerak." : ".");
     if (c === "frz-max") return "Muzlatgich ko'pi bilan 3 ta saqlanadi.";
     if (c === "bor") return "Bu bezak sizda allaqachon bor.";
+    if (c === "suv-yoq") return "Avval bugun daraxtga suv quyilsin (1 ta mashq).";
     return "Xatolik yuz berdi. Qayta urinib ko'ring.";
   }
 
@@ -103,8 +104,11 @@
     try {
       var s = await c.F.getDoc(c.F.doc(c.db, "users", uid)); if (!s.exists()) return false;
       var d = s.data(), r = { name: String(d.name || ""), group: String(d.group || ""), av: d.av | 0, coins: d.coins | 0 };
-      var key = JSON.stringify(r); if (!force && mirrored[uid] === key) return true;
-      await c.F.setDoc(c.F.doc(c.db, "reyting", uid), r);
+      // Bilim bog'i uchun: daraxt (mashq kunlari, seriya, oxirgi suv) ham ochiq nusxada
+      var r2 = Object.assign({ suv: d.suv | 0, streak: d.streak | 0 }, r); if (d.dailyAt) r2.dailyAt = d.dailyAt;
+      var key = JSON.stringify(r2); if (!force && mirrored[uid] === key) return true;
+      try { await c.F.setDoc(c.F.doc(c.db, "reyting", uid), r2); }
+      catch (e2) { if (!denied(e2)) throw e2; await c.F.setDoc(c.F.doc(c.db, "reyting", uid), r); }
       mirrored[uid] = key; return true;
     } catch (e) { return false; }
   }
@@ -507,6 +511,7 @@
       var upd = { bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: c.F.serverTimestamp(), updated: c.F.serverTimestamp() };
       if (used) upd.frz = frz;
       await c.F.updateDoc(ref, upd);
+      try { mirrored[u.uid] = ""; mirror(c, u.uid); } catch (e) {}
       return { uid: u.uid, bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: now, inv: r.inv, frz: frz, used: used, already: false };
     },
     // Bilimcoin do'koni: ₿ yechiladi, bezak (inv) yoki ❄️ muzlatgich (frz) qo'shiladi
@@ -522,6 +527,26 @@
       else { var a = inv ? inv.split(",") : []; if (a.indexOf(item) >= 0) throw { code: "bor" }; a.push(item); upd.inv = a.join(",").slice(0, 300); }
       await c.F.updateDoc(ref, upd);
       return { bc: upd.bc, inv: upd.inv != null ? upd.inv : inv, frz: upd.frz != null ? upd.frz : frz };
+    },
+    // Kunlik topshiriq bonusi: suv quyilgan kuni 3 va 5 ta yakunlangan mashq uchun yana +1 ₿ (kuniga jami 3 ₿ gacha)
+    bilimBonus: async function () {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
+      if (!u) throw { code: "auth/requires-recent-login" };
+      var ref = c.F.doc(c.db, "users", u.uid), s = await c.F.getDoc(ref);
+      if (!s.exists()) throw { code: "no-profile" };
+      var d = s.data(), now = Date.now(), da = d.dailyAt && d.dailyAt.toMillis ? d.dailyAt.toMillis() : 0, ba = d.bonAt && d.bonAt.toMillis ? d.bonAt.toMillis() : 0;
+      if (!da || tday(da) !== tday(now)) throw { code: "suv-yoq" };
+      var bon = ba && tday(ba) === tday(now) ? (d.bon | 0) : 0;
+      if (bon >= 2) return { bc: d.bc | 0, bon: bon, already: true };
+      await c.F.updateDoc(ref, { bc: (d.bc | 0) + 1, bon: bon + 1, bonAt: c.F.serverTimestamp(), updated: c.F.serverTimestamp() });
+      return { bc: (d.bc | 0) + 1, bon: bon + 1, already: false };
+    },
+    // Guruh «Bilim bog'i»: guruhdoshlarning ochiq daraxt ma'lumotlari (reyting nusxasidan)
+    guruhBog: async function (group) {
+      var c = await load(), out = [];
+      var sn = await c.F.getDocs(c.F.query(c.F.collection(c.db, "reyting"), c.F.where("group", "==", String(group || "")), c.F.limit(80)));
+      sn.forEach(function (d) { var x = d.data(); out.push({ uid: d.id, name: x.name, av: x.av | 0, coins: x.coins | 0, suv: x.suv | 0, streak: x.streak | 0, last: x.dailyAt && x.dailyAt.toMillis ? x.dailyAt.toMillis() : 0 }); });
+      return out;
     },
     // O'qituvchi uchun: guruh(lar) o'quvchilarining daraxt/seriya holati
     listDaraxt: async function (groups) {

@@ -23,6 +23,22 @@
     { id: "qish", n: "❄️ Qishki daraxt", c: 25, t: "Qor bilan qoplangan barglar", tur: 1 }
   ];
   var LS_TUR = "ka.daraxt.tur", LS_OFF = "ka.daraxt.off";
+  function tugalBugun() { try { return +localStorage.getItem("ka.faolt." + today()) || 0; } catch (e) { return 0; } }
+  var BON = [3, 5]; // kunlik topshiriq: 3 va 5 ta yakunlangan mashq — har biriga +1 ₿
+  function bonOlingan() { try { var b = JSON.parse(localStorage.getItem("ka.daraxt.bon") || "{}"); return b.d === today() ? b.n | 0 : 0; } catch (e) { return 0; } }
+  function bonYoz(n) { try { localStorage.setItem("ka.daraxt.bon", JSON.stringify({ d: today(), n: n })); } catch (e) {} }
+  var bonBusy = false;
+  function bonusTekshir() {
+    if (bonBusy || st.mode !== "cloud" || st.last !== today()) return;
+    var kerak = BON.filter(function (k) { return tugalBugun() >= k; }).length, bor0 = bonOlingan();
+    if (kerak <= bor0) return;
+    bonBusy = true;
+    cloud().then(function (K) { return K.bilimBonus(); }).then(function (r) {
+      bonYoz(r.bon); st.bc = r.bc; if (st.uid && S.u[st.uid]) { S.u[st.uid].bc = r.bc; lsSet(S); } renderPill();
+      if (!r.already) { flyCoin(); toast("📋 Kunlik topshiriq bajarildi! <b>+1 ₿</b> · balans: <b>" + r.bc + " ₿</b>" + (r.bon < 2 ? "<br><small>Yana " + (BON[r.bon] - tugalBugun()) + " ta mashq — yana +1 ₿</small>" : "<br><small>Bugungi barcha ₿ olindi — barakalla!</small>"), 6000); }
+      if (panelOpen) renderPanel();
+    }, function () {}).then(function () { bonBusy = false; if (bonOlingan() < BON.filter(function (k) { return tugalBugun() >= k; }).length) setTimeout(bonusTekshir, 3000); });
+  }
   function faolBugun() { try { return +localStorage.getItem("ka.faol." + today()) || 0; } catch (e) { return 0; } }
   var RM = false; try { RM = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   function tday(ms) { return Math.floor((ms + 5 * 3600000) / 86400000); }
@@ -83,6 +99,12 @@
   .kd-btn.pri{background:linear-gradient(135deg,#2fbf71,#5ee6a0);color:#05140c;border-color:transparent}
   .kd-btn:disabled{opacity:.45;cursor:not-allowed}
   .kd-note{font-size:12px;color:#8fc9a8}
+  .kd-vzs{display:flex;flex-direction:column;gap:5px;background:#0b1612;border:1px solid #24493a;border-radius:14px;padding:10px 12px}
+  .kd-vz{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#b9d8c6}.kd-vz.ok{color:#eafff1}.kd-vz b{color:#ffd479;white-space:nowrap}
+  .kd-bog{background:#0b1612;border:1px solid #24493a;border-radius:14px;padding:10px 12px}
+  .kd-bar{height:8px;border-radius:6px;background:#16261f;margin:6px 0 8px;overflow:hidden}.kd-bar i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#ffd479)}
+  .kd-trees{display:flex;flex-wrap:wrap;gap:2px 4px;max-height:170px;overflow:auto}.kd-trees div{display:flex;flex-direction:column;align-items:center;width:52px;font-size:10px;color:#8fc9a8}.kd-trees div.me span{color:#ffd479;font-weight:800}
+  .kd-trees span{max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   @media (max-width:420px){.kd-shop{grid-template-columns:1fr}.kd-cv{height:220px}}
   @media (prefers-reduced-motion:reduce){.kd-pill,.kd-toast,.kd-coin{transition:none}.kd-pill.new::after{animation:none}}
   `;
@@ -151,7 +173,7 @@
       var c = e && e.code;
       st.err = c === "nosession" ? "Bulut sessiyasi tugagan — ₿ olish uchun akkountga qayta kiring." : c === "permission-denied" ? "Server hali yangi tangalarni qabul qilmayapti. Birozdan keyin urinib ko'ring." : c === "net" || c === "unavailable" ? "Internet bilan aloqa yo'q." : "Suv quyib bo'lmadi. Keyinroq urinib ko'ring.";
       if (!c0) fromGuest();
-    }).then(function () { st.busy = false; renderPill(); if (panelOpen) renderPanel(); });
+    }).then(function () { st.busy = false; renderPill(); if (panelOpen) renderPanel(); bonusTekshir(); });
   }
 
   // ---------- daraxt chizish (fraktal, urug'dan oltin daraxtgacha) ----------
@@ -235,6 +257,37 @@
     }
     return '<div class="kd-week" aria-label="Oxirgi 7 kun">' + h + "</div>";
   }
+  function vazifaHTML(cl) {
+    var fb = faolBugun(), tb = tugalBugun(), done = st.last === today(), bo = bonOlingan();
+    var row = function (ok, t, r) { return '<div class="kd-vz' + (ok ? " ok" : "") + '"><span>' + (ok ? "✅" : "⬜") + " " + t + "</span><b>" + r + "</b></div>"; };
+    return '<div class="kd-vzs"><b>📋 Bugungi topshiriqlar</b>' +
+      row(done || fb > 0, "1 ta mashq — daraxtga suv", cl ? "+1 ₿" : "💧") +
+      row(cl ? bo >= 1 : tb >= 3, "3 ta test yoki o'yinni yakunlash (" + Math.min(tb, 3) + "/3)", cl ? "+1 ₿" : "⭐") +
+      row(cl ? bo >= 2 : tb >= 5, "5 ta test yoki o'yinni yakunlash (" + Math.min(tb, 5) + "/5)", cl ? "+1 ₿" : "⭐") + "</div>";
+  }
+  // 🏫 Guruh «Bilim bog'i»: guruhdoshlar daraxtlari va umumiy maqsad
+  var BOG = null, bogG = "", BOG_M = [[50, "🌱 Ko'chatzor"], [150, "🌳 Yashil bog'"], [300, "⛲ Favvorali bog'"], [600, "🌈 Kamalak bog'"], [1000, "🏆 Oltin bog'"]];
+  function bogYukla() {
+    var u = acc(), g = u && u.group; if (!g || st.mode !== "cloud") return;
+    if (BOG && bogG === g && Date.now() - BOG.t < 120000) return;
+    bogG = g; BOG = { t: Date.now(), list: null };
+    cloud().then(function (K) { return K.guruhBog(g); }).then(function (l) { BOG.list = l; if (panelOpen) renderPanel(); }, function () { BOG.list = []; if (panelOpen) renderPanel(); });
+  }
+  function miniTree(x) {
+    var faol = x.last && tday(x.last) >= today() - 1, h = 18 + Math.min(1, Math.log(1 + x.suv) / Math.log(101)) * 34, c = !x.suv ? "#5c8a72" : faol ? "#2fbf71" : "#9aa55a";
+    return '<svg width="44" height="62" viewBox="0 0 44 62" aria-hidden="true"><rect x="20" y="' + (60 - h * .55) + '" width="4" height="' + (h * .55) + '" fill="#7a4f26"/><circle cx="22" cy="' + (60 - h * .55) + '" r="' + (6 + h * .28) + '" fill="' + c + '"/>' + (x.streak >= 7 && faol ? '<circle cx="15" cy="' + (56 - h * .6) + '" r="2.5" fill="#ffb3d1"/><circle cx="29" cy="' + (58 - h * .5) + '" r="2.5" fill="#ffb3d1"/>' : "") + "</svg>";
+  }
+  function bogHTML(cl) {
+    var u = acc(); if (!cl || !u || !u.group) return "";
+    bogYukla();
+    if (!BOG || !BOG.list) return '<div class="kd-msg">🏫 «' + esc(u.group) + '» guruhi bog\'i yuklanmoqda…</div>';
+    var L = BOG.list.slice().sort(function (a, b) { return b.suv - a.suv; }), jami = L.reduce(function (a, x) { return a + x.suv; }, 0), faol = L.filter(function (x) { return x.last && tday(x.last) === today(); }).length;
+    var cur = null, nxt = null; BOG_M.forEach(function (m) { if (jami >= m[0]) cur = m; else if (!nxt) nxt = m; });
+    var p = nxt ? Math.round((jami - (cur ? cur[0] : 0)) / (nxt[0] - (cur ? cur[0] : 0)) * 100) : 100;
+    return '<div class="kd-bog"><b>🏫 «' + esc(u.group) + '» guruhining Bilim bog\'i</b> <span class="kd-note">· ' + L.length + " ta daraxt · bugun " + faol + " kishi suv quydi</span>" +
+      '<div class="kd-note" style="margin-top:4px">Guruh jami <b>' + jami + "</b> mashq kuni" + (cur ? " — " + cur[1] : "") + (nxt ? " · keyingi maqsad: " + nxt[1] + " (" + nxt[0] + ")" : " — eng yuqori bosqich!") + '</div><div class="kd-bar"><i style="width:' + p + '%"></i></div>' +
+      '<div class="kd-trees">' + L.slice(0, 40).map(function (x) { return '<div title="' + esc(x.name) + " · 💧" + x.suv + " · 🔥" + x.streak + '"' + (x.uid === st.uid ? ' class="me"' : "") + ">" + miniTree(x) + "<span>" + esc(String(x.name || "").split(" ")[0]) + "</span></div>"; }).join("") + "</div></div>";
+  }
   function renderPanel() {
     var u = acc(), nx = nextStage(st.suv), done = st.last === today(), cl = st.mode === "cloud", fb = faolBugun(), tf = tanaffus();
     var holat = st.busy ? '<div class="kd-msg">Yuklanmoqda…</div>' : st.err ? '<div class="kd-msg warn">' + esc(st.err) + "</div>" :
@@ -257,8 +310,8 @@
     card.innerHTML = '<div class="kd-head"><div><h3>🌳 Bilim daraxtingiz</h3><small>' + stageOf(st.suv) + (nx ? " · keyingi bosqich «" + nx[1] + "»gacha " + (nx[0] - st.suv) + " ta mashq kuni" : " · eng yuqori bosqich!") + '</small></div><button class="kd-x" type="button" aria-label="Yopish">✕</button></div>' +
       '<canvas class="kd-cv" aria-label="Daraxt rasmi"></canvas>' +
       '<div class="kd-body"><div class="kd-stats"><div class="kd-stat"><b>' + st.suv + '</b><span>💧 Mashq kunlari</span></div><div class="kd-stat"><b>' + st.streak + (st.frz ? ' <small style="font-size:13px">❄️' + st.frz + "</small>" : "") + '</b><span>🔥 Ketma-ket</span></div><div class="kd-stat bc"><b>' + (cl ? st.bc : "—") + '</b><span>₿ Bilimcoin</span></div></div>' +
-      weekHTML() + holat + tfMsg + dokon +
-      '<div class="kd-note"><b>Qanday ishlaydi:</b> har kuni kamida 1 ta test yoki o\'yin yeching — daraxtga suv quyiladi va <b>+1 ₿</b> beriladi. 7 kun ketma-ket — gullaydi, 30 kun — meva beradi, 100 kun — oltin daraxt. 1 kun qolib ketsangiz seriya uziladi — ❄️ muzlatgich saqlab qoladi.<br>🪙 <b>Coin</b> — bilim va reyting uchun (har to\'g\'ri javob), ₿ <b>Bilimcoin</b> — muntazamlik uchun (kuniga 1 ta), do\'konda sarflanadi. Ikkalasi ham haqiqiy pul emas.</div></div>';
+      weekHTML() + holat + tfMsg + vazifaHTML(cl) + bogHTML(cl) + dokon +
+      '<div class="kd-note"><b>Qanday ishlaydi:</b> har kuni kamida 1 ta test yoki o\'yin yeching — daraxtga suv quyiladi va <b>+1 ₿</b> beriladi; 3 va 5 ta yakunlangan mashq uchun yana <b>+1 ₿</b> dan (kuniga 3 ₿ gacha). 7 kun ketma-ket — gullaydi, 30 kun — meva beradi, 100 kun — oltin daraxt. 1 kun qolib ketsangiz seriya uziladi — ❄️ muzlatgich saqlab qoladi.<br>🪙 <b>Coin</b> — bilim va reyting uchun (har to\'g\'ri javob), ₿ <b>Bilimcoin</b> — muntazamlik uchun (kuniga 1 ta), do\'konda sarflanadi. Ikkalasi ham haqiqiy pul emas.</div></div>';
     card.querySelector(".kd-x").onclick = closePanel;
     var w = card.querySelector('[data-a="water"]'); if (w) w.onclick = function () { waterT = performance.now(); sync(true).then(function () { startAnim(); }); startAnim(); };
     var lg = card.querySelector('[data-a="login"]'); if (lg) lg.onclick = function () { closePanel(); if (window.kaAccount) window.kaAccount.open(); };
@@ -297,7 +350,7 @@
   // ---------- ishga tushirish ----------
   window.addEventListener("ka-acc", function () { sync(true); });
   // birinchi o'quv faolligidan keyin suv avtomatik quyiladi
-  window.addEventListener("ka-faol", function () { if (st.last !== today() && !st.busy) sync(true); });
+  window.addEventListener("ka-faol", function () { if (st.last !== today() && !st.busy) sync(true); else bonusTekshir(); });
   function boot() { mount(); var go = function () { sync(true); }; if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   window.kaDaraxt = { open: openPanel, sync: sync, state: function () { return st; }, hide: function (h) { pill.style.display = h ? "none" : ""; } };
