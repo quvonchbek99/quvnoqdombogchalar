@@ -1,0 +1,152 @@
+<!-- 84-mavzu: Fazoda koordinatalar va vektorlar (Claude tomonidan yozildi; eski chizma saqlandi; hisoblar tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Fazoda to'g'ri burchakli koordinatalar sistemasi</b> — bir nuqtada kesishuvchi uchta o'zaro perpendikulyar o'q: Ox, Oy, Oz. Har bir nuqta uchta son bilan aniqlanadi: A(x; y; z). Koordinata tekisliklari: Oxy (z = 0), Oxz (y = 0), Oyz (x = 0).</p>
+  <div class="mz-fig" style="text-align:center;margin:10px 0"><svg viewBox="0 0 220 140" width="220" height="140" style="max-width:100%;display:block;margin:8px auto" fill="none" stroke="#6a5af9" stroke-width="2" font-family="sans-serif" font-size="12"><line x1="110" y1="80" x2="200" y2="80"/><line x1="110" y1="80" x2="110" y2="10"/><line x1="110" y1="80" x2="50" y2="125"/><line x1="110" y1="80" x2="165" y2="35" stroke="#e67e22"/><text x="200" y="76" fill="#333" stroke="none">y</text><text x="114" y="14" fill="#333" stroke="none">z</text><text x="40" y="126" fill="#333" stroke="none">x</text><text x="168" y="34" fill="#333" stroke="none">A</text></svg></div>
+  <p>Tekislikdagi barcha formulalar fazoga uchinchi koordinata qo'shish bilan o'tadi: masofa, kesma o'rtasi, vektor uzunligi, skalyar ko'paytma.</p>
+  <p><b>Hayotiy misol.</b> Dron joylashuvi: shimolga 30 m, sharqqa 40 m, balandligi 120 m — (30; 40; 120). Uchish nuqtasidan masofa √(900 + 1600 + 14 400) = 130 m. 3D o'yinlar va chizma dasturlari ham aynan (x; y; z) bilan ishlaydi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Masofa</span>$$d = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$$</div>
+    <div class="mz-f"><span class="mz-fl">Kesma o'rtasi</span>$$M\left(\frac{x_1+x_2}{2};\ \frac{y_1+y_2}{2};\ \frac{z_1+z_2}{2}\right)$$</div>
+    <div class="mz-f"><span class="mz-fl">Vektor</span>$$\overrightarrow{AB} = (x_B - x_A;\ y_B - y_A;\ z_B - z_A)$$</div>
+    <div class="mz-f"><span class="mz-fl">Uzunlik</span>$$|\vec{a}| = \sqrt{x^2 + y^2 + z^2}$$</div>
+    <div class="mz-f"><span class="mz-fl">Skalyar ko'paytma</span>$$\vec{a}\cdot\vec{b} = x_1x_2 + y_1y_2 + z_1z_2$$</div>
+    <div class="mz-f"><span class="mz-fl">Burchak</span>$$\cos\varphi = \frac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}$$</div>
+    <div class="mz-f"><span class="mz-fl">Sfera tenglamasi</span>$$(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2$$</div>
+  </div>
+  <p class="mz-note">Nuqtaning Oxy tekislikdagi proyeksiyasi (x; y; 0), Oz o'qidagi proyeksiyasi (0; 0; z). Oxy tekislikka nisbatan simmetrik nuqta (x; y; −z), koordinata boshiga nisbatan (−x; −y; −z). Nuqtadan Oxy tekisligigacha masofa |z|.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">A(1; 2; 3), B(3; 6; 7). AB uzunligi va o'rtasi.</p>
+    <ol class="mz-steps">
+      <li>$d = \sqrt{4 + 16 + 16} = 6,\quad M(2;\ 4;\ 5)$</li>
+    </ol>
+    <div class="mz-ans">Javob: 6; (2; 4; 5).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">a(2; 3; 6) uzunligi va 2a vektor.</p>
+    <ol class="mz-steps">
+      <li><span>|a| = √(4 + 9 + 36) = 7; 2a = (4; 6; 12).</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 7; (4; 6; 12).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">a(1; −2; 2), b(4; 1; −1). Skalyar ko'paytma va perpendikulyarlik.</p>
+    <ol class="mz-steps">
+      <li>$4 - 2 - 2 = 0$</li>
+    </ol>
+    <div class="mz-ans">Javob: 0 — perpendikulyar.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">P(3; −4; 12) nuqtadan koordinata boshigacha, Oxy tekisligigacha va Oz o'qigacha masofalar.</p>
+    <ol class="mz-steps">
+      <li><span>O gacha: √(9 + 16 + 144) = 13. Oxy gacha: |z| = 12. Oz gacha: √(x² + y²) = 5.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 13; 12; 5.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">a(1; 0; 1), b(0; 1; 1) orasidagi burchak.</p>
+    <ol class="mz-steps">
+      <li>$\cos\varphi = \dfrac{1}{\sqrt{2}\cdot\sqrt{2}} = \dfrac{1}{2} \Rightarrow \varphi = 60^\circ$</li>
+    </ol>
+    <div class="mz-ans">Javob: 60°.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">Markazi (1; −2; 3), A(3; 0; 4) nuqtadan o'tuvchi sfera tenglamasi.</p>
+    <ol class="mz-steps">
+      <li>$R^2 = 4 + 4 + 1 = 9$</li>
+      <li>$(x-1)^2 + (y+2)^2 + (z-3)^2 = 9$</li>
+    </ol>
+    <div class="mz-ans">Javob: R = 3, (x − 1)² + (y + 2)² + (z − 3)² = 9.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Uchinchi koordinatani unutish.</b> Masofada Δz² ham qo'shiladi.</li>
+    <li><b>Tekislik va o'qgacha masofani adashtirish.</b> Oxy gacha |z|, Oz gacha √(x² + y²).</li>
+    <li><b>Sfera tenglamasida R ni kvadratlamaslik.</b> O'ng tomonda R².</li>
+    <li><b>Ishora xatosi:</b> (y + 2)² — markaz y = −2.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Fazoviy Pifagor uchliklari: (1; 2; 2) → 3, (2; 3; 6) → 7, (1; 4; 8) → 9, (2; 6; 9) → 11.</li>
+    <li>Kub masalalarini koordinatalarga joylashtiring: uchlar (0/a; 0/a; 0/a).</li>
+    <li>Vektor perpendikulyarligini skalyar ko'paytma = 0 bilan tekshiring.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>O(0; 0; 0) va B(2; 3; 6) masofa? &nbsp;A) 11 &nbsp;B) 7 &nbsp;C) 49 &nbsp;D) √11</li>
+    <li>A(2; 4; −6), B(4; −2; 8). AB o'rtasi? &nbsp;A) (3; 1; 1) &nbsp;B) (6; 2; 2) &nbsp;C) (1; −3; 7) &nbsp;D) (3; 3; 1)</li>
+    <li>a(1; 2; 3) · b(4; −5; 6) = ? &nbsp;A) 12 &nbsp;B) 32 &nbsp;C) 8 &nbsp;D) −12</li>
+    <li>(2; −3; 5) ning Oxy tekislikka simmetrik nuqtasi? &nbsp;A) (2; −3; −5) &nbsp;B) (−2; 3; 5) &nbsp;C) (−2; 3; −5) &nbsp;D) (2; 3; 5)</li>
+    <li>a(2; m; 1) ⊥ b(1; 2; −4) bo'lsa, m = ? &nbsp;A) 1 &nbsp;B) 2 &nbsp;C) −1 &nbsp;D) 3</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> √49.</p>
+    <p><b>2) A.</b></p>
+    <p><b>3) A.</b> 4 − 10 + 18.</p>
+    <p><b>4) A.</b></p>
+    <p><b>5) A.</b> 2 + 2m − 4 = 0.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>A(1; 1; 1), B(3; 3; 2) masofa?</li>
+        <li>|(1; 4; 8)| = ?</li>
+        <li>A(0; 2; 4), B(6; 0; −2) o'rtasi?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>a(3; −1; 2) + b(−1; 4; 0) va |a + b|?</li>
+        <li>(6; 8; −5) nuqtadan Oz o'qigacha masofa?</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>Kub qirrasi 1: A(0; 0; 0), C₁(1; 1; 1), B(1; 0; 0). AC₁ va AB vektorlar orasidagi burchak kosinusi?</li>
+        <li>(x − 2)² + y² + (z + 1)² = 16 sfera markazi va radiusi?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) √(4 + 4 + 1) = 3; 2) 9; 3) (3; 1; 1).</p>
+    <p><b>B:</b> 1) (2; 3; 2), √17; 2) 10.</p>
+    <p><b>C:</b> 1) 1/√3 = √3/3; 2) (2; 0; −1), R = 4.</p>
+  </details>
+</div>
+
+</div>
