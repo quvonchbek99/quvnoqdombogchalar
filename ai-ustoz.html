@@ -322,13 +322,11 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
 <div class="sheet" id="sCfg" role="dialog" aria-modal="true" aria-labelledby="cfgH"><div class="in">
   <h2 id="cfgH">⚙️ Sozlamalar <button class="ib" type="button" data-close aria-label="Yopish">✕</button></h2>
   <h3>AI manbasi</h3>
-  <label class="opt"><input type="radio" name="en" value="auto"><span><b>Avto (tavsiya)</b><small>Groq → kuvonch.uz Gemini → o'z kalitingiz → Puter → oflayn — qaysi biri ishlasa</small></span></label>
-  <label class="opt"><input type="radio" name="en" value="groq"><span><b>Groq (bepul, tez)</b><small>Kuvi serveri orqali, kalitsiz. Rasmdagi masalalarni baribir Gemini yechadi</small></span></label>
+  <label class="opt"><input type="radio" name="en" value="auto"><span><b>Avto (tavsiya)</b><small>Kuvi AI → kuvonch.uz Gemini → o'z kalitingiz → oflayn — qaysi biri ishlasa. Kirish ham, kalit ham kerak emas</small></span></label>
+  <label class="opt"><input type="radio" name="en" value="groq"><span><b>🤖 Kuvi AI (bepul, tez)</b><small>Kuvi serveri orqali, kalitsiz va kirishsiz. Rasmdagi masalalarni baribir Gemini yechadi</small></span></label>
   <label class="opt"><input type="radio" name="en" value="fb"><span><b>Gemini (kuvonch.uz)</b><small>Kalitsiz. Sayt egasi Firebase'da AI Logic'ni yoqqan bo'lishi kerak</small></span></label>
   <label class="opt"><input type="radio" name="en" value="key"><span><b>O'z Gemini kalitim</b><small>Bepul kalit: aistudio.google.com/apikey — faqat shu brauzerda saqlanadi (AI slayd bilan umumiy)</small></span></label>
   <div class="row"><input type="password" id="gKey" placeholder="Gemini API kalit (AIza…)" autocomplete="off"><button class="ib" type="button" id="gSave">Saqlash</button></div>
-  <label class="opt"><input type="radio" name="en" value="puter"><span><b>Bepul AI (Puter)</b><small>Kalitsiz, bir marta Puter oynasida kirish kerak</small></span></label>
-  <div class="row"><button class="ib" type="button" id="pLogin">🌐 Puter'ga ulash</button></div>
   <label class="opt"><input type="radio" name="en" value="off"><span><b>Oflayn</b><small>Internetsiz: tayyor mashqlar, grammatika tuzatish, misollar, mantiq</small></span></label>
   <div class="note" id="fbNote"></div>
   <p class="note" style="font-size:11.5px">Bu sahifa reCAPTCHA bilan himoyalangan: Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Maxfiylik siyosati</a> va <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Foydalanish shartlari</a> amal qiladi.</p>
@@ -409,6 +407,7 @@ var LS_CFG = "ka.ustoz.cfg", LS_CHAT = "ka.ustoz.chat", LS_DAY = "ka.ai.day", LS
 function dayLimit() { return window.kaAI && kaAI.limits ? kaAI.limits().txt : 30; }
 var Q = new URLSearchParams(location.search);
 var C = Object.assign({ mode: "free", sinf: "7", voice: true, rate: 1, engine: "auto", mic: "auto", auto: false, tease: true, vg: "auto", fan: "mix", name: "", sg: "", vsrc: "auto", theme: "", deep: true, life: true }, lsGet(LS_CFG, {}) || {});
+if (C.engine === "puter") C.engine = "auto"; // Puter olib tashlandi — eski sozlama Kuvi AI ga o'tadi
 if (!/^(auto|deep|fast)$/.test(C.think || "")) C.think = C.deep === false ? "fast" : "auto";
 var MODES = {
   en: { n: "Ingliz tili", ic: "🇬🇧", mic: "en-US" }, ielts: { n: "IELTS speaking", ic: "🎤", mic: "en-US" }, ru: { n: "Rus tili", ic: "🇷🇺", mic: "ru-RU" },
@@ -1238,20 +1237,7 @@ async function viaKey(h, onPart, xo) {
   if (!t) throw new Error("bo'sh javob");
   onPart(t); return t;
 }
-var PUTER_URL = "https://js.puter.com/v2/";
 function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-async function puterLoad() { if (!(window.puter && window.puter.ai)) { await loadScript(PUTER_URL); for (var i = 0; i < 40 && !(window.puter && window.puter.ai); i++) await new Promise(function (r) { setTimeout(r, 100); }); } if (!(window.puter && window.puter.ai)) throw new Error("Puter yuklanmadi"); }
-async function puterSigned() { try { var a = window.puter && window.puter.auth; if (!a || !a.isSignedIn) return true; var s = a.isSignedIn(); return s && s.then ? await s : s; } catch (e) { return false; } }
-async function viaPuter(h, onPart, xo) {
-  await puterLoad();
-  if (!(await puterSigned())) throw new Error("puter-auth");
-  var msgs = [{ role: "system", content: sysPrompt(xo) }].concat(h.slice(-14).map(function (x) { return { role: x.r === "u" ? "user" : "assistant", content: x.r === "a" ? "[" + (x.m || "neutral") + "] " + x.t : x.t }; }));
-  var r = await window.puter.ai.chat(msgs, { stream: true }), acc = "";
-  if (r && typeof r[Symbol.asyncIterator] === "function") { for await (var part of r) { var t = part && (typeof part === "string" ? part : part.text); if (t) { acc += t; onPart(acc); } } }
-  else { var m = r && (r.message || r), c = m && m.content; acc = typeof c === "string" ? c : Array.isArray(c) ? c.map(function (p) { return p.text || ""; }).join("") : String(r || ""); onPart(acc); }
-  if (!acc) throw new Error("bo'sh javob");
-  return acc;
-}
 /* ---- Saytning tayyor savollar bazasi (viktorina bilan umumiy): har fan, har sinf ---- */
 var FANLAR = [["mix", "🎲 Aralash fanlar"], ["fizika", "⚛️ Fizika"], ["kimyo", "🧪 Kimyo"], ["biologiya", "🧬 Biologiya"], ["geografiya", "🌍 Geografiya"], ["tarix", "📜 Tarix"], ["informatika", "💻 Informatika"], ["ona", "📝 Ona tili"], ["adabiyot", "📖 Adabiyot"], ["huquq", "⚖️ Huquq"], ["iqtisod", "💰 Iqtisodiyot"], ["astronomiya", "🔭 Astronomiya"], ["ekologiya", "🌱 Ekologiya"], ["tarbiya", "🤝 Tarbiya"], ["chqbt", "🎖️ ChQBT"], ["sport", "🏃 Jismoniy tarbiya"]];
 function rng(p, a, b) { var o = []; for (var i = a; i <= b; i++) o.push(p + i); return o; }
@@ -1411,12 +1397,11 @@ function chain() {
   if (C.engine === "groq") return gqUrl() ? ["groq", "off"] : ["off"];
   if (C.engine === "fb") return ["fb", "off"];
   if (C.engine === "key") return hasKey ? ["key", "off"] : ["off"];
-  if (C.engine === "puter") return ["puter", "off"];
   if (C.engine === "off") return ["off"];
-  var a = []; if (gqOn() && !window.KA_AI_MOCK) a.push("groq"); if (fbOk || window.KA_AI_MOCK) a.push("fb"); if (hasKey) a.push("key"); if (window.puter && window.puter.ai && puterOk) a.push("puter"); a.push("off"); return a;
+  var a = []; if (gqOn() && !window.KA_AI_MOCK) a.push("groq"); if (fbOk || window.KA_AI_MOCK) a.push("fb"); if (hasKey) a.push("key"); a.push("off"); return a;
 }
-var puterOk = false, lastEng = "auto";
-var ENG_N = { auto: "Avto", groq: "Groq", fb: "Gemini", key: "Gemini (kalit)", puter: "Puter AI", off: "Oflayn" };
+var lastEng = "auto";
+var ENG_N = { auto: "Avto", groq: "Kuvi AI", fb: "Gemini", key: "Gemini (kalit)", off: "Oflayn" };
 function drawEng(e) { lastEng = e || lastEng; var b = $("#eng"); b.className = "ib pill " + (lastEng === "off" ? "off" : lastEng === "auto" ? "" : "ai"); $("#engT").textContent = ENG_N[lastEng]; }
 function engFail(e, err) {
   var m = String((err && ((err.code || "") + " " + (err.message || ""))) || err);
@@ -1427,7 +1412,6 @@ function engFail(e, err) {
     else lsSet(LS_FBOFF, Date.now() + 2 * 60000);
   }
   if (e === "groq") { gqFail(err); return; }
-  if (e === "puter" && /auth/i.test(m)) puterOk = false;
   try { console.warn("[Kuvi] " + e + ":", m); } catch (x) {}
 }
 function grade() { return C.sinf.charAt(0) === "t" ? "texnikum " + C.sinf.slice(1) + "-kurs talabasi" : C.sinf + "-sinf o'quvchisi"; }
@@ -1641,7 +1625,7 @@ async function send(text, o) {
     if (e === "off") { out = viaOffline(text); used = "off"; break; }
     try {
       var hh = c.h.slice(), cb = function (t, rz) { feed(t, false, rz); };
-      out = await (e === "groq" ? viaGroq(hh, cb, xo) : e === "fb" ? viaFirebase(hh, cb, xo) : e === "key" ? viaKey(hh, cb, xo) : viaPuter(hh, cb, xo));
+      out = await (e === "groq" ? viaGroq(hh, cb, xo) : e === "fb" ? viaFirebase(hh, cb, xo) : viaKey(hh, cb, xo));
       used = e; if (e === "fb") dayInc(); break;
     } catch (err) {
       engFail(e, err);
@@ -1690,7 +1674,7 @@ function sessionSum(sm) {
     cur().h.push({ r: "a", t: p.t, m: mood }); saveChat(); showAI(p.t); if (S === "think") setState("idle"); say(p.t, afterSpeak);
   };
   var viaKa = function () { if (window.kaAI && chain().some(function (e) { return e !== "off" && e !== "groq"; })) kaAI.text(sumText(sm), sys).then(done, function () { done("[think] " + offSum(sm)); }); else done("[think] " + offSum(sm)); };
-  if (gqOn() && C.engine !== "fb" && C.engine !== "key" && C.engine !== "puter" && C.engine !== "off") groqChat([{ role: "system", content: sys }, { role: "user", content: sumText(sm) }], false, null).then(done, function (err) { gqFail(err); viaKa(); });
+  if (gqOn() && C.engine !== "fb" && C.engine !== "key" && C.engine !== "off") groqChat([{ role: "system", content: sys }, { role: "user", content: sumText(sm) }], false, null).then(done, function (err) { gqFail(err); viaKa(); });
   else if (window.kaAI && chain()[0] !== "off") kaAI.text(sumText(sm), sys).then(done, function () { done("[think] " + offSum(sm)); });
   else done("[think] " + offSum(sm));
 }
@@ -1798,10 +1782,7 @@ $("#bCfg").addEventListener("click", function () {
 $("#eng").addEventListener("click", function () { $("#bCfg").click(); });
 $$("input[name=en]").forEach(function (r) { r.addEventListener("change", function () { C.engine = r.value; saveCfg(); if (r.value === "fb") lsSet(LS_FBOFF, 0); if (r.value === "groq") lsSet(LS_GQOFF, 0); toast("AI manbasi: " + r.parentNode.querySelector("b").textContent); }); });
 $("#gSave").addEventListener("click", function () { var c = aiCfg(), v = $("#gKey").value.trim(); if (v) c.key = v; else delete c.key; lsSet(LS_AI, c); toast(v ? "Kalit saqlandi" : "Kalit o'chirildi"); });
-$("#pLogin").addEventListener("click", async function () {
-  try { await puterLoad(); var a = window.puter.auth; if (a && a.signIn && !(await puterSigned())) await a.signIn({ attempt_temp_user_creation: true }); puterOk = true; toast("Puter ulandi ✓"); }
-  catch (e) { toast("Puter ulanmadi: " + String(e && e.message || e).slice(0, 60)); }
-});
+
 $("#cVoice").addEventListener("change", function () { C.voice = this.checked; saveCfg(); if (!C.voice) stopSpeak(); });
 (function () { var k = $("#cKuch"); function y() { $("#cKuchV").textContent = "×" + (+k.value).toFixed(2); } if (!window.kaAI || !kaAI.kuchQoy) { k.parentNode.hidden = true; return; } k.value = kaAI.kuch(); y(); k.addEventListener("input", function () { kaAI.kuchQoy(+k.value); y(); }); })();
 $("#cRate").addEventListener("input", function () { C.rate = +this.value; $("#cRateV").textContent = "×" + C.rate.toFixed(2); saveCfg(); });
