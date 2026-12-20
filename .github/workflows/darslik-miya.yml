@@ -1,0 +1,192 @@
+# Darslik miyasi — Kuvi uchun 1–11-sinf rasmiy darsliklari (darsliklar.html dagi PDF'lar) bazasi.
+# 1) d1:     Cloudflare'da yopiq «kuvi-kitob» D1 bazasi borligini tekshiradi (yo'q bo'lsa yaratadi).
+# 2) ajrat:  16 ta parallel ishchi PDF'larni yuklab, har sahifa matnini (kerak bo'lsa OCR bilan) ajratadi.
+#            Natija GitHub Actions keshida turadi (repoda ham, ochiq artefaktda ham EMAS).
+# 3) yukla:  sahifalarni D1 ga yozadi (FTS qidiruv indeksi bilan). Kunlik limit tugasa — ertasi kuni o'zi davom etadi.
+# Kuvi serveri (tools/kuvi-ovoz-worker.js) /kitob orqali shu bazadan qidiradi va javobda fan, sinf, kitob, bet, qatorni aytadi.
+name: Darslik miyasi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/darslik/**"
+      - ".github/workflows/darslik-miya.yml"
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: darslik-miya
+  cancel-in-progress: false
+
+jobs:
+  d1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      bor: ${{ steps.k.outputs.bor }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cloudflare kalitlari
+        id: k
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: if [ -n "$T" ] && [ -n "$A" ]; then echo "bor=1" >> "$GITHUB_OUTPUT"; else echo "::error::Cloudflare kalitlari yo'q"; fi
+      - name: D1 bazasi (kuvi-kitob)
+        if: steps.k.outputs.bor == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 d1 list --json > /tmp/l.json 2>/tmp/e.txt || { echo "::error::D1 ro'yxati olinmadi (token ruxsati?)"; cat /tmp/e.txt; exit 1; }
+          if ! grep -q '"kuvi-kitob"' /tmp/l.json; then npx --yes wrangler@4 d1 create kuvi-kitob || exit 1; npx --yes wrangler@4 d1 list --json > /tmp/l.json; fi
+          python3 -c "import json;[print('KUVI_KITOB_ID='+d['uuid']) for d in json.load(open('/tmp/l.json')) if d['name']=='kuvi-kitob']"
+
+  ajrat:
+    needs: d1
+    if: needs.d1.outputs.bor == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kesh (oldingi ajratilganlar)
+        uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-${{ matrix.i }}-${{ github.run_id }}
+          restore-keys: darslik-v1-${{ matrix.i }}-
+      - name: Asboblar
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-uzb tesseract-ocr-uzb-cyrl tesseract-ocr-rus >/dev/null
+      - name: Ajratish
+        run: python3 tools/darslik/qur.py ${{ matrix.i }} 16
+      - name: Keshga saqlash
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: chiqish
+          key: darslik-v1-${{ matrix.i }}-${{ github.run_id }}
+
+  yukla:
+    needs: [d1, ajrat]
+    if: always() && needs.d1.outputs.bor == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keshlarni yig'ish
+        run: mkdir -p all
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-0-${{ github.run_id }}
+          restore-keys: darslik-v1-0-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-1-${{ github.run_id }}
+          restore-keys: darslik-v1-1-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-2-${{ github.run_id }}
+          restore-keys: darslik-v1-2-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-3-${{ github.run_id }}
+          restore-keys: darslik-v1-3-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-4-${{ github.run_id }}
+          restore-keys: darslik-v1-4-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-5-${{ github.run_id }}
+          restore-keys: darslik-v1-5-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-6-${{ github.run_id }}
+          restore-keys: darslik-v1-6-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-7-${{ github.run_id }}
+          restore-keys: darslik-v1-7-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-8-${{ github.run_id }}
+          restore-keys: darslik-v1-8-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-9-${{ github.run_id }}
+          restore-keys: darslik-v1-9-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-10-${{ github.run_id }}
+          restore-keys: darslik-v1-10-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-11-${{ github.run_id }}
+          restore-keys: darslik-v1-11-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-12-${{ github.run_id }}
+          restore-keys: darslik-v1-12-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-13-${{ github.run_id }}
+          restore-keys: darslik-v1-13-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-14-${{ github.run_id }}
+          restore-keys: darslik-v1-14-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - uses: actions/cache/restore@v4
+        with:
+          path: chiqish
+          key: darslik-v1-15-${{ github.run_id }}
+          restore-keys: darslik-v1-15-
+      - run: 'cp -n chiqish/*.json all/ 2>/dev/null || true; rm -rf chiqish; ls all | wc -l'
+      - name: D1 ga yozish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CHIQ: all
+          CFG: /tmp/d1.toml
+        run: |
+          ID=$(npx --yes wrangler@4 d1 list --json | python3 -c "import json,sys;print([d['uuid'] for d in json.load(sys.stdin) if d['name']=='kuvi-kitob'][0])")
+          printf 'name = "kuvi-kitob-yukla"\n[[d1_databases]]\nbinding = "KITOB"\ndatabase_name = "kuvi-kitob"\ndatabase_id = "%s"\n' "$ID" > /tmp/d1.toml
+          python3 tools/darslik/yukla.py
