@@ -55,7 +55,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-12-15"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-20"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -153,7 +153,7 @@ export default {
     const ok = ORIGINS.includes(origin) || bot;
     const cors = { "Access-Control-Allow-Origin": ORIGINS.includes(origin) ? origin : ORIGINS[0], "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400", "Vary": "Origin" };
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-    if (url.pathname === "/ping") return json({ ok: true, v: VER, fikr: true, chuqur: true, tg: true, region: env.AZ_REGION || "", key: !!env.AZ_KEY, groq: !!env.GROQ_KEY, brains: provs(env), agent: !!(env.AGENT_URL || AGENT_URL) }, 200, cors);
+    if (url.pathname === "/ping") return json({ ok: true, v: VER, kitob: !!env.KITOB, fikr: true, chuqur: true, tg: true, region: env.AZ_REGION || "", key: !!env.AZ_KEY, groq: !!env.GROQ_KEY, brains: provs(env), agent: !!(env.AGENT_URL || AGENT_URL) }, 200, cors);
     if (!ok) return json({ error: "ruxsat yo'q" }, 403, cors);
     if (bot) { if (!/^\/(chat|gstt|tts)$/.test(url.pathname)) return json({ error: "ruxsat yo'q" }, 403, cors); if (!botOk(env)) return json({ error: "bot uchun kunlik limit tugadi" }, 429, cors); }
     else {
@@ -167,6 +167,7 @@ export default {
     try {
       if (url.pathname === "/chat" && req.method === "POST") return await chat(req, env, cors);
       if (url.pathname === "/models" && req.method === "GET") return await models(env, cors);
+      if (url.pathname === "/kitob" && req.method === "GET") return await kitob(env, url, cors);
       if (url.pathname === "/gstt" && req.method === "POST") return await gstt(req, env, url, cors);
       if ((url.pathname === "/tts" || url.pathname === "/stt") && (!env.AZ_KEY || !env.AZ_REGION)) return json({ error: "AZ_KEY yoki AZ_REGION sozlanmagan" }, 500, cors);
       if (url.pathname === "/tts" && req.method === "POST") return await tts(req, env, cors);
@@ -503,6 +504,48 @@ async function cfaiRun(AI, model, msgs, o) {
   return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json" } });
 }
 // Groq'dagi mavjud modellar ro'yxati (faqat nomlari) va qaysi miyalar ulangani
+/* ---------- Darslik miyasi: /kitob?q=…&fan=…&sinf=…&n=3 ----------
+   Rasmiy darsliklar (1–11-sinf) yopiq D1 bazasida (tools/darslik, .github/workflows/darslik-miya.yml).
+   Javob: [{fan, sinf, qism, fayl, url, p (PDF sahifa), bet (kitobdagi bet), q1, q2 (qatorlar), matn}] — Kuvi shuni manba qilib aytadi. */
+const KS_STOP = new Set("va bilan uchun haqida qanday nima nimaga nechta qaysi qayerda qachon kim nega bu shu u bir ham esa yoki lekin edi bo'ladi boladi bolsa qiling qilish ayting tushuntiring toping yeching misol misollar keltiring savol javob kerak mumkin".split(" "));
+function ksNorm(s) { return String(s || "").toLowerCase().replace(/[ʻʼ‘’`´']/g, ""); }
+function ksToks(s) {
+  return ksNorm(s).split(/[^a-zа-яёўқғҳ0-9]+/i).filter(w => w.length >= 3 && !KS_STOP.has(w)).slice(0, 12)
+    .map(w => w.length > 6 ? w.slice(0, Math.max(5, w.length - 3)) : w); // o'zak: qo'shimchalarsiz prefiks qidiruv
+}
+async function kitob(env, url, cors) {
+  if (!env.KITOB) return json({ error: "darslik bazasi hali ulanmagan", natija: [] }, 503, cors);
+  const q = (url.searchParams.get("q") || "").slice(0, 300), fan = url.searchParams.get("fan") || "", sinf = +url.searchParams.get("sinf") || 0;
+  const n = Math.max(1, Math.min(5, +url.searchParams.get("n") || 3));
+  const t = ksToks(q); if (!t.length) return json({ natija: [] }, 200, cors);
+  const match = t.map(w => '"' + w.replace(/"/g, "") + '"*').join(" OR ");
+  let sql = "SELECT s.kid, s.p, s.bet, s.t, k.fan, k.sinf, k.qism, k.fayl, k.url, bm25(izla) AS r FROM izla JOIN sahifa s ON s.rowid = izla.rowid JOIN kitob k ON k.id = s.kid WHERE izla MATCH ?1";
+  const arg = [match];
+  if (fan) { sql += " AND k.fan = ?" + (arg.length + 1); arg.push(fan); }
+  if (sinf) { sql += " AND k.sinf BETWEEN ?" + (arg.length + 1) + " AND ?" + (arg.length + 2); arg.push(sinf - 1, sinf + 1); }
+  sql += " ORDER BY r LIMIT 12";
+  let rows = [];
+  try { rows = (await env.KITOB.prepare(sql).bind(...arg).all()).results || []; } catch (e) { return json({ error: "qidiruv: " + String(e.message || e).slice(0, 120), natija: [] }, 500, cors); }
+  if (!rows.length && (fan || sinf)) { // filtr bilan topilmasa — hamma kitoblardan
+    try { rows = (await env.KITOB.prepare(sql.replace(/ AND k\.fan = \?\d+| AND k\.sinf BETWEEN \?\d+ AND \?\d+/g, "")).bind(match).all()).results || []; } catch (e) {}
+  }
+  const natija = [];
+  for (const r of rows) {
+    if (natija.length >= n) break;
+    const qat = String(r.t || "").split("\n");
+    // eng ko'p so'z mos kelgan 4 qatorlik oyna — javob shu qatorlardan
+    let best = 0, bi = 0;
+    for (let i = 0; i < qat.length; i++) {
+      let sc = 0; const oyna = ksNorm(qat.slice(i, i + 4).join(" "));
+      for (const w of t) if (oyna.includes(w)) sc++;
+      if (sc > best) { best = sc; bi = i; }
+    }
+    const a = Math.max(0, bi - 1), b = Math.min(qat.length, bi + 6);
+    natija.push({ fan: r.fan, sinf: r.sinf, qism: r.qism, fayl: r.fayl, url: r.url, p: r.p, bet: r.bet, q1: a + 1, q2: b, matn: qat.slice(a, b).join("\n").slice(0, 1200) });
+  }
+  return json({ natija }, 200, Object.assign({ "Cache-Control": "public, max-age=3600" }, cors));
+}
+
 async function models(env, cors) {
   const out = { brains: provs(env), groq: [] };
   if (env.GROQ_KEY) { try { const r = await fetch(GROQ + "/models", { headers: { "Authorization": "Bearer " + env.GROQ_KEY } }); const j = await r.json(); out.groq = (j.data || []).map(m => m.id).sort(); } catch (e) { out.err = String(e).slice(0, 100); } }

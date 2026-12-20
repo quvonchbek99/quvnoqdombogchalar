@@ -574,7 +574,7 @@
     var t = String(text || ""), st = ctx.st || {}, s = norm(t);
     // AI ulangan bo'lsa ismni ham, suhbatni ham AI o'zi davom ettiradi (oflayn «miya» darhol test bermasin)
     if (!ctx.aiOn && findName(t, st.askName && !st.cur)) return true;
-    if (/(^|\s)(savol ber|misol ber|mashq ber|test ber|menga mashq|keyingi|boshqa savol|yana savol|yana bitta)/.test(s)) return true;
+    if (/(^|\s)(savol ber|misol ber|mashq ber|test ber|menga mashq|keyingi (savol|misol|mashq|test)|keyingisi$|^keyingi$|boshqa savol|yana savol|yana bitta)/.test(s)) return true;
     var c = st.cur; if (!c) return false;
     if (isSkip(t) || isRepeat(t) || isNo(t)) return true;
     if (c.k === "mc") return choiceOf(t, c) >= 0;

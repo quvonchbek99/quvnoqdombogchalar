@@ -393,7 +393,7 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
 <script src="ka-kuvi.js?v=20261217d"></script>
 <script src="ka-xato.js?v=20261110a"></script>
 <script src="ka-ai.js?v=20261217a"></script>
-<script src="ka-ustoz-bilim.js?v=20261208"></script>
+<script src="ka-ustoz-bilim.js?v=20261220"></script>
 <script>
 (function () {
 "use strict";
@@ -1434,6 +1434,20 @@ function deepLvl(t) {
   return 0;
 }
 function isDeep(t) { return deepLvl(t) > 0; }
+/* 📚 Darslik miyasi (Kuvi serveri /kitob): savolga mos rasmiy darslik sahifalari — fan, sinf, bet, qator bilan */
+var lastManba = [];
+function kitobQidir(q) {
+  var srv = gqUrl(); if (!srv || !window.fetch || String(q || "").length < 6) return Promise.resolve(null);
+  var sf = sinfN(); if (sf > 11) sf = 0; var mm = /(\d{1,2})\s*-?\s*sinf/i.exec(q); if (mm) sf = +mm[1];
+  var u = srv.replace(/\/+$/, "") + "/kitob?n=3&q=" + encodeURIComponent(String(q).slice(0, 300)) + (sf ? "&sinf=" + sf : "");
+  var nom = function (x) { return x.fan + ", " + x.sinf + "-sinf darsligi" + (x.qism ? " (" + x.qism + "-qism)" : "") + ", " + (x.bet || x.p) + "-bet, " + x.q1 + "–" + x.q2 + "-qatorlar"; };
+  return Promise.race([fetch(u).then(function (r) { return r.ok ? r.json() : null; })["catch"](function () { return null; }), new Promise(function (r) { setTimeout(function () { r(null); }, 3500); })]).then(function (j) {
+    var L = j && j.natija || []; if (!L.length) return null;
+    return { m: L.map(function (x) { return { nom: nom(x), havola: x.url + "#page=" + x.p }; }),
+      tz: "DARSLIKDAN (rasmiy manba, eng ishonchli): savolga tegishli bo'lsa javobni shu parchalarga tayanib ber va oxirida aytib o't: «Manba: <fan>, <sinf>-sinf darsligi, <bet>-bet, <qatorlar>-qatorlar». Tegishli bo'lmasa — manba aytma, faktni to'qima.\n" +
+        L.map(function (x, i) { return "[D" + (i + 1) + "] " + nom(x) + ":\n" + x.matn; }).join("\n\n") };
+  });
+}
 function sysPrompt(xo) {
   xo = xo || {};
   var g = grade(), sg = studentG(), base = [
@@ -1461,6 +1475,7 @@ function sysPrompt(xo) {
     "Xavfsizlik: bolalarga mos va odobli bo'l. Shaxsiy ma'lumot (manzil, telefon, parol, rasm) so'rama. Zo'ravonlik, kattalar mavzusi va xavfli ishlar haqida gapirma — muloyim rad etib, darsga qaytar. O'quvchi masala yoki misolni yechib berishni so'rasa — to'liq yechib ber va har qadamni tushuntir; o'zi yechmoqchi bo'lsa — yo'l-yo'riq ber.",
     "Kimligingni so'rashsa: kuvonch.uz ning sun'iy intellektli ustozi Kuviman, deb ayt. Inson emasligingni yashirma."
   ];
+  if (xo.darslik) base.splice(2, 0, xo.darslik); // 📚 darslik parchalari — boshida, server qisqartirsa ham yetib boradi
   var M = {
     en: "Rejim: ingliz tili, daraja " + cefr() + ". O'quvchi inglizcha gapirsa — xatosi bo'lsa qisqa tushuntirib, to'g'ri variantni qo'sh tirnoqda ber; xatosiz bo'lsa maqta. O'zbekcha gapirsa — buni inglizchada qanday aytishni qo'sh tirnoqda ber va takrorlashni so'ra. Ko'p javoblaringni qo'sh tirnoq ichidagi bitta oddiy inglizcha savol bilan yakunla — u o'quvchining hayoti, kuni va qiziqishlari haqida bo'lsin (masalan: \"What is your favorite sport?\"). Javobingda allaqachon mashq yoki savol bo'lsa, oxiriga yana savol qo'shma — har javobda faqat bitta savol. Inglizcha so'z va gaplarni faqat qo'sh tirnoq ichida yoz — ular inglizcha ovozda o'qiladi.",
     ielts: "Rejim: IELTS Speaking. Imtihonchi va murabbiy bo'l: Part 1, 2 yoki 3 savolini inglizcha, qo'sh tirnoq ichida ber. O'quvchi javobini Fluency, Vocabulary, Grammar va Pronunciation bo'yicha juda qisqa baholab, taxminiy bandni ayt (masalan 6.0) va yaxshiroq bitta gapni qo'sh tirnoqda taklif qil, keyin keyingi savolni ber.",
@@ -1620,6 +1635,7 @@ async function send(text, o) {
   drawOpts(null); lastOpts = null;
   var chq = lvl > 1 && !o.img && CHUQ.test(text.replace(/[ʻʼ‘’`´]/g, "'"));
   var feed = feeder(gen), list = loc ? ["off"] : chain(), out = null, used = "off", xo = { deep: deepNow, lvl: lvl, img: o.img || null, chuqur: chq };
+  if (!loc && !o.img && gen === askGen) { var dk = await kitobQidir(text); if (gen !== askGen) return; if (dk) { xo.darslik = dk.tz; lastManba = dk.m; } else lastManba = []; }
   GQ.rz = "";
   if (o.img) list = list.filter(function (e) { return e === "fb" || e === "key"; });
   streaming = true;
@@ -1642,6 +1658,7 @@ async function send(text, o) {
   if (out == null) { out = "[cry] Uhu-uhu, rasmni hozir o'qiy olmadim — AI ulanmadi yoki internet yo'q. Birozdan keyin qayta urinib ko'ring yoki masalani yozib yuboring."; used = "off"; }
   streaming = false;
   if (used !== "off" || list.length > 1 || C.engine === "off") drawEng(used);
+  try { var oldM = $("#trA .kv-manba"); if (oldM) oldM.remove(); if (used !== "off" && lastManba.length) { var mb = document.createElement("div"); mb.className = "kv-manba"; mb.style.cssText = "font-size:13px;margin-top:8px;opacity:.85"; mb.appendChild(document.createTextNode("📖 Darslikda: ")); lastManba.forEach(function (x, i) { if (i) mb.appendChild(document.createTextNode(" · ")); var a = document.createElement("a"); a.href = x.havola; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.nom; a.style.color = "inherit"; mb.appendChild(a); }); $("#trA").appendChild(mb); } } catch (e) {}
   var spl = splitFikr(out || "", true), p = parseMood(spl.ans);
   var thAll = used === "groq" && GQ.rz && GQ.rz.trim() ? GQ.rz.trim() + (spl.th ? "\n\n" + spl.th : "") : spl.th;
   if (thAll != null) fkShow(thAll);
