@@ -1,0 +1,175 @@
+<!-- 69-mavzu: Sodda trigonometrik tenglamalar (Claude tomonidan yozildi; yechimlar Python bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Eng sodda trigonometrik tenglamalar</b> — sin x = a, cos x = a, tg x = a ko'rinishidagi tenglamalar. Trigonometrik funksiyalar <b>davriy</b> bo'lgani uchun bunday tenglamaning yechimi bitta son emas, cheksiz ko'p sonlar — ular <b>n ∈ Z</b> (butun sonlar) orqali yoziladi.</p>
+  <ul class="mz-list">
+    <li><b>arcsin a</b> — sinusi a ga teng bo'lgan [−π/2; π/2] oraliqdagi burchak.</li>
+    <li><b>arccos a</b> — kosinusi a ga teng bo'lgan [0; π] oraliqdagi burchak.</li>
+    <li><b>arctg a</b> — tangensi a ga teng bo'lgan (−π/2; π/2) oraliqdagi burchak.</li>
+  </ul>
+  <p>sin va cos qiymatlari doim [−1; 1] oralig'ida, shuning uchun |a| &gt; 1 bo'lsa (masalan, sin x = 2), yechim yo'q.</p>
+  <p><b>Hayotiy misol.</b> O'zgaruvchan tok kuchlanishi u = 220 sin(100πt) qonuni bo'yicha o'zgaradi. Kuchlanish qaysi paytlarda 110 V bo'lishini topish uchun sin(100πt) = 1/2 tenglamasi yechiladi — javob cheksiz ko'p, chunki jarayon takrorlanadi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Yechim formulalari</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">sin x = a, |a| ≤ 1</span>$$x = (-1)^n \arcsin a + \pi n,\ n \in \mathbb{Z}$$</div>
+    <div class="mz-f"><span class="mz-fl">cos x = a, |a| ≤ 1</span>$$x = \pm\arccos a + 2\pi n,\ n \in \mathbb{Z}$$</div>
+    <div class="mz-f"><span class="mz-fl">tg x = a (har qanday a)</span>$$x = \operatorname{arctg} a + \pi n,\ n \in \mathbb{Z}$$</div>
+    <div class="mz-f"><span class="mz-fl">Manfiy argument</span>$$\arcsin(-a) = -\arcsin a,\quad \arccos(-a) = \pi - \arccos a$$</div>
+  </div>
+  <div class="mz-table"><table>
+    <tr><th>Xususiy hol</th><th>Yechim</th></tr>
+    <tr><td>sin x = 0</td><td>x = πn</td></tr>
+    <tr><td>sin x = 1</td><td>x = π/2 + 2πn</td></tr>
+    <tr><td>sin x = −1</td><td>x = −π/2 + 2πn</td></tr>
+    <tr><td>cos x = 0</td><td>x = π/2 + πn</td></tr>
+    <tr><td>cos x = 1</td><td>x = 2πn</td></tr>
+    <tr><td>cos x = −1</td><td>x = π + 2πn</td></tr>
+  </table></div>
+  <div class="mz-table"><table>
+    <tr><th>a</th><th>0</th><th>1/2</th><th>√2/2</th><th>√3/2</th><th>1</th></tr>
+    <tr><td>arcsin a</td><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td></tr>
+    <tr><td>arccos a</td><td>π/2</td><td>π/3</td><td>π/4</td><td>π/6</td><td>0</td></tr>
+  </table></div>
+  <p class="mz-note">Xususiy hollarni umumiy formula bilan emas, jadvaldagi qisqa formula bilan yozing — javob soddaroq va xato kamroq. Murakkab argumentda (sin 2x = a) avval 2x ni topib, keyin 2 ga bo'ling — davr ham bo'linadi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">sin x = 1/2 ni yeching.</p>
+    <ol class="mz-steps">
+      <li><span>arcsin(1/2) = π/6.</span></li>
+      <li>$x = (-1)^n \dfrac{\pi}{6} + \pi n,\ n \in \mathbb{Z}$</li>
+      <li><span>Ya'ni x = π/6 + 2πn yoki x = 5π/6 + 2πn (30° va 150°).</span></li>
+    </ol>
+    <div class="mz-ans">Javob: x = (−1)ⁿ π/6 + πn.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">cos x = √2/2 va cos x = 3 tenglamalarni yeching.</p>
+    <ol class="mz-steps">
+      <li>$\cos x = \dfrac{\sqrt{2}}{2} \Rightarrow x = \pm\dfrac{\pi}{4} + 2\pi n$</li>
+      <li><span>cos x = 3: 3 &gt; 1 — yechim yo'q.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: ±π/4 + 2πn; yechim yo'q.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">cos x = −1/2 ni yeching.</p>
+    <ol class="mz-steps">
+      <li>$\arccos\left(-\dfrac{1}{2}\right) = \pi - \dfrac{\pi}{3} = \dfrac{2\pi}{3}$</li>
+      <li>$x = \pm\dfrac{2\pi}{3} + 2\pi n$</li>
+    </ol>
+    <div class="mz-ans">Javob: x = ±2π/3 + 2πn.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">sin 2x = −√3/2 ni yeching.</p>
+    <ol class="mz-steps">
+      <li>$2x = (-1)^n\left(-\dfrac{\pi}{3}\right) + \pi n = (-1)^{n+1}\dfrac{\pi}{3} + \pi n$</li>
+      <li>$x = (-1)^{n+1}\dfrac{\pi}{6} + \dfrac{\pi n}{2}$</li>
+    </ol>
+    <div class="mz-ans">Javob: x = (−1)ⁿ⁺¹ π/6 + πn/2.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">2 cos²x − cos x − 1 = 0 ni yeching.</p>
+    <ol class="mz-steps">
+      <li><span>t = cos x: 2t² − t − 1 = 0 ⇒ t = 1 yoki t = −1/2.</span></li>
+      <li><span>cos x = 1 ⇒ x = 2πn; cos x = −1/2 ⇒ x = ±2π/3 + 2πn.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: 2πn; ±2π/3 + 2πn.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">sin x = √2/2 tenglamaning [0; 2π] oraliqdagi ildizlarini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Umumiy yechim: x = π/4 + 2πn yoki x = 3π/4 + 2πn.</span></li>
+      <li><span>n = 0 da π/4 va 3π/4 oraliqqa kiradi; n = 1 da 9π/4 &gt; 2π — kirmaydi.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: π/4; 3π/4.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Faqat bitta ildiz yozish.</b> sin x = 1/2 ning javobi faqat π/6 emas — cheksiz ko'p ildiz bor.</li>
+    <li><b>sin va cos formulalarini adashtirish.</b> sin uchun (−1)ⁿ va πn, cos uchun ± va 2πn.</li>
+    <li><b>arccos(−a) ni −arccos a deb olish.</b> To'g'risi π − arccos a.</li>
+    <li><b>|a| &gt; 1 da yechim qidirish.</b> sin x = 1,5 — yechim yo'q.</li>
+    <li><b>sin 2x da davrni bo'lmaslik.</b> 2x = … + πn ⇒ x = … + πn/2.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Birlik aylanani chizing: sin = a — gorizontal chiziq, cos = a — vertikal chiziq bilan kesishgan ikki nuqta.</li>
+    <li>Gradusdan radianga: 30° = π/6, 45° = π/4, 60° = π/3, 90° = π/2, 180° = π.</li>
+    <li>Javobni tekshirish uchun n = 0 dagi ildizni tenglamaga qo'ying.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>cos x = 1/2 ning yechimi? &nbsp;A) ±π/6 + 2πn &nbsp;B) ±π/3 + 2πn &nbsp;C) π/3 + πn &nbsp;D) (−1)ⁿπ/3 + πn</li>
+    <li>sin x = 0 ning yechimi? &nbsp;A) πn &nbsp;B) π/2 + πn &nbsp;C) 2πn &nbsp;D) π/2 + 2πn</li>
+    <li>Qaysi tenglamaning yechimi yo'q? &nbsp;A) sin x = −1 &nbsp;B) cos x = 0,9 &nbsp;C) sin x = √3 &nbsp;D) tg x = 5</li>
+    <li>tg x = 1 ning yechimi? &nbsp;A) π/4 + πn &nbsp;B) π/4 + 2πn &nbsp;C) ±π/4 + 2πn &nbsp;D) π/2 + πn</li>
+    <li>cos x = 0 ning [0; 2π] dagi ildizlari soni? &nbsp;A) 1 &nbsp;B) 2 &nbsp;C) 3 &nbsp;D) 4</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b> arccos(1/2) = π/3.</p>
+    <p><b>2) A.</b> Xususiy hol.</p>
+    <p><b>3) C.</b> √3 ≈ 1,73 &gt; 1.</p>
+    <p><b>4) A.</b> arctg 1 = π/4, davr π.</p>
+    <p><b>5) B.</b> π/2 va 3π/2.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>sin x = √2/2</li>
+        <li>cos x = 1</li>
+        <li>sin x = 1</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>sin x = −1/2</li>
+        <li>cos 3x = 0</li>
+        <li>tg x = −√3</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>2 sin²x − 3 sin x + 1 = 0</li>
+        <li>cos x = −√3/2 ning [0; 2π] dagi ildizlari.</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) (−1)ⁿπ/4 + πn; 2) 2πn; 3) π/2 + 2πn.</p>
+    <p><b>B:</b> 1) (−1)ⁿ⁺¹π/6 + πn; 2) 3x = π/2 + πn ⇒ x = π/6 + πn/3; 3) −π/3 + πn.</p>
+    <p><b>C:</b> 1) sin x = 1 yoki 1/2 ⇒ π/2 + 2πn; (−1)ⁿπ/6 + πn; 2) 5π/6 va 7π/6.</p>
+  </details>
+</div>
+
+</div>

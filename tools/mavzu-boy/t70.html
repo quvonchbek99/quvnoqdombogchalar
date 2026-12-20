@@ -1,0 +1,158 @@
+<!-- 70-mavzu: Aniqmas va aniq integral asoslari (Claude tomonidan yozildi; integrallar sympy bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>Boshlang'ich funksiya.</b> Agar F′(x) = f(x) bo'lsa, F(x) — f(x) ning boshlang'ich funksiyasi. x² ning hosilasi 2x, demak x² — 2x ning boshlang'ichi. x² + 5 ham, x² − 7 ham boshlang'ich — ular o'zgarmas songa farq qiladi.</p>
+  <p><b>Aniqmas integral</b> — barcha boshlang'ich funksiyalar to'plami: ∫f(x) dx = F(x) + C, C — ixtiyoriy o'zgarmas. Integrallash — differensiallashning teskari amali.</p>
+  <p><b>Aniq integral</b> ∫ₐᵇ f(x) dx — son. f(x) ≥ 0 bo'lsa, u y = f(x) grafigi, Ox o'qi va x = a, x = b chiziqlar bilan chegaralangan shakl (egri chiziqli trapetsiya) yuzasiga teng.</p>
+  <p><b>Hayotiy misol.</b> Tezlik v(t) ma'lum bo'lsa, bosib o'tilgan yo'l s = ∫ v(t) dt. Avtomobil tezligi v = 2t m/s bo'lsa, birinchi 10 soniyada ∫₀¹⁰ 2t dt = 100 m yuradi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Daraja</span>$$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C,\ n \ne -1$$</div>
+    <div class="mz-f"><span class="mz-fl">O'zgarmas</span>$$\int k\,dx = kx + C$$</div>
+    <div class="mz-f"><span class="mz-fl">1/x</span>$$\int \frac{dx}{x} = \ln|x| + C$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'rsatkichli</span>$$\int e^x\,dx = e^x + C$$</div>
+    <div class="mz-f"><span class="mz-fl">Sinus va kosinus</span>$$\int \cos x\,dx = \sin x + C,\ \int \sin x\,dx = -\cos x + C$$</div>
+    <div class="mz-f"><span class="mz-fl">Yig'indi va ko'paytuvchi</span>$$\int (ku \pm v)\,dx = k\int u\,dx \pm \int v\,dx$$</div>
+    <div class="mz-f"><span class="mz-fl">Chiziqli argument</span>$$\int f(kx + b)\,dx = \frac{1}{k}F(kx + b) + C$$</div>
+    <div class="mz-f"><span class="mz-fl">Nyuton–Leybnits</span>$$\int_a^b f(x)\,dx = F(b) - F(a)$$</div>
+  </div>
+  <p class="mz-note">Aniq integral xossalari: ∫ₐᵃ f dx = 0; ∫ᵦᵃ f dx = −∫ₐᵇ f dx; ∫ₐᵇ + ∫ᵇᶜ = ∫ₐᶜ. Ildiz va kasrni darajaga o'tkazing: √x = x^(1/2), 1/x² = x⁻². Tekshirish: javobning hosilasini oling — integral ostidagi funksiya chiqishi kerak.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">∫(3x² − 2x + 1) dx ni toping.</p>
+    <ol class="mz-steps">
+      <li>$3\cdot\dfrac{x^3}{3} - 2\cdot\dfrac{x^2}{2} + x + C = x^3 - x^2 + x + C$</li>
+      <li><span>Tekshiruv: (x³ − x² + x)′ = 3x² − 2x + 1 ✓.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: x³ − x² + x + C.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">∫₀³ x² dx ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li>$F(x) = \dfrac{x^3}{3},\quad F(3) - F(0) = 9 - 0 = 9$</li>
+    </ol>
+    <div class="mz-ans">Javob: 9.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">$\int \left(\sqrt{x} + \dfrac{1}{x^2}\right) dx$ ni toping.</p>
+    <ol class="mz-steps">
+      <li>$\int x^{1/2}\,dx + \int x^{-2}\,dx = \dfrac{x^{3/2}}{3/2} + \dfrac{x^{-1}}{-1}$</li>
+      <li>$= \dfrac{2}{3}x\sqrt{x} - \dfrac{1}{x} + C$</li>
+    </ol>
+    <div class="mz-ans">Javob: (2/3)x√x − 1/x + C.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">∫₀^π sin x dx ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li>$[-\cos x]_0^{\pi} = -\cos\pi + \cos 0 = 1 + 1 = 2$</li>
+    </ol>
+    <div class="mz-ans">Javob: 2 (sinusoidaning bitta «do'ngi» ostidagi yuza).</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">y = 4 − x² parabola va Ox o'qi bilan chegaralangan shakl yuzasini toping.</p>
+    <ol class="mz-steps">
+      <li><span>Ox bilan kesishish: 4 − x² = 0 ⇒ x = ±2.</span></li>
+      <li>$S = \int_{-2}^{2}(4 - x^2)\,dx = \left[4x - \dfrac{x^3}{3}\right]_{-2}^{2} = \left(8 - \dfrac{8}{3}\right) - \left(-8 + \dfrac{8}{3}\right) = \dfrac{32}{3}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 32/3 ≈ 10,67.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">f(x) = 6x² − 4x uchun grafigi (1; 5) nuqtadan o'tuvchi boshlang'ich funksiyani toping.</p>
+    <ol class="mz-steps">
+      <li>$F(x) = 2x^3 - 2x^2 + C$</li>
+      <li><span>F(1) = 2 − 2 + C = 5 ⇒ C = 5.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: F(x) = 2x³ − 2x² + 5.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>+C ni unutish.</b> Aniqmas integralda doim + C.</li>
+    <li><b>Darajani oshirmaslik.</b> ∫x⁴ dx = x⁵/5, x⁴/4 emas.</li>
+    <li><b>∫sin x dx ishorasi.</b> −cos x + C, chunki (cos x)′ = −sin x.</li>
+    <li><b>Ko'paytmani ko'paytma qilib integrallash.</b> ∫x · x² dx ≠ (x²/2)(x³/3); avval ko'paytiring: ∫x³ dx = x⁴/4.</li>
+    <li><b>F(b) − F(a) tartibini almashtirish.</b> Yuqori chegaradagi qiymatdan pastkisini ayiring.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Integralni tekshirishning eng ishonchli yo'li — javobni differensiallash.</li>
+    <li>Yuza masalalarida avval chizma chizing va chegaralarni kesishish nuqtalaridan toping.</li>
+    <li>Shakl Ox dan pastda bo'lsa, integral manfiy chiqadi — yuza uchun modulini oling.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>∫x³ dx = ? &nbsp;A) 3x² + C &nbsp;B) x⁴/4 + C &nbsp;C) x⁴ + C &nbsp;D) x³/3 + C</li>
+    <li>∫₁⁴ 2x dx = ? &nbsp;A) 15 &nbsp;B) 16 &nbsp;C) 8 &nbsp;D) 17</li>
+    <li>∫₁ᵉ (1/x) dx = ? &nbsp;A) e &nbsp;B) 0 &nbsp;C) 1 &nbsp;D) e − 1</li>
+    <li>∫(4x³ + 6x) dx = ? &nbsp;A) x⁴ + 3x² + C &nbsp;B) 12x² + 6 + C &nbsp;C) x⁴ + 6x² + C &nbsp;D) 4x⁴ + 3x² + C</li>
+    <li>y = x, Ox o'qi va x = 4 bilan chegaralangan shakl yuzasi? &nbsp;A) 4 &nbsp;B) 8 &nbsp;C) 16 &nbsp;D) 2</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) B.</b></p>
+    <p><b>2) A.</b> x² |₁⁴ = 16 − 1 = 15.</p>
+    <p><b>3) C.</b> ln e − ln 1 = 1.</p>
+    <p><b>4) A.</b></p>
+    <p><b>5) B.</b> x²/2 |₀⁴ = 8 (uchburchak 4 · 4 / 2).</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>∫x² dx</li>
+        <li>∫(2x − 5) dx</li>
+        <li>∫5 dx</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>∫(x² + 3x − 2) dx</li>
+        <li>∫₀^(π/2) cos x dx</li>
+        <li>∫ cos 3x dx</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>y = x² va y = 4 bilan chegaralangan shakl yuzasi.</li>
+        <li>v(t) = 3t² + 2t (m/s). 0 dan 3 s gacha bosib o'tilgan yo'l?</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) x³/3 + C; 2) x² − 5x + C; 3) 5x + C.</p>
+    <p><b>B:</b> 1) x³/3 + 3x²/2 − 2x + C; 2) 1; 3) (1/3) sin 3x + C.</p>
+    <p><b>C:</b> 1) ∫₋₂² (4 − x²) dx = 32/3; 2) (t³ + t²)|₀³ = 27 + 9 = 36 m.</p>
+  </details>
+</div>
+
+</div>
