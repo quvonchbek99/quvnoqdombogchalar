@@ -80,6 +80,7 @@
     if (c === "kam-tanga") return "Bilimcoin yetmaydi" + (e.need ? " — yana " + e.need + " ₿ kerak." : ".");
     if (c === "frz-max") return "Muzlatgich ko'pi bilan 3 ta saqlanadi.";
     if (c === "bor") return "Bu bezak sizda allaqachon bor.";
+    if (c === "urinish-tugadi") return "Bugungi 3 ta urinish tugadi — ertaga yangi chempionat!";
     if (c === "suv-yoq") return "Avval bugun daraxtga suv quyilsin (1 ta mashq).";
     return "Xatolik yuz berdi. Qayta urinib ko'ring.";
   }
@@ -546,6 +547,28 @@
       var c = await load(), out = [];
       var sn = await c.F.getDocs(c.F.query(c.F.collection(c.db, "reyting"), c.F.where("group", "==", String(group || "")), c.F.limit(80)));
       sn.forEach(function (d) { var x = d.data(); out.push({ uid: d.id, name: x.name, av: x.av | 0, coins: x.coins | 0, suv: x.suv | 0, streak: x.streak | 0, last: x.dailyAt && x.dailyAt.toMillis ? x.dailyAt.toMillis() : 0 }); });
+      return out;
+    },
+    // 🏆 Kunlik chempionat: chempionat/{kun}_{uid} — eng yaxshi natija, kuniga 3 urinish
+    chempionatYoz: async function (o) {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
+      if (!u) throw { code: "auth/requires-recent-login" };
+      var ps = await c.F.getDoc(c.F.doc(c.db, "users", u.uid)); if (!ps.exists()) throw { code: "no-profile" };
+      var pd = ps.data(), id = o.day + "_" + u.uid, ref = c.F.doc(c.db, "chempionat", id), s0 = await c.F.getDoc(ref);
+      var pts = Math.max(0, Math.min(2000, o.pts | 0)), ok = Math.max(0, o.ok | 0), n = Math.max(1, Math.min(20, o.n | 0));
+      if (!s0.exists()) {
+        await c.F.setDoc(ref, { uid: u.uid, name: String(pd.name || ""), group: String(pd.group || ""), game: String(o.game).slice(0, 20), day: o.day, pts: pts, ok: Math.min(ok, n), n: n, tries: 1, at: c.F.serverTimestamp() });
+        return { tries: 1, best: pts, yangi: true };
+      }
+      var d = s0.data(); if ((d.tries | 0) >= 3) throw { code: "urinish-tugadi" };
+      var better = pts > (d.pts | 0);
+      await c.F.updateDoc(ref, { pts: better ? pts : d.pts | 0, ok: better ? Math.min(ok, n) : d.ok | 0, n: better ? n : d.n | 0, tries: (d.tries | 0) + 1, at: c.F.serverTimestamp() });
+      return { tries: (d.tries | 0) + 1, best: Math.max(pts, d.pts | 0), yangi: better };
+    },
+    chempionatList: async function (days) {
+      var c = await load(), out = [], ds = (days || []).slice(0, 10);
+      var sn = await c.F.getDocs(c.F.query(c.F.collection(c.db, "chempionat"), c.F.where("day", "in", ds), c.F.limit(1000)));
+      sn.forEach(function (d) { var x = d.data(); out.push({ uid: x.uid, name: x.name, group: x.group, game: x.game, day: x.day, pts: x.pts | 0, ok: x.ok | 0, n: x.n | 0, tries: x.tries | 0 }); });
       return out;
     },
     // O'qituvchi uchun: guruh(lar) o'quvchilarining daraxt/seriya holati

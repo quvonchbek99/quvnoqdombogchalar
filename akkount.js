@@ -1495,6 +1495,18 @@
   try { if (!window.kaOyinSert) { var os = document.createElement("script"); os.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-oyin-sertifikat.js"); document.head.appendChild(os); } } catch (e) {}
   // Bilim daraxti va Bilimcoin ₿ — har bir sahifada
   try { if (!window.kaDaraxt && !/[?&]daraxt=0/.test(location.search)) { var ds = document.createElement("script"); ds.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-daraxt.js"); ds.async = true; document.head.appendChild(ds); } } catch (e) {}
+  // 🏆 Kunlik chempionat e'loni — bosh sahifalarda kuniga 1 marta qisqa xabar
+  try {
+    if (/^\/(index\.html)?$|\/(mashqlar|matematika|virtual|sertifikat)\.html$/.test(location.pathname)) setTimeout(function () {
+      try {
+        var d = Math.floor((Date.now() + 5 * 3600000) / 86400000); if (+localStorage.getItem("ka.chemp.elon") === d) return; localStorage.setItem("ka.chemp.elon", String(d));
+        var a = document.createElement("a"); a.href = "chempionat.html#kmKun"; a.className = "ka-chemp-elon";
+        a.innerHTML = "🏆 <b>Bugungi kunlik chempionat boshlandi!</b><br><small>Avtomatik tanlangan o'yin · hammaga bir xil savollar · reytingda o'rningizni ko'ring →</small>";
+        a.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:3400;max-width:min(420px,calc(100vw - 24px));background:linear-gradient(135deg,#2a1d05,#141f38);border:1px solid #c9a227;color:#ffe9a6;border-radius:14px;padding:10px 14px;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5)";
+        document.body.appendChild(a); setTimeout(function () { a.remove(); }, 9000);
+      } catch (e) {}
+    }, 5000);
+  } catch (e) {}
   if (location.hash === "#akkount") setTimeout(function () { window.kaAccount.open(); }, 300);
 })();
 
