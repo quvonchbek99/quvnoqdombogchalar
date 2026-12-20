@@ -1452,7 +1452,7 @@
     status: function (maxAge) { return stRefresh(maxAge); }, isTeacher: function () { return isT(me()); },
     addCoins: function (n, why) { var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
     // O'qituvchi jadvaliga natija yuborish (faqat akkauntga kirgan o'quvchi uchun)
-    sendResult: function (topic, correct, total) {
+    sendResult: function (topic, correct, total, extra) {
       var u = me(); if (!total) return false;
       // O'yin sertifikati: ism-familiya bilan sertifikat beradi va natijani jadvalga o'zi yuboradi
       var sert = false; try { sert = !!(window.kaOyinSert && window.kaOyinSert.done(topic, correct, total)); } catch (e) {}
@@ -1465,7 +1465,7 @@
           });
         }).catch(function () {});
       } catch (e) {}
-      try { if (u.cloud) cloud().then(function (K) { if (K) K.session().then(function () { return K.sendResult(topic, correct, total, u); }); }); } catch (e) {}
+      try { if (u.cloud) cloud().then(function (K) { if (K) K.session().then(function () { return K.sendResult(topic, correct, total, u, extra); }); }); } catch (e) {}
       return true;
     }
   };

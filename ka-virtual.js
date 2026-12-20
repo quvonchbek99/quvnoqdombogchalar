@@ -3273,7 +3273,10 @@
     var coins = Math.floor(S.base / 10) + newly.length * 5 + (allNew ? 10 : 0), gave = false;
     try { if (coins > 0 && window.kaAccount && window.kaAccount.me()) gave = window.kaAccount.addCoins(coins, "Virtual: " + G.t); } catch (e) {}
     var skOut = null; try { skOut = skAward(stars); } catch (e) {}
-    try { if (window.kaAccount && (S.ok + S.bad) > 0) window.kaAccount.sendResult("Virtual: " + G.t, S.ok, S.ok + S.bad); } catch (e) {}
+    try { if (window.kaAccount && (S.ok + S.bad) > 0) window.kaAccount.sendResult("Virtual: " + G.t, S.ok, S.ok + S.bad, {
+      sk: (skOut || []).map(function (x) { return x.id + ":" + x.gain; }).join(","),
+      mis: S.miss.slice(0, 6).map(function (m) { return String(m).replace(/\s+/g, " ").slice(0, 60); }).join(" ¦ ")
+    }); } catch (e) {}
     qEl.textContent = "";
     var res = CFG.duel
       ? '<div class="kv-big">🔵 ' + S.score[0] + " : " + S.score[1] + ' 🔴</div><p style="font-size:20px;font-weight:800;color:#fff">' + (S.score[0] === S.score[1] ? "Durang! 🤝" : (S.score[0] > S.score[1] ? "1-o'yinchi" : "2-o'yinchi") + " g'olib! 🏆") + "</p>"

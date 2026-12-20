@@ -144,8 +144,11 @@ service cloud.firestore {
     // Test natijalari: o'quvchi faqat qo'sha oladi, o'qish va o'chirish faqat o'qituvchiga
     match /results/{id} {
       allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['uid','name','group','topic','correct','total','at'])
+        && request.resource.data.keys().hasOnly(['uid','name','group','topic','correct','total','at','sk','mis'])
         && request.resource.data.uid == request.auth.uid
+        // ixtiyoriy: virtual o'yin qobiliyatlari XP («hisob:12,mantiq:8») va xato qilingan misollar (« ¦ » bilan)
+        && (!('sk' in request.resource.data) || str(request.resource.data.sk, 200))
+        && (!('mis' in request.resource.data) || str(request.resource.data.mis, 400))
         // ism va guruh profil hujjatidagi bilan bir xil bo'lishi shart — boshqa o'quvchi nomidan yozib bo'lmaydi
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
         && request.resource.data.name == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name

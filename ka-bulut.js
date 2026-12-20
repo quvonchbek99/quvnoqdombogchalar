@@ -565,15 +565,22 @@
       return out;
     },
     // O'qituvchi jadvali uchun: natijani serverga yozish
-    sendResult: async function (topic, correct, total, profile) {
+    sendResult: async function (topic, correct, total, profile, extra) {
       try {
         var c = await load(), u = c.auth.currentUser; if (!u || !total) return false;
         var ps = await c.F.getDoc(c.F.doc(c.db, "users", u.uid)); if (!ps.exists()) return false;
         var pd = ps.data();
-        await c.F.addDoc(c.F.collection(c.db, "results"), {
+        var doc = {
           uid: u.uid, name: String(pd.name || ""), group: String(pd.group || ""),
           topic: String(topic || "").slice(0, 120), correct: correct | 0, total: Math.min(200, total | 0), at: c.F.serverTimestamp()
-        });
+        };
+        // qo'shimcha: qobiliyat XP va xatolar (yangi qoidalar joylanmagan bo'lsa — ularsiz qayta yoziladi)
+        var sk = extra && extra.sk ? String(extra.sk).slice(0, 200) : "", mis = extra && extra.mis ? String(extra.mis).slice(0, 400) : "";
+        if (sk || mis) {
+          var d2 = Object.assign({}, doc); if (sk) d2.sk = sk; if (mis) d2.mis = mis;
+          try { await c.F.addDoc(c.F.collection(c.db, "results"), d2); return true; } catch (e) { if (!e || e.code !== "permission-denied") throw e; }
+        }
+        await c.F.addDoc(c.F.collection(c.db, "results"), doc);
         return true;
       } catch (e) { return false; }
     },
@@ -737,7 +744,7 @@
       if (!gs.length) return out;
       // har bir guruh alohida so'rov: qoidalar «group == …» ni aniq tekshira oladi
       var snaps = await Promise.all(gs.map(function (g) { return c.F.getDocs(c.F.query(c.F.collection(c.db, "results"), c.F.where("group", "==", g), c.F.limit(500))); }));
-      snaps.forEach(function (s) { s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, at: x.at && x.at.toDate ? x.at.toDate() : null }); }); });
+      snaps.forEach(function (s) { s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, sk: x.sk || "", mis: x.mis || "", at: x.at && x.at.toDate ? x.at.toDate() : null }); }); });
       out.sort(function (a, b) { return (b.at ? b.at.getTime() : 0) - (a.at ? a.at.getTime() : 0); });
       return out;
     },
@@ -746,14 +753,14 @@
       var c = await load(), p = String(prefix || "");
       var q = c.F.query(c.F.collection(c.db, "results"), c.F.where("topic", ">=", p), c.F.where("topic", "<", p + "\uf8ff"), c.F.limit(n || 2000));
       var s = await c.F.getDocs(q), out = [];
-      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, at: x.at && x.at.toDate ? x.at.toDate() : null }); });
+      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, sk: x.sk || "", mis: x.mis || "", at: x.at && x.at.toDate ? x.at.toDate() : null }); });
       return out;
     },
     listResults: async function (n) {
       var c = await load();
       var q = c.F.query(c.F.collection(c.db, "results"), c.F.orderBy("at", "desc"), c.F.limit(n || 500));
       var s = await c.F.getDocs(q), out = [];
-      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, at: x.at && x.at.toDate ? x.at.toDate() : null }); });
+      s.forEach(function (d) { var x = d.data(); out.push({ id: d.id, name: x.name, group: x.group, topic: x.topic, correct: x.correct | 0, total: x.total | 0, sk: x.sk || "", mis: x.mis || "", at: x.at && x.at.toDate ? x.at.toDate() : null }); });
       return out;
     }
   };

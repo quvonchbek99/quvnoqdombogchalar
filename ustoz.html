@@ -51,6 +51,8 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
 .mx .c0{background:#5ee6c733}.mx .c1{background:#ffd47933}.mx .c2{background:#ff858540}.mx .ce{color:#55627e}
 .sdh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .legend{font-size:12px;color:var(--dim)}
+.skr{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:4px 0}.skr i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c),#fff8)}.skr span:last-child{white-space:nowrap;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+@media print{.skr i{background:#888!important;border:1px solid #000}.skr span{color:#000!important}}
 .printonly{display:none}
 @media print{
   body{background:#fff;color:#000;font-size:12px}header,#login,#noadmin,#needpro,#pay,#pm,#hm,#pt,#tc,.noprint,#modeb{display:none!important}
@@ -136,6 +138,19 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     </section>
   </div>
 
+  <div class="an" style="margin-top:14px">
+    <section class="card" style="margin:0">
+      <h3 style="margin:0 0 4px">🧬 Qobiliyatlar (virtual o'yinlar)</h3>
+      <p class="legend">O'quvchilar virtual o'yinlarda qaysi qobiliyatni ko'proq mashq qilgani (yig'ilgan XP). Kamroq mashq qilinganlar — pastda.</p>
+      <div id="skl"></div>
+    </section>
+    <section class="card" style="margin:0">
+      <h3 style="margin:0 0 4px">❌ Ko'p uchragan xatolar</h3>
+      <p class="legend">Virtual o'yinlarda o'quvchilar eng ko'p xato qilgan misollar — darsda tahlil qilish uchun.</p>
+      <div class="alist" id="misl"></div>
+    </section>
+  </div>
+
   <section class="card">
     <h3 style="margin:0 0 4px">🧩 O'zlashtirish jadvali (o'quvchi × mavzu)</h3>
     <p class="legend">Eng ko'p ishlangan 8 ta mavzu bo'yicha o'rtacha foiz. Yashil ≥80%, sariq 50–79%, qizil &lt;50% (chop etilganda tagiga chizilgan), «·» — ishlamagan.</p>
@@ -149,6 +164,7 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
       <div><b>📉 Natijalar dinamikasi</b> <span class="legend">(so'nggi 20 urinish)</span><div id="sdg"></div></div>
       <div><b>📚 Mavzular — zaiflari tepada</b><div class="tw" style="max-height:260px;margin-top:6px"><table id="sdm"><thead><tr><th>Mavzu</th><th>Urinish</th><th>O'rtacha</th><th>Oxirgi</th></tr></thead><tbody></tbody></table></div></div>
     </div>
+    <div class="an" style="margin-top:12px"><div><b>🧬 Qobiliyatlari</b><div id="sdk" style="margin-top:6px"></div></div><div><b>❌ Xato qilgan misollari</b><div class="alist" id="sdx2" style="margin-top:6px"></div></div></div>
     <p id="sdr" style="margin:12px 0 0"></p>
   </section>
 
@@ -330,7 +346,25 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     arr.slice(0, h).forEach(function (r) { a += pctOf(r); }); arr.slice(arr.length - h).forEach(function (r) { b += pctOf(r); });
     return Math.round(b / h - a / h);
   }
+
+  var SKN = { hisob: ["🧮", "Og'zaki hisob", "#22c55e"], tezlik: ["⚡", "Tezkor fikrlash", "#facc15"], diqqat: ["👁", "Diqqat", "#38bdf8"], xotira: ["🧠", "Xotira", "#c084fc"], mantiq: ["🧩", "Mantiqiy fikrlash", "#f472b6"], algebra: ["✖️", "Algebraik fikrlash", "#fb923c"], sonsez: ["📏", "Son sezgisi", "#2dd4bf"], fazo: ["📐", "Fazoviy tasavvur", "#60a5fa"], koord: ["🤲", "Qo'l-ko'z", "#a3e635"], reaksiya: ["🎯", "Reaksiya", "#f87171"], qaror: ["🚦", "Qaror qabul qilish", "#fbbf24"], fizika: ["🔬", "Fizik tafakkur", "#818cf8"], masala: ["📖", "Matnli masala", "#e879f9"] };
+  function skAgg(rows) { var A = {}; rows.forEach(function (r) { String(r.sk || "").split(",").forEach(function (p) { var kv = p.split(":"); if (SKN[kv[0]]) { var a = A[kv[0]] || (A[kv[0]] = { xp: 0, st: {} }); a.xp += (+kv[1] || 0); a.st[stuKey(r)] = 1; } }); }); return A; }
+  function skBars(A, withStu) {
+    var ids = Object.keys(SKN).sort(function (a, b) { return (A[b] ? A[b].xp : 0) - (A[a] ? A[a].xp : 0); }), mx = 1;
+    ids.forEach(function (id) { if (A[id]) mx = Math.max(mx, A[id].xp); });
+    if (!Object.keys(A).length) return '<p class="hint">Hali qobiliyat ma\'lumoti yo\'q — o\'quvchilar virtual o\'yinlarni akkaunt bilan o\'ynagach ko\'rinadi.</p>';
+    return ids.map(function (id) { var a = A[id], v = a ? a.xp : 0; return '<div class="skr" style="--c:' + SKN[id][2] + '"><span>' + SKN[id][0] + " " + SKN[id][1] + '</span><span><i style="width:' + Math.max(1, Math.round(v / mx * 100)) + '%;' + (v ? "" : "opacity:.25") + '"></i></span><span>' + v + " XP" + (withStu && a ? " · " + Object.keys(a.st).length + "👤" : "") + "</span></div>"; }).join("");
+  }
+  function misAgg(rows, lim) {
+    var M = {}; rows.forEach(function (r) { String(r.mis || "").split(" ¦ ").forEach(function (m) { m = m.trim(); if (!m) return; var x = M[m] || (M[m] = { m: m, n: 0, st: {}, t: r.topic }); x.n++; x.st[stuKey(r)] = 1; }); });
+    return Object.keys(M).map(function (k) { var x = M[k]; x.ns = Object.keys(x.st).length; return x; }).sort(function (a, b) { return b.ns - a.ns || b.n - a.n; }).slice(0, lim || 12);
+  }
+  function misHTML(list, withStu) {
+    if (!list.length) return '<p class="hint">Xatolar ro\'yxati yo\'q.</p>';
+    return list.map(function (x) { return "<div style=\"cursor:default\"><span>" + esc(x.m) + " <small>" + esc(topicName(x.t)) + "</small></span><small>" + (withStu ? x.ns + " o'quvchi · " : "") + x.n + " marta</small></div>"; }).join("");
+  }
   function analytics(rows) {
+    $("#skl").innerHTML = skBars(skAgg(rows), true); $("#misl").innerHTML = misHTML(misAgg(rows, 12), true);
     $("#trend").innerHTML = rows.length ? trendSVG(rows) : '<p class="hint">Natija yo\'q.</p>';
     // mavzular
     var T = {}; rows.forEach(function (r) { var k = r.topic || "—", t = T[k] || (T[k] = { k: k, n: 0, s: 0, st: {}, low: {} }); t.n++; t.s += pctOf(r); t.st[stuKey(r)] = 1; if (pctOf(r) < 50) t.low[stuKey(r)] = 1; });
@@ -368,6 +402,7 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     $("#sds").innerHTML = "";
     [[a.length, "Urinish"], [avg + "%", "O'rtacha"], [ml.length, "Mavzu"], [(tr > 0 ? "+" : "") + tr + "%", "O'zgarish"]].forEach(function (x) { var d = document.createElement("div"); d.className = "stat"; d.innerHTML = "<b></b><span></span>"; d.firstChild.textContent = x[0]; d.lastChild.textContent = x[1]; $("#sds").appendChild(d); });
     $("#sdg").innerHTML = lineSVG(a.slice(-20));
+    $("#sdk").innerHTML = skBars(skAgg(a), false); $("#sdx2").innerHTML = misHTML(misAgg(a, 8), false);
     var tb = $("#sdm tbody"); tb.innerHTML = "";
     ml.forEach(function (t) { var r = document.createElement("tr"); td(r, topicName(t.k)); td(r, String(t.n), "n"); td(r, t.avg + "%", "n pct " + cls(t.avg)); td(r, t.last + "%", "n"); tb.appendChild(r); });
     var weak = ml.filter(function (t) { return t.avg < 60; }).slice(0, 3), strong = ml.filter(function (t) { return t.avg >= 85; }).slice(-3);
