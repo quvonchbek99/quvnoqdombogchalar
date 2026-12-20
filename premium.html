@@ -66,15 +66,15 @@ table.cmp th.tp{color:#c9b8ff}
 <div class="wrap">
 <header><a href="index.html">← Kuvonch Academy</a><a href="mashqlar.html">Mashqlar</a></header>
 <h1>💎 Premium testlar</h1>
-<p class="sub">Imtihonga tayyorlov uchun maxsus savollar to'plami. Bepul namunalar bilan avval sinab ko'ring.</p>
+<p class="sub">Imtihonga tayyorlov uchun maxsus savollar to'plami. <b style="color:var(--ac,#5ee6c7)">🎉 O'quvchi Pro endi hammaga bepul</b> — akkauntga kiring, barcha premium testlar ochiladi.</p>
 
 <section class="card" id="plan">
-  <span class="badge">💎 Pro obuna — 2 xil tarif</span>
+  <span class="badge">💎 O'quvchi Pro — bepul · O'qituvchi Pro — obuna</span>
   <div class="plans">
     <div class="plan" id="oquvchi">
       <h3>🎒 O'quvchi Pro</h3>
-      <div class="price"><b>30 000 so'm</b><span>/ 1 yil</span></div>
-      <ul><li>Barcha premium testlar</li><li>Kuvi AI ustoz — cheklovsiz suhbat va o'zbekcha ovoz</li><li>Yoki <b>Bilimcoin</b> bilan: 7 kun = 15 ₿, 30 kun = 50 ₿ (Bilim daraxtida)</li></ul>
+      <div class="price"><b>Bepul</b><span>· barcha o'quvchilarga</span></div>
+      <ul><li>Barcha premium testlar</li><li>Kuvi AI ustoz — cheklovsiz suhbat va o'zbekcha ovoz</li><li>Faqat akkauntga kirish kifoya — to'lov kerak emas</li></ul>
     </div>
     <div class="plan t" id="oqituvchi">
       <h3>🎓 O'qituvchi Pro</h3>
@@ -86,7 +86,7 @@ table.cmp th.tp{color:#c9b8ff}
     <tr><td>Barcha mavzular, xossalar va mashqlar</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
     <tr><td>O'yinlar, akkount, coinlar, Sherlock</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
     <tr><td>Bepul namuna testlar</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
-    <tr><td>Barcha premium testlar (va yangi qo'shiladiganlari)</td><td class="n">—</td><td class="y">✔</td><td class="y">✔</td></tr>
+    <tr><td>Barcha premium testlar (va yangi qo'shiladiganlari)</td><td class="y">✔ akkaunt bilan</td><td class="y">✔</td><td class="y">✔</td></tr>
     <tr><td>🗣 Kuvi AI ustoz: AI suhbat — <a href="ai-ustoz.html">ai-ustoz.html</a></td><td class="y">✔ hozircha cheklovsiz</td><td class="y">✔ cheklovsiz</td><td class="y">✔ cheklovsiz</td></tr>
     <tr><td>🔊 Kuvi tabiiy o'zbekcha ovozi (Madina va Sardor)</td><td class="y">✔ hozircha cheklovsiz</td><td class="y">✔ cheklovsiz</td><td class="y">✔ cheklovsiz</td></tr>
     <tr><td>🤖 AI dars slaydlari (PPTX), test va uy vazifasi — <a href="ai-slayd.html">ai-slayd.html</a></td><td class="n">3 ta bepul</td><td class="n">3 ta bepul</td><td class="y">✔ cheksiz</td></tr>
@@ -138,7 +138,7 @@ var PAY = { price: "30 000 so'm / 1 yil", teacherPrice: "", card: "Humo 9860 130
     var tch = !!(st.teacher || st.rol === "oqituvchi");
     if (st.active) {
       var bd = el("span", "badge ok", st.admin ? "👑 Admin" : st.plan === "oqituvchi" ? "🎓 O'qituvchi Pro faol" : "🎒 O'quvchi Pro faol"); box.appendChild(bd);
-      box.appendChild(el("p", "sub", st.admin && !(st.until && st.until > new Date()) ? "Admin sifatida hamma imkoniyat cheklovsiz ochiq." : (fmtD(st.until) ? fmtD(st.until) + " gacha b" : "B") + "archa premium testlar va Kuvi cheklovsiz ochiq." + (st.plan === "oqituvchi" ? " AI slaydlar va o'qituvchi paneli ham ochiq." : "")));
+      box.appendChild(el("p", "sub", st.admin && !(st.until && st.until > new Date()) ? "Admin sifatida hamma imkoniyat cheklovsiz ochiq." : (st.free ? "🎉 O'quvchi Pro hammaga bepul — b" : fmtD(st.until) ? fmtD(st.until) + " gacha b" : "B") + "archa premium testlar va Kuvi cheklovsiz ochiq." + (st.plan === "oqituvchi" ? " AI slaydlar va o'qituvchi paneli ham ochiq." : "")));
       // o'qituvchi profili, lekin o'quvchi tarifi — O'qituvchi Pro'ga o'tish
       if (!st.admin && tch && st.plan !== "oqituvchi") { box.appendChild(el("p", "sub", "Siz o'qituvchi profilidasiz — AI slaydlar va o'qituvchi paneli uchun 🎓 O'qituvchi Pro'ga o'ting:")); box.appendChild(chekBox("oqituvchi")); }
       return;

@@ -228,7 +228,8 @@ service cloud.firestore {
     // Premium testlar: bepul namunalar hamma kirganga, qolgani faqat obunachiga
     match /premiumTests/{id} {
       allow read: if isAdmin()
-        || (signedIn() && resource.data.published == true && (resource.data.free == true || isPremium()));
+        // 2026-12-20: O'quvchi Pro hammaga bepul — joylangan barcha testlar akkauntga kirgan har kimga ochiq
+        || (signedIn() && resource.data.published == true);
       allow write: if isAdmin();
     }
 

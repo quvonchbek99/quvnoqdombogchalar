@@ -604,6 +604,12 @@
         var s = r[0], admin = !!r[1], tch = r[2], prof = r[3] || {};
         var until = s.exists() && s.data().until && s.data().until.toDate ? s.data().until.toDate() : null;
         var paid = !!until && until > new Date();
+        // 🎒 O'quvchi Pro — hozir hammaga BEPUL: akkauntga kirgan har bir foydalanuvchi uchun faol (2026-12-20).
+        // Pulli qilish kerak bo'lsa: window.KA_OQUVCHI_PRO_BEPUL = false (yoki pastdagi qatorni o'chiring).
+        if (!admin && !paid && window.KA_OQUVCHI_PRO_BEPUL !== false) {
+          return { signed: true, uid: u.uid, admin: false, active: true, free: true, until: null, plan: "oquvchi", legacy: false,
+            rol: tch ? "oqituvchi" : rolOf(prof.rol), teacher: !!tch, groups: tch && tch.groups ? tch.groups : [] };
+        }
         return { signed: true, uid: u.uid, admin: admin, active: admin || paid, until: until,
           plan: admin ? "oqituvchi" : paid ? planOf(s.data().plan) : "", legacy: paid && !s.data().plan, // eski (tarifsiz) Pro — avvalgi imkoniyatlar saqlanadi
           rol: admin || tch ? "oqituvchi" : rolOf(prof.rol), teacher: admin || !!tch, groups: tch && tch.groups ? tch.groups : [] };

@@ -212,7 +212,8 @@
       (st.busy ? '<div class="kd-msg">Yuklanmoqda…</div>' : st.err ? '<div class="kd-msg warn">' + esc(st.err) + "</div>" :
         done ? '<div class="kd-msg">✅ Bugun daraxtga suv quyildi' + (cl ? " va <b>+1 ₿</b> berildi" : "") + ". Ertaga yana keling — har kuni +1 ₿!</div>" :
           '<div class="kd-msg">💧 Bugun hali suv quyilmagan. <button class="kd-btn pri" type="button" data-a="water" style="margin-left:6px">Suv quyish</button></div>') +
-      (cl ? '<div><b>🛒 Bilimcoin do\'koni</b>' + (proInfo && proInfo.active && proInfo.until ? ' <span class="kd-note">· Pro faol: ' + proInfo.until.toLocaleDateString("uz-UZ") + " gacha</span>" : "") + '</div><div class="kd-shop">' +
+      (cl && proInfo && proInfo.free ? '<div class="kd-msg">🎉 <b>O\'quvchi Pro hozir hammaga bepul</b> — barcha premium testlar va Kuvi cheklovsiz ochiq. Bilimcoinlaringiz saqlanib turadi.</div>' :
+       cl ? '<div><b>🛒 Bilimcoin do\'koni</b>' + (proInfo && proInfo.active && proInfo.until ? ' <span class="kd-note">· Pro faol: ' + proInfo.until.toLocaleDateString("uz-UZ") + " gacha</span>" : "") + '</div><div class="kd-shop">' +
         NARX.map(function (p) { var ok = st.bc >= p.c; return '<div class="kd-item"><h4>⭐ ' + p.d + " kun Pro</h4><div class=\"p\">" + p.c + ' ₿</div><button class="kd-btn' + (ok ? " pri" : "") + '" type="button" data-buy="' + p.d + '"' + (ok ? "" : " disabled") + ">" + (ok ? "Almashtirish" : "Yana " + (p.c - st.bc) + " ₿ kerak") + "</button></div>"; }).join("") +
         '</div><div class="kd-msg buy-msg" hidden></div>'
         : '<div class="kd-msg warn">₿ Bilimcoin faqat bulutdagi akkauntda yig\'iladi (boshqa qurilmada ham saqlanadi) va Pro obunaga almashtiriladi: <b>15 ₿ = 7 kun</b>, <b>50 ₿ = 30 kun</b>.<br><button class="kd-btn pri" type="button" data-a="login" style="margin-top:8px">' + (u ? "☁️ Bulutga ulash" : "👤 Akkountga kirish") + "</button></div>") +
