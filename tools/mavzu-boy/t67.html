@@ -1,0 +1,175 @@
+<!-- 67-mavzu: Logarifm xossalari va sodda logarifmik tenglamalar (Claude tomonidan yozildi; barcha qiymatlar Python bilan tekshirildi) -->
+<div class="mz-boy">
+
+<div class="mz-card mz-intro">
+  <h3 class="mz-h">📖 Tushuncha</h3>
+  <p><b>b sonning a asosga ko'ra logarifmi</b> — b ni hosil qilish uchun a ni ko'tarish kerak bo'lgan daraja ko'rsatkichi:</p>
+  <p>logₐ b = c ⇔ a^c = b, bunda a &gt; 0, a ≠ 1, b &gt; 0.</p>
+  <p>log₂ 8 = 3, chunki 2³ = 8; log₃ (1/9) = −2, chunki 3⁻² = 1/9. Logarifm — darajaga ko'tarishning teskari amali: «nechanchi darajaga ko'tarish kerak?» degan savolga javob.</p>
+  <ul class="mz-list">
+    <li><b>O'nli logarifm:</b> lg b = log₁₀ b (lg 1000 = 3).</li>
+    <li><b>Natural logarifm:</b> ln b = logₑ b, e ≈ 2,718.</li>
+  </ul>
+  <p><b>Hayotiy misol.</b> Bankdagi omonat har yili 2 marta ko'paysa, necha yilda 32 marta ko'payadi? 2ⁿ = 32 ⇒ n = log₂ 32 = 5 yil. Tovush balandligi (desibel), yer silkinish kuchi (Rixter shkalasi) va eritma kislotaliligi (pH) ham logarifm bilan o'lchanadi.</p>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📐 Asosiy formulalar va xossalar</h3>
+  <div class="mz-fgrid">
+    <div class="mz-f"><span class="mz-fl">Asosiy ayniyat</span>$$a^{\log_a b} = b$$</div>
+    <div class="mz-f"><span class="mz-fl">Maxsus qiymatlar</span>$$\log_a 1 = 0,\quad \log_a a = 1$$</div>
+    <div class="mz-f"><span class="mz-fl">Ko'paytma</span>$$\log_a (xy) = \log_a x + \log_a y$$</div>
+    <div class="mz-f"><span class="mz-fl">Bo'linma</span>$$\log_a \frac{x}{y} = \log_a x - \log_a y$$</div>
+    <div class="mz-f"><span class="mz-fl">Daraja</span>$$\log_a x^k = k\log_a x$$</div>
+    <div class="mz-f"><span class="mz-fl">Asos darajasi</span>$$\log_{a^m} x = \frac{1}{m}\log_a x$$</div>
+    <div class="mz-f"><span class="mz-fl">Yangi asosga o'tish</span>$$\log_a b = \frac{\log_c b}{\log_c a}$$</div>
+    <div class="mz-f"><span class="mz-fl">Asos va argumentni almashtirish</span>$$\log_a b = \frac{1}{\log_b a}$$</div>
+    <div class="mz-f"><span class="mz-fl">Eng sodda tenglama</span>$$\log_a x = b \iff x = a^b$$</div>
+    <div class="mz-f"><span class="mz-fl">Bir xil asosli tenglama</span>$$\log_a f(x) = \log_a g(x) \iff f(x) = g(x) > 0$$</div>
+  </div>
+  <p class="mz-note">Barcha xossalar faqat x &gt; 0, y &gt; 0 bo'lganda o'rinli. Logarifmik tenglamani yechgach, topilgan x ni <b>aniqlanish sohasiga</b> tekshiring: logarifm ostidagi barcha ifodalar musbat bo'lishi shart.</p>
+  <div class="mz-table"><table>
+    <tr><th>Daraja</th><th>2</th><th>3</th><th>5</th><th>10</th></tr>
+    <tr><td>¹</td><td>2</td><td>3</td><td>5</td><td>10</td></tr>
+    <tr><td>²</td><td>4</td><td>9</td><td>25</td><td>100</td></tr>
+    <tr><td>³</td><td>8</td><td>27</td><td>125</td><td>1000</td></tr>
+    <tr><td>⁴</td><td>16</td><td>81</td><td>625</td><td>10 000</td></tr>
+    <tr><td>⁵</td><td>32</td><td>243</td><td>3125</td><td>100 000</td></tr>
+  </table></div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">✍️ Namunaviy yechimlar</h3>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 1-misol</div>
+    <p class="mz-exq">log₂ 8 + log₃ 81 − log₅ 1 ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li><span>2³ = 8 ⇒ 3; 3⁴ = 81 ⇒ 4; log₅ 1 = 0.</span></li>
+      <li>$3 + 4 - 0 = 7$</li>
+    </ol>
+    <div class="mz-ans">Javob: 7.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l1">Oson</span> 2-misol</div>
+    <p class="mz-exq">log₂ x = −3 tenglamani yeching.</p>
+    <ol class="mz-steps">
+      <li>$x = 2^{-3} = \dfrac{1}{8}$</li>
+    </ol>
+    <div class="mz-ans">Javob: x = 1/8.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 3-misol</div>
+    <p class="mz-exq">lg 25 + lg 4 va log₃ 54 − log₃ 2 ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li>$\lg 25 + \lg 4 = \lg 100 = 2$</li>
+      <li>$\log_3 54 - \log_3 2 = \log_3 27 = 3$</li>
+    </ol>
+    <div class="mz-ans">Javob: 2 va 3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l2">O'rta</span> 4-misol</div>
+    <p class="mz-exq">$5^{\log_5 7} + \log_4 8$ ni hisoblang.</p>
+    <ol class="mz-steps">
+      <li><span>Asosiy ayniyat: 5^(log₅ 7) = 7.</span></li>
+      <li>$\log_4 8 = \log_{2^2} 2^3 = \dfrac{3}{2}$</li>
+    </ol>
+    <div class="mz-ans">Javob: 8,5.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 5-misol</div>
+    <p class="mz-exq">log₂ (x − 1) + log₂ (x + 1) = 3 tenglamani yeching.</p>
+    <ol class="mz-steps">
+      <li><span>Aniqlanish sohasi: x − 1 &gt; 0 va x + 1 &gt; 0 ⇒ x &gt; 1.</span></li>
+      <li>$\log_2 (x^2 - 1) = 3 \Rightarrow x^2 - 1 = 8 \Rightarrow x = \pm 3$</li>
+      <li><span>x = −3 sohaga kirmaydi. Tekshiruv x = 3: log₂ 2 + log₂ 4 = 1 + 2 = 3 ✓.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: x = 3.</div>
+  </div>
+
+  <div class="mz-ex">
+    <div class="mz-exh"><span class="mz-lv l3">Murakkab</span> 6-misol</div>
+    <p class="mz-exq">log₂² x − 3 log₂ x + 2 = 0 tenglamani yeching.</p>
+    <ol class="mz-steps">
+      <li><span>t = log₂ x: t² − 3t + 2 = 0 ⇒ t = 1 yoki t = 2.</span></li>
+      <li><span>log₂ x = 1 ⇒ x = 2; log₂ x = 2 ⇒ x = 4. Ikkalasi ham musbat ✓.</span></li>
+    </ol>
+    <div class="mz-ans">Javob: x = 2; x = 4.</div>
+  </div>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">⚠️ Ko'p uchraydigan xatolar</h3>
+  <ul class="mz-list">
+    <li><b>Yig'indining logarifmini qismlarga ajratish.</b> log(x + y) ≠ log x + log y. Xossa ko'paytma uchun: log(xy) = log x + log y.</li>
+    <li><b>Bo'linma va logarifmlar nisbatini adashtirish.</b> log(x/y) = log x − log y, lekin (log x)/(log y) — bu yangi asosga o'tish.</li>
+    <li><b>Aniqlanish sohasini tekshirmaslik.</b> 5-misolda x = −3 chet ildiz.</li>
+    <li><b>Manfiy natijadan qo'rqish.</b> Logarifm manfiy bo'lishi mumkin (log₂ 1/8 = −3), faqat uning <b>argumenti</b> musbat bo'lishi shart.</li>
+    <li><b>log₂² x ni log₂ x² bilan adashtirish.</b> log₂² x = (log₂ x)², log₂ x² = 2 log₂ x.</li>
+  </ul>
+</div>
+
+<div class="mz-card mz-tip">
+  <h3 class="mz-h">💡 Foydali maslahatlar</h3>
+  <ul class="mz-list">
+    <li>Hisoblashda argument va asosni bitta sonning darajasiga keltiring: log₈ 32 = log₂³ 2⁵ = 5/3.</li>
+    <li>Bir xil asosli logarifmlar yig'indisini darhol bitta logarifmga birlashtiring.</li>
+    <li>Takrorlanuvchi logₐ x bo'lsa, t = logₐ x deb belgilang.</li>
+    <li>2, 3, 5, 10 ning darajalari jadvalini yod biling.</li>
+  </ul>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">🎯 Milliy sertifikat uslubidagi testlar</h3>
+  <ol class="mz-list">
+    <li>log₂ 32 − log₂ 4 = ? &nbsp;A) 3 &nbsp;B) 8 &nbsp;C) 28 &nbsp;D) 7</li>
+    <li>log₆ 4 + log₆ 9 = ? &nbsp;A) 1 &nbsp;B) 2 &nbsp;C) 13 &nbsp;D) 36</li>
+    <li>log₄ x = 3 bo'lsa, x = ? &nbsp;A) 12 &nbsp;B) 64 &nbsp;C) 81 &nbsp;D) 7</li>
+    <li>$3^{2\log_3 5}$ = ? &nbsp;A) 10 &nbsp;B) 25 &nbsp;C) 15 &nbsp;D) 5</li>
+    <li>log₃ (2x − 1) = 2 tenglamaning ildizi? &nbsp;A) 4 &nbsp;B) 5 &nbsp;C) 4,5 &nbsp;D) 3</li>
+  </ol>
+  <details class="mz-key"><summary>🔑 Javoblar va qisqa yechimlar</summary>
+    <p><b>1) A.</b> log₂ (32/4) = log₂ 8 = 3.</p>
+    <p><b>2) B.</b> log₆ 36 = 2.</p>
+    <p><b>3) B.</b> 4³ = 64.</p>
+    <p><b>4) B.</b> 3^(log₃ 25) = 25.</p>
+    <p><b>5) B.</b> 2x − 1 = 9 ⇒ x = 5.</p>
+  </details>
+</div>
+
+<div class="mz-card">
+  <h3 class="mz-h">📝 Mustaqil ishlash uchun</h3>
+  <div class="mz-tasks">
+    <div><span class="mz-lv l1">A · Oson</span>
+      <ol>
+        <li>log₅ 25 − log₅ 5</li>
+        <li>log₅ x = 2</li>
+        <li>lg x = 2</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l2">B · O'rta</span>
+      <ol>
+        <li>log₂ 12 + log₂ 6 − log₂ 9</li>
+        <li>log₉ 27</li>
+        <li>lg (x + 3) = lg (2x − 1)</li>
+      </ol>
+    </div>
+    <div><span class="mz-lv l3">C · Murakkab</span>
+      <ol>
+        <li>log₃ x + log₃ (x − 6) = 3</li>
+        <li>lg² x − lg x − 2 = 0</li>
+      </ol>
+    </div>
+  </div>
+  <details class="mz-key"><summary>🔑 Javoblarni ko'rish</summary>
+    <p><b>A:</b> 1) 2 − 1 = 1; 2) x = 25; 3) x = 100.</p>
+    <p><b>B:</b> 1) log₂ (12 · 6 / 9) = log₂ 8 = 3; 2) 3/2; 3) x + 3 = 2x − 1 ⇒ x = 4 (7 &gt; 0 ✓).</p>
+    <p><b>C:</b> 1) x(x − 6) = 27 ⇒ x = 9 (x = −3 chet); 2) lg x = 2 yoki −1 ⇒ x = 100 yoki x = 0,1.</p>
+  </details>
+</div>
+
+</div>
