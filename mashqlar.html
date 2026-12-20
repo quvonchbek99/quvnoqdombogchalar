@@ -22987,6 +22987,82 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </section>
 
 <!-- TOPICS_END -->
+<!-- SAYT_BAHO_BOSHI -->
+<section class="sayt-baho" id="sayt-baho" aria-labelledby="sb-h">
+<style>
+.sayt-baho{max-width:760px;margin:36px auto 10px;padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,#f3eeff,#e8f1ff 55%,#fff3e6);border:1px solid #ddd3fb;text-align:center;box-shadow:0 8px 26px rgba(90,60,180,.10);color:#2b2350}
+.sayt-baho h2{margin:0 0 6px;font-size:1.55rem}
+.sayt-baho .sb-p{margin:0 auto 14px;max-width:560px;line-height:1.55;color:#4a4270}
+.sb-yul{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}
+.sb-yul button{font-size:2.3rem;line-height:1;background:none;border:0;cursor:pointer;color:#cfc8e6;transition:transform .15s,color .15s;padding:2px}
+.sb-yul button.on{color:#ffb400}.sb-yul button:hover{transform:scale(1.18)}
+.sb-izoh{min-height:22px;font-weight:600;color:#6b4fd8;margin-bottom:10px}
+.sb-chip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 12px}
+.sb-chip label{background:#fff;border:1px solid #d9d0f5;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.92rem;user-select:none}
+.sb-chip input{display:none}.sb-chip input:checked+span{color:#fff}.sb-chip label:has(input:checked){background:#6b4fd8;border-color:#6b4fd8;color:#fff}
+.sayt-baho textarea,.sayt-baho input[type=text]{width:100%;box-sizing:border-box;border:1px solid #d9d0f5;border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:#2b2350}
+.sayt-baho textarea{min-height:70px;resize:vertical;margin-bottom:8px}
+.sb-yub{margin-top:10px;background:linear-gradient(90deg,#6b4fd8,#3f7cf0);color:#fff;border:0;border-radius:12px;padding:11px 26px;font-size:1.02rem;font-weight:700;cursor:pointer}
+.sb-yub:disabled{opacity:.5;cursor:not-allowed}
+.sb-holat{margin-top:10px;font-weight:600}
+.sb-forma{max-width:520px;margin:0 auto}
+</style>
+  <h2 id="sb-h">🙏 Rahmat, siz bilan birga o'rgandik!</h2>
+  <p class="sb-p">Matematika bo'limining oxiriga yetib keldingiz. Kuvonch Academy'dan foydalanganingiz uchun katta rahmat! Saytni yanada yaxshilashimiz uchun uni baholab bering — fikringiz biz uchun juda muhim.</p>
+  <div class="sb-forma">
+    <div class="sb-yul" role="radiogroup" aria-label="Saytga baho">
+      <button type="button" data-b="1" aria-label="1 yulduz">★</button><button type="button" data-b="2" aria-label="2 yulduz">★</button><button type="button" data-b="3" aria-label="3 yulduz">★</button><button type="button" data-b="4" aria-label="4 yulduz">★</button><button type="button" data-b="5" aria-label="5 yulduz">★</button>
+    </div>
+    <div class="sb-izoh" id="sb-izoh">Yulduzchani bosing</div>
+    <div class="sb-chip" id="sb-chip">
+      <label><input type="checkbox" value="Mavzular tushunarli"><span>📘 Mavzular tushunarli</span></label>
+      <label><input type="checkbox" value="Misollar foydali"><span>✍️ Misollar foydali</span></label>
+      <label><input type="checkbox" value="Testlar yaxshi"><span>🎯 Testlar yaxshi</span></label>
+      <label><input type="checkbox" value="Dizayn chiroyli"><span>🎨 Dizayn chiroyli</span></label>
+      <label><input type="checkbox" value="Sekin ishlaydi"><span>🐢 Sekin ishlaydi</span></label>
+      <label><input type="checkbox" value="Xato bor"><span>🐞 Xato bor</span></label>
+    </div>
+    <textarea id="sb-matn" maxlength="100" placeholder="Taklif yoki izohingiz (ixtiyoriy, 100 belgigacha)"></textarea>
+    <input type="text" id="sb-ism" maxlength="40" placeholder="Ismingiz (ixtiyoriy)">
+    <button type="button" class="sb-yub" id="sb-yub" disabled>Bahoni yuborish</button>
+    <div class="sb-holat" id="sb-holat" aria-live="polite"></div>
+  </div>
+<script>
+(function(){
+  var URL_="https://script.google.com/macros/s/AKfycbxeBUPBTqpJ8rw9PH4mW8dlonvIJCjeP9ijTfq84R6MrFqCeIjf04uoQsEgVqne2xYBTA/exec";
+  var root=document.getElementById('sayt-baho'); if(!root) return;
+  var yul=root.querySelectorAll('.sb-yul button'), izoh=document.getElementById('sb-izoh'), yub=document.getElementById('sb-yub'), holat=document.getElementById('sb-holat');
+  var SOZ=["","😞 Yomon","😕 O'rtacha emas","🙂 Yaxshi","😊 Juda yaxshi","🤩 A'lo!"], baho=0;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  try{var id=JSON.parse(ls('mq_identity')||'null'); if(id&&id.name) document.getElementById('sb-ism').value=id.name;}catch(e){}
+  function chiz(n){yul.forEach(function(b){b.classList.toggle('on',+b.dataset.b<=n);});}
+  yul.forEach(function(b){
+    b.addEventListener('mouseenter',function(){chiz(+b.dataset.b);});
+    b.addEventListener('mouseleave',function(){chiz(baho);});
+    b.addEventListener('click',function(){baho=+b.dataset.b;chiz(baho);izoh.textContent=SOZ[baho];yub.disabled=false;});
+  });
+  var oldin=ls('ka.saytBaho');
+  if(oldin){holat.textContent="✅ Siz saytni avval "+oldin+" yulduz bilan baholagansiz. Rahmat! Xohlasangiz yana baholashingiz mumkin.";}
+  yub.addEventListener('click',async function(){
+    if(!baho) return;
+    var tanlov=[].map.call(root.querySelectorAll('#sb-chip input:checked'),function(i){return i.value;});
+    var matn=document.getElementById('sb-matn').value.replace(/\s+/g,' ').trim();
+    var ism=document.getElementById('sb-ism').value.trim()||'Mehmon';
+    var topic=("⭐ Sayt bahosi (Matematika) "+baho+"/5"+(tanlov.length?" | "+tanlov.join(", "):"")+(matn?" | "+matn:"")).slice(0,160);
+    var payload={name:ism,group:'Sayt bahosi',topic:topic,correct:baho,total:5,date:new Date().toLocaleString('uz-UZ')};
+    yub.disabled=true; holat.textContent="Yuborilmoqda...";
+    try{
+      var tok=await (window.kaNatijaToken?window.kaNatijaToken():Promise.resolve(null)); if(tok) payload.idToken=tok;
+      var r=await fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      var j=null; try{j=await r.json();}catch(e){}
+      if(r.ok&&(!j||j.ok!==false)){ls('ka.saytBaho',String(baho));holat.textContent="💜 Rahmat! Bahoingiz qabul qilindi. Siz bilan yanada yaxshi sayt qilamiz!";}
+      else{holat.textContent="⚠️ "+((j&&j.error)||"Yuborilmadi")+". Birozdan keyin qayta urinib ko'ring.";yub.disabled=false;}
+    }catch(e){holat.textContent="⚠️ Internet aloqasini tekshirib, qayta urinib ko'ring.";yub.disabled=false;}
+  });
+})();
+</script>
+</section>
+<!-- SAYT_BAHO_OXIRI -->
   </main>
 
   <footer>
