@@ -36,7 +36,7 @@ jobs:
         env:
           T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: if [ -n "$T" ] && [ -n "$A" ]; then echo "bor=1" >> "$GITHUB_OUTPUT"; else echo "::error::Cloudflare kalitlari yo'q"; fi
+        run: if [ -n "$T" ] && [ -n "$A" ]; then echo "bor=1" >> "$GITHUB_OUTPUT"; else echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID yo'q — darsliklar ajratiladi va keshda saqlanadi, bazaga yozish kalitlar qo'yilgach boshlanadi"; fi
       - name: D1 bazasi (kuvi-kitob)
         if: steps.k.outputs.bor == '1'
         env:
@@ -48,8 +48,6 @@ jobs:
           python3 -c "import json;[print('KUVI_KITOB_ID='+d['uuid']) for d in json.load(open('/tmp/l.json')) if d['name']=='kuvi-kitob']"
 
   ajrat:
-    needs: d1
-    if: needs.d1.outputs.bor == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
