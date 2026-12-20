@@ -145,6 +145,10 @@
     return out.join("");
   }
   function level(c) { return Math.floor((c || 0) / 100) + 1; }
+  // 🌳 Bilim daraxti: bugungi o'quv faolligi (test javobi, o'yin natijasi). Daraxtga suv faqat faollikdan keyin quyiladi.
+  function faolBelgi() {
+    try { var k = "ka.faol." + Math.floor((Date.now() + 5 * 3600000) / 86400000); localStorage.setItem(k, String((+localStorage.getItem(k) || 0) + 1)); window.dispatchEvent(new CustomEvent("ka-faol")); } catch (e) {}
+  }
   function subTxt(u) { var c = u.coins || 0; return (u.group ? u.group + " guruh · " : "") + level(c) + "-daraja · " + (isT(u) ? "Ustoz" : title(c)); }
   var TITLES = ["Yangi o'quvchi", "Izlanuvchi", "Hisobchi", "Bilimdon", "Matematik", "Ustoz", "Akademik", "Grossmeyster"];
   function title(c) { return TITLES[Math.min(TITLES.length - 1, level(c) - 1)]; }
@@ -1402,7 +1406,7 @@
             if (u) {
               u.answered = (u.answered || 0) + 1;
               if (ok) {
-                u.correct = (u.correct || 0) + 1;
+                u.correct = (u.correct || 0) + 1; faolBelgi();
                 // Bir xil savol uchun coin faqat bir marta (sonlari o'zgargan savol — yangi savol)
                 u.done = u.done || {};
                 var key = String(ct.topicId) + "|" + norm(q.q);
@@ -1447,13 +1451,13 @@
   };
   // Boshqa modullar uchun
   window.kaAccount = {
-    me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
+    faol: faolBelgi, me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
     korinish: function () { return korJoriy(); }, korinishSaqla: korSaqla,
     status: function (maxAge) { return stRefresh(maxAge); }, isTeacher: function () { return isT(me()); },
-    addCoins: function (n, why) { var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
+    addCoins: function (n, why) { faolBelgi(); var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
     // O'qituvchi jadvaliga natija yuborish (faqat akkauntga kirgan o'quvchi uchun)
     sendResult: function (topic, correct, total, extra) {
-      var u = me(); if (!total) return false;
+      var u = me(); if (!total) return false; faolBelgi();
       // O'yin sertifikati: ism-familiya bilan sertifikat beradi va natijani jadvalga o'zi yuboradi
       var sert = false; try { sert = !!(window.kaOyinSert && window.kaOyinSert.done(topic, correct, total)); } catch (e) {}
       if (!u) return sert;

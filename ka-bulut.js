@@ -78,6 +78,8 @@
     if (c === "permission-denied") return "Ruxsat yo'q.";
     if (c === "oqituvchi-pro") return "Sizda 🎓 O'qituvchi Pro faol — Bilimcoin bilan O'quvchi Pro olish shart emas.";
     if (c === "kam-tanga") return "Bilimcoin yetmaydi" + (e.need ? " — yana " + e.need + " ₿ kerak." : ".");
+    if (c === "frz-max") return "Muzlatgich ko'pi bilan 3 ta saqlanadi.";
+    if (c === "bor") return "Bu bezak sizda allaqachon bor.";
     return "Xatolik yuz berdi. Qayta urinib ko'ring.";
   }
 
@@ -489,17 +491,46 @@
       var d = s.data();
       return { uid: u.uid, bc: d.bc | 0, suv: d.suv | 0, streak: d.streak | 0, dailyAt: d.dailyAt && d.dailyAt.toMillis ? d.dailyAt.toMillis() : 0 };
     },
-    suvQuy: async function () {
+    suvQuy: async function (faqatOqi) {
       var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
       if (!u) throw { code: "auth/requires-recent-login" };
       var ref = c.F.doc(c.db, "users", u.uid), s = await c.F.getDoc(ref);
       if (!s.exists()) throw { code: "no-profile" };
       var d = s.data(), last = d.dailyAt && d.dailyAt.toMillis ? d.dailyAt.toMillis() : 0, now = Date.now();
-      var r = { uid: u.uid, bc: d.bc | 0, suv: d.suv | 0, streak: d.streak | 0, dailyAt: last, already: true };
-      if (last && tday(last) >= tday(now)) return r;
-      var streak = last && tday(last) === tday(now) - 1 ? (d.streak | 0) + 1 : 1;
-      await c.F.updateDoc(ref, { bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: c.F.serverTimestamp(), updated: c.F.serverTimestamp() });
-      return { uid: u.uid, bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: now, already: false };
+      var r = { uid: u.uid, bc: d.bc | 0, suv: d.suv | 0, streak: d.streak | 0, dailyAt: last, inv: String(d.inv || ""), frz: d.frz | 0, already: true };
+      if (faqatOqi || (last && tday(last) >= tday(now))) return r;
+      // seriya: kecha suv quyilgan bo'lsa +1; 1–2 kun qolib ketgan bo'lsa va ❄️ muzlatgich bo'lsa — seriya saqlanadi
+      var gap = last ? tday(now) - tday(last) - 1 : -1, frz = r.frz, used = 0, streak;
+      if (last && gap === 0) streak = r.streak + 1;
+      else if (last && gap >= 1 && gap <= 2 && frz >= gap) { used = gap; frz -= gap; streak = r.streak + 1; }
+      else streak = 1;
+      var upd = { bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: c.F.serverTimestamp(), updated: c.F.serverTimestamp() };
+      if (used) upd.frz = frz;
+      await c.F.updateDoc(ref, upd);
+      return { uid: u.uid, bc: r.bc + 1, suv: r.suv + 1, streak: streak, dailyAt: now, inv: r.inv, frz: frz, used: used, already: false };
+    },
+    // Bilimcoin do'koni: ₿ yechiladi, bezak (inv) yoki ❄️ muzlatgich (frz) qo'shiladi
+    bilimDokon: async function (cost, item) {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser;
+      if (!u) throw { code: "auth/requires-recent-login" };
+      var ref = c.F.doc(c.db, "users", u.uid), s = await c.F.getDoc(ref);
+      if (!s.exists()) throw { code: "no-profile" };
+      var d = s.data(), bc = d.bc | 0, inv = String(d.inv || ""), frz = d.frz | 0;
+      if (bc < cost) throw { code: "kam-tanga", need: cost - bc };
+      var upd = { bc: bc - cost, updated: c.F.serverTimestamp() };
+      if (item === "frz") { if (frz >= 3) throw { code: "frz-max" }; upd.frz = frz + 1; }
+      else { var a = inv ? inv.split(",") : []; if (a.indexOf(item) >= 0) throw { code: "bor" }; a.push(item); upd.inv = a.join(",").slice(0, 300); }
+      await c.F.updateDoc(ref, upd);
+      return { bc: upd.bc, inv: upd.inv != null ? upd.inv : inv, frz: upd.frz != null ? upd.frz : frz };
+    },
+    // O'qituvchi uchun: guruh(lar) o'quvchilarining daraxt/seriya holati
+    listDaraxt: async function (groups) {
+      var c = await load(), out = [], snaps;
+      var map = function (d) { var x = d.data(); return { uid: d.id, name: x.name, group: x.group, rol: rolOf(x.rol), suv: x.suv | 0, streak: x.streak | 0, bc: x.bc | 0, coins: x.coins | 0, last: x.dailyAt && x.dailyAt.toDate ? x.dailyAt.toDate() : null }; };
+      if (groups && groups.length) snaps = await Promise.all(groups.slice(0, 30).map(function (g) { return c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.where("group", "==", g), c.F.limit(300))); }));
+      else snaps = [await c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.limit(1000)))];
+      snaps.forEach(function (sn) { sn.forEach(function (d) { out.push(map(d)); }); });
+      return out;
     },
     // Pro sotib olish: 7 kun = 15 ₿, 30 kun = 50 ₿ (ikkala yozuv bitta paketda — qoidalar tekshiradi)
     PRO_NARX: { 7: 15, 30: 50 },

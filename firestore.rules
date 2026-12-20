@@ -29,7 +29,9 @@ service cloud.firestore {
     function cost(days) { return days == 7 ? 15 : (days == 30 ? 50 : 1000000); }
     function tday(t) { return (t + duration.value(5, 'h')).date(); }
     function validProfile(d) {
-      return d.keys().hasOnly(['name','group','av','coins','correct','answered','tests','updated','bc','suv','streak','dailyAt','rol','jins'])
+      return d.keys().hasOnly(['name','group','av','coins','correct','answered','tests','updated','bc','suv','streak','dailyAt','rol','jins','inv','frz'])
+        && d.get('inv', '') is string && d.get('inv', '').size() <= 300 // Bilimcoin do'konidan olingan bezaklar
+        && d.get('frz', 0) is int && d.get('frz', 0) >= 0 && d.get('frz', 0) <= 3 // seriya muzlatgichlar
         && d.get('rol', 'oquvchi') in ['oquvchi', 'oqituvchi']
         && d.get('jins', '') in ['', 'o', 'q'] // o — o'g'il, q — qiz (Kuvonch kartalar jurnal ro'yxatidan)
         && d.get('bc', 0) is int && d.get('bc', 0) >= 0
@@ -49,6 +51,18 @@ service cloud.firestore {
       return request.resource.data.get('bc', 0) == resource.data.get('bc', 0)
         && request.resource.data.get('suv', 0) == resource.data.get('suv', 0)
         && request.resource.data.get('streak', 0) == resource.data.get('streak', 0)
+        && request.resource.data.get('dailyAt', null) == resource.data.get('dailyAt', null)
+        && sameShop();
+    }
+    function sameShop() {
+      return request.resource.data.get('inv', '') == resource.data.get('inv', '')
+        && request.resource.data.get('frz', 0) == resource.data.get('frz', 0);
+    }
+    // Bilimcoin do'koni: ₿ kamayadi, faqat inv/frz o'zgaradi (suv, seriya, kun o'zgarmaydi)
+    function spend() {
+      return request.resource.data.get('bc', 0) < resource.data.get('bc', 0)
+        && request.resource.data.get('suv', 0) == resource.data.get('suv', 0)
+        && request.resource.data.get('streak', 0) == resource.data.get('streak', 0)
         && request.resource.data.get('dailyAt', null) == resource.data.get('dailyAt', null);
     }
     // Kunlik suv quyish: +1 ₿, +1 suv, kuniga bir marta
@@ -58,7 +72,9 @@ service cloud.firestore {
         && request.resource.data.get('streak', 0) >= 1
         && request.resource.data.get('streak', 0) <= resource.data.get('streak', 0) + 1
         && request.resource.data.dailyAt == request.time
-        && (!('dailyAt' in resource.data) || tday(request.time) > tday(resource.data.dailyAt));
+        && (!('dailyAt' in resource.data) || tday(request.time) > tday(resource.data.dailyAt))
+        && request.resource.data.get('inv', '') == resource.data.get('inv', '')
+        && request.resource.data.get('frz', 0) <= resource.data.get('frz', 0); // muzlatgich faqat sarflanadi
     }
     // Pro sotib olish: shu yozuvning o'zida premium hujjati ham yoziladi
     function purchase(uid) {
@@ -102,7 +118,7 @@ service cloud.firestore {
         && request.resource.data.tests >= resource.data.tests
         && (request.resource.data.coins == resource.data.coins
             || request.time > resource.data.updated + duration.value(2, 's'))
-        && (sameDaily() || dailyClaim() || purchase(uid));
+        && (sameDaily() || dailyClaim() || purchase(uid) || spend());
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 

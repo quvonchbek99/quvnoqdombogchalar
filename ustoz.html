@@ -152,6 +152,13 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
   </div>
 
   <section class="card">
+    <h3 style="margin:0 0 4px">🌳 Bilim daraxti — guruh faolligi</h3>
+    <p class="legend">O'quvchilarning muntazamligi: ketma-ket mashq kunlari (🔥), jami mashq kunlari (💧), Bilimcoin (₿) va coin (🪙). Uzoq vaqt kirmaganlar tepada — dars boshida rag'batlantirish uchun.</p>
+    <div class="stats" id="drs" style="margin-bottom:10px"></div>
+    <div class="tw" style="max-height:420px"><table id="t9"><thead><tr><th>O'quvchi</th><th>Guruh</th><th>🔥 Seriya</th><th>💧 Mashq kunlari</th><th>₿</th><th>🪙</th><th>Oxirgi mashq</th><th>Holat</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card">
     <h3 style="margin:0 0 4px">🧩 O'zlashtirish jadvali (o'quvchi × mavzu)</h3>
     <p class="legend">Eng ko'p ishlangan 8 ta mavzu bo'yicha o'rtacha foiz. Yashil ≥80%, sariq 50–79%, qizil &lt;50% (chop etilganda tagiga chizilgan), «·» — ishlamagan.</p>
     <div class="tw" style="max-height:460px"><table class="mx" id="t8"></table></div>
@@ -308,6 +315,7 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     });
     $("#status").textContent = "Jami yuklangan: " + ALL.length + " ta natija";
     try { analytics(rows); } catch (e) { console.warn(e); }
+    try { renderDaraxt(); } catch (e) {}
   }
 
 
@@ -423,6 +431,32 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     window.print(); setTimeout(function () { hide.forEach(function (el) { el.classList.remove("noprint"); }); }, 500);
   }
 
+
+  var DR = [];
+  function tdayOf(d) { return Math.floor((d.getTime() + 5 * 3600000) / 86400000); }
+  function renderDaraxt() {
+    var g = $("#fg").value, n = $("#fn").value.trim().toLowerCase(), t0 = Math.floor((Date.now() + 5 * 3600000) / 86400000);
+    var rows = DR.filter(function (x) { return x.rol !== "oqituvchi" && (!g || x.group === g) && (!n || (x.name || "").toLowerCase().indexOf(n) >= 0); });
+    rows.forEach(function (x) { x.gap = x.last ? t0 - tdayOf(x.last) : 9999; });
+    rows.sort(function (a, b) { return b.gap - a.gap || a.streak - b.streak; });
+    var faol = rows.filter(function (x) { return x.gap <= 1; }).length, s7 = rows.filter(function (x) { return x.streak >= 7 && x.gap <= 1; }).length, yoq = rows.filter(function (x) { return x.gap > 3; }).length;
+    $("#drs").innerHTML = "";
+    [[rows.length, "O'quvchi"], [faol, "Bugun/kecha faol"], [s7, "7+ kunlik seriya"], [yoq, "3+ kun kirmagan"]].forEach(function (x) { var d = document.createElement("div"); d.className = "stat"; d.innerHTML = "<b></b><span></span>"; d.firstChild.textContent = x[0]; d.lastChild.textContent = x[1]; $("#drs").appendChild(d); });
+    var tb = $("#t9 tbody"); tb.innerHTML = "";
+    rows.forEach(function (x) {
+      var tr = document.createElement("tr");
+      td(tr, x.name); td(tr, x.group || "—"); td(tr, String(x.streak), "n" + (x.streak >= 7 && x.gap <= 1 ? " hi" : "")); td(tr, String(x.suv), "n"); td(tr, String(x.bc), "n"); td(tr, String(x.coins), "n");
+      td(tr, x.last ? fmtT(x.last) : "—");
+      td(tr, x.gap === 0 ? "✅ bugun" : x.gap === 1 ? "🙂 kecha" : x.gap <= 3 ? "🌸 " + x.gap + " kun oldin" : x.gap > 999 ? "🌰 hali boshlamagan" : "😴 " + x.gap + " kun kirmagan", x.gap <= 1 ? "hi" : x.gap <= 3 ? "mid" : "lo");
+      tb.appendChild(tr);
+    });
+    if (!rows.length) { var e = document.createElement("tr"); td(e, "Ma'lumot yo'q."); tb.appendChild(e); }
+  }
+  async function loadDaraxt() {
+    try { DR = K.listDaraxt ? await K.listDaraxt(MODE === "teacher" ? GROUPS : null) : []; } catch (e) { DR = []; }
+    renderDaraxt();
+  }
+
   function fillGroups() {
     var cur = $("#fg").value, set = {};
     ALL.forEach(function (r) { if (r.group) set[r.group] = 1; });
@@ -435,7 +469,7 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     $("#status").textContent = "Yuklanmoqda…";
     try {
       if (MODE === "teacher" && !GROUPS.length) { ALL = []; fillGroups(); render(); $("#status").textContent = "Admin hali guruhlaringizni biriktirmagan — Telegram orqali guruhlaringizni yozib yuboring."; return; }
-      ALL = MODE === "teacher" ? await K.listResultsFor(GROUPS) : await K.listResults(1000); fillGroups(); render();
+      ALL = MODE === "teacher" ? await K.listResultsFor(GROUPS) : await K.listResults(1000); fillGroups(); render(); loadDaraxt();
     }
     catch (e) { $("#status").textContent = "Natijalarni yuklab bo'lmadi: " + (e && e.code || "xato"); }
   }
