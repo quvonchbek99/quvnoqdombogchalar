@@ -261,7 +261,9 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     var g = $("#fg").value, t = $("#ft").value.trim().toLowerCase(), n = $("#fn").value.trim().toLowerCase(), days = +$("#fd").value;
     var since = !days ? 0 : days === 1 ? new Date().setHours(0, 0, 0, 0) : Date.now() - days * 86400000;
     return ALL.filter(function (r) {
-      return (!g || r.group === g) && (!t || (r.topic || "").toLowerCase().indexOf(t) >= 0) &&
+      // «SAT» tez filtri katta harf va so'z sifatida izlaydi («ko'rSATkichli» ga tushmasin)
+      var tp = r.topic || "", tOk = !t || (/^sat\b/.test(t) ? new RegExp("(^|[^A-Za-z'’])SAT" + t.slice(3).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/^ demo/, " .*demo").replace(/^ \\u00b7|^ ·/, ".*·"), "i").test(tp) && /\bSAT\b/.test(tp) : tp.toLowerCase().indexOf(t) >= 0);
+      return (!g || r.group === g) && tOk &&
         (!n || (r.name || "").toLowerCase().indexOf(n) >= 0) && (!since || (r.at && r.at.getTime() >= since));
     });
   }
