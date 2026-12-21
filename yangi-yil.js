@@ -90,6 +90,8 @@
     ".yy-conf{position:absolute;inset:0;pointer-events:none;z-index:8}" +
     ".yy-fact{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(123,92,255,.22);border:1px dashed rgba(255,255,255,.35);font-size:14px!important}" +
     ".yy-wish{font-style:italic}" +
+    ".yy-credit{position:absolute;left:0;right:0;bottom:4px;z-index:6;text-align:center;font-size:10px;color:rgba(30,40,80,.75);pointer-events:auto}.yy-credit a{color:inherit}" +
+    ".yy-shmsg{min-height:20px;margin:6px 0;font-size:14px;color:#ffd76b}" +
     /* pastki tasma */
     ".yy-strip{position:relative;z-index:5;margin:18px auto;width:calc(100% - 28px);height:58px;border-radius:26px;background:linear-gradient(90deg,#0b1640,#1c3f8f);color:#fff;box-shadow:0 8px 26px rgba(5,10,31,.45);display:flex;align-items:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;cursor:pointer;overflow:hidden;max-width:760px;margin:0 auto}" +
     ".yy-strip .trk{position:relative;flex:1;height:100%;overflow:hidden}" +
@@ -153,55 +155,39 @@
     '<g fill="#1f6b46"><path d="M120 150 l22 -60 l22 60z"/><path d="M110 170 l32 -55 l32 55z"/><path d="M820 140 l18 -50 l18 50z"/><path d="M812 158 l26 -48 l26 48z"/><path d="M880 150 l14 -40 l14 40z"/></g>' +
     '<g><rect x="430" y="120" width="90" height="60" fill="#8a4b2e"/><path d="M420 124 l55 -42 l55 42z" fill="#fff"/><rect x="452" y="140" width="18" height="18" fill="#ffd76b"/><rect x="482" y="140" width="18" height="18" fill="#ffd76b"/></g></svg>';
 
-  /* ---------- Musiqa: Jingle Bells (1857, ommaviy mulk) — WebAudio sintez ---------- */
-  var AC = null, musOn = false, musTimer = null, master = null;
-  var N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, C3: 130.81, F3: 174.61, G3: 196 };
-  var MEL = [["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],
-    ["F5",1],["F5",1],["F5",1.5],["F5",.5],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],["E5",1],["D5",1],["D5",1],["E5",1],["D5",2],["G5",2],
-    ["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],
-    ["F5",1],["F5",1],["F5",1.5],["F5",.5],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],["G5",1],["G5",1],["F5",1],["D5",1],["C5",4]];
-  var BASS = ["C3","C3","C3","C3","F3","C3","G3","G3","C3","C3","C3","C3","F3","C3","G3","C3"];
-  var BEAT = 60 / 168;
-  function tone(f, t, d, type, vol) {
-    var o = AC.createOscillator(), g = AC.createGain();
-    o.type = type; o.frequency.value = f;
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0008, t + d);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05);
-  }
-  var noiseBuf = null;
-  function bell(t, v) {
-    if (!noiseBuf) { noiseBuf = AC.createBuffer(1, AC.sampleRate * 0.25, AC.sampleRate); var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-    var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
-    s.buffer = noiseBuf; f.type = "highpass"; f.frequency.value = 7000;
-    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.25);
-  }
-  function playLoop() {
-    if (!musOn || !AC) return;
-    var t = AC.currentTime + 0.08, tt = t;
-    MEL.forEach(function (n) { var d = n[1] * BEAT; tone(N[n[0]], tt, Math.max(.18, d * .9), "triangle", .16); tone(N[n[0]] * 2, tt, Math.max(.12, d * .5), "sine", .035); tt += d; });
-    BASS.forEach(function (b, i) { var bt = t + i * 4 * BEAT; tone(N[b], bt, 1.6 * BEAT, "sine", .13); tone(N[b] * 1.5, bt + 2 * BEAT, 1.4 * BEAT, "sine", .07); });
-    for (var k = 0; k < 64; k++) bell(t + k * BEAT, k % 2 ? .05 : .09);
-    var len = (tt - AC.currentTime) * 1000;
-    musTimer = setTimeout(playLoop, len - 120);
+  /* ---------- Musiqa: haqiqiy yozuvlar (Kevin MacLeod, incompetech.com — CC BY 4.0, muallif ko'rsatilgan) ----------
+     Jingle Bells → We Wish You a Merry Christmas → Deck the Halls, aylanib chaladi. Brauzerlar ovozni faqat bosishdan keyin yoqadi. */
+  var PL = ["/musiqa/yangi-yil/jingle-bells.mp3", "/musiqa/yangi-yil/we-wish-you.mp3", "/musiqa/yangi-yil/deck-the-halls-b.mp3"];
+  var AU = null, plI = 0, musOn = false, AC = null, master = null;
+  function audio() {
+    if (AU) return AU;
+    AU = new Audio(); AU.preload = "auto"; AU.volume = .7; AU.src = PL[0];
+    AU.addEventListener("ended", function () { plI = (plI + 1) % PL.length; AU.src = PL[plI]; if (musOn) AU.play().catch(function () {}); });
+    return AU;
   }
   function musicStart() {
     try {
-      if (!AC) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return; AC = new A(); master = AC.createGain(); master.gain.value = .55; master.connect(AC.destination); }
-      if (AC.state === "suspended") AC.resume();
-      if (musOn) return; musOn = true; playLoop(); musBtnUpd();
+      var a = audio(); musOn = true; musBtnUpd();
+      var pr = a.play(); if (pr && pr.catch) pr.catch(function () { musOn = false; musBtnUpd(); });
     } catch (e) {}
+    try { if (!AC) { var A = window.AudioContext || window.webkitAudioContext; if (A) { AC = new A(); master = AC.createGain(); master.gain.value = .5; master.connect(AC.destination); } } if (AC && AC.state === "suspended") AC.resume(); } catch (e) {}
   }
-  function musicStop() { musOn = false; clearTimeout(musTimer); try { if (AC) { master.gain.setTargetAtTime(0, AC.currentTime, .1); var oldM = master; master = AC.createGain(); master.gain.value = .55; master.connect(AC.destination); setTimeout(function () { try { oldM.disconnect(); } catch (e) {} }, 400); } } catch (e) {} musBtnUpd(); }
+  function musicStop() { musOn = false; try { if (AU) AU.pause(); } catch (e) {} musBtnUpd(); }
+  function tone(f, t, d, type, vol) {
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t + d);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05);
+  }
   var musBtn = null;
   function musBtnUpd() { if (musBtn) musBtn.textContent = musOn ? "🔊 Musiqa" : "🔇 Musiqa"; }
   function sfx(kind) {
     if (!AC) return;
     try {
       var t = AC.currentTime;
-      if (kind === "tick") tone(1200, t, .04, "square", .03);
-      else if (kind === "win") [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, t + i * .11, .5, "triangle", .14); });
-      else if (kind === "pop") { tone(300, t, .15, "sine", .2); tone(900, t + .05, .3, "triangle", .12); }
+      if (kind === "tick") tone(2400, t, .03, "sine", .02);
+      else if (kind === "win") [1046.5, 1318.5, 1568, 2093].forEach(function (f, i) { tone(f, t + i * .09, .9, "sine", .06); });
+      else if (kind === "pop") { tone(1568, t, .5, "sine", .05); tone(2093, t + .06, .6, "sine", .04); }
     } catch (e) {}
   }
 
@@ -316,6 +302,8 @@
     var x = el("button", "yy-x", "✕"); x.setAttribute("aria-label", "Yopish"); x.onclick = close; OV.appendChild(x);
     musBtn = el("button", "yy-mus"); musBtn.onclick = function () { musOn ? musicStop() : musicStart(); }; musBtnUpd(); OV.appendChild(musBtn);
     stage = el("div", "yy-stage"); OV.appendChild(stage);
+    var cr = el("div", "yy-credit"); cr.innerHTML = 'Musiqa: Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'; OV.appendChild(cr);
+    audio();
     document.body.appendChild(OV);
     requestAnimationFrame(function () { OV.classList.add("on"); });
     stopSnow = snow(cv);
@@ -469,21 +457,36 @@
     function upd() { link.textContent = L(); }
     a.oninput = b.oninput = upd; upd();
     function txt() { return "🎄 " + (b.value.trim() ? b.value.trim() + ", s" : "S") + "izni Yangi 2027-yil bilan tabriklayman! 🎅 Qorbobo sizga sovg'a olib keldi — ochib ko'ring:"; }
-    var row = el("div");
-    var nb = el("button", "yy-btn", "📤 Yuborish");
-    nb.onclick = function () { var l = L(); if (navigator.share) navigator.share({ title: "Yangi yil tabrigi", text: txt(), url: l }).catch(function () {}); else copy(l, nb); };
-    var tg = el("button", "yy-btn b2", "✈️ Telegram"); tg.onclick = function () { window.open("https://t.me/share/url?url=" + encodeURIComponent(L()) + "&text=" + encodeURIComponent(txt()), "_blank", "noopener"); };
-    var wa = el("button", "yy-btn b2", "💬 WhatsApp"); wa.onclick = function () { window.open("https://wa.me/?text=" + encodeURIComponent(txt() + " " + L()), "_blank", "noopener"); };
-    var cp = el("button", "yy-btn b3", "📋 Nusxalash"); cp.onclick = function () { copy(txt() + " " + L(), cp); };
-    [nb, tg, wa, cp].forEach(function (x) { row.appendChild(x); }); c.appendChild(row);
+    var row = el("div"), shm = el("div", "yy-shmsg");
+    function lnk(cls, t, hrefFn) { var x = el("a", "yy-btn " + cls, t); x.target = "_blank"; x.rel = "noopener"; x.style.textDecoration = "none"; x.href = hrefFn(); x.addEventListener("pointerdown", function () { x.href = hrefFn(); }); x.addEventListener("focus", function () { x.href = hrefFn(); }); return x; }
+    // Telegram/WhatsApp — oddiy havola (<a>): ilova ichidagi brauzerlarda window.open ishlamay qolardi
+    var tg = lnk("b2", "✈️ Telegram", function () { return "https://t.me/share/url?url=" + encodeURIComponent(L()) + "&text=" + encodeURIComponent(txt()); });
+    var wa = lnk("b2", "💬 WhatsApp", function () { return "https://wa.me/?text=" + encodeURIComponent(txt() + " " + L()); });
+    var cp = el("button", "yy-btn b3", "📋 Nusxalash"); cp.type = "button";
+    cp.onclick = function () { copy(txt() + " " + L(), cp, shm); };
+    var nb = null;
+    if (navigator.share) {
+      nb = el("button", "yy-btn", "📤 Yuborish"); nb.type = "button";
+      nb.onclick = function () {
+        var l = L(), done = false;
+        try {
+          navigator.share({ title: "Yangi yil tabrigi", text: txt(), url: l }).then(function () { done = true; shm.textContent = "✅ Yuborildi!"; }, function (er) {
+            done = true; if (er && er.name === "AbortError") return; copy(txt() + " " + l, cp, shm);
+          });
+          // ba'zi brauzerlarda share oynasi umuman ochilmaydi — 2,5 soniyada javob bo'lmasa nusxalab qo'yamiz
+          setTimeout(function () { if (!done && !document.hidden) copy(txt() + " " + l, cp, shm); }, 2500);
+        } catch (er) { copy(txt() + " " + l, cp, shm); }
+      };
+    }
+    [nb, tg, wa, cp].forEach(function (x) { if (x) row.appendChild(x); }); c.appendChild(row); c.appendChild(shm);
     var back = el("button", "yy-btn b3", "← Orqaga"); back.onclick = greetStage; c.appendChild(back);
     var wb = el("button", "yy-btn b3", "🎡 Baraban"); wb.onclick = wheelStage; c.appendChild(wb);
     setStage(c);
   }
-  function copy(t, b) {
-    var done = function () { var o = b.textContent; b.textContent = "✓ Nusxalandi"; setTimeout(function () { b.textContent = o; }, 1600); };
-    try { navigator.clipboard.writeText(t).then(done, function () { fb(); }); } catch (e) { fb(); }
-    function fb() { var ta = el("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); }
+  function copy(t, b, msg) {
+    var done = function () { if (msg) msg.textContent = "✅ Tabrik va havola nusxalandi — endi Telegram yoki istalgan joyga «Joylash» (Вставить) qiling."; if (b) { var o = b.textContent; b.textContent = "✓ Nusxalandi"; setTimeout(function () { b.textContent = o; }, 1800); } };
+    function fb() { var ta = el("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.focus(); ta.select(); try { ta.setSelectionRange(0, t.length); } catch (e) {} var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); if (ok) done(); else if (msg) msg.textContent = "Havolani yuqoridagi qutichadan barmoq bilan bosib turib nusxalang."; }
+    try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fb); else fb(); } catch (e) { fb(); }
   }
 
   /* ---------- Bosh sahifadagi tasma: Qorbobo «2027» sari ketmoqda ---------- */

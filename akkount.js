@@ -1726,4 +1726,4 @@
   } catch (e) {}
 })();
 /* 🎄 Yangi yil tabrigi (2027) — har sahifada birinchi kirishda; 15-yanvardan keyin o'zi ishlamaydi */
-(function () { try { if (Date.now() > Date.parse("2027-01-15T00:00:00+05:00") || window.kaTabrik27 || document.querySelector('script[src^="/yangi-yil.js"],script[src^="yangi-yil.js"]')) return; var s = document.createElement("script"); s.src = "/yangi-yil.js?v=20261222a"; s.defer = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
+(function () { try { if (Date.now() > Date.parse("2027-01-15T00:00:00+05:00") || window.kaTabrik27 || document.querySelector('script[src^="/yangi-yil.js"],script[src^="yangi-yil.js"]')) return; var s = document.createElement("script"); s.src = "/yangi-yil.js?v=20261222b"; s.defer = true; (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
