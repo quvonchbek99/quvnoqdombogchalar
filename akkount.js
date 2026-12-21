@@ -280,7 +280,19 @@
   .acc-form .acc-rol label:has(input:checked){border-color:#a78bfa;background:#1d1640}
   .acc-rolnote{font-size:12px;color:#9fb0d0;margin-top:4px}
   .acc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .acc-rolact:not(:empty){margin-top:-4px}
+  .acc-rolact:not(:empty){margin:14px 20px 0;display:flex;flex-direction:column;gap:10px}
+  .acc-tools{border:1px solid #33407a;border-radius:16px;padding:12px;background:linear-gradient(135deg,rgba(167,139,250,.10),rgba(56,189,248,.06))}
+  .acc-tools.adm{border-color:rgba(255,212,121,.45);background:linear-gradient(135deg,rgba(255,212,121,.10),rgba(251,146,60,.05))}
+  .acc-th{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#c4b5fd;margin:0 0 8px}
+  .acc-tools.adm .acc-th{color:#ffd479}
+  .acc-tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .acc-tgrid .acc-btn{justify-content:flex-start;width:100%;min-height:40px;text-align:left;line-height:1.2}
+  .acc-cnt{margin-left:auto;background:#f97316;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
+  .acc-cnt:empty{display:none}
+  .acc-gl{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+  .acc-gl button{display:flex;justify-content:space-between;gap:8px;text-align:left}
+  .acc-gl button.on{border-color:#4ade80;background:#12301f}
+  .acc-amt{display:flex;gap:6px;flex-wrap:wrap}.acc-amt button.on{border-color:#ffd479;background:#3a2f10}
   .acc-bd{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid #243252;background:#0f1830;color:#cfe0ff;white-space:nowrap}
   .acc-bd.t{border-color:#a78bfa;color:#e3d9ff;background:#1d1640}
   .acc-bd.s{border-color:#5ee6c7;color:#bff6e8;background:#0f2a26}
@@ -1286,6 +1298,82 @@
     open();
   }
 
+  // 🎓 O'qituvchi vositalari va 👑 admin bo'limi (profil kartasida)
+  var R = (function () { var sc = document.currentScript && document.currentScript.src; return sc ? sc.replace(/[^\/]*(\?.*)?$/, "") : "/"; })();
+  function toolsHTML(s) {
+    var b = function (href, t) { return '<a class="acc-btn sm" href="' + (/^https?:/.test(href) ? href + '" target="_blank" rel="noopener' : R + href) + '">' + t + "</a>"; };
+    var h = '<div class="acc-tools"><div class="acc-th">🎓 O\'qituvchi vositalari</div><div class="acc-tgrid">' +
+      b("ustoz.html", "📊 Natijalar paneli") + b("viktorina.html", "⚡ Live viktorina") + b("sinf-oyinlari.html", "🎯 Sinf o\'yinlari") +
+      b("kartalar.html", "🃏 Kuvonch kartalar") + b("uyga-vazifa.html", "📚 Uyga vazifa") + b("onlinekurs/", "🎥 Onlayn dars") +
+      b("ai-slayd.html", "🤖 AI slayd va test") + '<button class="acc-btn sm" type="button" data-a="gift">🎁 O\'quvchiga sovg\'a</button>' +
+      (s.active && s.plan === "oqituvchi" || s.admin ? "" : b("premium.html#oqituvchi", "💎 O\'qituvchi Pro")) + "</div></div>";
+    if (s.admin) h += '<div class="acc-tools adm"><div class="acc-th">👑 Admin</div><div class="acc-tgrid">' +
+      '<a class="acc-btn sm" href="' + R + 'ustoz.html#tc">⏳ O\'qituvchi so\'rovlari <span class="acc-cnt" data-c="tc"></span></a>' +
+      b("ustoz.html#pay", "🧾 To\'lov cheklari") + b("ustoz.html#stat", "📈 Statistika") +
+      b("https://quvonchbek99.github.io/davomat/", "📋 Davomat sayti") + b("https://analytics.google.com/", "🌐 Google Analytics") + "</div></div>";
+    return h;
+  }
+  var admCnt = null;
+  function admCount(box) {
+    var put = function (n) { var e = $('[data-c="tc"]', box); if (e) e.textContent = n ? String(n) : ""; };
+    if (admCnt && Date.now() - admCnt.ts < 120000) return put(admCnt.n);
+    cloud().then(function (K) { return K ? Promise.all([K.teacherRequests(), K.listTeachers()]) : null; }).then(function (r) {
+      if (!r) return; var ok = {}; r[1].forEach(function (t) { ok[t.uid] = 1; });
+      admCnt = { n: r[0].filter(function (u) { return !ok[u.uid]; }).length, ts: Date.now() }; put(admCnt.n);
+    }, function () {});
+  }
+  // 🎁 O'quvchiga sovg'a yuborish (o'qituvchi va admin)
+  var giftUsers = null;
+  function showGift() {
+    var u = me(); if (!u || !isT(u)) return showProfile();
+    card.innerHTML = COVER + '<div class="acc-top"><div class="acc-name"><h3>🎁 O\'quvchiga sovg\'a</h3><div class="sub">Tanga sovg\'a qiling — o\'quvchi saytga kirganda hisobiga tushadi</div></div></div>' +
+      '<div class="acc-body"><form class="acc-form"><label>O\'quvchi ismi yoki guruhi<input name="q" maxlength="40" placeholder="Masalan: Aziza yoki 05-25" autocomplete="off"></label>' +
+      '<div class="acc-gl"></div>' +
+      '<div><div class="acc-rolh">Sovg\'a summasi</div><div class="acc-amt">' + [10, 20, 50, 100, 200].map(function (n) { return '<button class="acc-btn sm" type="button" data-n="' + n + '">' + n + " 🪙</button>"; }).join("") + "</div></div>" +
+      '<label>Tabrik so\'zi (ixtiyoriy)<input name="iz" maxlength="120" placeholder="Masalan: Faol ishtirokingiz uchun!"></label>' +
+      '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">🎁 Sovg\'ani yuborish</button><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div></form></div>';
+    var f = $("form", card), msg = $(".acc-msg", f), gl = $(".acc-gl", f), pick = null, amt = 0;
+    $(".acc-x", card).onclick = close; $('[data-a="back"]', card).onclick = function () { showProfile(); };
+    $$(".acc-amt button", f).forEach(function (b) { b.onclick = function () { amt = +b.getAttribute("data-n"); $$(".acc-amt button", f).forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+    function list() {
+      var q = norm(f.q.value); gl.innerHTML = "";
+      if (!giftUsers) { gl.textContent = "Yuklanmoqda…"; return; }
+      if (q.length < 2) { gl.innerHTML = '<div class="acc-rolnote">Kamida 2 ta harf yozing.</div>'; return; }
+      var r = giftUsers.filter(function (x) { return x.uid !== u.cloud && (norm(x.name).indexOf(q) >= 0 || norm(x.group).indexOf(q) >= 0); }).slice(0, 30);
+      if (!r.length) { gl.innerHTML = '<div class="acc-rolnote">Topilmadi.</div>'; return; }
+      r.forEach(function (x) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "acc-btn sm" + (pick && pick.uid === x.uid ? " on" : "");
+        b.innerHTML = "<span>" + esc(x.name) + "</span><small>" + esc(x.group || "") + "</small>";
+        b.onclick = function () { pick = x; list(); }; gl.appendChild(b);
+      });
+    }
+    f.q.oninput = list;
+    cloud().then(function (K) { return K ? K.session().then(function () { return K.listUsers(3000); }) : []; }).then(function (r) { giftUsers = r || []; list(); }, function () { gl.textContent = "Ro'yxatni yuklab bo'lmadi."; });
+    f.onsubmit = async function (e) {
+      e.preventDefault(); msg.className = "acc-msg";
+      if (!pick) { msg.textContent = "O'quvchini tanlang."; return; }
+      if (!amt) { msg.textContent = "Sovg'a summasini tanlang."; return; }
+      try { var K = await cloud(); await K.session(); await K.sendGift(pick.uid, pick.name, amt, f.iz.value.trim());
+        msg.className = "acc-msg ok"; msg.textContent = "✅ " + pick.name + " ga " + amt + " 🪙 sovg'a yuborildi. Saytga kirganda hisobiga tushadi.";
+      } catch (er) { msg.textContent = "Yuborib bo'lmadi: " + (window.kaCloud ? window.kaCloud.uzError(er) : "xato"); }
+    };
+    open(); setTimeout(function () { f.q.focus(); }, 50);
+  }
+  // 🎁 Kelgan sovg'alarni olish (kirganda, 10 daqiqada bir marta)
+  function giftCheck() {
+    var u = me(); if (!u || !u.cloud) return;
+    var k = "ka.sovgaT." + u.cloud; try { if (Date.now() - (+localStorage.getItem(k) || 0) < 600000) return; localStorage.setItem(k, String(Date.now())); } catch (e) {}
+    cloud().then(function (K) { return K && K.myGifts ? K.session().then(function (uid) { return uid === u.cloud ? K.myGifts() : []; }) : []; }).then(async function (gs) {
+      for (var i = 0; i < (gs || []).length; i++) {
+        var g = gs[i];
+        try { var K = await cloud(); await K.claimGift(g.id); } catch (e) { continue; }
+        var cu = me(); if (!cu || cu.cloud !== u.cloud) return;
+        cu.coins = (cu.coins || 0) + g.coins; save(); renderChip();
+        (function (g, d) { setTimeout(function () { toast("🎁 " + (g.fromName || "Ustozingiz") + " sizga " + g.coins + " 🪙 sovg'a qildi!" + (g.izoh ? " «" + g.izoh + "»" : "")); }, d); })(g, 1500 + i * 2600);
+      }
+    }, function () {});
+  }
+
   // Profil (kengaytirilgan akkount sahifasi)
   function showProfile(tab) {
     var u = me(); if (!u) return showLogin();
@@ -1358,7 +1446,7 @@
         var s = stOf(cu), r = s.rol || cu.rol || "oquvchi", h = "";
         var bd = $(".acc-badges", card); if (bd) bd.innerHTML = badgesHTML(cu);
         var sb = $(".acc-name .sub", card); if (sb) sb.textContent = subTxt(cu);
-        if (s.teacher || s.admin) h = '<div class="acc-btns"><a class="acc-btn sm" href="ustoz.html">📊 O\'qituvchi paneli</a><a class="acc-btn sm" href="sinf-oyinlari.html">🎯 Sinf o\'yinlari</a><a class="acc-btn sm" href="kartalar.html">🃏 Kuvonch kartalar</a><a class="acc-btn sm" href="ai-slayd.html">🤖 AI slayd va test</a>' + (s.active && s.plan === "oqituvchi" ? "" : '<a class="acc-btn sm" href="premium.html#oqituvchi">💎 O\'qituvchi Pro</a>') + "</div>";
+        if (s.teacher || s.admin) h = toolsHTML(s);
         else if (r === "oqituvchi" && s.active && s.plan === "oqituvchi") h = '<div class="acc-banner" style="border-color:#4ade80;background:rgba(74,222,128,.12);color:#dcfce7">🎁 <b>Tabriklaymiz! Sizga 1 yillik 🎓 O\'qituvchi Pro sovg\'a sifatida berildi.</b><br>' +
           'Faollashishi uchun faqat telefon orqali tasdiqlash qoldi: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> raqamiga qo\'ng\'iroq qiling. Tasdiqlangach o\'qituvchi paneli, AI slaydlar va boshqa imkoniyatlar ochiladi.</div>';
         else if (r === "oqituvchi") h = '<div class="acc-banner">🎓 O\'qituvchi profili so\'raldi — admin tasdiqlagach belgingiz yashil bo\'ladi va o\'qituvchi paneli ochiladi.<br>' +
@@ -1370,6 +1458,8 @@
         if (sovga) h = '<div class="acc-banner" style="border-color:#4ade80;background:rgba(74,222,128,.12);color:#dcfce7">🎁 <b>Tabriklaymiz! Sizga 1 yillik 🎓 O\'qituvchi Pro sovg\'a sifatida berildi.</b><br>' +
           'Faqat telefon orqali tasdiqlash so\'raladi: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> raqamiga qo\'ng\'iroq qiling yoki «✏️ Tahrirlash» da telefon raqamingizni yozing — o\'zimiz qo\'ng\'iroq qilamiz.</div>' + h;
         box.innerHTML = h;
+        var gb = $('[data-a="gift"]', box); if (gb) gb.onclick = function () { showGift(); };
+        if (s.admin) admCount(box);
       }
       paint();
       if (u.cloud) stRefresh(2 * 60000).then(paint);
@@ -1510,7 +1600,7 @@
     };
   }
   if (me()) syncIdentity();
-  if (me() && me().cloud) { cloudSched(); setTimeout(function () { stRefresh(); }, 1500); }
+  if (me() && me().cloud) { cloudSched(); setTimeout(function () { stRefresh(); }, 1500); setTimeout(giftCheck, 5000); }
   // Sahifaga qaytilganda (boshqa oynadan) — rol/Pro holatini qayta tekshirish (kesh muddati yuqoridagi qoidaga ko'ra)
   document.addEventListener("visibilitychange", function () { if (!document.hidden && me() && me().cloud) stRefresh(); });
 
@@ -1525,6 +1615,8 @@
     faol: faolBelgi, me: me, open: function () { me() ? showProfile() : showLogin(); }, cloud: cloud,
     korinish: function () { return korJoriy(); }, korinishSaqla: korSaqla,
     status: function (maxAge) { return stRefresh(maxAge); }, isTeacher: function () { return isT(me()); },
+    // Sayt egasi (admin): Davomat sayti kabi faqat egasiga tegishli vositalar shu bilan ko'rsatiladi
+    isOwner: function () { var u = me(); return !!(u && u.cloud && stOf(u).admin); },
     addCoins: function (n, why) { faolBelgi(true); var u = me(); if (!u) return false; n = Math.max(0, Math.min(200, Math.floor(+n || 0))); if (!n) return false; u.coins = (u.coins || 0) + n; save(); renderChip(); toast("+" + n + " 🪙"); return true; },
     // O'qituvchi jadvaliga natija yuborish (faqat akkauntga kirgan o'quvchi uchun)
     sendResult: function (topic, correct, total, extra) {

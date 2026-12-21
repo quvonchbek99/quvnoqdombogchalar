@@ -252,6 +252,24 @@ service cloud.firestore {
         && request.resource.data.ish is string && request.resource.data.ish.size() <= 120;
     }
 
+    // 🎁 Sovg'a: tasdiqlangan o'qituvchi yoki admin o'quvchiga tanga yuboradi; o'quvchi o'zi oladi (2026-12-21)
+    match /sovgalar/{id} {
+      allow create: if (isAdmin() || isTeacher())
+        && request.resource.data.keys().hasOnly(['to','toName','coins','izoh','from','fromName','olindi','at'])
+        && request.resource.data.from == request.auth.uid
+        && str(request.resource.data.to, 128) && request.resource.data.to != request.auth.uid
+        && request.resource.data.coins is int && request.resource.data.coins >= 1 && request.resource.data.coins <= 200
+        && request.resource.data.olindi == false && request.resource.data.at == request.time
+        && request.resource.data.toName is string && request.resource.data.toName.size() <= 40
+        && request.resource.data.fromName is string && request.resource.data.fromName.size() <= 40
+        && request.resource.data.izoh is string && request.resource.data.izoh.size() <= 120;
+      allow read: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid || isAdmin());
+      allow update: if signedIn() && resource.data.to == request.auth.uid && resource.data.olindi == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['olindi','olAt'])
+        && request.resource.data.olindi == true && request.resource.data.olAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /teachers/{uid} {
       allow read: if signedIn();
       allow write: if isAdmin()

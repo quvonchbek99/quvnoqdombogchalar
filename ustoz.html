@@ -42,7 +42,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .hint{font-size:12.5px;color:var(--dim)}
 code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;word-break:break-all}
 [hidden]{display:none!important}
-body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{display:none!important}
+body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{display:none!important}
 .an{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.an{grid-template-columns:1fr}}
 .alist{display:flex;flex-direction:column;gap:6px}.alist div{display:flex;justify-content:space-between;gap:8px;background:#0e1628;border:1px solid var(--bd);border-radius:10px;padding:7px 10px;font-size:13.5px;cursor:pointer}.alist div:hover{border-color:var(--ac2)}
 .alist small{color:var(--dim)}
@@ -185,6 +185,15 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
   <section class="card noprint">
     <h3 style="margin:0 0 10px">🕘 So'nggi urinishlar</h3>
     <div class="tw"><table id="t2"><thead><tr><th>Vaqt</th><th>O'quvchi</th><th>Guruh</th><th>Mavzu</th><th>Natija</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card" id="stat">
+    <h3 style="margin:0 0 4px">📈 Sayt statistikasi</h3>
+    <p class="hint">Akkauntlar va faollik (oxirgi kirish yoki mashq vaqti bo'yicha). Saytga akkauntsiz kirib-chiqqan barcha tashriflar — Google Analytics'da.</p>
+    <div class="kpis" id="statk" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px"></div>
+    <h4 style="margin:14px 0 6px">Guruhlar bo'yicha akkauntlar</h4>
+    <div class="tw"><table id="statg"><thead><tr><th>Guruh</th><th>Akkaunt</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint" style="margin-top:10px"><a href="https://analytics.google.com/" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">🌐 Google Analytics — tashriflar, hozir saytda nechta odam (real vaqt)</a> · <button type="button" class="btn" id="statRe">🔄 Yangilash</button></p>
   </section>
 
   <section class="card" id="tc">
@@ -607,6 +616,21 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
     } catch (e) { say("#pmsg", "Qidirib bo'lmadi: " + (e && e.code || "xato")); }
   };
 
+  async function loadStats() {
+    var k = $("#statk"); k.textContent = "Yuklanmoqda…";
+    try {
+      var o = await K.siteStats();
+      var tile = function (n, t, c) { return '<div style="border:1px solid var(--bd);border-radius:14px;padding:10px 12px;background:#0b1220"><div style="font-size:24px;font-weight:800;color:' + (c || "#fff") + '">' + n + '</div><div class="hint" style="margin:2px 0 0">' + t + "</div></div>"; };
+      k.innerHTML = tile(o.jami, "👥 Jami akkaunt") + tile(o.oquvchi, "🎒 O'quvchi") + tile(o.oqituvchi, "🎓 Tasdiqlangan o'qituvchi", "#a78bfa") +
+        tile(o.kutmoqda, "⏳ Tasdiq kutayotgan", "#ffd479") + tile(o.bugun, "🟢 Bugun faol", "#4ade80") + tile(o.hafta, "📅 7 kunda faol") +
+        tile(o.oy, "🗓 30 kunda faol") + tile(o.testchi, "📝 30 kunda test ishlagan") + tile(o.test30, "🧮 30 kundagi urinishlar") + tile(o.testBugun, "⚡ Bugungi urinishlar");
+      var tb = $("#statg tbody"); tb.innerHTML = "";
+      Object.keys(o.guruhlar).map(function (g) { return [g, o.guruhlar[g]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 40).forEach(function (r) {
+        var tr = document.createElement("tr"); cell(tr, r[0]); cell(tr, String(r[1])); tb.appendChild(tr);
+      });
+    } catch (e) { k.textContent = "Yuklab bo'lmadi: " + (e && e.code || "xato"); }
+  }
+
   async function loadTeachers() {
     var box = $("#tcl"); box.textContent = "Yuklanmoqda…";
     try {
@@ -699,7 +723,7 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
   };
 
   // Panel ochilganda (o'qituvchi tasdiqlangach) yuklash
-  var t = setInterval(function () { if (!$("#app").hidden) { clearInterval(t); if (document.body.classList.contains("tmode")) return; loadTeachers(); loadPayments(); loadPremium(); loadTests(); loadHomiylar(); } }, 500);
+  var t = setInterval(function () { if (!$("#app").hidden) { clearInterval(t); if (document.body.classList.contains("tmode")) return; loadStats(); $("#statRe").onclick = loadStats; loadTeachers(); loadPayments(); loadPremium(); loadTests(); loadHomiylar(); } }, 500);
 })();
 </script>
 </body>

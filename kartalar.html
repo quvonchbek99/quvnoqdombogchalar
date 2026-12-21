@@ -358,11 +358,16 @@ details summary{cursor:pointer;color:var(--accent-2);margin:8px 0}
     if (d) { var all = rosters(), k = d.getAttribute("data-del"); if (!confirm("«" + (all[k] && all[k].name) + "» ro'yxati o'chirilsinmi?")) return; delete all[k]; lsSet(LS_R, all); if (cfg.rkey === k) { cfg.rkey = ""; saveCfg(); } renderRoster(); renderZax(); return; }
     var c = e.target.closest("[data-k]"); if (c) { cfg.rkey = c.getAttribute("data-k"); saveCfg(); renderRoster(); renderZax(); renderAcc(); }
   });
+  // Davomat sayti faqat sayt egasiga (admin) ko'rinadi
+  function isOwner() { try { return !!(window.kaAccount && kaAccount.isOwner && kaAccount.isOwner()); } catch (e) { return false; } }
   function renderTabs() {
+    var own = isOwner(), db = $('.tabs button[data-t="dav"]'); if (db) db.hidden = !own;
+    if (!own && cfg.tab === "dav") cfg.tab = "txt";
     $$(".tabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.t === cfg.tab); });
     $("#rDav").hidden = cfg.tab !== "dav"; $("#rTxt").hidden = cfg.tab !== "txt";
   }
   $$(".tabs button").forEach(function (b) { b.onclick = function () { cfg.tab = b.dataset.t; saveCfg(); renderTabs(); }; });
+  addEventListener("ka-acc", function () { renderTabs(); });
   $("#tSave").onclick = function () {
     var nm = $("#tName").value.trim(), list = parseText($("#tList").value), m = $("#tMsg");
     if (!nm) { m.className = "msg err"; m.textContent = "Guruh nomini yozing"; return; }
