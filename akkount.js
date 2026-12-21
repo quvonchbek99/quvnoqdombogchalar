@@ -118,7 +118,10 @@
   var stP = null;
   function stRefresh(maxAge) {
     var u = me(); if (!u || !u.cloud) return Promise.resolve(null);
-    if (u.st && Date.now() - (u.st.ts || 0) < (maxAge == null ? 6 * 3600000 : maxAge)) return Promise.resolve(u.st);
+    // Kesh muddati: tasdiqlangan o'qituvchi/admin — 6 soat; tasdiq kutayotgan o'qituvchi — 1 daqiqa (admin tasdiqlashi bilan
+    // hamma menyuda darhol o'qituvchi bo'lib chiqsin); oddiy o'quvchi — 15 daqiqa (admin to'g'ridan-to'g'ri tasdiqlasa ham tez yetib kelsin)
+    if (maxAge == null) maxAge = isT(u) ? 6 * 3600000 : ((u.st && u.st.rol) || u.rol) === "oqituvchi" ? 60000 : 15 * 60000;
+    if (u.st && Date.now() - (u.st.ts || 0) < maxAge) return Promise.resolve(u.st);
     if (stP) return stP;
     stP = cloud().then(function (K) {
       if (!K || !K.premiumStatus) return null;
@@ -127,8 +130,11 @@
       stP = null;
       if (!s || s.error || s.signed === false) return null;
       var cu = me(); if (!cu || cu.cloud !== s.uid) return null;
-      cu.st = { teacher: !!s.teacher, admin: !!s.admin, rol: s.rol || "oquvchi", plan: s.plan || "", active: !!s.active, until: s.until ? +new Date(s.until) : 0, ts: Date.now() };
+      var oldT = isT(cu);
+      cu.st = { teacher: !!s.teacher, admin: !!s.admin, rol: s.rol || "oquvchi", plan: s.plan || "", active: !!s.active, free: !!s.free, until: s.until ? +new Date(s.until) : 0, ts: Date.now() };
       cu.rol = cu.st.rol; saveLocal(); renderChip();
+      // O'qituvchi holati o'zgardi — sahifadagi boshqa menyular (Tushunmadim?, onlayn kurs, kartalar…) ham bilsin
+      if (oldT !== isT(cu)) { try { window.dispatchEvent(new CustomEvent("ka-rol", { detail: { teacher: isT(cu), admin: !!cu.st.admin } })); } catch (e) {} }
       // Kuvi (ka-ai.js) ham Pro holatini darhol bilsin
       try { localStorage.setItem("ka.pro.v2", JSON.stringify({ active: cu.st.active, admin: cu.st.admin, until: cu.st.until, ts: Date.now() })); window.dispatchEvent(new CustomEvent("ka-pro", { detail: { pro: cu.st.active, admin: cu.st.admin } })); } catch (e) {}
       return cu.st;
@@ -141,7 +147,8 @@
     else if (s.teacher) out.push('<span class="acc-bd t">🎓 O\'qituvchi ✓</span>');
     else if (r === "oqituvchi") out.push('<span class="acc-bd w">🎓 O\'qituvchi · ⏳ tasdiq kutilmoqda</span>');
     else out.push('<span class="acc-bd s">🎒 O\'quvchi</span>');
-    if (s.active && !s.admin) out.push('<span class="acc-bd p">💎 ' + (s.plan === "oqituvchi" ? "O\'qituvchi Pro" : "O\'quvchi Pro") + (s.until ? " · " + new Date(s.until).toLocaleDateString("uz-UZ") + " gacha" : "") + "</span>");
+    // Tasdiqlangan o'qituvchiga bepul «O'quvchi Pro» belgisi ko'rsatilmaydi — u o'quvchi o'rnida ko'rinib qolmasin
+    if (s.active && !s.admin && !(s.teacher && s.plan !== "oqituvchi" && (s.free || !s.until))) out.push('<span class="acc-bd p">💎 ' + (s.plan === "oqituvchi" ? "O\'qituvchi Pro" : "O\'quvchi Pro") + (s.until ? " · " + new Date(s.until).toLocaleDateString("uz-UZ") + " gacha" : "") + "</span>");
     return out.join("");
   }
   function level(c) { return Math.floor((c || 0) / 100) + 1; }
@@ -1167,7 +1174,7 @@
       userHidden("") +
       '<div class="acc-grid2"><label>Ism va familiya<input name="name" maxlength="40" required placeholder="Masalan: Aziza Karimova"></label>' +
       '<label>Guruh<input name="group" maxlength="20" placeholder="Masalan: 05-25"></label></div>' +
-      rolHTML(u.rol || (stOf(u).teacher ? "oqituvchi" : "")) +
+      rolHTML(isT(u) ? "oqituvchi" : u.rol) +
       (cloudAcc ? '<div class="acc-banner">☁️ Akkaunt bulutda. Ism va guruhni o\'zgartirib bo\'lmaydi (kirish shularga bog\'langan). Parolni profildagi «🔑 Parolni o\'zgartirish» orqali almashtiring.</div>' :
         '<label>' + (editId ? "Bulutga ulash uchun parol (kamida 6 ta belgi)" : "Parol (kamida 6 ta belgi)") + pwHTML("pw", { ac: "new-password", min: 6, req: !editId, gen: 1, ph: editId ? "bo'sh qoldirsangiz akkaunt faqat shu qurilmada qoladi" : "🎲 bosing — parol o'ylab beradi" }) + "</label>" + saveChk(true)) +
       (editId ? "" : consentHTML()) +
@@ -1447,7 +1454,9 @@
     };
   }
   if (me()) syncIdentity();
-  if (me() && me().cloud) { cloudSched(); setTimeout(function () { stRefresh(); }, 4000); }
+  if (me() && me().cloud) { cloudSched(); setTimeout(function () { stRefresh(); }, 1500); }
+  // Sahifaga qaytilganda (boshqa oynadan) — rol/Pro holatini qayta tekshirish (kesh muddati yuqoridagi qoidaga ko'ra)
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && me() && me().cloud) stRefresh(); });
 
   // Natija webhook'i uchun Firebase kirish tokeni (akkauntga kirmagan bo'lsa — null). 4 soniyadan ortiq kutmaydi.
   window.kaNatijaToken = function () {

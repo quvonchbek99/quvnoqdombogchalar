@@ -137,7 +137,8 @@ var PAY = { price: "30 000 so'm / 1 yil", teacherPrice: "", card: "Humo 9860 130
     }
     var tch = !!(st.teacher || st.rol === "oqituvchi");
     if (st.active) {
-      var bd = el("span", "badge ok", st.admin ? "👑 Admin" : st.plan === "oqituvchi" ? "🎓 O'qituvchi Pro faol" : "🎒 O'quvchi Pro faol"); box.appendChild(bd);
+      if (st.teacher && !st.admin) box.appendChild(el("span", "badge ok", "🎓 Tasdiqlangan o'qituvchi"));
+      var bd = el("span", "badge ok", st.admin ? "👑 Admin" : st.plan === "oqituvchi" ? "🎓 O'qituvchi Pro faol" : st.teacher ? "🎒 O'quvchi Pro (bepul) faol" : "🎒 O'quvchi Pro faol"); box.appendChild(bd);
       box.appendChild(el("p", "sub", st.admin && !(st.until && st.until > new Date()) ? "Admin sifatida hamma imkoniyat cheklovsiz ochiq." : (st.free ? "🎉 O'quvchi Pro hammaga bepul — b" : fmtD(st.until) ? fmtD(st.until) + " gacha b" : "B") + "archa premium testlar va Kuvi cheklovsiz ochiq." + (st.plan === "oqituvchi" ? " AI slaydlar va o'qituvchi paneli ham ochiq." : "")));
       // o'qituvchi profili, lekin o'quvchi tarifi — O'qituvchi Pro'ga o'tish
       if (!st.admin && tch && st.plan !== "oqituvchi") { box.appendChild(el("p", "sub", "Siz o'qituvchi profilidasiz — AI slaydlar va o'qituvchi paneli uchun 🎓 O'qituvchi Pro'ga o'ting:")); box.appendChild(chekBox("oqituvchi")); }
