@@ -689,7 +689,8 @@
           return { signed: true, uid: u.uid, admin: false, active: true, free: true, until: null, plan: "oquvchi", legacy: false,
             rol: tch ? "oqituvchi" : rolOf(prof.rol), teacher: !!tch, groups: tch && tch.groups ? tch.groups : [] };
         }
-        return { signed: true, uid: u.uid, admin: admin, active: admin || paid, until: until,
+        var grantAt = paid && s.data().at && s.data().at.toDate ? +s.data().at.toDate() : 0, grantDays = paid ? (s.data().days | 0) : 0;
+        return { signed: true, uid: u.uid, admin: admin, active: admin || paid, until: until, grantAt: grantAt, grantDays: grantDays,
           plan: admin ? "oqituvchi" : paid ? planOf(s.data().plan) : "", legacy: paid && !s.data().plan, // eski (tarifsiz) Pro — avvalgi imkoniyatlar saqlanadi
           rol: admin || tch ? "oqituvchi" : rolOf(prof.rol), teacher: admin || !!tch, groups: tch && tch.groups ? tch.groups : [] };
       } catch (e) { return { signed: true, active: false, error: e && e.code }; }

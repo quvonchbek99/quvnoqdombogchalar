@@ -160,8 +160,16 @@
       if (!s || s.error || s.signed === false) return null;
       var cu = me(); if (!cu || cu.cloud !== s.uid) return null;
       var oldT = isT(cu);
-      cu.st = { teacher: !!s.teacher, admin: !!s.admin, rol: s.rol || "oquvchi", plan: s.plan || "", active: !!s.active, free: !!s.free, until: s.until ? +new Date(s.until) : 0, ts: Date.now() };
+      cu.st = { teacher: !!s.teacher, admin: !!s.admin, rol: s.rol || "oquvchi", plan: s.plan || "", active: !!s.active, free: !!s.free, until: s.until ? +new Date(s.until) : 0, gAt: s.grantAt || 0, gD: s.grantDays || 0, ts: Date.now() };
       cu.rol = cu.st.rol; saveLocal(); renderChip();
+      // 🎁 Sovg'a O'qituvchi Pro xabari: har qurilmada bir marta, profil oynasini ochib ko'rsatadi
+      try {
+        var gk = "ka.sovga." + cu.cloud;
+        if (cu.st.active && cu.st.plan === "oqituvchi" && cu.st.gD >= 365 && cu.st.gAt >= Date.UTC(2026, 11, 21) && !(cu.tcon && cu.tcon.tel) && !localStorage.getItem(gk)) {
+          localStorage.setItem(gk, "1");
+          setTimeout(function () { try { toast("🎁 Sizga 1 yillik 🎓 O'qituvchi Pro sovg'a qilindi! Tasdiqlash: " + TEL_ADMIN); showProfile(); } catch (e) {} }, 800);
+        }
+      } catch (e) {}
       // O'qituvchi holati o'zgardi — sahifadagi boshqa menyular (Tushunmadim?, onlayn kurs, kartalar…) ham bilsin
       // Tasdiq kutayotgan o'qituvchi: boshqa qurilmada yozilgan aloqa ma'lumotlarini olib kelish
       if (!isT(cu) && cu.rol === "oqituvchi" && !(cu.tcon && cu.tcon.tel)) cloud().then(function (K) { return K && K.myTeacherContact ? K.myTeacherContact() : null; }).then(function (x) {
@@ -1349,13 +1357,16 @@
         var bd = $(".acc-badges", card); if (bd) bd.innerHTML = badgesHTML(cu);
         var sb = $(".acc-name .sub", card); if (sb) sb.textContent = subTxt(cu);
         if (s.teacher || s.admin) h = '<div class="acc-btns"><a class="acc-btn sm" href="ustoz.html">📊 O\'qituvchi paneli</a><a class="acc-btn sm" href="sinf-oyinlari.html">🎯 Sinf o\'yinlari</a><a class="acc-btn sm" href="kartalar.html">🃏 Kuvonch kartalar</a><a class="acc-btn sm" href="ai-slayd.html">🤖 AI slayd va test</a>' + (s.active && s.plan === "oqituvchi" ? "" : '<a class="acc-btn sm" href="premium.html#oqituvchi">💎 O\'qituvchi Pro</a>') + "</div>";
-        // Sovg'a: admin 1 yillik O'qituvchi Pro bergan, faqat telefon orqali tasdiqlash qoldi
         else if (r === "oqituvchi" && s.active && s.plan === "oqituvchi") h = '<div class="acc-banner" style="border-color:#4ade80;background:rgba(74,222,128,.12);color:#dcfce7">🎁 <b>Tabriklaymiz! Sizga 1 yillik 🎓 O\'qituvchi Pro sovg\'a sifatida berildi.</b><br>' +
           'Faollashishi uchun faqat telefon orqali tasdiqlash qoldi: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> raqamiga qo\'ng\'iroq qiling. Tasdiqlangach o\'qituvchi paneli, AI slaydlar va boshqa imkoniyatlar ochiladi.</div>';
         else if (r === "oqituvchi") h = '<div class="acc-banner">🎓 O\'qituvchi profili so\'raldi — admin tasdiqlagach belgingiz yashil bo\'ladi va o\'qituvchi paneli ochiladi.<br>' +
           (cu.tcon && cu.tcon.tel ? "📞 Siz bilan <b>" + esc(cu.tcon.tel) + "</b> raqami orqali bog'lanamiz." : "📞 Tasdiqlash uchun telefon raqamingiz kerak — <b>«✏️ Tahrirlash»</b> da yozing.") +
           ' Tezroq: Telegram\'da <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a> ga yozing.</div>';
         else if (!s.active) h = '<div class="acc-btns"><a class="acc-btn sm" href="premium.html">💎 O\'quvchi Pro</a></div>';
+        // Sovg'a: admin 2026-12-21 dan keyin 1 yillik O'qituvchi Pro bergan — telefon orqali tasdiqlash so'raladi
+        var sovga = isT(cu) && s.active && s.plan === "oqituvchi" && s.gD >= 365 && s.gAt >= Date.UTC(2026, 11, 21) && !(cu.tcon && cu.tcon.tel);
+        if (sovga) h = '<div class="acc-banner" style="border-color:#4ade80;background:rgba(74,222,128,.12);color:#dcfce7">🎁 <b>Tabriklaymiz! Sizga 1 yillik 🎓 O\'qituvchi Pro sovg\'a sifatida berildi.</b><br>' +
+          'Faqat telefon orqali tasdiqlash so\'raladi: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> raqamiga qo\'ng\'iroq qiling yoki «✏️ Tahrirlash» da telefon raqamingizni yozing — o\'zimiz qo\'ng\'iroq qilamiz.</div>' + h;
         box.innerHTML = h;
       }
       paint();
