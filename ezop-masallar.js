@@ -2746,5 +2746,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u atrofni tekshirmay, shoshilib pishloqqa yugurgan edi", "Chunki pishloq daraxtdan yerga tushib, uni tortib ketgan edi", "Chunki u tuzoqni ataylab qidirib topgan edi"],
     javob: 0,
     izoh: "Tulki faqat maqsadiga e'tibor qaratib, atrofni ko'zdan kechirmadi. Shoshqaloqlik xavf belgilarini ko'rishga to'sqinlik qiladi, shuning uchun har bir qadamdan oldin vaziyatni tekshirish kerak."
+  },
+  {
+    id: "ez-335", mavzu: "o'zlik", sarlavha: "Qarg'a va tovuqlar",
+    matn: "Qarg'a bir kuni tovuqlar don cho'qib yurgan hovliga kelib qoldi. Don mo'l edi, shuning uchun u tovuqlar orasiga kirib, ularga o'xshab yurishga harakat qildi. U tovuq ovozini taqlid qilib qichqirdi, lekin uning ovozi va xatti-harakati tovuqlarnikidan keskin farq qilar edi. Tovuqlar uni darhol sezib, hovlidan quvib chiqarishdi.",
+    savol: "Tovuqlar qarg'ani nima uchun tezda hovlidan quvib chiqardi?",
+    variantlar: ["Chunki uning ovozi va xatti-harakati tovuqlarnikidan farq qilar edi", "Chunki hovlida don tugab qolgan edi va tovuqlar ochlikdan g'azablangan edi", "Chunki qarg'a tovuqlarga hujum qilib, ularning donini tortib olgan edi"],
+    javob: 0,
+    izoh: "Boshqalarga taqlid qilish tashqi ko'rinishni o'zgartirishi mumkin, ammo ovoz va xulq-atvordagi farqni yashira olmaydi. Shuning uchun o'zini boshqacha ko'rsatishdan ko'ra, o'zi bo'lib qolish yaxshiroq."
   }
 ];
