@@ -127,10 +127,14 @@ td.b{font-weight:800;font-size:16px}
     <div class="row"><button type="button" class="or" id="tcopy">Nusxa olish</button><a class="btn alt" id="ttg" href="#" target="_blank" rel="noopener">Telegram'ga ulashish</a><span class="small mut" id="tcopymsg"></span></div>
     <p class="small mut" style="margin:8px 0 0">O'quvchi faqat ism-familiyasi va guruhini (sinfini) yozadi — akkaunt kerak emas.</p>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-     <b>ChatGPT yoki Gemini'da ishlash</b>
-     <p class="small mut" style="margin:4px 0 6px">O'quvchi quyidagi havolani ochib, shu matnni birinchi xabar qilib yuboradi:</p>
+     <b>Shu mavzu ChatGPT va Gemini'da</b>
+     <p class="small mut" style="margin:4px 0 2px">ChatGPT havolasi (akkauntsiz ham ishlaydi, mavzu o'zi yuboriladi):</p>
+     <code id="tgptv"></code>
+     <p class="small mut" style="margin:4px 0 2px">Gemini havolasi (Google akkaunti kerak; sahifa mavzu matnini nusxalab beradi):</p>
+     <code id="tgemv"></code>
+     <p class="small mut" style="margin:4px 0 2px">Mavzu matni (qo'lda yuborish uchun):</p>
      <code id="tstart"></code>
-     <div class="row"><button type="button" class="alt" id="tstartc">Matnni nusxalash</button><a class="btn alt aigpt" href="#" target="_blank" rel="noopener">ChatGPT versiyasi</a><a class="btn alt aigem" href="#" target="_blank" rel="noopener">Gemini versiyasi</a></div>
+     <div class="row"><button type="button" class="alt" id="tgptc">ChatGPT havolasini nusxalash</button><button type="button" class="alt" id="tgemc">Gemini havolasini nusxalash</button><a class="btn alt aigpt" href="#" target="_blank" rel="noopener">ChatGPT'da sinash</a></div>
     </div>
    </div>
   </div>
@@ -145,6 +149,7 @@ td.b{font-weight:800;font-size:16px}
    </div>
    <p class="small" style="margin:0"><b>Har bir javob 5 mezonda, har biri 0–2 ball (jami 10):</b></p>
    <ul class="mz small" id="mzlist"></ul>
+   <p class="small" style="margin:10px 0"><b>Umumiy havolalar (mavzusiz):</b> <a href="ustoz-rejimi.html?ai=gpt" target="_blank">ChatGPT versiyasi</a> · <a href="ustoz-rejimi.html?ai=gemini" target="_blank">Gemini versiyasi</a> — o'quvchi mavzu va kodni o'zi yozadi. Mavzuli havola yuqorida, topshiriq yaratilganda chiqadi.</p>
    <p class="small mut">Qo'shimcha: har bosqich Blum taksonomiyasining bir darajasiga bog'langan (bilish → yaratish), vaqt hisoblanadi, nusxalab qo'yilgan javob «mustaqillik» mezonidan ball oladi. 8 kompetensiya: mantiqiy fikrlash, fazoviy tasavvur, o'lchash va birliklar, tahlil, matematik nutq, masala yechish, AI savodxonligi, amaliy qo'llash.</p>
   </div>
  </div>
@@ -270,6 +275,7 @@ td.b{font-weight:800;font-size:16px}
 </main>
 
 <script src="kuvi-ai/kuvi-ai.js?v=20261221a"></script>
+<script src="ustoz-ai-kor.js?v=20261221a"></script>
 <script>
 (function () {
   "use strict";
@@ -281,9 +287,11 @@ td.b{font-weight:800;font-size:16px}
   var SERVER_DEF = "https://kuvi-ovoz.quvonchmash12.workers.dev";
   function server() { return window.KuviAI && KuviAI.server ? KuviAI.server() : SERVER_DEF; }
   var LS_SESS = "ka.ustozrejim.v1", LS_RUN = "ka.ustozrejim.run";
-  var GPT_URL = "", GEM_URL = ""; // ChatGPT GPT va Gemini Gem havolalari
+  var GEM_URL = "https://share.gemini.google/7Q5O46NnSZIe"; // Gemini: ko'rsatmali suhbat (o'quvchi «davom ettirish» bosadi)
+  var GPT_URL = "ustoz-rejimi.html?ai=gpt"; // ChatGPT: ko'rsatma ?q= bilan avtomatik yuboriladi
   [].forEach.call(document.querySelectorAll(".aigpt"), function (a) { if (GPT_URL) a.href = GPT_URL; else a.hidden = true; });
-  [].forEach.call(document.querySelectorAll(".aigem"), function (a) { if (GEM_URL) a.href = GEM_URL; else a.hidden = true; });
+  [].forEach.call(document.querySelectorAll(".aigem"), function (a) { if (GEM_URL) a.href = GEM_URL; else a.hidden = true;
+    a.addEventListener("click", function () { var t = $("#tstart") && $("#tstart").textContent; if (t && navigator.clipboard) navigator.clipboard.writeText(t)["catch"](function () {}); }); });
 
   var SYS = "Sen «Kuvi» — Kuvonch Academy (kuvonch.uz) ning o'zbek tilida (lotin yozuvi) gapiradigan matematika ustozisan. " +
     "O'quvchiga «siz» deb, iliq, qisqa va aniq murojaat qil. Haqorat, laqab, masxara yo'q. Savodli o'zbek tilida, darslik atamalari bilan yoz. " +
@@ -474,7 +482,11 @@ td.b{font-weight:800;font-size:16px}
     $("#tlinkv").textContent = url; $("#tlink").hidden = false; $("#tcopymsg").textContent = "";
     $("#ttg").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("AI Ustoz: «" + s.mavzu + "» mavzusi. Ism-familiya va guruhingizni yozib boshlang.");
     var st = starter(s); $("#tstart").textContent = st;
-    $("#tstartc").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(st).then(function () { $("#tstartc").textContent = "Nusxalandi ✓"; }, function () {}); };
+    var gu = linkOf(s).replace("?", "?ai=gpt&"), gm = linkOf(s).replace("?", "?ai=gemini&");
+    var ga = document.querySelector("#tlink .aigpt"); if (ga) ga.href = gu;
+    $("#tgptv").textContent = gu; $("#tgemv").textContent = gm;
+    function cp(b, t) { b.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = "Nusxalandi ✓"; }, function () {}); }; }
+    cp($("#tgptc"), gu); cp($("#tgemc"), gm);
   }
   function starter(s) {
     return "MAVZU: " + s.mavzu + " | DARAJA: " + s.daraja + (s.kasb ? " | YO'NALISH: " + s.kasb : "") + (s.bosqich.length !== ST.length ? " | BOSQICH: " + s.bosqich.map(function (k) { return stOf(k).n; }).join(", ") : "") + (s.izoh ? " | IZOH: " + s.izoh : "") + " | KOD: " + s.kod;
@@ -814,9 +826,39 @@ td.b{font-weight:800;font-size:16px}
     } catch (e) {}
   }
 
+  /* ---------- ChatGPT versiyasi: ko'rsatma + mavzu ?q= bilan ChatGPT'ga yuboriladi ---------- */
+  function aiOch(qs) {
+    var kim = qs.get("ai") === "gemini" ? "gemini" : "gpt";
+    var s = qs.get("m") ? { mavzu: (qs.get("m") || "").slice(0, 80), daraja: (qs.get("d") || "Texnikum 1-kurs").slice(0, 40), kasb: (qs.get("k") || "").slice(0, 50), izoh: (qs.get("i") || "").slice(0, 200), kod: /^[a-z0-9]{5}$/.test(qs.get("kod") || "") ? qs.get("kod") : "erkin", bosqich: (function () { var b = (qs.get("b") || "").split(",").filter(function (k) { return stOf(k); }); return b.length ? b : ST.map(function (x) { return x.k; }); })() } : null;
+    var st = s ? starter(s) : "";
+    $("#student").hidden = false; $("#sstart").hidden = false; $("#sf").hidden = true;
+    $("#stopic").textContent = kim === "gpt" ? "ChatGPT'da AI Ustoz" : "Gemini'da AI Ustoz";
+    if (s) { $("#htitle").textContent = s.mavzu; }
+    $("#hsub").textContent = (kim === "gpt" ? "ChatGPT" : "Gemini") + " versiyasi: o'sha 8 bosqich, 5 mezonli baholash va DTS bahosi. Oxirida AI natija havolasini beradi — uni bosing, natija ustozga boradi.";
+    var box = $("#sinfo");
+    if (kim === "gpt") {
+      var q = "Quyidagi ko'rsatmalar bu suhbatdagi sening doimiy roling — aynan shunday ishla. Ko'rsatmalarni qayta yozma, darhol o'quvchiga birinchi xabaringni yoz.\n\n" +
+        String(window.USTOZ_KOR || "").replace(/AIMANBA/g, "gpt") +
+        (s ? "\n\nUSTOZ TOPSHIRIG'I: " + st + " (mavzu va kod berilgan — o'quvchidan faqat ism-familiya va guruh yoki sinfni so'ra)." : "");
+      var url = "https://chatgpt.com/?q=" + encodeURIComponent(q);
+      box.innerHTML = 'ChatGPT ochilmoqda… Ochilmasa: <a id="gptgo" class="btn" style="margin-top:8px" href="#" rel="noopener">ChatGPT\'ni ochish</a>';
+      $("#gptgo").href = url;
+      if (window.USTOZ_KOR) setTimeout(function () { location.href = url; }, 600);
+    } else {
+      box.innerHTML = '<b>1.</b> Quyidagi matnni nusxalang. <b>2.</b> Gemini\'ni oching va «Davom ettirish» (Continue) tugmasini bosing. <b>3.</b> Matnni joylab yuboring.';
+      var c = document.createElement("code"); c.style.display = "block"; c.style.margin = "10px 0"; c.style.overflowWrap = "anywhere"; c.textContent = st || "MAVZU: … | KOD: … (ustozingiz bergan matn)"; box.appendChild(c);
+      var r = document.createElement("div"); r.className = "row";
+      r.innerHTML = '<button type="button" class="or" id="gemc">Matnni nusxalash</button><a class="btn" id="gemgo" target="_blank" rel="noopener">Gemini\'ni ochish</a>';
+      box.appendChild(r); $("#gemgo").href = GEM_URL;
+      $("#gemc").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(c.textContent).then(function () { $("#gemc").textContent = "Nusxalandi ✓"; }, function () {}); };
+      $("#gemgo").addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(c.textContent)["catch"](function () {}); });
+    }
+  }
+
   /* ---------- ishga tushirish ---------- */
   var qs = new URLSearchParams(location.search);
-  if (qs.get("natija")) natija(qs); else if (qs.get("m")) student(qs); else teacher();
+  if (qs.get("ai")) aiOch(qs); else if (qs.get("natija")) natija(qs); else if (qs.get("m")) student(qs); else teacher();
+
 
   fetch(server() + "/ping").then(function (r) { return r.json(); }).then(function () { $("#status").textContent = "Kuvi AI tayyor ✓ · akkaunt shart emas"; }, function () { $("#status").textContent = "Kuvi AI serveriga ulanib bo'lmadi — internetni tekshiring."; });
 })();
