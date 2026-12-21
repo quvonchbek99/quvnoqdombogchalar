@@ -2714,5 +2714,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki qisqa yo'l xavfli edi", "Chunki uzoq yo'l tezroq olib borardi", "Chunki u sayohat qilishni yaxshi ko'rardi"],
     javob: 0,
     izoh: "Qisqa yo'l tezroq bo'lsa ham, ko'prik buzilgan edi. Sayohatchi xavfdan qochib, vaqtdan voz kechdi: tezlik xavfsizlikdan muhimroq bo'lmasligi kerak."
+  },
+  {
+    id: "ez-331", mavzu: "ehtiyot", sarlavha: "Ehtiyotsiz uchqun",
+    matn: "Bir bola somonxona yonida gulxan yoqib, o'yin qilayotgan edi. Uchqunlardan biri quruq somonga tushdi, lekin bola: \"Bu juda kichik olov, hech narsa bo'lmaydi\", deb gulxanni o'chirmay ketib qoldi. Shamol turib, kichik olov tez yoyildi va butun somonxonani qamrab oldi. Bola kuygan devorlarga qarab, bunday katta ofat qanday chiqqanini endi tushundi.",
+    savol: "Somonxona nima uchun yonib ketdi?",
+    variantlar: ["Chunki somonxona juda eski edi", "Chunki bola olovni nazoratsiz qoldirgan va xavfini kichik deb o'ylagan edi", "Chunki bola somonni o'zi yondirmoqchi bo'lgan edi"],
+    javob: 1,
+    izoh: "Kichik uchqun ham nazoratsiz qolsa katta yong'inga aylanishi mumkin. \"Hech narsa bo'lmaydi\" degan beparvo fikr xavfni ko'paytiradi, shuning uchun olovni doim nazorat qilish kerak."
   }
 ];
