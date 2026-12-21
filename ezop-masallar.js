@@ -2730,5 +2730,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u tokning barglarini yedi va ogohlantirishga quloq solmadi", "Chunki u bog'bonga yolg'on gapirgan edi", "Chunki bog' uning o'z uyi edi"],
     javob: 0,
     izoh: "Echki ogohlantirishni e'tiborsiz qoldirib, zararni davom ettirdi. Kichik bo'lsa ham har bir noto'g'ri qadamning oqibati bor, ogohlantirishni vaqtida tinglash esa ko'p muammolardan saqlaydi."
+  },
+  {
+    id: "ez-333", mavzu: "mantiq", sarlavha: "Ko'lmak va baliqcha",
+    matn: "Yomg'irdan keyin dala chetida kichik ko'lmak paydo bo'ldi, uning ichida bir baliqcha suzib yurardi. Baliqcha ko'lmakni ko'rib: \"Bu yerda suv doim shu darajada turadi, men abadiy shu yerda yashayman\", dedi. Kunlar isib, quyosh kuchayganda ko'lmakdagi suv sekin-asta kamayib bordi. Baliqcha esa buni sezmadi va chuqurroq suvga borish haqida o'ylamadi. Oxiri ko'lmak butunlay qurib, baliqcha quruq yerda qoldi.",
+    savol: "Baliqcha nima uchun halok bo'ldi?",
+    variantlar: ["Chunki u ko'lmakdagi suv kamayayotganini e'tiborsiz qoldirib, uni doimiy deb o'ylagan edi", "Chunki yomg'ir yog'ishi to'xtab, ko'lmak oqib ketgan edi", "Chunki u quyoshdan yashirinish uchun yerga kirib ketgan edi"],
+    javob: 0,
+    izoh: "Ko'lmak vaqtinchalik suv havzasi edi. Baliqcha o'zgarishni payqamay, uni doimiy deb o'ylagani uchun xavfli vaziyatdan chiqib ketishga ulgurmadi."
   }
 ];
