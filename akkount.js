@@ -1305,7 +1305,7 @@
     var h = '<div class="acc-tools"><div class="acc-th">🎓 O\'qituvchi vositalari</div><div class="acc-tgrid">' +
       b("ustoz.html", "📊 Natijalar paneli") + b("viktorina.html", "⚡ Live viktorina") + b("sinf-oyinlari.html", "🎯 Sinf o\'yinlari") +
       b("kartalar.html", "🃏 Kuvonch kartalar") + b("uyga-vazifa.html", "📚 Uyga vazifa") + b("onlinekurs/", "🎥 Onlayn dars") +
-      b("ai-slayd.html", "🤖 AI slayd va test") + '<button class="acc-btn sm" type="button" data-a="gift">🎁 O\'quvchiga sovg\'a</button>' +
+      b("ai-slayd.html", "🤖 AI slayd va test") + '<button class="acc-btn sm" type="button" data-a="gift">🎁 O\'quvchiga sovg\'a</button><button class="acc-btn sm" type="button" data-a="tcon">📞 Aloqa ma\'lumotlarim</button>' +
       (s.active && s.plan === "oqituvchi" || s.admin ? "" : b("premium.html#oqituvchi", "💎 O\'qituvchi Pro")) + "</div></div>";
     if (s.admin) h += '<div class="acc-tools adm"><div class="acc-th">👑 Admin</div><div class="acc-tgrid">' +
       '<a class="acc-btn sm" href="' + R + 'ustoz.html#tc">⏳ O\'qituvchi so\'rovlari <span class="acc-cnt" data-c="tc"></span></a>' +
@@ -1459,6 +1459,7 @@
           'Faqat telefon orqali tasdiqlash so\'raladi: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> raqamiga qo\'ng\'iroq qiling yoki «✏️ Tahrirlash» da telefon raqamingizni yozing — o\'zimiz qo\'ng\'iroq qilamiz.</div>' + h;
         box.innerHTML = h;
         var gb = $('[data-a="gift"]', box); if (gb) gb.onclick = function () { showGift(); };
+        var tb = $('[data-a="tcon"]', box); if (tb) tb.onclick = function () { showForm(curId()); };
         if (s.admin) admCount(box);
       }
       paint();
