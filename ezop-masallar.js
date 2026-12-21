@@ -2738,5 +2738,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u ko'lmakdagi suv kamayayotganini e'tiborsiz qoldirib, uni doimiy deb o'ylagan edi", "Chunki yomg'ir yog'ishi to'xtab, ko'lmak oqib ketgan edi", "Chunki u quyoshdan yashirinish uchun yerga kirib ketgan edi"],
     javob: 0,
     izoh: "Ko'lmak vaqtinchalik suv havzasi edi. Baliqcha o'zgarishni payqamay, uni doimiy deb o'ylagani uchun xavfli vaziyatdan chiqib ketishga ulgurmadi."
+  },
+  {
+    id: "ez-334", mavzu: "ehtiyotkorlik", sarlavha: "Shoshqaloq tulki",
+    matn: "Tulki bir kuni dala chetida yurib, daraxt shoxiga ilingan xushbo'y pishloqni ko'rdi. U atrofga qaramay, pishloqqa tomon shoshilib yugurdi. Lekin pishloq ostida yerga yashirilgan tuzoq bor edi va tulki unga tushib qoldi. Uning shoshilishi xavfni ko'rishga imkon bermadi.",
+    savol: "Tulki nima uchun tuzoqqa tushib qoldi?",
+    variantlar: ["Chunki u atrofni tekshirmay, shoshilib pishloqqa yugurgan edi", "Chunki pishloq daraxtdan yerga tushib, uni tortib ketgan edi", "Chunki u tuzoqni ataylab qidirib topgan edi"],
+    javob: 0,
+    izoh: "Tulki faqat maqsadiga e'tibor qaratib, atrofni ko'zdan kechirmadi. Shoshqaloqlik xavf belgilarini ko'rishga to'sqinlik qiladi, shuning uchun har bir qadamdan oldin vaziyatni tekshirish kerak."
   }
 ];
