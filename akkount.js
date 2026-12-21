@@ -112,12 +112,12 @@
     return '<div class="acc-rolw"><div class="acc-rolh">Men kimman?</div><div class="acc-rol">' +
       '<label><input type="radio" name="rol" value="oquvchi"' + (r === "oquvchi" ? " checked" : "") + '> 🎒 O\'quvchiman</label>' +
       '<label><input type="radio" name="rol" value="oqituvchi"' + (r === "oqituvchi" ? " checked" : "") + '> 🎓 O\'qituvchiman</label></div>' +
-      (ok ? '<div class="acc-rolnote">🎓 Siz tasdiqlangan o\'qituvchisiz.</div></div>' :
-      '<div class="acc-rolnote">O\'qituvchi profili admin tasdiqlagach faollashadi (🎓 belgisi chiqadi).</div>' +
-      '<div class="acc-tcon"' + (r === "oqituvchi" ? "" : " hidden") + '><div class="acc-rolnote" style="color:#ffd479">📞 Tasdiqlash uchun aloqa ma\'lumotlaringizni yozing — siz bilan telefon orqali bog\'lanib tasdiqlaymiz. Tezroq bo\'lishi uchun o\'zingiz qo\'ng\'iroq qiling: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> yoki Telegram\'da yozing: <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a></div>' +
-      '<div class="acc-grid2"><label>Telefon raqam *<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+998 90 123 45 67" value="' + esc(c.tel || "") + '"></label>' +
+      (ok ? '<div class="acc-rolnote">🎓 Siz tasdiqlangan o\'qituvchisiz. Aloqa ma\'lumotlaringizni yangilashingiz mumkin.</div>' :
+      '<div class="acc-rolnote">O\'qituvchi profili admin tasdiqlagach faollashadi (🎓 belgisi chiqadi).</div>') +
+      '<div class="acc-tcon"' + (r === "oqituvchi" ? "" : " hidden") + '>' + (ok ? "" : '<div class="acc-rolnote" style="color:#ffd479">📞 Tasdiqlash uchun aloqa ma\'lumotlaringizni yozing — siz bilan telefon orqali bog\'lanib tasdiqlaymiz. Tezroq bo\'lishi uchun o\'zingiz qo\'ng\'iroq qiling: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> yoki Telegram\'da yozing: <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a></div>') +
+      '<div class="acc-grid2"><label>Telefon raqam' + (ok ? "" : " *") + '<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+998 90 123 45 67" value="' + esc(c.tel || "") + '"></label>' +
       '<label>Telegram (ixtiyoriy)<input name="tg" maxlength="40" placeholder="@username" value="' + esc(c.tg ? "@" + c.tg : "") + '"></label></div>' +
-      '<label>Ish joyi / fan (ixtiyoriy)<input name="ish" maxlength="120" placeholder="Masalan: 21-maktab, matematika" value="' + esc(c.ish || "") + '"></label></div></div>');
+      '<label>Ish joyi / fan (ixtiyoriy)<input name="ish" maxlength="120" placeholder="Masalan: 21-maktab, matematika" value="' + esc(c.ish || "") + '"></label></div></div>';
   }
   // «O'qituvchiman» tanlanganda aloqa maydonlarini ko'rsatish
   function tconBind(f) {
@@ -127,7 +127,8 @@
   // Aloqa ma'lumotlarini tekshirish: null — kerak emas, {err} — xato, aks holda {tel,tg,ish}
   function tconRead(f) {
     if (rolVal(f) !== "oqituvchi" || !f.tel) return null;
-    var tel = f.tel.value.trim(), d = tel.replace(/\D/g, ""), tg = f.tg.value.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""), ish = f.ish.value.trim();
+    var tel = f.tel.value.trim(), d = tel.replace(/\D/g, ""), tg = (f.tg ? f.tg.value : "").trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""), ish = (f.ish ? f.ish.value : "").trim();
+    if (!d && isT(me())) return null; // tasdiqlangan o'qituvchi uchun ixtiyoriy
     if (d.length < 9 || d.length > 15) return { err: "O'qituvchi profilini tasdiqlash uchun telefon raqamingizni to'liq yozing (masalan: +998 90 123 45 67)." };
     if (tg && !/^[A-Za-z0-9_]{4,40}$/.test(tg)) return { err: "Telegram nomi faqat lotin harf, raqam va _ dan iborat bo'lsin (masalan: @ustoz_aziz)." };
     return { tel: tel.slice(0, 20), tg: tg, ish: ish.slice(0, 120) };
@@ -159,23 +160,24 @@
       stP = null;
       if (!s || s.error || s.signed === false) return null;
       var cu = me(); if (!cu || cu.cloud !== s.uid) return null;
-      var oldT = isT(cu);
+      var oldT = isT(cu), oldA = !!(cu.st && cu.st.admin);
       cu.st = { teacher: !!s.teacher, admin: !!s.admin, rol: s.rol || "oquvchi", plan: s.plan || "", active: !!s.active, free: !!s.free, until: s.until ? +new Date(s.until) : 0, gAt: s.grantAt || 0, gD: s.grantDays || 0, ts: Date.now() };
       cu.rol = cu.st.rol; saveLocal(); renderChip();
       // 🎁 Sovg'a O'qituvchi Pro xabari: har qurilmada bir marta, profil oynasini ochib ko'rsatadi
       try {
         var gk = "ka.sovga." + cu.cloud;
         if (cu.st.active && cu.st.plan === "oqituvchi" && cu.st.gD >= 365 && cu.st.gAt >= Date.UTC(2026, 11, 21) && !(cu.tcon && cu.tcon.tel) && !localStorage.getItem(gk)) {
-          localStorage.setItem(gk, "1");
-          setTimeout(function () { try { toast("🎁 Sizga 1 yillik 🎓 O'qituvchi Pro sovg'a qilindi! Tasdiqlash: " + TEL_ADMIN); showProfile(); } catch (e) {} }, 800);
+          var gUid = cu.cloud;
+          setTimeout(function () { try { var gc = me(); if (!gc || gc.cloud !== gUid) return; toast("🎁 Sizga 1 yillik 🎓 O'qituvchi Pro sovg'a qilindi! Tasdiqlash: " + TEL_ADMIN); showProfile(); localStorage.setItem(gk, "1"); } catch (e) {} }, 800);
         }
       } catch (e) {}
-      // O'qituvchi holati o'zgardi — sahifadagi boshqa menyular (Tushunmadim?, onlayn kurs, kartalar…) ham bilsin
-      // Tasdiq kutayotgan o'qituvchi: boshqa qurilmada yozilgan aloqa ma'lumotlarini olib kelish
-      if (!isT(cu) && cu.rol === "oqituvchi" && !(cu.tcon && cu.tcon.tel)) cloud().then(function (K) { return K && K.myTeacherContact ? K.myTeacherContact() : null; }).then(function (x) {
-        var cc = me(); if (x && x.tel && cc && cc.cloud === s.uid) { cc.tcon = { tel: x.tel, tg: x.tg || "", ish: x.ish || "", sent: 1 }; saveLocal(); }
+      // O'qituvchi (tasdiqlangan yoki kutayotgan): boshqa qurilmada yozilgan aloqa ma'lumotlarini olib kelish
+      if ((isT(cu) || cu.rol === "oqituvchi") && !(cu.tcon && cu.tcon.tel) && !cu.tconChk) cloud().then(function (K) { return K && K.myTeacherContact ? K.myTeacherContact() : null; }).then(function (x) {
+        var cc = me(); if (!cc || cc.cloud !== s.uid) return;
+        cc.tconChk = Date.now(); if (x && x.tel) cc.tcon = { tel: x.tel, tg: x.tg || "", ish: x.ish || "", sent: 1 }; saveLocal();
       }, function () {});
-      if (oldT !== isT(cu)) { try { window.dispatchEvent(new CustomEvent("ka-rol", { detail: { teacher: isT(cu), admin: !!cu.st.admin } })); } catch (e) {} }
+      // O'qituvchi/admin holati o'zgardi — sahifadagi boshqa menyular (Tushunmadim?, onlayn kurs, kartalar…) ham bilsin
+      if (oldT !== isT(cu) || oldA !== !!cu.st.admin) { try { window.dispatchEvent(new CustomEvent("ka-rol", { detail: { teacher: isT(cu), admin: !!cu.st.admin } })); } catch (e) {} }
       // Kuvi (ka-ai.js) ham Pro holatini darhol bilsin
       try { localStorage.setItem("ka.pro.v2", JSON.stringify({ active: cu.st.active, admin: cu.st.admin, until: cu.st.until, ts: Date.now() })); window.dispatchEvent(new CustomEvent("ka-pro", { detail: { pro: cu.st.active, admin: cu.st.admin } })); } catch (e) {}
       return cu.st;
