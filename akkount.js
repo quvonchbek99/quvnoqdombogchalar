@@ -105,6 +105,7 @@
   // ---------- Rol (o'quvchi / o'qituvchi) va Pro holati ----------
   // O'qituvchilikni tasdiqlash: admin telefon qiladi yoki o'qituvchi Telegram'ga yozadi
   var TG_ADMIN = "miir1999";
+  var TEL_ADMIN = "+998 91 294 63 13", TEL_HREF = "+998912946313";
   function rolHTML(r, u) {
     r = r === "oqituvchi" ? "oqituvchi" : "oquvchi";
     var ok = !!(u && isT(u)), c = (u && u.tcon) || {};
@@ -113,7 +114,7 @@
       '<label><input type="radio" name="rol" value="oqituvchi"' + (r === "oqituvchi" ? " checked" : "") + '> 🎓 O\'qituvchiman</label></div>' +
       (ok ? '<div class="acc-rolnote">🎓 Siz tasdiqlangan o\'qituvchisiz.</div></div>' :
       '<div class="acc-rolnote">O\'qituvchi profili admin tasdiqlagach faollashadi (🎓 belgisi chiqadi).</div>' +
-      '<div class="acc-tcon"' + (r === "oqituvchi" ? "" : " hidden") + '><div class="acc-rolnote" style="color:#ffd479">📞 Tasdiqlash uchun aloqa ma\'lumotlaringizni yozing — siz bilan telefon orqali bog\'lanib tasdiqlaymiz. Tezroq bo\'lishi uchun Telegram\'da yozing: <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a></div>' +
+      '<div class="acc-tcon"' + (r === "oqituvchi" ? "" : " hidden") + '><div class="acc-rolnote" style="color:#ffd479">📞 Tasdiqlash uchun aloqa ma\'lumotlaringizni yozing — siz bilan telefon orqali bog\'lanib tasdiqlaymiz. Tezroq bo\'lishi uchun o\'zingiz qo\'ng\'iroq qiling: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> yoki Telegram\'da yozing: <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a></div>' +
       '<div class="acc-grid2"><label>Telefon raqam *<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+998 90 123 45 67" value="' + esc(c.tel || "") + '"></label>' +
       '<label>Telegram (ixtiyoriy)<input name="tg" maxlength="40" placeholder="@username" value="' + esc(c.tg ? "@" + c.tg : "") + '"></label></div>' +
       '<label>Ish joyi / fan (ixtiyoriy)<input name="ish" maxlength="120" placeholder="Masalan: 21-maktab, matematika" value="' + esc(c.ish || "") + '"></label></div></div>');
@@ -1348,6 +1349,9 @@
         var bd = $(".acc-badges", card); if (bd) bd.innerHTML = badgesHTML(cu);
         var sb = $(".acc-name .sub", card); if (sb) sb.textContent = subTxt(cu);
         if (s.teacher || s.admin) h = '<div class="acc-btns"><a class="acc-btn sm" href="ustoz.html">📊 O\'qituvchi paneli</a><a class="acc-btn sm" href="sinf-oyinlari.html">🎯 Sinf o\'yinlari</a><a class="acc-btn sm" href="kartalar.html">🃏 Kuvonch kartalar</a><a class="acc-btn sm" href="ai-slayd.html">🤖 AI slayd va test</a>' + (s.active && s.plan === "oqituvchi" ? "" : '<a class="acc-btn sm" href="premium.html#oqituvchi">💎 O\'qituvchi Pro</a>') + "</div>";
+        // Sovg'a: admin 1 yillik O'qituvchi Pro bergan, faqat telefon orqali tasdiqlash qoldi
+        else if (r === "oqituvchi" && s.active && s.plan === "oqituvchi") h = '<div class="acc-banner" style="border-color:#4ade80;background:rgba(74,222,128,.12);color:#dcfce7">🎁 <b>Tabriklaymiz! Sizga 1 yillik 🎓 O\'qituvchi Pro sovg\'a sifatida berildi.</b><br>' +
+          'Faollashishi uchun faqat telefon orqali tasdiqlash qoldi: <a href="tel:' + TEL_HREF + '" style="color:#7dd3fc;font-weight:700">' + TEL_ADMIN + '</a> raqamiga qo\'ng\'iroq qiling. Tasdiqlangach o\'qituvchi paneli, AI slaydlar va boshqa imkoniyatlar ochiladi.</div>';
         else if (r === "oqituvchi") h = '<div class="acc-banner">🎓 O\'qituvchi profili so\'raldi — admin tasdiqlagach belgingiz yashil bo\'ladi va o\'qituvchi paneli ochiladi.<br>' +
           (cu.tcon && cu.tcon.tel ? "📞 Siz bilan <b>" + esc(cu.tcon.tel) + "</b> raqami orqali bog'lanamiz." : "📞 Tasdiqlash uchun telefon raqamingiz kerak — <b>«✏️ Tahrirlash»</b> da yozing.") +
           ' Tezroq: Telegram\'da <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a> ga yozing.</div>';
