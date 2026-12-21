@@ -610,7 +610,7 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
   async function loadTeachers() {
     var box = $("#tcl"); box.textContent = "Yuklanmoqda…";
     try {
-      var req = await K.teacherRequests(), ok = await K.listTeachers(), okMap = {};
+      var req = await K.teacherRequests(), ok = await K.listTeachers(), okMap = {}, AL = K.teacherContacts ? await K.teacherContacts() : {};
       ok.forEach(function (t) { okMap[t.uid] = t; });
       box.innerHTML = "";
       var pend = req.filter(function (u) { return !okMap[u.uid]; });
@@ -618,6 +618,14 @@ body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{disp
       pend.forEach(function (u) {
         var d = document.createElement("div"); d.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0";
         var sp = document.createElement("span"); sp.textContent = "⏳ " + u.name + (u.group ? " (" + u.group + ")" : ""); sp.style.minWidth = "180px"; d.appendChild(sp);
+        // aloqa: telefon qilib tasdiqlash uchun
+        var al = AL[u.uid], ci = document.createElement("span"); ci.style.cssText = "font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center";
+        if (al && al.tel) {
+          var ta = document.createElement("a"); ta.href = "tel:" + al.tel.replace(/[^\d+]/g, ""); ta.textContent = "📞 " + al.tel; ta.style.cssText = "color:#7dd3fc;font-weight:700"; ci.appendChild(ta);
+          if (al.tg) { var tg = document.createElement("a"); tg.href = "https://t.me/" + al.tg; tg.target = "_blank"; tg.rel = "noopener"; tg.textContent = "✈️ @" + al.tg; tg.style.color = "#7dd3fc"; ci.appendChild(tg); }
+          if (al.ish) { var ij = document.createElement("span"); ij.textContent = "🏫 " + al.ish; ij.style.opacity = ".8"; ci.appendChild(ij); }
+        } else { ci.textContent = "📵 aloqa raqami yozilmagan"; ci.style.opacity = ".7"; }
+        d.appendChild(ci);
         var gi = document.createElement("input"); gi.placeholder = "guruhlari: 05-25, 10-26"; gi.value = u.group || ""; gi.style.cssText = "flex:1;min-width:160px;background:#0b1220;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px 10px"; d.appendChild(gi);
         d.appendChild(btn("✅ Tasdiqlash", async function () {
           try { await K.approveTeacher(u.uid, u.name, u.group, gi.value.split(/[,;]+/)); say("#tcmsg", "✅ " + u.name + " o'qituvchi sifatida tasdiqlandi", true); loadTeachers(); }

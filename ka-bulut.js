@@ -818,6 +818,22 @@
       var c = await load(), gs = (groups || []).map(function (g) { return String(g).trim().slice(0, 20); }).filter(Boolean).slice(0, 30);
       await c.F.setDoc(c.F.doc(c.db, "teachers", uid), { name: String(name || "").slice(0, 40), group: String(group || "").slice(0, 20), groups: gs, by: c.auth.currentUser.uid, at: c.F.serverTimestamp() });
     },
+    // O'qituvchilik so'rovi uchun aloqa ma'lumotlari: ustozAloqa/{uid} — egasi yozadi, admin o'qiydi (telefon qilib tasdiqlash uchun)
+    teacherContact: async function (d) {
+      var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) throw { code: "auth/requires-recent-login" };
+      await c.F.setDoc(c.F.doc(c.db, "ustozAloqa", u.uid), { name: String(d.name || "").slice(0, 40), group: String(d.group || "").slice(0, 20),
+        tel: String(d.tel || "").slice(0, 20), tg: String(d.tg || "").slice(0, 40), ish: String(d.ish || "").slice(0, 120), at: c.F.serverTimestamp() });
+    },
+    myTeacherContact: async function () {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return null;
+        var s = await c.F.getDoc(c.F.doc(c.db, "ustozAloqa", u.uid)); return s.exists() ? s.data() : null; } catch (e) { return null; }
+    },
+    teacherContacts: async function () {
+      var c = await load(), out = {};
+      try { var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "ustozAloqa"), c.F.limit(300)));
+        s.forEach(function (d) { var x = d.data(); out[d.id] = { name: x.name || "", group: x.group || "", tel: x.tel || "", tg: x.tg || "", ish: x.ish || "", at: x.at && x.at.toDate ? x.at.toDate() : null }; }); } catch (e) {}
+      return out;
+    },
     revokeTeacher: async function (uid) { var c = await load(); await c.F.deleteDoc(c.F.doc(c.db, "teachers", uid)); },
     myTeacher: async function () {
       try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return null;

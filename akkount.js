@@ -103,12 +103,40 @@
     return '<span class="acc-av" style="' + st + ";background:" + a[1] + '">' + a[0] + "</span>";
   }
   // ---------- Rol (o'quvchi / o'qituvchi) va Pro holati ----------
-  function rolHTML(r) {
+  // O'qituvchilikni tasdiqlash: admin telefon qiladi yoki o'qituvchi Telegram'ga yozadi
+  var TG_ADMIN = "miir1999";
+  function rolHTML(r, u) {
     r = r === "oqituvchi" ? "oqituvchi" : "oquvchi";
+    var ok = !!(u && isT(u)), c = (u && u.tcon) || {};
     return '<div class="acc-rolw"><div class="acc-rolh">Men kimman?</div><div class="acc-rol">' +
       '<label><input type="radio" name="rol" value="oquvchi"' + (r === "oquvchi" ? " checked" : "") + '> 🎒 O\'quvchiman</label>' +
       '<label><input type="radio" name="rol" value="oqituvchi"' + (r === "oqituvchi" ? " checked" : "") + '> 🎓 O\'qituvchiman</label></div>' +
-      '<div class="acc-rolnote">O\'qituvchi profili admin tasdiqlagach faollashadi (🎓 belgisi chiqadi).</div></div>';
+      (ok ? '<div class="acc-rolnote">🎓 Siz tasdiqlangan o\'qituvchisiz.</div></div>' :
+      '<div class="acc-rolnote">O\'qituvchi profili admin tasdiqlagach faollashadi (🎓 belgisi chiqadi).</div>' +
+      '<div class="acc-tcon"' + (r === "oqituvchi" ? "" : " hidden") + '><div class="acc-rolnote" style="color:#ffd479">📞 Tasdiqlash uchun aloqa ma\'lumotlaringizni yozing — siz bilan telefon orqali bog\'lanib tasdiqlaymiz. Tezroq bo\'lishi uchun Telegram\'da yozing: <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a></div>' +
+      '<div class="acc-grid2"><label>Telefon raqam *<input name="tel" type="tel" inputmode="tel" maxlength="20" placeholder="+998 90 123 45 67" value="' + esc(c.tel || "") + '"></label>' +
+      '<label>Telegram (ixtiyoriy)<input name="tg" maxlength="40" placeholder="@username" value="' + esc(c.tg ? "@" + c.tg : "") + '"></label></div>' +
+      '<label>Ish joyi / fan (ixtiyoriy)<input name="ish" maxlength="120" placeholder="Masalan: 21-maktab, matematika" value="' + esc(c.ish || "") + '"></label></div></div>');
+  }
+  // «O'qituvchiman» tanlanganda aloqa maydonlarini ko'rsatish
+  function tconBind(f) {
+    var box = $(".acc-tcon", f); if (!box) return;
+    $$('input[name="rol"]', f).forEach(function (x) { x.addEventListener("change", function () { box.hidden = rolVal(f) !== "oqituvchi"; }); });
+  }
+  // Aloqa ma'lumotlarini tekshirish: null — kerak emas, {err} — xato, aks holda {tel,tg,ish}
+  function tconRead(f) {
+    if (rolVal(f) !== "oqituvchi" || !f.tel) return null;
+    var tel = f.tel.value.trim(), d = tel.replace(/\D/g, ""), tg = f.tg.value.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""), ish = f.ish.value.trim();
+    if (d.length < 9 || d.length > 15) return { err: "O'qituvchi profilini tasdiqlash uchun telefon raqamingizni to'liq yozing (masalan: +998 90 123 45 67)." };
+    if (tg && !/^[A-Za-z0-9_]{4,40}$/.test(tg)) return { err: "Telegram nomi faqat lotin harf, raqam va _ dan iborat bo'lsin (masalan: @ustoz_aziz)." };
+    return { tel: tel.slice(0, 20), tg: tg, ish: ish.slice(0, 120) };
+  }
+  async function tconSend(c, rec) {
+    if (!c || c.err) return true;
+    rec.tcon = c;
+    if (!rec.cloud) return true;
+    try { var K = await cloud(); if (!K || !K.teacherContact) return false; await K.session(); await K.teacherContact({ name: rec.name, group: rec.group || "", tel: c.tel, tg: c.tg, ish: c.ish }); rec.tcon.sent = Date.now(); return true; }
+    catch (e) { return false; }
   }
   function rolVal(f) { var x = f.querySelector('input[name="rol"]:checked'); return x && x.value === "oqituvchi" ? "oqituvchi" : "oquvchi"; }
   function stOf(u) { return (u && u.st) || {}; }
@@ -134,6 +162,10 @@
       cu.st = { teacher: !!s.teacher, admin: !!s.admin, rol: s.rol || "oquvchi", plan: s.plan || "", active: !!s.active, free: !!s.free, until: s.until ? +new Date(s.until) : 0, ts: Date.now() };
       cu.rol = cu.st.rol; saveLocal(); renderChip();
       // O'qituvchi holati o'zgardi — sahifadagi boshqa menyular (Tushunmadim?, onlayn kurs, kartalar…) ham bilsin
+      // Tasdiq kutayotgan o'qituvchi: boshqa qurilmada yozilgan aloqa ma'lumotlarini olib kelish
+      if (!isT(cu) && cu.rol === "oqituvchi" && !(cu.tcon && cu.tcon.tel)) cloud().then(function (K) { return K && K.myTeacherContact ? K.myTeacherContact() : null; }).then(function (x) {
+        var cc = me(); if (x && x.tel && cc && cc.cloud === s.uid) { cc.tcon = { tel: x.tel, tg: x.tg || "", ish: x.ish || "", sent: 1 }; saveLocal(); }
+      }, function () {});
       if (oldT !== isT(cu)) { try { window.dispatchEvent(new CustomEvent("ka-rol", { detail: { teacher: isT(cu), admin: !!cu.st.admin } })); } catch (e) {} }
       // Kuvi (ka-ai.js) ham Pro holatini darhol bilsin
       try { localStorage.setItem("ka.pro.v2", JSON.stringify({ active: cu.st.active, admin: cu.st.admin, until: cu.st.until, ts: Date.now() })); window.dispatchEvent(new CustomEvent("ka-pro", { detail: { pro: cu.st.active, admin: cu.st.admin } })); } catch (e) {}
@@ -971,13 +1003,13 @@
       '<div class="acc-top">' + avatarHTML({ av: av }, 96) + '<div class="acc-name"><h3>➕ ' + provN(info) + ' bilan yangi akkount</h3><div class="sub">' + esc(provL(info) + ": " + (info.email || "")) + "</div></div></div>" +
       '<div class="acc-body"><form class="acc-form">' + userHidden("") +
       '<div class="acc-grid2"><label>Ism va familiya<input name="name" maxlength="40" required placeholder="Masalan: Aziza Karimova"></label><label>Guruh<input name="group" maxlength="20" placeholder="Masalan: 05-25"></label></div>' +
-      rolHTML(pre.rol) +
+      rolHTML(pre.rol, null) +
       consentHTML() +
       (info.prov === "email" ? '<input type="hidden" name="pw" value=""><input type="hidden" name="keep">' : '<label>Parol (ixtiyoriy — ' + provN(info) + '\'siz qurilmada ism va guruh bilan kirish uchun)' + pwHTML("pw", { ac: "new-password", min: 6, gen: 1, ph: "bo'sh qoldirsangiz — faqat " + provN(info) + " bilan kirasiz" }) + "</label>" + saveChk(true)) +
       '<div class="acc-msg"></div><div class="acc-btns"><button class="acc-btn primary" type="submit">Akkount ochish</button><button class="acc-btn" type="button" data-a="back">← Orqaga</button></div></form></div>';
     var f = $("form", card), msg = $(".acc-msg", f);
     function syncUser() { f.username.value = credId(f.name.value.trim(), f.group.value.trim()); }
-    f.name.value = pre.name || info.gname || ""; f.group.value = pre.group || ""; syncUser();
+    f.name.value = pre.name || info.gname || ""; f.group.value = pre.group || ""; syncUser(); tconBind(f);
     f.name.oninput = f.group.oninput = syncUser;
     bindX();
     $('[data-a="back"]', card).onclick = function () { if (info.prov && info.prov !== "google") { cloud().then(function (K) { if (K) K.signOut(); }); showLogin(); } else showGoogleChoice(info); };
@@ -986,6 +1018,7 @@
       var name = f.name.value.trim().replace(/\s+/g, " "), group = f.group.value.trim(), pw = f.pw.value;
       if (name.length < 2) { msg.textContent = "Ismni yozing."; return; }
       if (pw && pw.length < 6) { msg.textContent = "Parol kamida 6 ta belgidan iborat bo'lsin (yoki bo'sh qoldiring)."; return; }
+      var tc = tconRead(f); if (tc && tc.err) { msg.textContent = tc.err; return; }
       msg.className = "acc-msg ok"; msg.textContent = "Akkount ochilmoqda…";
       try {
         var K = await cloud();
@@ -993,6 +1026,7 @@
         var p = { name: name, group: group, av: loc ? (loc.av | 0) : av, coins: loc ? loc.coins | 0 : 0, correct: loc ? loc.correct | 0 : 0, answered: loc ? loc.answered | 0 : 0, tests: loc ? loc.tests | 0 : 0, rol: rolVal(f) };
         var uid = await K.googleCreate(p, pw || null);
         var id = adoptCloud(uid, name, group, p);
+        if (tc && DB[id]) { await tconSend(tc, DB[id]); save(); }
         if (pw) { if (f.keep.checked) keySave(id, name, group, pw); browserStore(name, group, pw); setCur(id); syncIdentity(); renderChip(); showKeys(id, pw, "✅ Akkount ochildi!"); }
         else login(id);
       } catch (er) {
@@ -1174,7 +1208,7 @@
       userHidden("") +
       '<div class="acc-grid2"><label>Ism va familiya<input name="name" maxlength="40" required placeholder="Masalan: Aziza Karimova"></label>' +
       '<label>Guruh<input name="group" maxlength="20" placeholder="Masalan: 05-25"></label></div>' +
-      rolHTML(isT(u) ? "oqituvchi" : u.rol) +
+      rolHTML(isT(u) ? "oqituvchi" : u.rol, u) +
       (cloudAcc ? '<div class="acc-banner">☁️ Akkaunt bulutda. Ism va guruhni o\'zgartirib bo\'lmaydi (kirish shularga bog\'langan). Parolni profildagi «🔑 Parolni o\'zgartirish» orqali almashtiring.</div>' :
         '<label>' + (editId ? "Bulutga ulash uchun parol (kamida 6 ta belgi)" : "Parol (kamida 6 ta belgi)") + pwHTML("pw", { ac: "new-password", min: 6, req: !editId, gen: 1, ph: editId ? "bo'sh qoldirsangiz akkaunt faqat shu qurilmada qoladi" : "🎲 bosing — parol o'ylab beradi" }) + "</label>" + saveChk(true)) +
       (editId ? "" : consentHTML()) +
@@ -1200,6 +1234,7 @@
       readPhoto(file, function (d) { if (d) { draft.photo = d; redraw(); } else msg.textContent = "Rasmni o'qib bo'lmadi."; });
     };
     $('[data-a="nophoto"]', f).onclick = function () { draft.photo = null; redraw(); };
+    tconBind(f);
     $(".acc-x", card).onclick = function () { gate ? skipGate() : close(); };
     $('[data-a="back"]', card).onclick = function () { editId ? showProfile() : showLogin(); };
     f.onsubmit = async function (e) {
@@ -1207,6 +1242,7 @@
       var name = f.name.value.trim().replace(/\s+/g, " "), pw = f.pw ? f.pw.value : "";
       if (name.length < 2) { msg.textContent = "Ismni yozing."; return; }
       if (f.pw && (pw || !editId) && pw.length < 6) { msg.textContent = "Parol kamida 6 ta belgidan iborat bo'lsin."; return; }
+      var tc = tconRead(f); if (tc && tc.err) { msg.textContent = tc.err; return; }
       var dup = Object.keys(DB).some(function (id) { return id !== editId && norm(DB[id].name) === norm(name) && norm(DB[id].group) === norm(f.group.value); });
       if (dup) { msg.textContent = "Bu ism va guruh bilan akkount allaqachon bor — ro'yxatdan tanlang."; return; }
       var id = editId || ("u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
@@ -1228,6 +1264,7 @@
         try { var K2 = await cloud(); if (K2) { await K2.session(); await K2.setRol(rec.rol); rec.st = null; } }
         catch (er) { rec.rol = oldRol; msg.className = "acc-msg"; msg.textContent = "Rolni saqlab bo'lmadi: " + (window.kaCloud ? window.kaCloud.uzError(er) : "xato"); return; }
       }
+      if (tc && !(await tconSend(tc, rec))) { msg.className = "acc-msg"; msg.textContent = "Aloqa ma'lumotlarini yuborib bo'lmadi — internetni tekshirib qayta saqlang yoki Telegram'da @" + TG_ADMIN + " ga yozing."; DB[id] = rec; save(); return; }
       DB[id] = rec; save();
       if (pw && rec.cloud) { if (f.keep && f.keep.checked) keySave(id, rec.name, rec.group, pw); browserStore(rec.name, rec.group, pw); }
       if (editId) { syncIdentity(); renderChip(); if (pw && rec.cloud) showKeys(id, pw, "☁️ Bulutga ulandi!", true); else { showProfile(); toast("Saqlandi ✅"); } }
@@ -1311,7 +1348,9 @@
         var bd = $(".acc-badges", card); if (bd) bd.innerHTML = badgesHTML(cu);
         var sb = $(".acc-name .sub", card); if (sb) sb.textContent = subTxt(cu);
         if (s.teacher || s.admin) h = '<div class="acc-btns"><a class="acc-btn sm" href="ustoz.html">📊 O\'qituvchi paneli</a><a class="acc-btn sm" href="sinf-oyinlari.html">🎯 Sinf o\'yinlari</a><a class="acc-btn sm" href="kartalar.html">🃏 Kuvonch kartalar</a><a class="acc-btn sm" href="ai-slayd.html">🤖 AI slayd va test</a>' + (s.active && s.plan === "oqituvchi" ? "" : '<a class="acc-btn sm" href="premium.html#oqituvchi">💎 O\'qituvchi Pro</a>') + "</div>";
-        else if (r === "oqituvchi") h = '<div class="acc-banner">🎓 O\'qituvchi profili so\'raldi — admin tasdiqlagach belgingiz yashil bo\'ladi va o\'qituvchi paneli ochiladi.</div>';
+        else if (r === "oqituvchi") h = '<div class="acc-banner">🎓 O\'qituvchi profili so\'raldi — admin tasdiqlagach belgingiz yashil bo\'ladi va o\'qituvchi paneli ochiladi.<br>' +
+          (cu.tcon && cu.tcon.tel ? "📞 Siz bilan <b>" + esc(cu.tcon.tel) + "</b> raqami orqali bog'lanamiz." : "📞 Tasdiqlash uchun telefon raqamingiz kerak — <b>«✏️ Tahrirlash»</b> da yozing.") +
+          ' Tezroq: Telegram\'da <a href="https://t.me/' + TG_ADMIN + '" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700">@' + TG_ADMIN + '</a> ga yozing.</div>';
         else if (!s.active) h = '<div class="acc-btns"><a class="acc-btn sm" href="premium.html">💎 O\'quvchi Pro</a></div>';
         box.innerHTML = h;
       }

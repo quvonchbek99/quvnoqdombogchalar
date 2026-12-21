@@ -239,6 +239,19 @@ service cloud.firestore {
     }
 
     // Tasdiqlangan o'qituvchilar: profil belgisi uchun kirgan hamma ko'radi, yozish faqat adminga
+    // O'qituvchilik so'rovi: aloqa ma'lumotlari (telefon, Telegram) — egasi yozadi, admin o'qib telefon qilib tasdiqlaydi (2026-12-21)
+    match /ustozAloqa/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','group','tel','tg','ish','at'])
+        && str(request.resource.data.tel, 20)
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.group is string && request.resource.data.group.size() <= 20
+        && request.resource.data.tg is string && request.resource.data.tg.size() <= 40
+        && request.resource.data.ish is string && request.resource.data.ish.size() <= 120;
+    }
+
     match /teachers/{uid} {
       allow read: if signedIn();
       allow write: if isAdmin()
