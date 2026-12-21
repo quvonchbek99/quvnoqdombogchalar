@@ -2722,5 +2722,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki somonxona juda eski edi", "Chunki bola olovni nazoratsiz qoldirgan va xavfini kichik deb o'ylagan edi", "Chunki bola somonni o'zi yondirmoqchi bo'lgan edi"],
     javob: 1,
     izoh: "Kichik uchqun ham nazoratsiz qolsa katta yong'inga aylanishi mumkin. \"Hech narsa bo'lmaydi\" degan beparvo fikr xavfni ko'paytiradi, shuning uchun olovni doim nazorat qilish kerak."
+  },
+  {
+    id: "ez-332", mavzu: "ehtiyot", sarlavha: "Echki va tok",
+    matn: "Ochko'z echki bog'ga kirib, tokning yosh barglarini ketma-ket chimdi. Tok uni ogohlantirib: \"Barglarim kam bo'lsa, hosilim ham kamayadi, bog'bon ham buni sezadi\", dedi. Echki esa quloq solmay, yana bir necha barg yedi. Shu payt bog'bon kelib, echkini ushladi va tokka zarar yetkazgani uchun jazoladi.",
+    savol: "Echki nima uchun jazolandi?",
+    variantlar: ["Chunki u tokning barglarini yedi va ogohlantirishga quloq solmadi", "Chunki u bog'bonga yolg'on gapirgan edi", "Chunki bog' uning o'z uyi edi"],
+    javob: 0,
+    izoh: "Echki ogohlantirishni e'tiborsiz qoldirib, zararni davom ettirdi. Kichik bo'lsa ham har bir noto'g'ri qadamning oqibati bor, ogohlantirishni vaqtida tinglash esa ko'p muammolardan saqlaydi."
   }
 ];
