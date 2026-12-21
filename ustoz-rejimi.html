@@ -126,6 +126,12 @@ td.b{font-weight:800;font-size:16px}
     <code id="tlinkv"></code>
     <div class="row"><button type="button" class="or" id="tcopy">Nusxa olish</button><a class="btn alt" id="ttg" href="#" target="_blank" rel="noopener">Telegram'ga ulashish</a><span class="small mut" id="tcopymsg"></span></div>
     <p class="small mut" style="margin:8px 0 0">O'quvchi faqat ism-familiyasi va guruhini (sinfini) yozadi — akkaunt kerak emas.</p>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+     <b>ChatGPT yoki Gemini'da ishlash</b>
+     <p class="small mut" style="margin:4px 0 6px">O'quvchi quyidagi havolani ochib, shu matnni birinchi xabar qilib yuboradi:</p>
+     <code id="tstart"></code>
+     <div class="row"><button type="button" class="alt" id="tstartc">Matnni nusxalash</button><a class="btn alt aigpt" href="#" target="_blank" rel="noopener">ChatGPT versiyasi</a><a class="btn alt aigem" href="#" target="_blank" rel="noopener">Gemini versiyasi</a></div>
+    </div>
    </div>
   </div>
   <div class="card">
@@ -275,6 +281,9 @@ td.b{font-weight:800;font-size:16px}
   var SERVER_DEF = "https://kuvi-ovoz.quvonchmash12.workers.dev";
   function server() { return window.KuviAI && KuviAI.server ? KuviAI.server() : SERVER_DEF; }
   var LS_SESS = "ka.ustozrejim.v1", LS_RUN = "ka.ustozrejim.run";
+  var GPT_URL = "", GEM_URL = ""; // ChatGPT GPT va Gemini Gem havolalari
+  [].forEach.call(document.querySelectorAll(".aigpt"), function (a) { if (GPT_URL) a.href = GPT_URL; else a.hidden = true; });
+  [].forEach.call(document.querySelectorAll(".aigem"), function (a) { if (GEM_URL) a.href = GEM_URL; else a.hidden = true; });
 
   var SYS = "Sen «Kuvi» — Kuvonch Academy (kuvonch.uz) ning o'zbek tilida (lotin yozuvi) gapiradigan matematika ustozisan. " +
     "O'quvchiga «siz» deb, iliq, qisqa va aniq murojaat qil. Haqorat, laqab, masxara yo'q. Savodli o'zbek tilida, darslik atamalari bilan yoz. " +
@@ -464,6 +473,11 @@ td.b{font-weight:800;font-size:16px}
     var url = linkOf(s);
     $("#tlinkv").textContent = url; $("#tlink").hidden = false; $("#tcopymsg").textContent = "";
     $("#ttg").href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent("AI Ustoz: «" + s.mavzu + "» mavzusi. Ism-familiya va guruhingizni yozib boshlang.");
+    var st = starter(s); $("#tstart").textContent = st;
+    $("#tstartc").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(st).then(function () { $("#tstartc").textContent = "Nusxalandi ✓"; }, function () {}); };
+  }
+  function starter(s) {
+    return "MAVZU: " + s.mavzu + " | DARAJA: " + s.daraja + (s.kasb ? " | YO'NALISH: " + s.kasb : "") + (s.bosqich.length !== ST.length ? " | BOSQICH: " + s.bosqich.map(function (k) { return stOf(k).n; }).join(", ") : "") + (s.izoh ? " | IZOH: " + s.izoh : "") + " | KOD: " + s.kod;
   }
   function drawSessions() {
     $("#snone").hidden = !!sessions.length;
@@ -481,7 +495,7 @@ td.b{font-weight:800;font-size:16px}
   }
   // «aiustoz: Mavzu [kod] DTS 4 82% | Fk7 3D8 …» + sk «fikr:7,…» + mis «togrilik:1.6,…,bloom:4,vaqt:14»
   function parseRes(x) {
-    var t = String(x.topic || ""), m = /^aiustoz:\s*(.*?)\s*\[([a-z0-9]{5})\]\s*DTS\s*(\d)\s*(\d+)%/.exec(t);
+    var t = String(x.topic || ""), m = /^aiustoz(?:-\w+)?:\s*(.*?)\s*\[([a-z0-9]{5})\]\s*DTS\s*(\d)\s*(\d+)%/.exec(t);
     if (!m) return null;
     var r = { id: x.id, ism: x.name, guruh: x.group, mavzu: m[1], kod: m[2], baho: +m[3], foiz: +m[4], sana: x.at ? x.at.toLocaleString("uz-UZ") : "", ballar: {}, mz: {}, bloom: "", vaqt: "" };
     String(x.sk || "").split(",").forEach(function (p) { var q = p.split(":"); if (q.length === 2) r.ballar[q[0]] = +q[1]; });
@@ -492,7 +506,7 @@ td.b{font-weight:800;font-size:16px}
     var acc = window.kaAccount, cl = window.kaCloud;
     if (!acc || !acc.isOwner || !acc.isOwner() || !cl || !cl.listResultsPrefix) { $("#rmsg").textContent = "Mezonli jadval faqat sayt egasi (admin) akkaunti bilan ochiladi. Hamma natijalar (akkauntsizlar ham) Google jadvalda — pastdagi havola."; return; }
     $("#rmsg").innerHTML = '<span class="spin"></span> Natijalar yuklanmoqda…';
-    cl.listResultsPrefix("aiustoz:", 3000).then(function (L) {
+    cl.listResultsPrefix("aiustoz", 3000).then(function (L) {
       results = L.map(parseRes).filter(Boolean);
       $("#rmsg").textContent = results.length + " ta natija (akkaunt bilan kirgan o'quvchilar). Akkauntsizlar natijasi Google jadvalda.";
       drawResults(); drawSessions();
@@ -757,9 +771,53 @@ td.b{font-weight:800;font-size:16px}
     sert(false);
   }
 
+  /* ---------- ChatGPT / Gemini'dan kelgan natija ---------- */
+  function natija(qs) {
+    $("#student").hidden = false; $("#sstart").hidden = true;
+    var src = /^(gpt|gemini)$/.test(qs.get("src") || "") ? qs.get("src") : "ai";
+    var SN = src === "gpt" ? "ChatGPT" : src === "gemini" ? "Gemini" : "AI";
+    var ism = (qs.get("i") || "").replace(/\+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40), grp = (qs.get("g") || "").replace(/\+/g, " ").trim().slice(0, 20);
+    var mav = (qs.get("m") || "").replace(/\+/g, " ").trim().slice(0, 60), kod = /^[a-z0-9]{5}$/.test(qs.get("kod") || "") ? qs.get("kod") : "erkin";
+    var map = { fk: "fikr", "3d": "fazo", bi: "birlik", xt: "xato", nt: "ogzaki", ms: "kuvonch", ai: "ai", hy: "hayot" };
+    var b = [], sum = 0, seen = {};
+    String(qs.get("b") || "").split(/[_,;\s]+/).forEach(function (x) { var mm = /^(Fk|3D|Bi|Xt|Nt|Ms|AI|Hy)(\d{1,2})$/i.exec(x); if (mm && !seen[mm[1].toLowerCase()]) { seen[mm[1].toLowerCase()] = 1; var v = Math.min(10, +mm[2]); b.push([mm[1], v, map[mm[1].toLowerCase()]]); sum += v; } });
+    var mz = String(qs.get("mz") || "").split(/[_,;\s]+/).map(function (x) { return Math.max(0, Math.min(2, Math.round((+x || 0) * 10) / 10)); }).slice(0, 5);
+    var bl = Math.max(0, Math.min(6, Math.round(+qs.get("bl") || 0)));
+    $("#sfinal").hidden = false;
+    if (ism.split(" ").length < 2 || !b.length || !mav) {
+      $("#fh").textContent = "Natija havolasi to'liq emas"; $("#fp").textContent = "AI bergan havolani to'liq oching yoki AI'dan havolani qayta yozishni so'rang."; $("#fg").textContent = "?"; return;
+    }
+    var total = b.length * 10, foiz = Math.round(sum / total * 100), baho = grade(foiz);
+    S = { ism: ism, guruh: grp, sum: sum, total: total, foiz: foiz, baho: baho, bloom: bl, vaqt: 0, ballar: {}, mzs: {}, done: 1, ai: null };
+    b.forEach(function (x) { S.ballar[x[2]] = x[1]; });
+    MZ.forEach(function (z, i) { S.mzs[z.k] = mz[i] != null ? mz[i] : 0; });
+    sess = { mavzu: mav, daraja: "", kasb: "", kod: kod, bosqich: ST.map(function (s) { return s.k; }).filter(function (k) { return S.ballar[k] != null; }) };
+    document.title = mav + " — AI Ustoz natijasi | Kuvonch Academy";
+    $("#htitle").textContent = mav; $("#hsub").textContent = SN + " versiyasida bajarilgan AI Ustoz natijasi.";
+    finalView();
+    $("#fp").textContent = ism + (grp ? " · " + grp : "") + " · " + mav + " · " + sum + "/" + total + " ball · " + SN;
+    $("#fk").parentNode && ($("#fk").previousElementSibling.hidden = true, $("#fr").previousElementSibling.hidden = true);
+    $("#ft").textContent = "Batafsil tahlil va maslahatlar " + SN + " suhbatida qoldi.";
+    var key = "ka.ustozrejim.yub." + location.search;
+    var topic = ("aiustoz-" + src + ": " + mav.slice(0, 36) + " [" + kod + "] DTS " + baho + " " + foiz + "% | " + b.map(function (x) { return x[0] + x[1]; }).join(" ")).slice(0, 120);
+    $("#fsert").onclick = function () { try { if (window.kaOyinSert) kaOyinSert.done("AI Ustoz: " + mav, sum, total, { full: ism, noSend: true, score: foiz, kind: "AI USTOZ SERTIFIKATI" }); } catch (e) {} };
+    setTimeout(function () { $("#fsert").click(); }, 900);
+    if (lsGet(key, 0)) { $("#fsave").textContent = "✅ Bu natija avval yuborilgan."; return; }
+    var tok = window.kaNatijaToken ? window.kaNatijaToken() : Promise.resolve(null);
+    tok.then(function (t) {
+      return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name: ism, group: grp || "—", topic: topic, correct: sum, total: total, date: new Date().toLocaleString("uz-UZ"), idToken: t || undefined }) });
+    }).then(function () { lsSet(key, 1); $("#fsave").textContent = "✅ Natijangiz ustozga yuborildi."; }, function () { $("#fsave").textContent = "Natija yuborilmadi — internetni tekshirib, sahifani yangilang."; });
+    try {
+      var u = window.kaAccount && kaAccount.me ? kaAccount.me() : null;
+      var sk = b.map(function (x) { return x[2] + ":" + x[1]; }).join(","), mis = MZ.map(function (z) { return z.k + ":" + S.mzs[z.k]; }).join(",") + ",bloom:" + bl;
+      if (u && u.cloud && kaAccount.cloud) kaAccount.cloud().then(function (K) { if (K) K.session().then(function () { return K.sendResult(topic, sum, total, u, { sk: sk, mis: mis }); }); })["catch"](function () {});
+    } catch (e) {}
+  }
+
   /* ---------- ishga tushirish ---------- */
   var qs = new URLSearchParams(location.search);
-  if (qs.get("m")) student(qs); else teacher();
+  if (qs.get("natija")) natija(qs); else if (qs.get("m")) student(qs); else teacher();
+
   fetch(server() + "/ping").then(function (r) { return r.json(); }).then(function () { $("#status").textContent = "Kuvi AI tayyor ✓ · akkaunt shart emas"; }, function () { $("#status").textContent = "Kuvi AI serveriga ulanib bo'lmadi — internetni tekshiring."; });
 })();
 </script>
