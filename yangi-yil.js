@@ -61,7 +61,7 @@
     ".yy-hint{margin-top:14px;font-size:18px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);opacity:0;transition:opacity .6s}" +
     ".yy-hint.on{opacity:1;animation:yyPulse 1.4s ease-in-out infinite}" +
     "@keyframes yyPulse{50%{transform:scale(1.06)}}" +
-    ".yy-card{background:linear-gradient(160deg,rgba(40,56,130,.88),rgba(12,20,64,.9));border:1px solid rgba(255,255,255,.28);border-radius:22px;padding:22px 18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.45);animation:yyPop .6s cubic-bezier(.3,1.5,.5,1)}" +
+    ".yy-card{background:linear-gradient(160deg,rgba(40,56,130,.88),rgba(12,20,64,.9));border:1px solid rgba(255,255,255,.28);border-radius:22px;padding:22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:yyPop .6s cubic-bezier(.3,1.5,.5,1)}" +
     "@keyframes yyPop{from{transform:scale(.6);opacity:0}}" +
     ".yy-card h2{margin:0 0 6px;font-size:clamp(26px,6vw,38px);line-height:1.15;background:linear-gradient(90deg,#ffd76b,#fff,#ff9a6b);-webkit-background-clip:text;background-clip:text;color:transparent}" +
     ".yy-card p{margin:8px 0;font-size:16px;line-height:1.5;color:#eef3ff}" +
@@ -194,9 +194,9 @@
   /* ---------- Qor va konfetti (canvas) ---------- */
   function snow(canvas) {
     var ctx = canvas.getContext("2d"), W, H, fl = [], run = true;
-    function rs() { var r = Math.min(window.devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * r; canvas.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+    function rs() { var r = Math.min(window.devicePixelRatio || 1, 1.5); W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * r; canvas.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
     rs(); window.addEventListener("resize", rs);
-    var cnt = RM ? 40 : Math.min(160, Math.round(W * H / 9000));
+    var cnt = RM ? 40 : Math.min(110, Math.round(W * H / 12000));
     for (var i = 0; i < cnt; i++) fl.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(1, 3.6), s: rnd(.4, 1.4), w: rnd(0, 6.28) });
     var stars = []; for (var j = 0; j < 70; j++) stars.push({ x: rnd(0, 1), y: rnd(0, .55), r: rnd(.4, 1.4), p: rnd(0, 6.28) });
     (function f() {
@@ -460,12 +460,27 @@
     var row = el("div"), shm = el("div", "yy-shmsg");
     function lnk(cls, t, hrefFn) { var x = el("a", "yy-btn " + cls, t); x.target = "_blank"; x.rel = "noopener"; x.style.textDecoration = "none"; x.href = hrefFn(); x.addEventListener("pointerdown", function () { x.href = hrefFn(); }); x.addEventListener("focus", function () { x.href = hrefFn(); }); return x; }
     // Telegram/WhatsApp — oddiy havola (<a>): ilova ichidagi brauzerlarda window.open ishlamay qolardi
-    var tg = lnk("b2", "✈️ Telegram", function () { return "https://t.me/share/url?url=" + encodeURIComponent(L()) + "&text=" + encodeURIComponent(txt()); });
+    // Telegram: avval o'rnatilgan ilovani ochamiz (tg://), ochilmasa — t.me sahifasi
+    var tg = el("button", "yy-btn b2", "✈️ Telegram"); tg.type = "button";
+    tg.onclick = function () {
+      var q = "url=" + encodeURIComponent(L()) + "&text=" + encodeURIComponent(txt()), left = false;
+      copy(txt() + " " + L(), null, null);
+      var vis = function () { if (document.hidden) left = true; };
+      document.addEventListener("visibilitychange", vis);
+      window.addEventListener("blur", vis);
+      try { location.href = "tg://msg_url?" + q; } catch (e) {}
+      setTimeout(function () {
+        document.removeEventListener("visibilitychange", vis); window.removeEventListener("blur", vis);
+        if (!left && !document.hidden) { var w = window.open("https://t.me/share/url?" + q, "_blank"); if (!w) location.href = "https://t.me/share/url?" + q; }
+      }, 1600);
+      shm.textContent = "✈️ Telegram ochilmoqda… Ochilmasa: tabrik nusxalandi — Telegramda kerakli chatga «Joylash» qiling.";
+    };
     var wa = lnk("b2", "💬 WhatsApp", function () { return "https://wa.me/?text=" + encodeURIComponent(txt() + " " + L()); });
     var cp = el("button", "yy-btn b3", "📋 Nusxalash"); cp.type = "button";
     cp.onclick = function () { copy(txt() + " " + L(), cp, shm); };
     var nb = null;
-    if (navigator.share) {
+    var MOB = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    if (navigator.share && MOB) {
       nb = el("button", "yy-btn", "📤 Yuborish"); nb.type = "button";
       nb.onclick = function () {
         var l = L(), done = false;
