@@ -565,6 +565,11 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
     var m = document.createElement("div"); m.className = "hint"; m.textContent = (x.at ? x.at.toLocaleString("uz-UZ") : "") + (x.note ? " · " + x.note : "") + (actions ? "" : " · " + (x.status === "approved" ? "✅ tasdiqlangan" : "❌ rad etilgan" + (x.reason ? ": " + x.reason : ""))); t.appendChild(m);
     if (actions) {
       var row = document.createElement("div"); row.style.marginTop = "8px";
+      var sov = /\[SOVGA:(\d+)\]/.exec(x.note || "");
+      if (sov) { var sd = +sov[1]; row.appendChild(btn("🎄 Sovg'a: " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga tasdiqlash", async function () {
+        try { await K.approvePayment(x.id, x.uid, sd, x.plan); say("#paymsg", "🎄 " + (x.name || x.uid) + ": sovg'a " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga ochildi", true); loadPayments(); loadPremium(); }
+        catch (e) { say("#paymsg", "Xato: " + (e && e.code || e)); }
+      })); }
       row.appendChild(btn("✅ 1 yilga tasdiqlash", async function () {
         try { await K.approvePayment(x.id, x.uid, 365, x.plan); say("#paymsg", "✅ " + (x.name || x.uid) + ": " + PLAN_N[x.plan || "oquvchi"] + " 1 yilga ochildi", true); loadPayments(); loadPremium(); }
         catch (e) { say("#paymsg", "Bo'lmadi: " + (e && e.code || "xato")); }
