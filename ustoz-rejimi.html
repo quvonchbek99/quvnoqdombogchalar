@@ -96,6 +96,15 @@ td.b{font-weight:800;font-size:16px}
 .dts b{font-size:20px;display:block}
 .mz{margin:8px 0 0;padding-left:18px}.mz li{margin:4px 0}
 @media(max-width:600px){.dts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.qrg figure{margin:0;padding:10px;border-radius:14px;background:#fff;color:#111;text-align:center;border:2px solid var(--line)}
+.qrg svg{width:100%;height:auto;display:block}
+.qrg figcaption{font-size:13px;font-weight:700;margin-top:6px}.qrg small{display:block;font-weight:500;color:#555;font-size:11px}
+#qrprint{display:none}
+@media print{body>*:not(#qrprint){display:none!important}#qrprint{display:block!important;color:#000;background:#fff;font:14px/1.4 "Golos Text",Arial,sans-serif}
+#qrprint h1{font-size:26px;margin:0 0 4px}#qrprint .pg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+#qrprint figure{margin:0;border:1.5px solid #000;border-radius:10px;padding:10px;text-align:center;break-inside:avoid}#qrprint svg{width:62%;height:auto}
+#qrprint figcaption{font-weight:700;font-size:16px}#qrprint small{display:block;font-size:11px;word-break:break-all}@page{size:A4;margin:12mm}}
 </style>
 <main class="wrap">
 
@@ -134,7 +143,12 @@ td.b{font-weight:800;font-size:16px}
      <code id="tgemv"></code>
      <p class="small mut" style="margin:4px 0 2px">Mavzu matni (qo'lda yuborish uchun):</p>
      <code id="tstart"></code>
-     <div class="row"><button type="button" class="alt" id="tgptc">ChatGPT havolasini nusxalash</button><button type="button" class="alt" id="tgemc">Gemini havolasini nusxalash</button><a class="btn alt aigpt" href="#" target="_blank" rel="noopener">ChatGPT'da sinash</a></div>
+     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+      <b>QR kodlar — 4 ta versiya</b>
+      <div class="qrg" id="tqr"></div>
+      <div class="row"><button type="button" class="or" id="tqrp">🖨 QR varaqni chop etish</button><span class="small mut">Oq-qora, bitta A4 varaq — doskaga yoki partaga qo'ying.</span></div>
+     </div>
+     <div class="row" style="margin-top:12px"><button type="button" class="alt" id="tgptc">ChatGPT havolasini nusxalash</button><button type="button" class="alt" id="tgemc">Gemini havolasini nusxalash</button><a class="btn alt aigpt" href="#" target="_blank" rel="noopener">ChatGPT'da sinash</a></div>
     </div>
    </div>
   </div>
@@ -274,6 +288,7 @@ td.b{font-weight:800;font-size:16px}
 </section>
 </main>
 
+<div id="qrprint" aria-hidden="true"></div>
 <script src="kuvi-ai/kuvi-ai.js?v=20261221a"></script>
 <script src="ustoz-ai-kor.js?v=20261221a"></script>
 <script>
@@ -485,8 +500,34 @@ td.b{font-weight:800;font-size:16px}
     var gu = linkOf(s).replace("?", "?ai=gpt&"), gm = linkOf(s).replace("?", "?ai=gemini&");
     var ga = document.querySelector("#tlink .aigpt"); if (ga) ga.href = gu;
     $("#tgptv").textContent = gu; $("#tgemv").textContent = gm;
+    qrChiz(s, [
+      ["Sayt (Kuvi AI)", linkOf(s), "Akkauntsiz · ism va guruh yetarli"],
+      ["ChatGPT", gu, "Akkauntsiz ham ishlaydi"],
+      ["Gemini", gm, "Google akkaunti kerak"],
+      ["Claude", ART_URL + "#t-" + (artSlug(s.mavzu) || "mavzu") + "-" + s.kod, "claude.ai akkaunti kerak"]
+    ]);
     function cp(b, t) { b.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = "Nusxalandi ✓"; }, function () {}); }; }
     cp($("#tgptc"), gu); cp($("#tgemc"), gm);
+  }
+  var ART_URL = "https://claude.ai/artifact/X8BZT5WWnEwPEQRtyK1Cb2";
+  function artSlug(t) { t = String(t || "").toLowerCase().replace(/[ʻʼ'’`‘]/g, ""); try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {} return t.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50); }
+  var qrP = null;
+  function qrYuk() {
+    if (window.qrcode) return Promise.resolve();
+    if (!qrP) qrP = new Promise(function (ok) { var srcs = ["vendor/qrcode-1.4.4.min.js", "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"], i = 0;
+      (function next() { if (window.qrcode || i >= srcs.length) return ok(); var e = document.createElement("script"); e.src = srcs[i++]; e.onload = function () { ok(); }; e.onerror = next; document.head.appendChild(e); })(); });
+    return qrP;
+  }
+  function qrSvg(t) { try { var q = window.qrcode(0, "M"); q.addData(unescape(encodeURIComponent(t))); q.make(); return q.createSvgTag(4, 2); } catch (e) { return ""; } }
+  function qrChiz(s, L) {
+    qrYuk().then(function () {
+      var fig = function (x) { return "<figure>" + qrSvg(x[1]) + "<figcaption>" + esc(x[0]) + "<small>" + esc(x[2]) + "</small></figcaption></figure>"; };
+      $("#tqr").innerHTML = L.map(fig).join("");
+      $("#qrprint").innerHTML = "<h1>AI Ustoz: " + esc(s.mavzu) + "</h1><div>" + esc(s.daraja) + (s.kasb ? " · " + esc(s.kasb) : "") + " · kod: <b>" + esc(s.kod) + "</b> · Kuvonch Academy — kuvonch.uz</div>" +
+        "<p style=\"margin:8px 0 0\">QR kodni telefon kamerasi bilan skanerlang, ism-familiya va guruhingizni yozing. 8 bosqich: fikrlash, 3D tasavvur, birliklar, xatoni topish, og'zaki javob, masala, AI savodxonligi, hayotiy masala. Oxirida natija ustozga boradi va sertifikat beriladi.</p>" +
+        '<div class="pg">' + L.map(function (x) { return "<figure>" + qrSvg(x[1]) + "<figcaption>" + esc(x[0]) + "<small>" + esc(x[2]) + "</small></figcaption></figure>"; }).join("") + "</div>";
+    });
+    $("#tqrp").onclick = function () { qrYuk().then(function () { window.print(); }); };
   }
   function starter(s) {
     return "MAVZU: " + s.mavzu + " | DARAJA: " + s.daraja + (s.kasb ? " | YO'NALISH: " + s.kasb : "") + (s.bosqich.length !== ST.length ? " | BOSQICH: " + s.bosqich.map(function (k) { return stOf(k).n; }).join(", ") : "") + (s.izoh ? " | IZOH: " + s.izoh : "") + " | KOD: " + s.kod;
