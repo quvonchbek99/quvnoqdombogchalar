@@ -2770,5 +2770,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki to'la chelak pastga tushib, arqon orqali uni yuqoriga tortdi", "Chunki bo'sh chelak o'z kuchi bilan uchib chiqdi", "Chunki quduqdagi suv uni yuqoriga itarib chiqardi"],
     javob: 0,
     izoh: "Ikki chelak bitta arqon bilan bog'langan: biri pastga tushsa, ikkinchisi yuqoriga chiqadi. Bo'sh chelakning ko'tarilishi uning o'z kuchi emas, bog'liqlik natijasi edi."
+  },
+  {
+    id: "ez-338", mavzu: "odat", sarlavha: "Ot va qamchi",
+    matn: "Ariq bo'yida yashagan dehqonning oti dangasa edi. U har kuni yo'lda sekin yurar, egasi qamchi bilan turtganda esa ancha tez yugurardi. Bir kuni egasi qamchini osib qo'ydi va otga faqat ovoz bilan buyruq berdi. Ot shu paytdan boshlab, qamchi bo'lmasa ham, buyruqqa darhol javob berib, tezroq yura boshladi.",
+    savol: "Ot nega endi qamchisiz ham tez yura boshladi?",
+    variantlar: ["Chunki u qamchi urilishidan qochib, buyruqqa o'z vaqtida javob berishni o'rgandi", "Chunki yo'l endi tekis va osonlashgan edi", "Chunki dehqon unga ko'proq ozuqa bergan edi"],
+    javob: 0,
+    izoh: "Ot oldin qamchidan qo'rqib tez yurardi. Qamchi olib tashlangach ham u buyruqqa darhol javob berishni odat qilib olgan edi. Tashqi majburlash vaqt o'tib ichki odatga aylanishi mumkinligini ko'rsatadi."
   }
 ];
