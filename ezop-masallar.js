@@ -2794,5 +2794,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki enagi bolani unga berish niyatida emas, shunchaki qo'rqitish uchun gapirgan edi", "Chunki bola uni ko'rib qochib ketdi", "Chunki bo'ri o'zi kasal edi"],
     javob: 0,
     izoh: "Enagining so'zlari bolani tinchitish uchun aytilgan edi, haqiqiy va'da emas edi. Bo'ri shunchaki gapga ishonib, o'z ovidan ajraldi. Birovning qo'rqituvchi so'zlarini haqiqat deb qabul qilishdan ehtiyot bo'ling."
+  },
+  {
+    id: "ez-341", mavzu: "mas'uliyat", sarlavha: "Yo'l bo'yidagi tosh",
+    matn: "Yo'l bo'yida katta tosh yotardi, va ko'p odamlar unga qoqilib, qo'llarini tirnab olishardi. Har kim o'tib ketar, lekin hech kim toshni olib tashlashga urinmasdi. Bir kuni bir yo'lovchi \"Bu bizning ishimiz emas\", deb o'tib ketmoqchi bo'ldi. Ammo u to'xtab, yelkasini egdi va toshni yo'l chetiga surib qo'ydi.",
+    savol: "Yo'lovchi nima uchun toshni yo'l chetiga surdi?",
+    variantlar: ["Chunki tosh yo'l o'rtasida turib, odamlarni qoqilib yiqitardi", "Chunki tosh juda qimmatbaho edi va uni sotmoqchi bo'ldi", "Chunki u yo'lda ketayotganlarga tosh otmoqchi edi"],
+    javob: 0,
+    izoh: "Tosh yo'lni to'sib turardi va hamma uchun xavf edi. Yo'lovchi oz mehnat qilib, boshqalarga yo'lni ochib berdi. Kichik mas'uliyat ham ko'pchilikka foyda keltiradi."
   }
 ];
