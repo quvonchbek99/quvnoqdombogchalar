@@ -23,7 +23,7 @@
       (Z && Z.odob ? Z.odob() + "\n\n" : "") + (B.teg || "");
   }
   // Ovozda faqat hisobda adashmaydigan (o'ylab javob beradigan) modellar: biri band bo'lsa keyingisi, hammasi band bo'lsa — serverning o'z tartibi
-  var MIYA = ["groq/openai/gpt-oss-120b", "cfai/@cf/openai/gpt-oss-120b", "groq/openai/gpt-oss-20b"], dam = {};
+  var MIYA = ["groq/openai/gpt-oss-120b", "groq/openai/gpt-oss-20b", "cfai/@cf/openai/gpt-oss-120b"], dam = {};
   function sora(o) {
     if (K.miya && K.miya()) return K.sora(o); // foydalanuvchi AI'ni o'zi tanlagan
     var r = MIYA.filter(function (m) { return !(dam[m] > Date.now()); });
