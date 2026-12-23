@@ -2826,5 +2826,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u muammoni vaqtida hal qilmay, ishni ertaga qoldirib yurdi", "Chunki turnalar bug'doyni o'zi o'rib ketdi", "Chunki bug'doyzor juda kech ekilgan edi"],
     javob: 0,
     izoh: "Kichik muammo darhol hal qilinmasa, u katta zararga aylanadi. Ishni 'ertaga'ga qoldirish mas'uliyatsizlikdir, muammo paydo bo'lganda zudlik bilan harakat qilish kerak."
+  },
+  {
+    id: "ez-345", mavzu: "tayyorgarlik", sarlavha: "Chumchuq va bulbul",
+    matn: "Bahor kunlarida bog'dagi ikki qush – chumchuq va bulbul – bir daraxtda yashardi. Chumchuq har kuni don topib, uyasiga tashib qo'yar, kelgusi kun uchun ham zaxira yig'ardi. Bulbul esa kun bo'yi kuylab, qish haqida o'ylamasdi. Qish kelib, qor yog'ib, yerdagi hamma oziq yashirindi, bulbul esa ochlikdan kuchsizlanib qoldi.",
+    savol: "Chumchuq qishda nega ochlikdan qutulib qoldi?",
+    variantlar: ["Chunki u kelajakdagi qiyinchilikni oldindan o'ylab, zaxira yig'ib qo'ygan edi", "Chunki qish o'sha yili juda iliq keldi", "Chunki bulbul unga o'z uyasidagi donini bergan edi"],
+    javob: 0,
+    izoh: "Chumchuq hozirgi paytda tayyorgarlik ko'rib, qiyin kunlar kelishini hisobga oldi. Bulbul esa faqat hozirgi zavqqa berilib, kelajakni e'tiborsiz qoldirdi. Qiyinchilik kelishidan oldin tayyorgarlik ko'rish aqlli yo'l."
   }
 ];
