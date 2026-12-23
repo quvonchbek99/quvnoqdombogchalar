@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232457d6'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EEn%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito:wght@400;700;800;900&family=Caveat:wght@700&display=swap">
-<link rel="stylesheet" href="assets/en.css">
+<link rel="stylesheet" href="assets/en.css?v=20261223">
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 
 <link rel="canonical" href="https://kuvonch.uz/english/">
@@ -22,74 +22,117 @@
 <meta property="og:url" content="https://kuvonch.uz/english/">
 <meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
 <script src="../ka-fasl.js"></script>
+<style>
+/* 2026-12-23: bosh sahifa menyulari — davom ettirish, sinf tanlagich, so'z darajalari, qidiruvli grammatika */
+.hero{padding:30px 0 14px}
+.davom{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:12px 20px;border-radius:16px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:800;font-size:17px;max-width:100%}
+.davom small{display:block;font-weight:700;font-size:13.5px;opacity:.85}
+.davom:hover{filter:brightness(1.07)}
+.asos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.asos a{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);border-top:4px solid var(--k)}
+.asos a:hover{border-color:var(--k)}
+.asos i{font-style:normal;font-size:34px;line-height:1.1}
+.asos b{font:800 20px var(--disp)}
+.asos span{color:var(--soft);font-size:14.5px;line-height:1.45}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.pan h2{margin:0 0 2px}.pan>p{margin:0 0 14px;color:var(--soft)}
+.zina{display:grid;grid-template-columns:repeat(11,1fr);gap:8px}
+.zina button{min-height:58px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:800 23px/1 var(--disp);cursor:pointer;padding:0}
+.zina button:hover{border-color:var(--acc)}
+.zina button[aria-pressed=true],.gtab button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.tan{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+.tan h3{margin:0;font:800 19px var(--disp)}.tan p{margin:0;color:var(--soft)}
+.tan div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+.kit{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.kit a{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none;text-align:center}
+.kit a:hover{border-color:var(--acc)}
+.kit b{display:block;font:800 24px var(--disp);color:var(--acc)}
+.kit span{font-size:13.5px;color:var(--soft)}
+.gtab{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gtab button{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:9px 13px;font-weight:800;font-size:14.5px;cursor:pointer}
+.gtab button:hover{border-color:var(--acc)}
+.gtab small{opacity:.8;font-weight:700;margin-left:4px}
+#gq{width:100%;min-height:48px}
+.gm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gm a{display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 14px;border-radius:13px;background:var(--bg2);border:1px solid transparent;text-decoration:none;color:var(--ink);line-height:1.3}
+.gm a:hover,.gm a:focus-visible{border-color:var(--acc)}
+.gm b{display:block;font-size:15.5px}.gm small{color:var(--soft);font-size:13.5px}
+.gm em{margin-left:auto;font-style:normal;font-weight:800;color:var(--green);white-space:nowrap}
+.ikki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ikki .btn{margin:12px 6px 0 0}
+.ham{display:grid;gap:8px;margin-top:8px}
+.ham div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.ham b{min-width:150px}.ham span{flex:1 1 260px;color:var(--soft);font-size:14.5px}.ham a{font-weight:700;font-size:14.5px}
+h3.kh{font:800 19px var(--disp);margin:20px 0 4px}
+header.en nav a{padding:7px 9px}
+#sinflar,#ielts,#mods{scroll-margin-top:70px}
+@media (max-width:900px){.asos,.ikki{grid-template-columns:1fr 1fr}.zina{grid-template-columns:repeat(6,1fr)}.kit{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.gm,.ikki{grid-template-columns:1fr}.pan{padding:16px}.asos a{padding:14px}.zina button{min-height:50px;font-size:20px}}
+</style>
 </head>
 <body>
 <header class="en"><div class="wrap">
   <a class="logo" href="index.html"><b>En</b>English</a>
-  <nav>
-    <a href="../">🏠 Kuvonch Academy</a>
-    <a href="../matematika.html">📐 Matematika</a>
-    <a href="index.html" aria-current="page">Bosh sahifa</a>
-    <a href="grammatika.html">Grammatika</a>
-    <a href="sozlar.html">TOG so'zlar</a>
+  <nav aria-label="Ingliz tili bo'limlari">
+    <a href="grammatika.html">📖 Grammatika</a>
+    <a href="sozlar.html">🧠 So'zlar</a>
+    <a href="index.html#sinflar">📘 Darsliklar</a>
     <a href="oyinlar.html">🎮 O'yinlar</a>
     <a href="../viktorina.html?fan=ingliz">⚡ Viktorina</a>
     <a href="index.html#ielts">🎓 IELTS</a>
+    <a href="../">🏠 Kuvonch Academy</a>
   </nav>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
-    <p class="eyebrow">Kuvonch Academy · Ingliz tili</p>
-    <h1>Ingliz tilini <em>tizimli</em> o'rganing</h1>
-    <p class="lead">Grammatika kitobi mavzular bo'yicha modullarga ajratilgan: har birida o'zbekcha tushuntirish, jadval, ovozli misollar va test. So'z boyligi esa TOG usulida — kitob va unitlar bo'yicha kartochkalarda.</p>
-    <div class="chips"><span class="chip" id="cG">📖 — modul</span><span class="chip" id="cQ">✅ — test savoli</span><span class="chip" id="cW">🧠 — so'z</span></div>
+    <h1>Ingliz tili</h1>
+    <p class="lead">Grammatikani o'zbekcha tushuntirish bilan o'rganing, so'z yodlang va darrov testda sinab ko'ring.</p>
+    <a class="davom" id="cont" href="grammatika.html"><span aria-hidden="true">▶</span><span><span id="contT">Birinchi darsdan boshlash</span><small id="contP">Simple Sentence Structure — Sodda gap tuzilishi</small></span></a>
+  </section>
+
+  <section class="blk">
+    <div class="asos">
+      <a href="grammatika.html" style="--k:#5b9dff"><i>📖</i><b>Grammatika</b><span id="cG">Qoida, misol va test</span></a>
+      <a href="sozlar.html" style="--k:#ffb93b"><i>🧠</i><b>So'zlar</b><span id="cW">Kartochka va talaffuz</span></a>
+      <a href="oyinlar.html" style="--k:#ff7aa8"><i>🎮</i><b>O'yinlar</b><span>Gap tuzish, zamonlar, noto'g'ri fe'llar</span></a>
+      <a href="../ai-ustoz.html?rejim=en" style="--k:#4fdca0"><i>🗣</i><b>Kuvi bilan gapirish</b><span>Inglizcha gapiring, Kuvi xatoni tuzatadi</span></a>
+    </div>
+  </section>
+
+  <section class="blk" id="sinflar">
+    <div class="pan"><h2>Maktab darsligi, 1–11-sinf</h2><p>Sinfingizni tanlang.</p>
+      <div class="zina" id="zina"></div><div class="tan" id="tan" aria-live="polite"></div></div>
+  </section>
+
+  <section class="blk">
+    <div class="pan"><h2>So'z darajalari</h2><p>4000 Essential English Words: har kitobda 30 unit, har unitda 20 so'z.</p>
+      <div class="kit" id="kit"></div></div>
   </section>
 
 <div data-fan-viktorina="ingliz" data-root="../"></div>
 <script src="../ka-fan-viktorina.js" defer></script>
-  <section class="blk">
-    <div class="grid">
-      <a class="card" href="grammatika.html"><span class="em">📖</span><h3>Grammatika modullari</h3><p>Oddiy gap tuzilishidan ergash gaplargacha: ot, artikl, olmosh, sifat, ravish, 12 zamon, majhul nisbat, modal fe'llar, predloglar, ko'chirma gap, infinitiv va gerund.</p></a>
-      <a class="card" href="sozlar.html"><span class="em">🧠</span><h3>TOG so'zlar</h3><p>Paul Nation — 4000 Essential English Words: 6 kitob, har birida 30 unit × 20 so'z. Har bir so'z — tarjima, obraz, garmoniya va kulgili manzara bilan.</p></a>
-      <a class="card" href="oyinlar.html"><span class="em">🎮</span><h3>Ingliz tili o'yinlari</h3><p>Gap tuzish, zamonlar vaqt chizig'ida, noto'g'ri fe'llar poygasi va so'z o'yini (rasm, ovoz, harflab yozish) — o'zbekcha tushuntirish bilan.</p></a>
-      <a class="card" href="../viktorina.html?fan=ingliz"><span class="em">⚡</span><h3>Jonli viktorina (sinf bilan)</h3><p>Kahoot uslubida: lug'at A1–C1 (4000 Essential Words), zamonlar, noto'g'ri fe'llar, artikllar. O'quvchilar telefondan QR bilan kiradi, oxirida PDF sertifikat.</p></a>
-      <a class="card" href="grammatika.html" id="cont"><span class="em">▶️</span><h3>Davom ettirish</h3><p id="contP">Oxirgi ochilgan modulingizdan davom eting.</p></a>
-    </div>
+
+  <section class="blk" id="mods">
+    <div class="pan"><h2>Grammatika mavzulari</h2><p>Mavzuni o'zbekcha yoki inglizcha qidiring.</p>
+      <input type="search" id="gq" placeholder="🔎 artikl, ko'plik, Present Perfect, modal…" aria-label="Grammatika mavzusini qidirish" autocomplete="off">
+      <div class="gtab" id="gtab"></div><div class="gm" id="gm"></div>
+      <p class="muted" id="gyoq" hidden>Bunday mavzu topilmadi. Boshqa so'z bilan qidirib ko'ring.</p></div>
   </section>
 
   <section class="blk" id="ielts">
-    <h2>🎓 SAT, IELTS va bepul hamkor platformalar</h2>
-    <div class="grid">
-      <div class="card ext">
-        <span class="em">📝</span><h3>SAT English — Reading &amp; Writing</h3>
-        <p>SAT'ning ingliz tili qismi: 10 ta ko'nikma bo'yicha o'zbekcha darslar, 2 modulli vaqtli sinov imtihoni (27 savoldan), xatolar tahlili va SAT so'zlari.</p>
-        <a class="go" href="../sat-english.html">Boshlash →</a></div>
-      <div class="card">
-        <span class="em">🗣</span><h3>Kuvi — ovozli AI ustoz</h3>
-        <p>Inglizcha gapiring: Kuvi tinglaydi, xatoni tuzatadi, to'g'ri variantni aytadi. IELTS Speaking rejimida taxminiy band ham beradi.</p>
-        <a class="go" href="../ai-ustoz.html?rejim=ielts">IELTS speaking →</a> <a class="go" href="../ai-ustoz.html?rejim=en">Ingliz tili →</a></div>
-      <div class="card ext">
-        <span class="em">🎓</span><h3>IELTS tayyorlov — GoPrep</h3>
-        <p>IELTS imtihoniga tayyorlov platformasi — orzu qilgan ballga tayyorlaning. Hamkor havola, yangi oynada ochiladi.</p>
-        <a class="go" href="https://goprep.gg/uz?ref=solodevs.pro" target="_blank" rel="noopener sponsored">goprep.gg ↗</a></div>
-      <div class="card ext">
-        <span class="em">📚</span><h3>Ibrat Farzandlari</h3>
-        <p>Yoshlar ishlari agentligining bepul loyihasi: chet tillarini o'zbek tili orqali — video darslar, elektron darsliklar va lug'atlar.</p>
-        <a class="go" href="https://ibratfarzandlari.uz/" target="_blank" rel="noopener">Sayt ↗</a>
-        <span class="mini"><a href="https://play.google.com/store/apps/details?id=uz.ibrat.farzandlari" target="_blank" rel="noopener">Google Play</a> · <a href="https://apps.apple.com/uz/app/ibrat-academy/id6447472950" target="_blank" rel="noopener">App Store</a> · <a href="https://t.me/ibratfarzandlari" target="_blank" rel="noopener">Telegram</a></span></div>
-      <div class="card ext">
-        <span class="em">🤖</span><h3>Ustoz AI</h3>
-        <p>14–30 yoshdagi yoshlar uchun 40 dan ortiq zamonaviy kasb va chet tillarini bepul o'rgatuvchi platforma (Yoshlar ishlari agentligi).</p>
-        <a class="go" href="https://onelink.to/txykgw" target="_blank" rel="noopener">Ilova / sayt ↗</a>
-        <span class="mini"><a href="https://t.me/ustozai" target="_blank" rel="noopener">Telegram</a> · <a href="https://youtube.com/@UstozAI" target="_blank" rel="noopener">YouTube</a></span></div>
+    <h2>IELTS va SAT</h2>
+    <div class="ikki">
+      <div class="pan"><h2>🗣 IELTS Speaking</h2><p>Kuvi savol beradi, javobingizni tinglaydi, xatoni tuzatadi va taxminiy ball aytadi.</p><a class="btn pri" href="../ai-ustoz.html?rejim=ielts">Suhbatni boshlash</a></div>
+      <div class="pan"><h2>📝 SAT Reading &amp; Writing</h2><p>10 ta ko'nikma bo'yicha o'zbekcha darslar, vaqtli sinov imtihoni va xatolar tahlili.</p><a class="btn pri" href="../sat-english.html">SAT'ga tayyorlanish</a></div>
     </div>
-    <style>
-      .card.ext{display:flex;flex-direction:column;gap:2px}
-      .card.ext .go{margin-top:12px;align-self:flex-start;text-decoration:none;font-weight:800;color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:6px 12px;font-size:14px}
-      .card.ext .mini{margin-top:8px;font-size:13px;color:var(--soft)}
-      .card.ext .mini a{font-weight:700}
-    </style>
+    <h3 class="kh">Hamkor platformalar</h3>
+    <p class="muted" style="margin:0">Bu havolalar boshqa saytlarda ochiladi.</p>
+    <div class="ham">
+      <div><b>🎓 GoPrep</b><span>IELTS imtihoniga tayyorlov platformasi (hamkor havola).</span><a href="https://goprep.gg/uz?ref=solodevs.pro" target="_blank" rel="noopener sponsored">Sayt ↗</a></div>
+      <div><b>📚 Ibrat Farzandlari</b><span>Chet tillari bo'yicha bepul video darslar va lug'atlar.</span><a href="https://ibratfarzandlari.uz/" target="_blank" rel="noopener">Sayt ↗</a><a href="https://play.google.com/store/apps/details?id=uz.ibrat.farzandlari" target="_blank" rel="noopener">Google Play ↗</a><a href="https://apps.apple.com/uz/app/ibrat-academy/id6447472950" target="_blank" rel="noopener">App Store ↗</a><a href="https://t.me/ibratfarzandlari" target="_blank" rel="noopener">Telegram ↗</a></div>
+      <div><b>🤖 Ustoz AI</b><span>14–30 yoshdagilar uchun bepul kasb va chet tili kurslari.</span><a href="https://onelink.to/txykgw" target="_blank" rel="noopener">Ilova / sayt ↗</a><a href="https://t.me/ustozai" target="_blank" rel="noopener">Telegram ↗</a><a href="https://youtube.com/@UstozAI" target="_blank" rel="noopener">YouTube ↗</a></div>
+    </div>
   </section>
 
   <section class="blk">
@@ -101,11 +144,6 @@
       <div class="step"><b class="l">4</b><b>Takrorlang</b><p>1, 3 va 7 kundan keyin «faqat o'rganilmaganlar» rejimida qayta ko'ring.</p></div>
     </div>
   </section>
-
-  <section class="blk" id="mods">
-    <h2>Grammatika bo'limlari</h2>
-    <div class="grid" id="groups"></div>
-  </section>
 </main>
 
 <footer class="en"><div class="wrap"><span>Kuvonch Academy · English · © <span id="year"></span></span><a href="../">kuvonch.uz</a></div></footer>
@@ -115,19 +153,45 @@
 <script src="assets/words-index.js"></script>
 <script>
 (function(){
-  var M = window.EN_GRAMMAR_INDEX || [], B = window.EN_BOOKS || [], E = window.EN, esc = E.esc;
-  document.getElementById("cG").textContent = "📖 " + M.length + " ta modul";
-  document.getElementById("cQ").textContent = "✅ " + M.reduce(function(s,m){ return s + (m.q||0); }, 0) + " ta test savoli";
-  document.getElementById("cW").textContent = "🧠 " + B.reduce(function(s,b){ return s + b.words; }, 0) + " ta so'z";
+  var M = window.EN_GRAMMAR_INDEX || [], B = window.EN_BOOKS || [], E = window.EN, esc = E.esc, D = document;
+  // [sinf, sahifa, viktorina mavzulari, savollar soni]
+  var S = [[1,"ingliz-tili-1.html","engm1,engm2,engm3,engm4,engm5,engm6,engm7,engm8,engm9,engm10,engm11,engm12,engm13,engm14,engm15,engm16,engm17,engm18,engm19,engm20,engm21,engm22,engm23,engm24,engm25,engm26,engm27",216],[2,"ingliz-tili-2.html","enbm1,enbm2,enbm3,enbm4,enbm5,enbm6,enbm7,enbm8,enbm9,enbm10,enbm11,enbm12,enbm13,enbm14,enbm15,enbm16,enbm17,enbm18,enbm19,enbm20,enbm21",168],[3,"ingliz-tili-3.html","endm1,endm2,endm3,endm4,endm5,endm6,endm7,endm8,endm9,endm10,endm11,endm12,endm13,endm14,endm15,endm16,endm17,endm18,endm19,endm20,endm21,endm22,endm23,endm24,endm25,endm26,endm27",216],[4,"ingliz-tili-4.html","enem1,enem2,enem3,enem4,enem5,enem6,enem7,enem8,enem9,enem10,enem11,enem12,enem13,enem14,enem15,enem16,enem17,enem18,enem19",152],[5,"ingliz-tili-5.html","enfm1,enfm2,enfm3,enfm4,enfm5,enfm6,enfm7,enfm8,enfm9,enfm10,enfm11,enfm12,enfm13,enfm14,enfm15,enfm16,enfm17,enfm18",144],[6,"ingliz-tili-6.html","enhm1,enhm2,enhm3,enhm4,enhm5,enhm6,enhm7,enhm8,enhm9,enhm10,enhm11,enhm12,enhm13,enhm14,enhm15,enhm16,enhm17",136],[7,"ingliz-tili-7.html","enim1,enim2,enim3,enim4,enim5,enim6,enim7,enim8,enim9,enim10,enim11,enim12,enim13",104],[8,"ingliz-tili-8.html","enjm1,enjm2,enjm3,enjm4,enjm5,enjm6,enjm7,enjm8,enjm9,enjm10",80],[9,"ingliz-tili-9.html","enkm1,enkm2,enkm3,enkm4,enkm5,enkm6,enkm7,enkm8,enkm9,enkm10,enkm11,enkm12,enkm13,enkm14,enkm15",120],[10,"ingliz-tili-10.html","inkm1,inkm2,inkm3,inkm4,inkm5,inkm6,inkm7,inkm8,inkm9,inkm10",80],[11,"ingliz-tili-11.html","inlm1,inlm2,inlm3,inlm4,inlm5,inlm6,inlm7,inlm8,inlm9,inlm10,inlm11,inlm12",96]];
+  function $(i){ return D.getElementById(i); }
+  function tek(s){ return String(s).toLowerCase().replace(/[ʻʼ‘’`]/g, "'"); }
+  $("cG").textContent = M.length + " mavzu, " + M.reduce(function(s,m){ return s + (m.q||0); }, 0) + " test savoli";
+  $("cW").textContent = B.reduce(function(s,b){ return s + b.words; }, 0) + " so'z: kartochka, talaffuz, test";
   var last = E.load("glast", ""), lm = M.filter(function(m){ return m.id === last; })[0];
-  if (lm) { document.getElementById("cont").href = "grammatika.html#" + lm.id; document.getElementById("contP").textContent = lm.en + " — " + lm.uz; }
-  var done = E.load("gdone", {}), groups = [];
-  M.forEach(function(m){ var g = groups.filter(function(x){ return x.n === m.group; })[0]; if (!g) { g = { n: m.group, m: [] }; groups.push(g); } g.m.push(m); });
-  document.getElementById("groups").innerHTML = groups.map(function(g){
-    var d = g.m.filter(function(m){ return done[m.id]; }).length;
-    return '<div class="card"><h3 style="margin-top:0">' + esc(g.n) + '</h3><p>' + d + ' / ' + g.m.length + ' modul o\'zlashtirildi</p><ul style="margin:10px 0 0;padding-left:18px;font-size:14.5px">' +
-      g.m.map(function(m){ return '<li><a href="grammatika.html#' + m.id + '">' + esc(m.en) + '</a>' + (done[m.id] ? ' ✓' : '') + '</li>'; }).join("") + '</ul></div>';
-  }).join("");
+  if (lm) { $("cont").href = "grammatika.html#" + lm.id; $("contT").textContent = "Davom ettirish"; $("contP").textContent = lm.en + " — " + lm.uz; }
+  else if (M[0]) $("cont").href = "grammatika.html#" + M[0].id;
+
+  // sinf tanlagich
+  $("zina").innerHTML = S.map(function(s){ return '<button type="button" data-g="' + s[0] + '" aria-label="' + s[0] + '-sinf">' + s[0] + "</button>"; }).join("");
+  function sinf(g){
+    var s = S.filter(function(x){ return x[0] === +g; })[0] || S[4];
+    Array.prototype.forEach.call($("zina").children, function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-g") === s[0])); });
+    $("tan").innerHTML = "<div><h3>" + s[0] + "-sinf ingliz tili</h3><p>" + s[2].split(",").length + " mavzu, " + s[3] + ' savol</p></div><div><a class="btn pri" href="../' + s[1] + '">📘 Darslikni ochish</a><a class="btn" href="../viktorina.html?mavzu=' + s[2] + '">⚡ Viktorina</a></div>';
+  }
+  $("zina").onclick = function(e){ var b = e.target.closest("button"); if (b) { sinf(b.getAttribute("data-g")); E.save("sinf", +b.getAttribute("data-g")); } };
+  sinf(E.load("sinf", 5));
+
+  // so'z kitoblari: bosilganda o'sha kitob ochiladi
+  $("kit").innerHTML = B.map(function(b){ return '<a href="sozlar.html" data-b="' + b.b + '"><b>' + esc(b.lv) + "</b><span>" + b.b + "-kitob, " + b.words + " so'z</span></a>"; }).join("");
+  $("kit").onclick = function(e){ var a = e.target.closest("a"); if (!a) return; var b = +a.getAttribute("data-b"), w = E.load("wstate", {}) || {}; if (w.b !== b) { w.b = b; w.u = 1; E.save("wstate", w); } };
+
+  // grammatika: guruhlar + qidiruv
+  var done = E.load("gdone", {}), G = [], cur;
+  M.forEach(function(m){ var g = G.filter(function(x){ return x.n === m.group; })[0]; if (!g) G.push(g = { n: m.group, m: [] }); g.m.push(m); });
+  cur = lm ? lm.group : (G[0] || {}).n;
+  function chiz(){
+    var q = tek($("gq").value.trim()), L = M.filter(function(m){ return q ? tek(m.en + " " + m.uz + " " + m.group).indexOf(q) > -1 : m.group === cur; });
+    $("gtab").innerHTML = G.map(function(g){ var d = g.m.filter(function(m){ return done[m.id]; }).length; return '<button type="button" data-n="' + esc(g.n) + '" aria-pressed="' + (!q && g.n === cur) + '">' + esc(g.n) + "<small>" + (d ? d + "/" : "") + g.m.length + "</small></button>"; }).join("");
+    $("gm").innerHTML = L.map(function(m){ return '<a href="grammatika.html#' + m.id + '"><span><b>' + esc(m.uz) + "</b><small>" + esc(m.en) + "</small></span>" + (done[m.id] ? "<em>✓</em>" : "") + "</a>"; }).join("");
+    $("gyoq").hidden = L.length > 0;
+  }
+  $("gtab").onclick = function(e){ var b = e.target.closest("button"); if (b) { cur = b.getAttribute("data-n"); $("gq").value = ""; chiz(); var y = Array.prototype.filter.call($("gtab").children, function(x){ return x.getAttribute("data-n") === cur; })[0]; if (y) y.focus(); } };
+  $("gq").addEventListener("input", chiz);
+  chiz();
+  $("year").textContent = new Date().getFullYear();
 })();
 </script>
 <script async src="../statistika.js"></script>

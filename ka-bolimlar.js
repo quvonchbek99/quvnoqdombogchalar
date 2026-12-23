@@ -143,6 +143,7 @@
     {"k": "algebraj", "nom": "➗ 9-sinf algebra", "guruh": "➗ 9-sinf Algebra", "p": "alj", "g": "ALG9", "f": ["algebra-9-1.js"], "sahifa": "algebra-9.html"},
     {"k": "biologiyaj", "nom": "🧬 9-sinf biologiya", "guruh": "🧬 9-sinf Biologiya", "p": "bij", "g": "BIO9", "f": ["biologiya-9-1.js"], "sahifa": "biologiya-9.html"},
     {"k": "kimyoj", "nom": "🧪 9-sinf kimyo", "guruh": "🧪 9-sinf Kimyo", "p": "kmj", "g": "KM9", "f": ["kimyo-9-1.js"], "sahifa": "kimyo-9.html"},
+    {"k": "geografiyah", "nom": "🌍 8-sinf geografiya", "guruh": "🌍 8-sinf Geografiya", "p": "geh", "g": "GEO8", "f": ["geografiya-8-1.js"], "sahifa": "geografiya-8.html"},
     {"k": "geografiyaj", "nom": "🌍 9-sinf geografiya", "guruh": "🌍 9-sinf Geografiya", "p": "gej", "g": "GEO9", "f": ["geografiya-9-1.js"], "sahifa": "geografiya-9.html"},
     {"k": "adabiyotj", "nom": "📖 9-sinf adabiyot", "guruh": "📖 9-sinf Adabiyot", "p": "adj", "g": "ADB9", "f": ["adabiyot-9-1.js"], "sahifa": "adabiyot-9.html"},
     {"k": "chizmaj", "nom": "📐 9-sinf chizmachilik", "guruh": "📐 9-sinf Chizmachilik", "p": "chj", "g": "CHZ9", "f": ["chizmachilik-9-1.js"], "sahifa": "chizmachilik-9.html"},
@@ -159,6 +160,7 @@
     {"k": "dinlark", "nom": "🕊️ 10-sinf Dunyo dinlari tarixi", "guruh": "🕊️ 10-sinf Dunyo dinlari tarixi", "p": "dnk", "g": "DIN10", "f": ["dunyo-dinlari-10-1.js"], "sahifa": "dunyo-dinlari-10.html"},
     {"k": "fizikak", "nom": "⚡ 10-sinf Fizika", "guruh": "⚡ 10-sinf Fizika", "p": "fzk", "g": "FIZ10", "f": ["fizika-10-1.js"], "sahifa": "fizika-10.html"},
     {"k": "geografiyak", "nom": "🌍 10-sinf Geografiya", "guruh": "🌍 10-sinf Geografiya", "p": "gek", "g": "GEO10", "f": ["geografiya-10-1.js"], "sahifa": "geografiya-10.html"},
+    {"k": "geografiyal", "nom": "🌍 11-sinf geografiya", "guruh": "🌍 11-sinf Geografiya", "p": "gel", "g": "GEO11", "f": ["geografiya-11-1.js"], "sahifa": "geografiya-11.html"},
     {"k": "geometriyak", "nom": "📐 10-sinf Geometriya", "guruh": "📐 10-sinf Geometriya", "p": "gmk", "g": "GM10", "f": ["geometriya-10-1.js"], "sahifa": "geometriya-10.html"},
     {"k": "huquqk", "nom": "⚖️ 10-sinf Huquq", "guruh": "⚖️ 10-sinf Huquq", "p": "hqk", "g": "HQ10", "f": ["huquq-10-1.js"], "sahifa": "huquq-10.html"},
     {"k": "informatikak", "nom": "💻 10-sinf Informatika", "guruh": "💻 10-sinf Informatika", "p": "itk", "g": "INF10", "f": ["informatika-10-1.js"], "sahifa": "informatika-10.html"},
@@ -2743,6 +2745,24 @@
       ["kmjm15","9-sinf kimyo · 36–37-§ O‘zbekistonda metallurgiya. Cho‘yan va po‘lat",8],
       ["kmjm16","9-sinf kimyo · 38–41-§ Kimyoviy ishlab chiqarish, ekologiya va davriy qonun ahamiyati",8]
     ],
+    "geografiyah": [
+      ["gehm1","8-sinf geografiya · 1-modul O‘zbekistonning geografik o‘rni",8],
+      ["gehm2","8-sinf geografiya · 2-modul Ma’muriy-hududiy tuzilishi",8],
+      ["gehm3","8-sinf geografiya · 3-modul Aholi soni, tarkibi va joylashishi",8],
+      ["gehm4","8-sinf geografiya · 4-modul Urbanizatsiya va mehnat resurslari",8],
+      ["gehm5","8-sinf geografiya · 5-modul Tabiiy resurslar va foydali qazilmalar",8],
+      ["gehm6","8-sinf geografiya · 6-modul Yoqilg‘i-energetika majmuasi",8],
+      ["gehm7","8-sinf geografiya · 7-modul Metallurgiya, mashinasozlik va kimyo",8],
+      ["gehm8","8-sinf geografiya · 8-modul Qishloq xo‘jaligi",8],
+      ["gehm9","8-sinf geografiya · 9-modul Yengil va oziq-ovqat sanoati",8],
+      ["gehm10","8-sinf geografiya · 10-modul Transport geografiyasi",8],
+      ["gehm11","8-sinf geografiya · 11-modul Xizmat ko‘rsatish, turizm va tashqi aloqalar",8],
+      ["gehm12","8-sinf geografiya · 12-modul Toshkent va Mirzacho‘l iqtisodiy rayonlari",8],
+      ["gehm13","8-sinf geografiya · 13-modul Farg‘ona iqtisodiy rayoni",8],
+      ["gehm14","8-sinf geografiya · 14-modul Zarafshon iqtisodiy rayoni",8],
+      ["gehm15","8-sinf geografiya · 15-modul Janubiy iqtisodiy rayon",8],
+      ["gehm16","8-sinf geografiya · 16-modul Quyi Amudaryo iqtisodiy rayoni",8]
+    ],
     "geografiyaj": [
       ["gejm1","9-sinf geografiya · 1–3-§ Jahonning siyosiy xaritasi va davlat tuzilishi",8],
       ["gejm2","9-sinf geografiya · 4–6-§ Tabiiy resurslar va mineral resurslar geografiyasi",8],
@@ -2999,6 +3019,20 @@
       ["gekm17","10-sinf Geografiya · 49–53-§ Afrika: JAR, Nigeriya, Misr",8],
       ["gekm18","10-sinf Geografiya · 54, 58–59-§ Avstraliya, Kanada va Braziliya",8],
       ["gekm19","10-sinf Geografiya · 55–57-§ Amerika Qo‘shma Shtatlari",8]
+    ],
+    "geografiyal": [
+      ["gelm1","11-sinf geografiya · 1-modul Geografiya fani, tarmoqlari va usullari",8],
+      ["gelm2","11-sinf geografiya · 2-modul Xarita, masshtab va o‘lchash masalalari",8],
+      ["gelm3","11-sinf geografiya · 3-modul Koordinatalar va vaqt masalalari",8],
+      ["gelm4","11-sinf geografiya · 4-modul Yerning harakatlari va oqibatlari",8],
+      ["gelm5","11-sinf geografiya · 5-modul Litosfera va relyef",8],
+      ["gelm6","11-sinf geografiya · 6-modul Atmosfera va iqlim",8],
+      ["gelm7","11-sinf geografiya · 7-modul Gidrosfera va suv resurslari",8],
+      ["gelm8","11-sinf geografiya · 8-modul Geografik qobiq va tabiat zonalari",8],
+      ["gelm9","11-sinf geografiya · 9-modul Jahon aholisi va demografik masalalar",8],
+      ["gelm10","11-sinf geografiya · 10-modul Jahon xo‘jaligi",8],
+      ["gelm11","11-sinf geografiya · 11-modul Global muammolar",8],
+      ["gelm12","11-sinf geografiya · 12-modul O‘rta Osiyo va O‘zbekiston: umumiy takrorlash",8]
     ],
     "geometriyak": [
       ["gmkm1","10-sinf Geometriya · 1-mavzu Geometriyaning mantiqiy tuzilishi",8],
@@ -4254,7 +4288,7 @@
       ["egp101","Ingliz grammatikasi · Sodda gap tuzilishi",10],
       ["egp102","Ingliz grammatikasi · Ot turlari va jins",10],
       ["egp103","Ingliz grammatikasi · Otlarning ko'plik shakli: asosiy qoidalar",10],
-      ["egp104","Ingliz grammatikasi · Otlarning ko'plik shakli: noqonuniy va maxsus shakllar",10],
+      ["egp104","Ingliz grammatikasi · Otlarning ko'plik shakli: noto'g'ri va maxsus shakllar",10],
       ["egp105","Ingliz grammatikasi · Sanaladigan va sanalmaydigan otlar",10],
       ["egp106","Ingliz grammatikasi · Egalik shakli",10],
       ["egp107","Ingliz grammatikasi · Jamlovchi otlar",8],
@@ -4467,6 +4501,13 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // asosiy fan kaliti -> shu fanning sinf bo'limlari kalitlari (matematika alohida rejim — bu yerda yo'q)
+  var ASOSIY = {
+    ingliz: /^(ingliz[a-z]|grammatika)$/, rus: /^(rustili[a-z]|rusdars)$/, fizika: /^fizika[a-z]$/, kimyo: /^kimyo[a-z]$/, biologiya: /^biologiya[a-z]$/, geografiya: /^geografiya[a-z]$/,
+    tarix: /^(tarix|jahon|uztarix)[a-z]$/, informatika: /^informatika[a-z]$/, ona: /^(alifbe|onatili|ozbek)[a-z]$/, adabiyot: /^adabiyot[a-z]$/, huquq: /^(huquq[a-z]|umidahuquq)$/,
+    iqtisod: /^(iqtisod|tadbirkorlik)[a-z]$/, astronomiya: /^astronomiya[a-z]$/, chizma: /^chizma[a-z]$/, tarbiya: /^(tarbiya[a-z]|sinftarbiya|odob[a-z])$/, chqbt: /^chaqiruv[a-z]$/, sport: /^jismoniy[a-z]$/
+  };
+
   /* ---- katalogga qo'shish: TOPICS [[id, nom, guruh]], GROUPS [nom], FANS [[kalit, nom, [guruhlar]]] ---- */
   function apply(TOPICS, GROUPS, FANS) {
     if (!TOPICS || TOPICS.__kaBolim) return;
@@ -4477,6 +4518,13 @@
       var gi = GROUPS.length; GROUPS.push(m.guruh || m.nom);
       FANS.push([m.k, m.nom, [gi]]);
       list.forEach(function (t) { TOPICS.push([t[0], t[1], gi]); });
+    });
+    // 📚 asosiy fan tugmasi («🌍 Geografiya», «⚛️ Fizika» …) shu fanning barcha sinf bo'limlarini ham ochadi (1-sinfdan 11-sinfgacha tartibda)
+    FANS.forEach(function (f) {
+      var re = ASOSIY[f[0]]; if (!re || !f[2]) return;
+      var add = [];
+      FANS.forEach(function (x) { if (x !== f && x[2] && re.test(x[0])) x[2].forEach(function (g) { if (f[2].indexOf(g) < 0 && add.indexOf(g) < 0) add.push(g); }); });
+      f[2] = f[2].concat(add);
     });
   }
 
