@@ -259,8 +259,7 @@ function procView(){var k=0;
   '<p class="note">Xavfsizlik: LiPo batareyani qarovsiz zaryadlamang; propellerli dronni odamlar yaqinida sinamang; sozlashni doim propellersiz bajaring.</p>'}
 function modesView(){
   return '<h3 style="margin:8px 0">✈️ Uchish rejimlari</h3><p class="note">Rejim FC stik buyrug\'ini qanday tushunishini belgilaydi. Pultdagi AUX kalitga biriktiriladi (Betaflight/INAV: Modes bo\'limi).</p>'+
-  '<div class="more" style="margin:6px 0 16px"><button type="button" data-sim="angle">▶ Simulyatorda uchish — Angle</button> <button type="button" data-sim="acro">▶ Simulyatorda uchish — Acro</button> <a href="fpv-simulyator.html" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;margin-left:8px">↗ Simulyatorni alohida ochish</a></div><div id="simbox"></div>'+
-  '<div class="grid">'+B.modes.map(function(m){return '<article class="dev"><div class="bd"><h3>'+m.e+' '+esc(m.n)+'</h3><p>'+esc(m.d)+'</p><p><i>Kerakli datchiklar:</i> '+esc(m.sen)+'</p><p><i>Kim uchun:</i> '+esc(m.kim)+'</p><p><i>Proshivkada:</i> '+esc(m.fw)+'</p>'+(m.sim?'<p><button type="button" data-sim="'+m.sim+'" style="font-family:inherit;font-weight:700;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--teal);color:#081019">▶ Simulyatorda sinash</button></p>':'')+'</div></article>'}).join('')+'</div>'}
+  '<div class="grid">'+B.modes.map(function(m){return '<article class="dev"><div class="bd"><h3>'+m.e+' '+esc(m.n)+'</h3><p>'+esc(m.d)+'</p><p><i>Kerakli datchiklar:</i> '+esc(m.sen)+'</p><p><i>Kim uchun:</i> '+esc(m.kim)+'</p><p><i>Proshivkada:</i> '+esc(m.fw)+'</p>'+'</div></article>'}).join('')+'</div>'}
 function glossView(){var L=GLOSS.filter(function(r){return !term||has(r[0]+' '+r[1])});
   return '<p class="note">'+L.length+' ta atama</p><div class="tw"><table><tr><th>Atama</th><th>Izohi</th></tr>'+L.map(function(r){return '<tr><td><b>'+hl(r[0])+'</b></td><td>'+hl(r[1])+'</td></tr>'}).join('')+'</table></div>'}
 var TN={c:'🔲 Mikrosxemalar',b:'🟩 Mikroplatalar',a:'📡 Aloqa',l:'🧠 Ishlash logikasi',w:'🔌 Ulanish',y:'🛠 Jarayonlar',r:'✈️ Uchish rejimlari',g:'📖 Atamalar',h:'🔗 Gibridlar',p:'🧰 Loyiha'};
@@ -300,8 +299,7 @@ function render(){
   if(tab==='l'&&!term)bindMix();
 }
 function setTab(t){var b=document.querySelector('#tabs button[data-t="'+t+'"]');if(!b)return;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x===b)});tab=t;shown=24;render();if(tab==='k')bindCalc()}
-out.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){var q=document.getElementById('q');q.value='';term='';setTab(g.dataset.go);return}
-  var sb=e.target.closest('[data-sim]');if(sb){var box=document.getElementById('simbox');box.innerHTML='<iframe src="fpv-simulyator.html?rejim='+sb.dataset.sim+'" title="FPV simulyator" allow="fullscreen; gamepad" style="width:100%;height:72vh;min-height:480px;border:1px solid var(--line);border-radius:16px;margin:0 0 16px;background:#000"></iframe>';box.scrollIntoView({behavior:'smooth',block:'start'})}});
+out.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){var q=document.getElementById('q');q.value='';term='';setTab(g.dataset.go);return}});
 out.addEventListener('click',function(e){var im=e.target.closest('.im');if(!im||e.target.closest('a'))return;var d=im.__d;if(!d)return;
   var i=im.querySelector('img');document.getElementById('lbi').innerHTML=(i?'<img src="'+i.src+'" alt="">':'')+'<div style="background:#0a1030">'+drawOf(d)+'</div>';
   document.getElementById('lbc').textContent='№'+d.n+' '+d.name+(i?' — foto (Wikimedia Commons) va chizma':' — chizma');document.getElementById('lb').classList.add('on')});
@@ -325,8 +323,7 @@ window.KUVI_KONTEKST=function(){
     'MIKROSXEMALAR: '+D.chips.map(function(d){return d.name+' ('+pkgOf(d.name)[pkgOf(d.name).length-1]+'; '+d.p+')'}).join('; '),
     'MIKROPLATALAR: '+D.boards.map(function(d){return d.name}).join(', '),
     'ALOQA: '+D.comm.map(function(d){return d.name}).join(', '),
-    'Loyiha: F405 + ELRS 915 (Matek F405-WTE, GEPRC M10 GPS, BetaFPV ELRS Nano 915 RX, Radiomaster Pocket + Ranger Nano 900, 2S LiPo); DW2631R2-GPS-7.4 zavod platasi o\'rniga.',
-    'Saytda FPV simulyator bor: fpv-simulyator.html (Angle/Acro rejimlari).'];
+    'Loyiha: F405 + ELRS 915 (Matek F405-WTE, GEPRC M10 GPS, BetaFPV ELRS Nano 915 RX, Radiomaster Pocket + Ranger Nano 900, 2S LiPo); DW2631R2-GPS-7.4 zavod platasi o\'rniga.'];
   return t.join('\n')};
 
 /* ---------- 3D dron ---------- */

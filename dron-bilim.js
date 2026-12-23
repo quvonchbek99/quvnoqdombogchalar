@@ -72,7 +72,7 @@ window.DRON_BILIM = {
       ["Propellersiz sinov", "Arm qiling, gaz bilan motorlar tekis aylanishini, og'dirganda to'g'ri motorlar javob berishini kuzating.", "—"],
       ["Propeller o'rnatish", "Propeller yo'nalishi motor aylanishiga mos bo'lsin (Props in / Props out). Gaykani mahkam torting.", "Propeller"],
       ["Hover sinovi", "Ochiq, odamsiz joyda, past balandlikda 10–20 s osilib turing. Tebranish, issiqlik, g'alati tovushni tekshiring.", "Batareya"],
-      ["Simulyator", "Haqiqiy uchishdan oldin simulyatorda kamida bir necha soat mashq qiling — dron sinmaydi.", "Saytdagi FPV simulyator"]
+      ["Simulyator", "Haqiqiy uchishdan oldin simulyatorda kamida bir necha soat mashq qiling — dron sinmaydi.", "Kompyuter yoki telefondagi FPV simulyator"]
     ]},
     { b: "7. Uchish", s: [
       ["Uchishdan oldin", "Batareya to'liq zaryadlangan, propellerlar butun, vintlar mahkam, pult yoqilgan (avval pult, keyin dron!).", "Tekshiruv ro'yxati"],
