@@ -2810,5 +2810,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki suv parisi o'tinchidan oltin uchun pul so'ragan edi", "Chunki o'tinchi halol bo'lib, boshqaning narsasini olishdan bosh tortgan edi", "Chunki o'tinchi daryoda suzishni bilmasdi"],
     javob: 1,
     izoh: "O'tinchi o'zining emas narsani olmadi, shuning uchun halolligi mukofotlandi. Masal halollik va o'z narsasini boshqanikidan ajrata olishning qadrini eslatadi."
+  },
+  {
+    id: "ez-343", mavzu: "ahloq", sarlavha: "Eshak va chigirtka",
+    matn: "Yashil o'tloqda bir eshak to'yguncha o't yeb yurardi. Bir kuni yonidagi chigirtkaning xushovoz sayrashini eshitib, uning nima bilan oziqlanishini so'radi. Chigirtka \"Men faqat shudring ichaman\", dedi. Eshak o'zining mazali o'tini tashlab, kun bo'yi shudring izlab yurdi, ammo bu bilan qorni to'ymadi. Oxiri ochlikdan holsizlanib, o'tloqqa qaytib borishga ham kuchi qolmadi.",
+    savol: "Eshak nima uchun ochlikdan holsizlandi?",
+    variantlar: ["Chunki u o'zining to'yimli o'tini tashlab, boshqaning ovqatini taqlid qildi", "Chunki o'tloqda o't qolmagan edi", "Chunki chigirtka uni o'tloqdan haydab chiqardi"],
+    javob: 0,
+    izoh: "Eshak o'z ehtiyojini va o'z ozuqasini bilmay, boshqaning yashash usulini ko'r-ko'rona taqlid qildi. Har bir jonzotning ozuqasi o'ziga xos, shuning uchun boshqaning odatini o'z holatingizga tekshirmasdan qabul qilmang."
   }
 ];
