@@ -155,15 +155,15 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 </div>
 
 <script src="ka-kuvi.js?v=20261217d"></script>
-<script src="ka-ai.js?v=20261217a"></script>
+<script src="ka-ai.js?v=20261223a"></script>
 <script>if (window.kaAI && kaAI.kuchTugma) kaAI.kuchTugma(document.getElementById("ovozKuch"));</script>
 <script src="ka-kulgi.js?v=20261217c"></script>
 <script>if (window.kaKulgi) kaKulgi.tugma(document.getElementById("hazilT"));</script>
 <script src="kuvi-ai/agentlar.js?v=20261217d"></script>
 <script src="kuvi-ai/sozlar.js?v=20261217d"></script>
 <script src="kuvi-ai/shevalar.js?v=20261208"></script>
-<script src="kuvi-ai/kuvi-ai.js?v=20261220a"></script>
-<script src="kuvi-ai/suhbat.js?v=20261217b"></script>
+<script src="kuvi-ai/kuvi-ai.js?v=20261223a"></script>
+<script src="kuvi-ai/suhbat.js?v=20261223a"></script>
 <script>
 (function () {
   "use strict";
@@ -268,7 +268,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
     xabarlar.push({ role: "user", content: t });
     var oxirgi = "", mood = "";
     return (o.tizim ? KuviSuhbat.sora : K.sora)({
-      tizim: tizim, xabarlar: xabarlar, fikrlash: lv, signal: ctrl && ctrl.signal, rasm: rs, tur: !o.tizim,
+      tizim: tizim, xabarlar: xabarlar, fikrlash: lv, signal: ctrl && ctrl.signal, rasm: rs, tur: !o.tizim, darslik: o.tizim ? false : undefined,
       onFikr: function (f) { if (panel) panel.yangila(f); },
       onJavob: function (j) { var x = K.teg(j); if (x.mood && x.mood !== mood) { mood = x.mood; setFace(mood); } oxirgi = x.t; if (panel && x.t) panel.yigil(); K.chiz(ans, x.t || " "); if (o.onMatn && x.t) o.onMatn(x.t.replace(/^\s+/, ""), x.mood); }
     }).then(function (r) {

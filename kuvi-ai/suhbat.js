@@ -29,7 +29,7 @@
     var r = MIYA.filter(function (m) { return !(dam[m] > Date.now()); });
     function keyingi() {
       var m = r.shift(); if (!m) return K.sora(o);
-      return K.sora(Object.assign({}, o, { model: m, effort: "low", fikrlash: 1, max: 1500 }))["catch"](function (e) { if (e && e.name === "AbortError") throw e; dam[m] = Date.now() + 300000; return keyingi(); });
+      return K.sora(Object.assign({}, o, { model: m, effort: "low", fikrlash: 0, fikr: true, max: 1500, kut: 8000 }))["catch"](function (e) { if (e && e.name === "AbortError") throw e; dam[m] = Date.now() + 300000; return keyingi(); });
     }
     return keyingi();
   }
@@ -55,8 +55,7 @@
   function tingla() {
     if (!S) return; toxtat(); var my = S.nav; hol("tingla"); yuz("happy");
     K.tingla({
-      avto: true, til: til(), oqim: S.oqim,
-      onOqim: function (st) { if (S) S.oqim = st; else st.getTracks().forEach(function (t) { t.stop(); }); },
+      avto: true, til: til(), jimlik: 1000,
       onDaraja: function (v) { if (S && S.nav === my) el.style.setProperty("--o", v.toFixed(2)); },
       onTugadi: function () { if (S && S.nav === my) hol("tani"); },
       onMatn: function (t) {
@@ -90,7 +89,6 @@
   function bos() { if (!S) return; if (S.hol === "tingla") { if (S.mik) S.mik.toxtat(); } else if (S.hol !== "tani") tingla(); }
   function yop() {
     if (!S) return; toxtat(); var s = S; S = null;
-    if (s.oqim) s.oqim.getTracks().forEach(function (t) { t.stop(); });
     if (window.kaAI && kaAI.recording) kaAI.recording(false);
     if (s.lock) try { s.lock.release(); } catch (e) {}
     D.removeEventListener("keydown", tugma); D.removeEventListener("visibilitychange", yashir); if (el && el.parentNode) el.parentNode.removeChild(el); el = null;

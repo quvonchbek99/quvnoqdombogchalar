@@ -90,3 +90,10 @@ masala yechimi «Berilgan → Yechish → Tekshirish → Javob (\boxed)» tuzilm
 - Nutq → matn: `KuviAI.tani(blob, til)` avval Azure `/stt` (WAV 16 kHz), xato bo'lsa Groq `/gstt`. O'zbekchani Groq Whisper yomon yozadi.
 - `KuviAI.ovozchi()` — uzun matnni bo'lib, navbat bilan o'qiydi (`/tts` bitta so'rovda 600 belgigacha o'qiydi).
 - Groq'da gpt-oss-120b kunlik limiti tugasa server qwen3.8-27b ga o'tadi — u o'ylamasdan javob berib, hisobda adashadi. Suhbat shuning uchun `KuviSuhbat.sora` orqali avval gpt-oss modellarini (Groq, Cloudflare) sinaydi.
+
+## Ovoz va qotish (2026-12-23)
+
+- Mikrofon oqimi har tinglashdan keyin TO'XTATILADI. Ochiq qolsa telefon «qo'ng'iroq» rejimida turadi va Kuvi ovozi past, bo'g'iq chiqadi.
+- `/chat`, `/tts`, `/stt`, `/gstt` so'rovlari `qorovul()` / `olib()` orqali: javob kelmasa uziladi va zaxiraga o'tiladi. Yalang'och `fetch` yozma.
+- `chiz()` faqat o'zgargan bloklarni almashtiradi, oqim esa siyrak chiziladi (`chiqSekin`): uzun formulali javob telefonni qotirmasin.
+- Ovoz sur'ati: o'zbekcha `rate: 15` (kuvi-ai.js `ovozchi`, ka-ai.js `azTTS`); standart balandlik 2× (`ka.ovoz.kuch`). Azure F0: butun saytga daqiqasiga 20 ta `/tts`.
