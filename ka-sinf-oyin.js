@@ -173,7 +173,7 @@
     var fq = (/[?&]fan=([a-z]+)/i.exec(location.search) || [])[1];
     if (fq && FANS.some(function (f) { return f[0] === fq; })) fan = fq;
     el.innerHTML =
-      '<div class="ks-fans" role="toolbar" aria-label="Fanlar">' + FANS.filter(function (f) { return !(po.noOpen && f[0] === "bz"); }).map(function (f) { return '<button type="button" data-f="' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" +
+      '<div class="ks-fans" role="toolbar" aria-label="Fanlar">' + FANS.filter(function (f) { return !(po.noOpen && f[0] === "bz") && (!f.ota || f[0] === fan); }).map(function (f) { return '<button type="button" data-f="' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" +
       '<input class="ks-field ks-tsearch" type="search" placeholder="🔎 Mavzu qidirish: ' + (M.REJIM === "mat" ? "kasr, logarifm, foiz, vektor" : "lug\'at, poytaxt, Om qonuni") + '…" aria-label="Mavzu qidirish" autocomplete="off">' +
       '<div class="ks-chips" aria-live="polite"></div>' +
       '<div class="ks-tlist">' + GROUPS.map(function (gn, gi) {

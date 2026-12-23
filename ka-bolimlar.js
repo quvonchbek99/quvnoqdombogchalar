@@ -57,6 +57,8 @@
     {"k": "tabiiyb", "nom": "🌿 2-sinf tabiiy fanlar", "guruh": "🌿 2-sinf Tabiiy fanlar", "p": "tfb", "g": "TF2", "f": ["tabiiy-fanlar-2-1.js"], "sahifa": "tabiiy-fanlar-2.html"},
     {"k": "inglizc", "nom": "🇬🇧 2-sinf ingliz tili", "guruh": "🇬🇧 2-sinf Ingliz tili", "p": "enb", "g": "EN2", "f": ["ingliz-tili-2-1.js"], "sahifa": "ingliz-tili-2.html"},
     {"k": "informatikab", "nom": "💻 2-sinf informatika", "guruh": "💻 2-sinf Informatika", "p": "itb", "g": "IT2", "f": ["informatika-2-1.js"], "sahifa": "informatika-2.html"},
+    {"k": "informatikac", "nom": "💻 3-sinf informatika", "guruh": "💻 3-sinf Informatika", "p": "itc", "g": "IT3", "f": ["informatika-3-1.js"], "sahifa": "informatika-3.html"},
+    {"k": "informatikad", "nom": "💻 4-sinf informatika", "guruh": "💻 4-sinf Informatika", "p": "itd", "g": "IT4", "f": ["informatika-4-1.js"], "sahifa": "informatika-4.html"},
     {"k": "matematikac", "nom": "🔢 3-sinf matematika", "guruh": "🔢 3-sinf Matematika", "p": "mtc", "g": "MT3", "f": ["matematika-3-1.js"], "sahifa": "matematika-3.html"},
     {"k": "onatilic", "nom": "📗 3-sinf ona tili", "guruh": "📗 3-sinf Ona tili", "p": "onc", "g": "OT3", "f": ["ona-tili-3-1.js"], "sahifa": "ona-tili-3.html"},
     {"k": "oqishc", "nom": "📖 3-sinf o‘qish savodxonligi", "guruh": "📖 3-sinf O‘qish savodxonligi", "p": "oqc", "g": "OQ3", "f": ["oqish-3-1.js"], "sahifa": "oqish-3.html"},
@@ -98,6 +100,7 @@
     {"k": "vatanf", "nom": "🇺🇿 6-sinf vatan tuyg‘usi", "guruh": "🇺🇿 6-sinf Vatan tuyg‘usi", "p": "vtf", "g": "VTF6", "f": ["vatan-tuygusi-6-1.js"], "sahifa": "vatan-tuygusi-6.html"},
     {"k": "fizikaf", "nom": "⚛️ 6-sinf fizika", "guruh": "⚛️ 6-sinf Fizika", "p": "fzf", "g": "FZF6", "f": ["fizika-6-1.js"], "sahifa": "fizika-6.html"},
     {"k": "ozbekf", "nom": "🗣️ 6-sinf o‘zbek tili", "guruh": "🗣️ 6-sinf O‘zbek tili", "p": "ozf", "g": "OZF6", "f": ["ozbek-tili-6-1.js"], "sahifa": "ozbek-tili-6.html"},
+    {"k": "ozbekg", "nom": "🗣️ 7-sinf o‘zbek tili", "guruh": "🗣️ 7-sinf O‘zbek tili", "p": "ozg", "g": "OZB7", "f": ["ozbek-tili-7-1.js"], "sahifa": "ozbek-tili-7.html"},
     {"k": "texnof", "nom": "🛠️ 6-sinf texnologiya", "guruh": "🛠️ 6-sinf Texnologiya", "p": "txf", "g": "TXF6", "f": ["texnologiya-6-1.js"], "sahifa": "texnologiya-6.html"},
     {"k": "adabiyotf", "nom": "📚 6-sinf adabiyot", "guruh": "📚 6-sinf Adabiyot", "p": "adf", "g": "ADF6", "f": ["adabiyot-6-1.js"], "sahifa": "adabiyot-6.html"},
     {"k": "onatilif", "nom": "✍️ 6-sinf ona tili", "guruh": "✍️ 6-sinf Ona tili", "p": "onf", "g": "ONF6", "f": ["ona-tili-6-1.js"], "sahifa": "ona-tili-6.html"},
@@ -152,6 +155,8 @@
     {"k": "inglizj", "nom": "🇬🇧 9-sinf ingliz tili", "guruh": "🇬🇧 9-sinf Ingliz tili", "p": "enk", "g": "ENG9", "f": ["ingliz-tili-9-1.js"], "sahifa": "ingliz-tili-9.html"},
     {"k": "jahonj", "nom": "🌐 9-sinf jahon tarixi", "guruh": "🌐 9-sinf Jahon tarixi", "p": "jtj", "g": "JT9", "f": ["jahon-tarixi-9-1.js"], "sahifa": "jahon-tarixi-9.html"},
     {"k": "ozbekj", "nom": "🗣️ 9-sinf O‘zbek tili", "guruh": "🗣️ 9-sinf O‘zbek tili", "p": "ozj", "g": "OZB9", "f": ["ozbek-tili-9-1.js"], "sahifa": "ozbek-tili-9.html"},
+    {"k": "ozbekk", "nom": "🗣️ 10-sinf o‘zbek tili", "guruh": "🗣️ 10-sinf O‘zbek tili", "p": "ozk", "g": "OZB10", "f": ["ozbek-tili-10-1.js"], "sahifa": "ozbek-tili-10.html"},
+    {"k": "ozbekl", "nom": "🗣️ 11-sinf o‘zbek tili", "guruh": "🗣️ 11-sinf O‘zbek tili", "p": "ozl", "g": "OZB11", "f": ["ozbek-tili-11-1.js"], "sahifa": "ozbek-tili-11.html"},
     {"k": "uztarixj", "nom": "🏛️ 9-sinf O‘zbekiston tarixi", "guruh": "🏛️ 9-sinf O‘zbekiston tarixi", "p": "utj", "g": "UT9", "f": ["ozbekiston-tarixi-9-1.js"], "sahifa": "ozbekiston-tarixi-9.html"},
     {"k": "texnoj", "nom": "🛠️ 9-sinf texnologiya", "guruh": "🛠️ 9-sinf Texnologiya", "p": "txj", "g": "TEX9", "f": ["texnologiya-9-1.js"], "sahifa": "texnologiya-9.html"},
     {"k": "adabiyotk", "nom": "📖 10-sinf Adabiyot", "guruh": "📖 10-sinf Adabiyot", "p": "adk", "g": "ADB10", "f": ["adabiyot-10-1.js"], "sahifa": "adabiyot-10.html"},
@@ -190,12 +195,16 @@
     {"k": "tadbirkorlikl", "nom": "💼 11-sinf Tadbirkorlik", "guruh": "💼 11-sinf Tadbirkorlik", "p": "tdl", "g": "TAD11", "f": ["tadbirkorlik-11-1.js"], "sahifa": "tadbirkorlik-11.html"},
     {"k": "nemisa", "nom": "🇩🇪 1-sinf Nemis tili", "guruh": "🇩🇪 1-sinf Nemis tili", "p": "nea", "g": "NEM1", "f": ["nemis-tili-1-1.js"], "sahifa": "nemis-tili-1.html"},
     {"k": "fransuza", "nom": "🇫🇷 1-sinf Fransuz tili", "guruh": "🇫🇷 1-sinf Fransuz tili", "p": "fra", "g": "FRA1", "f": ["fransuz-tili-1-1.js"], "sahifa": "fransuz-tili-1.html"},
+    {"k": "fransuzb", "nom": "🇫🇷 2-sinf fransuz tili", "guruh": "🇫🇷 2-sinf Fransuz tili", "p": "frb", "g": "FRA2", "f": ["fransuz-tili-2-1.js"], "sahifa": "fransuz-tili-2.html"},
     {"k": "jismoniya", "nom": "🤸 1-sinf Jismoniy tarbiya", "guruh": "🤸 1-sinf Jismoniy tarbiya", "p": "jta", "g": "JT1", "f": ["jismoniy-tarbiya-1-1.js"], "sahifa": "jismoniy-tarbiya-1.html"},
     {"k": "nemisb", "nom": "🇩🇪 2-sinf Nemis tili", "guruh": "🇩🇪 2-sinf Nemis tili", "p": "neb", "g": "NEM2", "f": ["nemis-tili-2-1.js"], "sahifa": "nemis-tili-2.html"},
     {"k": "rustilib", "nom": "🇷🇺 2-sinf Rus tili", "guruh": "🇷🇺 2-sinf Rus tili", "p": "rub", "g": "RUS2", "f": ["rus-tili-2-1.js"], "sahifa": "rus-tili-2.html"},
     {"k": "jismoniyb", "nom": "🤸 2-sinf Jismoniy tarbiya", "guruh": "🤸 2-sinf Jismoniy tarbiya", "p": "jtb", "g": "JT2", "f": ["jismoniy-tarbiya-2-1.js"], "sahifa": "jismoniy-tarbiya-2.html"},
     {"k": "nemisc", "nom": "🇩🇪 3-sinf Nemis tili", "guruh": "🇩🇪 3-sinf Nemis tili", "p": "nec", "g": "NEM3", "f": ["nemis-tili-3-1.js"], "sahifa": "nemis-tili-3.html"},
     {"k": "fransuzc", "nom": "🇫🇷 3-sinf Fransuz tili", "guruh": "🇫🇷 3-sinf Fransuz tili", "p": "frc", "g": "FRA3", "f": ["fransuz-tili-3-1.js"], "sahifa": "fransuz-tili-3.html"},
+    {"k": "fransuzd", "nom": "🇫🇷 4-sinf fransuz tili", "guruh": "🇫🇷 4-sinf Fransuz tili", "p": "frd", "g": "FRA4", "f": ["fransuz-tili-4-1.js"], "sahifa": "fransuz-tili-4.html"},
+    {"k": "fransuze", "nom": "🇫🇷 5-sinf fransuz tili", "guruh": "🇫🇷 5-sinf Fransuz tili", "p": "fre", "g": "FRA5", "f": ["fransuz-tili-5-1.js"], "sahifa": "fransuz-tili-5.html"},
+    {"k": "fransuzf", "nom": "🇫🇷 6-sinf fransuz tili", "guruh": "🇫🇷 6-sinf Fransuz tili", "p": "frf", "g": "FRA6", "f": ["fransuz-tili-6-1.js"], "sahifa": "fransuz-tili-6.html"},
     {"k": "rustilic", "nom": "🇷🇺 3-sinf Rus tili", "guruh": "🇷🇺 3-sinf Rus tili", "p": "ruc", "g": "RUS3", "f": ["rus-tili-3-1.js"], "sahifa": "rus-tili-3.html"},
     {"k": "jismoniyc", "nom": "🤸 3-sinf Jismoniy tarbiya", "guruh": "🤸 3-sinf Jismoniy tarbiya", "p": "jtc", "g": "JT3", "f": ["jismoniy-tarbiya-3-1.js"], "sahifa": "jismoniy-tarbiya-3.html"},
     {"k": "nemisd", "nom": "🇩🇪 4-sinf Nemis tili", "guruh": "🇩🇪 4-sinf Nemis tili", "p": "ned", "g": "NEM4", "f": ["nemis-tili-4-1.js"], "sahifa": "nemis-tili-4.html"},
@@ -215,7 +224,11 @@
     {"k": "fransuzh", "nom": "🇫🇷 8-sinf Fransuz tili", "guruh": "🇫🇷 8-sinf Fransuz tili", "p": "frh", "g": "FRA8", "f": ["fransuz-tili-8-1.js"], "sahifa": "fransuz-tili-8.html"},
     {"k": "rustilih", "nom": "🇷🇺 8-sinf Rus tili", "guruh": "🇷🇺 8-sinf Rus tili", "p": "ruh", "g": "RUS8", "f": ["rus-tili-8-1.js"], "sahifa": "rus-tili-8.html"},
     {"k": "jismoniyh", "nom": "🤸 8-sinf Jismoniy tarbiya", "guruh": "🤸 8-sinf Jismoniy tarbiya", "p": "jthh", "g": "JT8", "f": ["jismoniy-tarbiya-8-1.js"], "sahifa": "jismoniy-tarbiya-8.html"},
+    {"k": "jismoniyi", "nom": "🤸 9-sinf jismoniy tarbiya", "guruh": "🤸 9-sinf Jismoniy tarbiya", "p": "jtii", "g": "JT9", "f": ["jismoniy-tarbiya-9-1.js"], "sahifa": "jismoniy-tarbiya-9.html"},
+    {"k": "jismoniyk", "nom": "🤸 10-sinf jismoniy tarbiya", "guruh": "🤸 10-sinf Jismoniy tarbiya", "p": "jtkk", "g": "JT10", "f": ["jismoniy-tarbiya-10-1.js"], "sahifa": "jismoniy-tarbiya-10.html"},
+    {"k": "jismoniyl", "nom": "🤸 11-sinf jismoniy tarbiya", "guruh": "🤸 11-sinf Jismoniy tarbiya", "p": "jtll", "g": "JT11", "f": ["jismoniy-tarbiya-11-1.js"], "sahifa": "jismoniy-tarbiya-11.html"},
     {"k": "nemisi", "nom": "🇩🇪 9-sinf Nemis tili", "guruh": "🇩🇪 9-sinf Nemis tili", "p": "nei", "g": "NEM9", "f": ["nemis-tili-9-1.js"], "sahifa": "nemis-tili-9.html"},
+    {"k": "nemisk", "nom": "🇩🇪 10-sinf nemis tili", "guruh": "🇩🇪 10-sinf Nemis tili", "p": "nek", "g": "NEM10", "f": ["nemis-tili-10-1.js"], "sahifa": "nemis-tili-10.html"},
     {"k": "fransuzi", "nom": "🇫🇷 9-sinf Fransuz tili", "guruh": "🇫🇷 9-sinf Fransuz tili", "p": "fri", "g": "FRA9", "f": ["fransuz-tili-9-1.js"], "sahifa": "fransuz-tili-9.html"},
     {"k": "rustilii", "nom": "🇷🇺 9-sinf Rus tili", "guruh": "🇷🇺 9-sinf Rus tili", "p": "rui", "g": "RUS9", "f": ["rus-tili-9-1.js"], "sahifa": "rus-tili-9.html"},
     {"k": "rustilik", "nom": "🇷🇺 10-sinf Rus tili", "guruh": "🇷🇺 10-sinf Rus tili", "p": "ruk", "g": "RUS10", "f": ["rus-tili-10-1.js"], "sahifa": "rus-tili-10.html"},
@@ -916,6 +929,20 @@
       ["itbm16","2-sinf informatika · 30-dars Klaviatura",8],
       ["itbm17","2-sinf informatika · 31–32-dars Sichqoncha va tizim bloki",8],
       ["itbm18","2-sinf informatika · 33–34-dars Kompyuterni yoqish va ish stoli",8]
+    ],
+    "informatikac": [
+      ["itcm1","3-sinf informatika · 1-modul Kompyuter va uning qismlari",8],
+      ["itcm2","3-sinf informatika · 2-modul Xavfsizlik qoidalari",8],
+      ["itcm3","3-sinf informatika · 3-modul Klaviatura bilan ishlash",8],
+      ["itcm4","3-sinf informatika · 4-modul Rasm chizish dasturi",8],
+      ["itcm5","3-sinf informatika · 5-modul Axborot va internet",8]
+    ],
+    "informatikad": [
+      ["itdm1","4-sinf informatika · 1-modul Fayl va papka",8],
+      ["itdm2","4-sinf informatika · 2-modul Matn muharriri",8],
+      ["itdm3","4-sinf informatika · 3-modul Algoritm",8],
+      ["itdm4","4-sinf informatika · 4-modul Scratch dasturida ishlash",8],
+      ["itdm5","4-sinf informatika · 5-modul Taqdimot va xavfsiz internet",8]
     ],
     "matematikac": [
       ["mtcm1","3-sinf matematika · 1–3-dars Takrorlash: sonlar va uzunlik",8],
@@ -1849,6 +1876,13 @@
       ["ozfm13","6-sinf o‘zbek tili · 4-chorak Aksiya, ehson va modal so‘zlar",8],
       ["ozfm14","6-sinf o‘zbek tili · 4-chorak Kimoshdi savdosi, kitob va reklama",8],
       ["ozfm15","6-sinf o‘zbek tili · 4-chorak Shart mayli va yaxshilik",8]
+    ],
+    "ozbekg": [
+      ["ozgm1","7-sinf o‘zbek tili · 1-modul Oilam va do‘stlarim",8],
+      ["ozgm2","7-sinf o‘zbek tili · 2-modul Kelishik qo‘shimchalari",8],
+      ["ozgm3","7-sinf o‘zbek tili · 3-modul Kasblar va orzular",8],
+      ["ozgm4","7-sinf o‘zbek tili · 4-modul Fe’l zamonlari",8],
+      ["ozgm5","7-sinf o‘zbek tili · 5-modul O‘zbekiston bo‘ylab sayohat",8]
     ],
     "texnof": [
       ["txfm1","6-sinf texnologiya · I bob Zamonaviy texnika va texnologiyalar",8],
@@ -2895,6 +2929,20 @@
       ["ozjm8","9-sinf O‘zbek tili · 14–16-mavzu Ajratilgan bo‘laklar, kirish bo‘laklar va kiritma gap",8],
       ["ozjm9","9-sinf O‘zbek tili · 17–18-mavzu Sifatning otlashishi. Undalma va uyushiq bo‘laklar",8]
     ],
+    "ozbekk": [
+      ["ozkm1","10-sinf o‘zbek tili · 1-modul Til — millat ko‘zgusi",8],
+      ["ozkm2","10-sinf o‘zbek tili · 2-modul Ibora va maqollar",8],
+      ["ozkm3","10-sinf o‘zbek tili · 3-modul Rasmiy uslub va ish qog‘ozlari",8],
+      ["ozkm4","10-sinf o‘zbek tili · 4-modul Qo‘shma gaplar",8],
+      ["ozkm5","10-sinf o‘zbek tili · 5-modul Tabiat va ekologiya haqida suhbat",8]
+    ],
+    "ozbekl": [
+      ["ozlm1","11-sinf o‘zbek tili · 1-modul Vatan va jamiyat",8],
+      ["ozlm2","11-sinf o‘zbek tili · 2-modul Nutq uslublari",8],
+      ["ozlm3","11-sinf o‘zbek tili · 3-modul O‘zbek adabiyoti namoyandalari",8],
+      ["ozlm4","11-sinf o‘zbek tili · 4-modul Imlo va tinish belgilari",8],
+      ["ozlm5","11-sinf o‘zbek tili · 5-modul Kelajak, kasb va muloqot",8]
+    ],
     "uztarixj": [
       ["utjm1","9-sinf O‘zbekiston tarixi · 1–2-§ Qipchoq dashti va Movarounnahrdagi siyosiy vaziyat",8],
       ["utjm2","9-sinf O‘zbekiston tarixi · 3-§ Movarounnahrda Shayboniylar hukmronligining o‘rnatilishi",8],
@@ -3498,6 +3546,13 @@
       ["fram13","1-sinf Fransuz tili · Unité 13 Animaux et oiseaux — Hayvonlar va qushlar",8],
       ["fram14","1-sinf Fransuz tili · Unité 14 Le monde des contes — Ertaklar olami",8]
     ],
+    "fransuzb": [
+      ["frbm1","2-sinf fransuz tili · 1-modul Bonjour! — Salomlashish",8],
+      ["frbm2","2-sinf fransuz tili · 2-modul Les nombres — Sonlar 1–10",8],
+      ["frbm3","2-sinf fransuz tili · 3-modul Les couleurs — Ranglar",8],
+      ["frbm4","2-sinf fransuz tili · 4-modul Ma famille — Mening oilam",8],
+      ["frbm5","2-sinf fransuz tili · 5-modul Les animaux — Hayvonlar",8]
+    ],
     "jismoniya": [
       ["jtam1","1-sinf Jismoniy tarbiya · 1-mavzu Jismoniy tarbiya nima?",8],
       ["jtam2","1-sinf Jismoniy tarbiya · 2-mavzu Sport kiyimi",8],
@@ -3593,6 +3648,27 @@
       ["frcm11","3-sinf Fransuz tili · Unité 11 Les plantes — O‘simliklar",8],
       ["frcm12","3-sinf Fransuz tili · Unité 12 Insectes et oiseaux — Hasharotlar va qushlar",8],
       ["frcm13","3-sinf Fransuz tili · Unité 13 Les contes — Ertaklar va masallar",8]
+    ],
+    "fransuzd": [
+      ["frdm1","4-sinf fransuz tili · 1-modul Les jours et les mois — Kunlar va oylar",8],
+      ["frdm2","4-sinf fransuz tili · 2-modul Les vêtements — Kiyimlar",8],
+      ["frdm3","4-sinf fransuz tili · 3-modul La nourriture — Ovqat",8],
+      ["frdm4","4-sinf fransuz tili · 4-modul Ma maison — Mening uyim",8],
+      ["frdm5","4-sinf fransuz tili · 5-modul À l’école — Maktabda",8]
+    ],
+    "fransuze": [
+      ["frem1","5-sinf fransuz tili · 1-modul Être et avoir",8],
+      ["frem2","5-sinf fransuz tili · 2-modul Les articles — Artikllar",8],
+      ["frem3","5-sinf fransuz tili · 3-modul Ma journée — Kun tartibim",8],
+      ["frem4","5-sinf fransuz tili · 4-modul La ville — Shahar",8],
+      ["frem5","5-sinf fransuz tili · 5-modul Les saisons — Fasllar va ob-havo",8]
+    ],
+    "fransuzf": [
+      ["frfm1","6-sinf fransuz tili · 1-modul Le futur proche — Yaqin kelasi zamon",8],
+      ["frfm2","6-sinf fransuz tili · 2-modul Les adjectifs — Sifatlar",8],
+      ["frfm3","6-sinf fransuz tili · 3-modul La négation et les questions — Inkor va so‘roq",8],
+      ["frfm4","6-sinf fransuz tili · 4-modul Les loisirs et le sport — Bo‘sh vaqt va sport",8],
+      ["frfm5","6-sinf fransuz tili · 5-modul Les pays — Davlatlar",8]
     ],
     "rustilic": [
       ["rucm1","3-sinf Rus tili · Урок 1–2 В школе. Наш класс — Maktab va sinfimiz",8],
@@ -3927,6 +4003,27 @@
       ["jthhm14","8-sinf Jismoniy tarbiya · 14-mavzu Kuch va tezlikni rivojlantirish",8],
       ["jthhm15","8-sinf Jismoniy tarbiya · 15-mavzu Egiluvchanlik, chidamlilik va yozgi mashg‘ulotlar",8]
     ],
+    "jismoniyi": [
+      ["jtiim1","9-sinf jismoniy tarbiya · 1-modul Xavfsizlik va o‘z-o‘zini nazorat qilish",8],
+      ["jtiim2","9-sinf jismoniy tarbiya · 2-modul Yengil atletika",8],
+      ["jtiim3","9-sinf jismoniy tarbiya · 3-modul Voleybol",8],
+      ["jtiim4","9-sinf jismoniy tarbiya · 4-modul Gimnastika va kuch mashqlari",8],
+      ["jtiim5","9-sinf jismoniy tarbiya · 5-modul Sog‘lom turmush tarzi va kun tartibi",8]
+    ],
+    "jismoniyk": [
+      ["jtkkm1","10-sinf jismoniy tarbiya · 1-modul Jismoniy sifatlar va mashg‘ulot asoslari",8],
+      ["jtkkm2","10-sinf jismoniy tarbiya · 2-modul Basketbol",8],
+      ["jtkkm3","10-sinf jismoniy tarbiya · 3-modul Futbol",8],
+      ["jtkkm4","10-sinf jismoniy tarbiya · 4-modul Milliy va xalqaro kurash",8],
+      ["jtkkm5","10-sinf jismoniy tarbiya · 5-modul Olimpiya harakati",8]
+    ],
+    "jismoniyl": [
+      ["jtllm1","11-sinf jismoniy tarbiya · 1-modul Mustaqil mashg‘ulotni rejalashtirish",8],
+      ["jtllm2","11-sinf jismoniy tarbiya · 2-modul Birinchi yordam",8],
+      ["jtllm3","11-sinf jismoniy tarbiya · 3-modul Suzish va suvda xavfsizlik",8],
+      ["jtllm4","11-sinf jismoniy tarbiya · 4-modul Sport o‘yinlari qoidalari: takrorlash",8],
+      ["jtllm5","11-sinf jismoniy tarbiya · 5-modul Halol sport va salomatlik",8]
+    ],
     "nemisi": [
       ["neim1","9-sinf Nemis tili · Lektion I (A) Der Staatsaufbau Usbekistans — O‘zbekiston davlat tuzilishi",8],
       ["neim2","9-sinf Nemis tili · Lektion I (B) Der Staatsaufbau der BRD — Germaniya davlat tuzilishi",8],
@@ -3943,6 +4040,13 @@
       ["neim13","9-sinf Nemis tili · Lektion VI Dienstleistungen — Xizmat ko‘rsatish",8],
       ["neim14","9-sinf Nemis tili · Lektion VII (A–B) Globalisierung — Globallashuv",8],
       ["neim15","9-sinf Nemis tili · Lektion VII (C–D) Globale Probleme. Internet und soziale Medien",8]
+    ],
+    "nemisk": [
+      ["nekm1","10-sinf nemis tili · 1-modul Jugend und Freizeit — Yoshlar va bo‘sh vaqt",8],
+      ["nekm2","10-sinf nemis tili · 2-modul Reisen — Sayohat",8],
+      ["nekm3","10-sinf nemis tili · 3-modul Umwelt — Atrof-muhit",8],
+      ["nekm4","10-sinf nemis tili · 4-modul Beruf und Zukunft — Kasb va kelajak",8],
+      ["nekm5","10-sinf nemis tili · 5-modul Kultur und Grammatik — Madaniyat",8]
     ],
     "fransuzi": [
       ["frim1","9-sinf Fransuz tili · Unité I, Leçon 1 L’Ouzbékistan, la perle de l’Asie Centrale",8],
@@ -4504,9 +4608,11 @@
   // asosiy fan kaliti -> shu fanning sinf bo'limlari kalitlari (matematika alohida rejim — bu yerda yo'q)
   var ASOSIY = {
     ingliz: /^(ingliz[a-z]|grammatika)$/, rus: /^(rustili[a-z]|rusdars)$/, fizika: /^fizika[a-z]$/, kimyo: /^kimyo[a-z]$/, biologiya: /^biologiya[a-z]$/, geografiya: /^geografiya[a-z]$/,
-    tarix: /^(tarix|jahon|uztarix)[a-z]$/, informatika: /^informatika[a-z]$/, ona: /^(alifbe|onatili|ozbek)[a-z]$/, adabiyot: /^adabiyot[a-z]$/, huquq: /^(huquq[a-z]|umidahuquq)$/,
-    iqtisod: /^(iqtisod|tadbirkorlik)[a-z]$/, astronomiya: /^astronomiya[a-z]$/, chizma: /^chizma[a-z]$/, tarbiya: /^(tarbiya[a-z]|sinftarbiya|odob[a-z])$/, chqbt: /^chaqiruv[a-z]$/, sport: /^jismoniy[a-z]$/
+    tarix: /^(tarix|jahon|uztarix|dinlar)[a-z]$/, informatika: /^informatika[a-z]$/, ona: /^(alifbe|onatili|ozbek)[a-z]$/, adabiyot: /^(adabiyot|oqish)[a-z]$/, huquq: /^(huquq[a-z]|umidahuquq)$/,
+    iqtisod: /^(iqtisod|tadbirkorlik)[a-z]$/, astronomiya: /^astronomiya[a-z]$/, chizma: /^chizma[a-z]$/, tarbiya: /^(tarbiya[a-z]|sinftarbiya|odob[a-z]|vatan[a-z])$/, chqbt: /^chaqiruv[a-z]$/, sport: /^jismoniy[a-z]$/,
+    tabiiyfan: /^tabiiy[a-z]$/, texnologiya: /^texno[a-z]$/, musiqafan: /^musiqa[a-z]$/, sanat: /^tasviriy[a-z]$/, nemis: /^nemis[a-z]$/, fransuz: /^fransuz[a-z]$/
   };
+  var YIGMA = [["tabiiyfan", "🌿 Tabiiy fanlar"], ["texnologiya", "🛠️ Texnologiya"], ["musiqafan", "🎵 Musiqa"], ["sanat", "🎨 Tasviriy san'at"], ["nemis", "🇩🇪 Nemis tili"], ["fransuz", "🇫🇷 Fransuz tili"]];
 
   /* ---- katalogga qo'shish: TOPICS [[id, nom, guruh]], GROUPS [nom], FANS [[kalit, nom, [guruhlar]]] ---- */
   function apply(TOPICS, GROUPS, FANS) {
@@ -4519,11 +4625,21 @@
       FANS.push([m.k, m.nom, [gi]]);
       list.forEach(function (t) { TOPICS.push([t[0], t[1], gi]); });
     });
-    // 📚 asosiy fan tugmasi («🌍 Geografiya», «⚛️ Fizika» …) shu fanning barcha sinf bo'limlarini ham ochadi (1-sinfdan 11-sinfgacha tartibda)
+    // 📚 umumiy tugmasi yo'q fanlarga ham bitta tugma (Texnologiya, Musiqa …): f.yig = 1
+    YIGMA.forEach(function (y) {
+      for (var i = 0; i < FANS.length; i++) if (ASOSIY[y[0]].test(FANS[i][0])) { var n = [y[0], y[1], []]; n.yig = 1; FANS.splice(i, 0, n); return; }
+    });
+    // asosiy fan tugmasi («🌍 Geografiya», «⚛️ Fizika» …) shu fanning barcha sinf bo'limlarini ham ochadi.
+    // f.oz — fanning faqat o'z (umumiy) guruhlari; x.ota — sinf bo'limining asosiy fani (tugmalar qatorida takrorlanmasligi uchun)
     FANS.forEach(function (f) {
       var re = ASOSIY[f[0]]; if (!re || !f[2]) return;
+      f.oz = f[2].slice();
       var add = [];
-      FANS.forEach(function (x) { if (x !== f && x[2] && re.test(x[0])) x[2].forEach(function (g) { if (f[2].indexOf(g) < 0 && add.indexOf(g) < 0) add.push(g); }); });
+      FANS.forEach(function (x) {
+        if (x === f || !x[2] || !re.test(x[0])) return;
+        if (/\d-sinf/.test(x[1])) x.ota = f[0];
+        x[2].forEach(function (g) { if (f[2].indexOf(g) < 0 && add.indexOf(g) < 0) add.push(g); });
+      });
       f[2] = f[2].concat(add);
     });
   }

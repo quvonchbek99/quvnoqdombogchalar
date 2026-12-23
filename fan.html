@@ -96,7 +96,7 @@ footer{color:var(--text-dim);font-size:13px;text-align:center;padding:30px 0 50p
 </main>
 <footer>Kuvonch Academy · har bir mavzu — test va mavzuga moslangan o'yinlar</footer>
 <script src="ka-fanlar-royxat.js?v=20261218a"></script>
-<script src="ka-bolimlar.js?v=20261223b"></script>
+<script src="ka-bolimlar.js?v=20261224a"></script>
 <script src="ka-mavzular.js?v=20261202m"></script>
 <script>
 (function () {
@@ -112,7 +112,7 @@ footer{color:var(--text-dim);font-size:13px;text-align:center;padding:30px 0 50p
   function sections(s) {
     var out = [];
     M.FANS.forEach(function (f) {
-      var k = f[0], gs = f[2]; if (!gs || k === "all" || k === "oz" || k === "bz") return;
+      var k = f[0], gs = f.oz || f[2]; if (!gs || f.yig || k === "all" || k === "oz" || k === "bz") return;
       if (s.fans.indexOf(k) < 0 && !(s.bolim && s.bolim.test(k))) return;
       var tp = M.TOPICS.filter(function (t) { return gs.indexOf(t[2]) > -1; }).map(function (t) { return [t[0], t[1]]; });
       if (!tp.length) return;
