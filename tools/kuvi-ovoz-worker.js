@@ -55,7 +55,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-12-20"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-23"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -208,7 +208,7 @@ async function tts(req, env, cors) {
     '<prosody rate="' + sign(rate) + '%" pitch="' + sign(pitch) + '%">' + esc(text) + "</prosody></voice></speak>";
   const r = await fetch("https://" + env.AZ_REGION + ".tts.speech.microsoft.com/cognitiveservices/v1", {
     method: "POST",
-    headers: { "Ocp-Apim-Subscription-Key": env.AZ_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": ogg ? "ogg-24khz-16bit-mono-opus" : "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "kuvonch-kuvi" },
+    headers: { "Ocp-Apim-Subscription-Key": env.AZ_KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": ogg ? "ogg-24khz-16bit-mono-opus" : "audio-24khz-96kbitrate-mono-mp3", "User-Agent": "kuvonch-kuvi" },
     body: ssml
   });
   if (!r.ok) return json({ error: "azure " + r.status, detail: (await r.text()).slice(0, 200) }, r.status === 429 ? 429 : 502, cors);
@@ -444,9 +444,11 @@ async function callChat(env, route, msgs, o) {
         try { return { r: await cfaiRun(env[P.bind], model, msgs, o), tag: p + "/" + model }; }
         catch (e) { last = p + "/" + model + " " + String(e && e.message || e).slice(0, 120); cool.set(ck, Date.now() + (/limit|neuron|429|capacity|3040|4006/i.test(last) ? 600000 : 60000)); continue; }
       }
-      let r;
-      try { r = await fetch(P.url, { method: "POST", headers: Object.assign({ "Authorization": "Bearer " + key, "Content-Type": "application/json" }, P.h || {}), body: JSON.stringify(bodyFor(p, model, msgs, o)) }); }
+      // miya jim qolsa keyingisiga o'tamiz; chegara faqat javob boshlanguncha (oqim o'zi uzilmaydi)
+      let r; const ac = new AbortController(), tm = setTimeout(() => ac.abort(), o.stream ? 15000 : 60000);
+      try { r = await fetch(P.url, { method: "POST", signal: ac.signal, headers: Object.assign({ "Authorization": "Bearer " + key, "Content-Type": "application/json" }, P.h || {}), body: JSON.stringify(bodyFor(p, model, msgs, o)) }); }
       catch (e) { last = p + "/" + model + " " + String(e && e.message || e).slice(0, 80); cool.set(ck, Date.now() + 30000); continue; }
+      finally { clearTimeout(tm); }
       if (r.ok) { if (P.paid) PAID.n++; return { r, tag: p + "/" + model }; }
       const st = r.status; last = p + "/" + model + " " + st + " " + (await r.text().catch(() => "")).slice(0, 160);
       cool.set(ck, Date.now() + (st === 429 ? 60000 : st >= 500 ? 30000 : st === 400 || st === 404 ? 600000 : 120000));
