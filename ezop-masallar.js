@@ -2866,5 +2866,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u xavfli past joyni tanlab, yomg'ir va daryo toshishini hisobga olmagan edi", "Chunki u baland joyga chiqishdan qo'rqqan edi", "Chunki cho'pon uni boshqa vodiyga olib ketgan edi"],
     javob: 0,
     izoh: "Qo'y yashil o'tga ergashib, xavfli past joyni tanladi va yomg'ir ehtimolini o'ylamadi. Qulay va chiroyli ko'ringan yo'l har doim xavfsiz bo'lavermaydi, shuning uchun qaror qilishdan oldin oqibatini o'ylash kerak."
+  },
+  {
+    id: "ez-350", mavzu: "mantiq", sarlavha: "Kaptar va burgut",
+    matn: "Ochko'z burgut kunduzi osmonda aylanib, kichik kaptarni poylardi. Kaptar esa yashirinish joyini oldindan topib qo'ygan edi: devor ichidagi tor teshikli eski uyaga. Burgut qanotlarini qisib teshikka kirmoqchi bo'ldi, ammo keng qanotlari bilan unga sig'magani uchun bir necha bor orqaga qaytdi. Kaptar uyaning ichida xotirjam o'tirib, burgut ketguncha kutdi.",
+    savol: "Nima uchun burgut kaptarni tuta olmadi?",
+    variantlar: ["Chunki kaptar uchib ketib, burgut ko'zdan g'oyib bo'ldi", "Chunki kaptar kichik teshikli uyaga kirib ketdi, burgut esa u yerga sig'maydi", "Chunki burgut kasal edi va uchishga kuchi yetmadi"],
+    javob: 1,
+    izoh: "Kichik teshik kichik qushga panoh bo'ldi, katta qush esa kira olmadi. Xavf oldida o'zingga mos xavfsiz joyni topish muhim."
   }
 ];
