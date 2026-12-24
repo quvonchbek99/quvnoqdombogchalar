@@ -135,7 +135,9 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
   }
 
   /* ---------- Fanlar va daraxt ---------- */
+  var BITTA = /[?&]fan=/.test(location.search); // fan sahifasidan kirilgan — faqat shu fan
   function fanBar() {
+    if (BITTA) { $("#fanlar").style.display = "none"; return; }
     $("#fanlar").innerHTML = ALL.map(function (f) { return '<button type="button" data-fan="' + f.k + '"' + (f.k === FAN.k ? ' class="on"' : "") + ">" + f.e + " " + esc(f.n) + "</button>"; }).join("");
     var on = document.querySelector(".fanlar .on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
   }

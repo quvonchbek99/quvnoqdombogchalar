@@ -169,20 +169,22 @@
   // sel — tanlangan id lar massivi (joyida o'zgaradi); onChange(sel)
   function picker(el, sel, onChange, po) {
     po = po || {};
-    var fan = "all";
+    var fan = "all", Y = M.YAKKA; // Y — bitta fan rejimi: boshqa fanlar tugmasi ham, mavzusi ham chiqmaydi
     var fq = (/[?&]fan=([a-z]+)/i.exec(location.search) || [])[1];
     if (fq && FANS.some(function (f) { return f[0] === fq; })) fan = fq;
+    if (Y) fan = Y.cur;
     // fan havolasi bilan kelganda (?fan=geografiya) oldingi o'yindan qolgan boshqa fan mavzulari ergashmasin — shu fan mavzulari tanlanadi
     if (fan !== "all" && fan !== "mat" && fan !== "bz" && M.REJIM !== "mat" && !/[?&]mavzu=/.test(location.search)) (function () {
       var f0 = FANS.filter(function (f) { return f[0] === fan; })[0], g0 = f0 && f0[2]; if (!g0) return;
       var ids = TOPICS.filter(function (t) { return g0.indexOf(t[2]) > -1 && !(po.noOpen && M.isOpen(t[0])); }).map(function (t) { return t[0]; });
-      if (ids.length && !(sel.length && sel.every(function (id) { return ids.indexOf(id) > -1; }))) { sel.splice(0, sel.length); ids.forEach(function (id) { sel.push(id); }); }
+      if (ids.length && !(window.KA_BOLIM.qayta() && sel.length && sel.every(function (id) { return ids.indexOf(id) > -1; }))) { sel.splice(0, sel.length); ids.forEach(function (id) { sel.push(id); }); }
     })();
     el.innerHTML =
-      '<div class="ks-fans" role="toolbar" aria-label="Fanlar">' + FANS.filter(function (f) { return !(po.noOpen && f[0] === "bz") && (!f.ota || f[0] === fan); }).map(function (f) { return '<button type="button" data-f="' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" +
-      '<input class="ks-field ks-tsearch" type="search" placeholder="🔎 Mavzu qidirish: ' + (M.REJIM === "mat" ? "kasr, logarifm, foiz, vektor" : "lug\'at, poytaxt, Om qonuni") + '…" aria-label="Mavzu qidirish" autocomplete="off">' +
+      '<div class="ks-fans" role="toolbar" aria-label="Fanlar">' + (Y ? [[Y.k, Y.sinf.length ? Y.nom + " · barcha sinflar" : Y.nom]].concat(Y.sinf) : FANS).filter(function (f) { return !(po.noOpen && f[0] === "bz") && (!f.ota || f[0] === fan); }).map(function (f) { return '<button type="button" data-f="' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" +
+      '<input class="ks-field ks-tsearch" type="search" placeholder="🔎 Mavzu qidirish: ' + (M.REJIM === "mat" ? "kasr, logarifm, foiz, vektor" : Y ? Y.nom.replace(/^\S+\s/, "") : "lug\'at, poytaxt, Om qonuni") + '…" aria-label="Mavzu qidirish" autocomplete="off">' +
       '<div class="ks-chips" aria-live="polite"></div>' +
       '<div class="ks-tlist">' + GROUPS.map(function (gn, gi) {
+        if (Y && Y.g.indexOf(gi) < 0) return "";
         var rows = TOPICS.filter(function (t) { return t[2] === gi && !(po.noOpen && M.isOpen(t[0])); });
         if (!rows.length) return "";
         return '<details class="ks-tg" data-g="' + gi + '"><summary><span>' + esc(gn) + '</span><span class="cnt"></span><button type="button" class="all">Hammasi</button></summary><div class="ks-trows">' +
@@ -235,7 +237,12 @@
       else { var i = sel.indexOf(b.dataset.id); if (i > -1) sel.splice(i, 1); }
       sync();
     });
-    $(".ks-fans", el).addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (b) { fan = b.dataset.f; filter(); } });
+    $(".ks-fans", el).addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return; fan = b.dataset.f;
+      if (Y) { // sinf bosilsa — shu sinf mavzulari tanlanadi
+        var gy = fan === Y.k ? Y.g : (Y.sinf.filter(function (x) { return x[0] === fan; })[0] || [])[2] || [];
+        sel.splice(0, sel.length); TOPICS.forEach(function (t) { if (gy.indexOf(t[2]) > -1 && !(po.noOpen && M.isOpen(t[0]))) sel.push(t[0]); });
+      }
+      filter(); if (Y) sync(); });
     search.addEventListener("input", filter);
     // tanlangan mavzular guruhi ochiq tursin
     $$(".ks-tg", list).forEach(function (tg) { if ($$(".ks-trow", tg).some(function (r) { return sel.indexOf(r.dataset.id) > -1; })) tg.open = true; });
