@@ -180,7 +180,7 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
   function oqish() {
     var el = $("#p-oqish"), h = "";
     h += D.rasm.map(function (r) { return '<img class="xr" src="' + esc(r) + '" alt="' + esc(qisqa) + ' — mavzu rasmi" loading="lazy" onerror="this.remove()">'; }).join("");
-    h += '<div class="row"><button class="btn go" type="button" id="aiB">🤖 Kuvi to\'liq tushuntirsin</button></div><div class="ai" id="ai" hidden></div>';
+    h += '<div class="row"><button class="btn go" type="button" id="aiB">🤖 Mavzuni matn qilib yozib ber</button></div><div class="ai" id="ai" hidden></div>';
     if (D.tush.length) h += "<h2>Asosiy tushunchalar</h2>" + D.tush.map(function (t) {
       return '<div class="tush"><h3>' + esc(t.e) + " " + esc(t.t) + "</h3>" + (t.x ? "<p>" + esc(t.x) + "</p>" : "") + (t.k.length ? '<div class="kw">' + t.k.map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("") + "</div>" : "") + "</div>";
     }).join("");
@@ -192,7 +192,7 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
     el.innerHTML = h; mat(el);
     $("#oqdim").onclick = function () { hol(id, { o: 1 }); toast("✅ O'qildi. Endi mashq qiling!"); och("mashq"); };
     $("#aiB").onclick = kuvi;
-    var eski = ""; try { eski = localStorage.getItem("ka.dars.ai." + id) || ""; } catch (e) {}
+    var eski = ""; try { eski = localStorage.getItem("ka.dars.matn." + id) || ""; } catch (e) {}
     if (eski) kuvi(eski);
   }
   function kuviYuk() {
@@ -204,18 +204,19 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
   }
   function kuvi(eski) {
     var q = $("#ai"), b = $("#aiB"), tayyorM = typeof eski === "string" ? eski : ""; q.hidden = false;
-    q.innerHTML = '<div id="aiM" class="dim">⏳ Kuvi dars tayyorlayapti…</div><p class="dim kichik">🤖 Bu matnni sun\'iy intellekt yozgan, xato bo\'lishi mumkin. Muhim ma\'lumotni darslikdan tekshiring.</p>';
+    q.innerHTML = '<div id="aiM" class="dim">⏳ Kuvi dars matnini yozyapti…</div><p class="dim kichik">🤖 Bu matnni sun\'iy intellekt shu sahifadagi ma\'lumotlardan tuzgan, xato bo\'lishi mumkin. Darslik bilan solishtiring.</p>';
     var el = $("#aiM"); b.disabled = true;
     kuviYuk().then(function (K) {
-      if (tayyorM) { el.className = ""; K.chiz(el, tayyorM); b.disabled = false; b.textContent = "🔄 Boshqacha tushuntirsin"; return; }
+      if (tayyorM) { el.className = ""; K.chiz(el, tayyorM); b.disabled = false; b.textContent = "🔄 Qayta yozib ber"; return; }
       return K.bilim().then(function (W) {
-        var tz = K.tizim(W, { skill: ["formula", "til"], sheva: false, asos: "Sen — Kuvi, Kuvonch Academy ustozisan. O'quvchi mavzuni darslik kabi MUSTAQIL o'qiydi. To'liq, tartibli dars matni yoz: qisqa kirish; sarlavhali 3–5 bo'lim (ta'rif, qanday ishlashi yoki sabab-oqibat, misollar); hayotiy misol; ko'p uchraydigan xato; oxirida 3–5 bandli xulosa. Sodda o'zbek tilida, " + (sinf ? sinf + "-sinf o'quvchisi" : "o'quvchi") + " tushunadigan qilib. Quyidagi tekshirilgan ma'lumotlarga zid gap yozma; aniq bilmagan sana, son yoki ismni umuman yozma." });
-        return K.sora({ tizim: tz, sinf: sinf || undefined, max: 3000, tur: false, xabarlar: [{ role: "user", content: bolimNom + ": «" + qisqa + "» mavzusini to'liq tushuntir.\n\nTekshirilgan ma'lumotlar:\n" + faktlar() }],
+        // bepul modellar erkin yozganda fakt va atama to'qiydi (sinovda ko'rilgan) — shuning uchun faqat bazadagi ma'lumotni ravon matnga aylantiradi
+        var tz = K.tizim(W, { skill: ["til"], sheva: false, asos: "Sen — o'zbek maktabi darsligi muharririsan. Quyidagi tayyor ma'lumotlarni " + (sinf ? sinf + "-sinf o'quvchisi" : "o'quvchi") + " uchun ravon dars matniga aylantir (200–300 so'z, 3–5 xatboshi, oxirida 3 bandli xulosa). FAQAT berilgan ma'lumotlardan foydalan: ularda yo'q atama, misol, sana, raqam, ism va xorijiy nom qo'shma. Salomlashma. Imlo xatosiz, oddiy so'zlar bilan yoz." });
+        return K.sora({ tizim: tz, sinf: sinf || undefined, fikrlash: 1, max: 2600, tur: false, baza: false, xabarlar: [{ role: "user", content: bolimNom + ": «" + qisqa + "».\n\nMa'lumotlar:\n" + faktlar() }],
           onJavob: function (j) { el.className = ""; K.chiz(el, j); } });
       }).then(function (x) {
         if (!x || !x.javob) throw new Error("javob bo'sh keldi");
-        el.className = ""; K.chiz(el, x.javob); try { localStorage.setItem("ka.dars.ai." + id, x.javob); } catch (e) {}
-        b.disabled = false; b.textContent = "🔄 Boshqacha tushuntirsin";
+        el.className = ""; K.chiz(el, x.javob); try { localStorage.setItem("ka.dars.matn." + id, x.javob); } catch (e) {}
+        b.disabled = false; b.textContent = "🔄 Qayta yozib ber";
       });
     }).catch(function (e) { b.disabled = false; el.className = ""; el.textContent = "Kuvi hozir javob bera olmadi (" + (e && e.message || "xato") + "). Birozdan keyin qayta bosing — pastdagi dars matni baribir ochiq."; });
   }
