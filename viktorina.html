@@ -1164,6 +1164,16 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
     var g0 = (TOPICS.filter(function (t) { return t[0] === cfg.topics[0]; })[0] || [])[2];
     curFan = "all"; FANS.forEach(function (f) { if (f[2] && f[2].indexOf(g0) > -1 && curFan === "all") curFan = f[0]; });
   }
+  // 2026-12-24: fan tugmasi (?fan=geografiya) bosilganda faqat SHU FAN ochiladi: oldingi tanlovdagi boshqa fan mavzulari va «+% boshqa fan» ergashib kelmaydi.
+  // Shu fandan oldin tanlangan mavzular bo'lsa — ular saqlanadi; bo'lmasa butun fan tanlanadi.
+  var FANP = null;
+  if (fanParam && !qp && fanParam !== "all" && curFan === fanParam) (function () {
+    var f = FANS.filter(function (x) { return x[0] === fanParam; })[0]; if (!f || !f[2]) return;
+    FANP = f; if (fanParam === "mat" || fanParam === "bz") return; // matematika rejimining o'z tanlovi bor
+    var ok = cfg.topics.length && cfg.topics.every(function (id) { return f[2].indexOf(TG[id]) > -1; });
+    if (!ok) cfg.topics = TOPICS.filter(function (t) { return f[2].indexOf(t[2]) > -1; }).map(function (t) { return t[0]; });
+    if (cfg.mix && fanParam !== "mantiq") cfg.mix.pct = 0;
+  })();
   function saveCfg() { if ((!H || roomMat() === MAT) && (!cfg.topics.length || cfg.topics.some(inMode))) cfg.byMode[MK] = { t: cfg.topics.filter(inMode), f: cfg.fan };
     // boshqa varaqda ochiq turgan ikkinchi rejim tanlovi ustidan yozilmasin
     try { var o = JSON.parse(localStorage.getItem(LS) || "null"), ok = MAT ? "g" : "m"; if (o && o.byMode && o.byMode[ok]) cfg.byMode[ok] = o.byMode[ok]; } catch (e) {}
@@ -1581,6 +1591,27 @@ body:has(#hs.on) .hq-nav .st{padding-left:52px}
       $("#sinfP .sub").textContent = "Sinfni tanlang — shu sinfga mos barcha matematika mavzulari birdan tanlanadi, savollar teng aralashadi va osondan qiyinga tartiblanadi.";
       $("#tSearch").placeholder = "🔎 Mavzu qidirish: logarifm, kasr, uchburchak…";
       var c100 = $('#cntOpts .opt[data-v="100"] span'); if (c100) c100.textContent = "Daraja testi: 1–11-sinf";
+    }
+    // ?mavzu= bilan kelganda — sarlavhada o'sha mavzu yoki bo'lim nomi turadi
+    if (qp && cfg.topics.length && !/[?&]kod=/.test(location.search)) {
+      var g1 = TG[cfg.topics[0]], bir = cfg.topics.every(function (id) { return TG[id] === g1; });
+      var nm1 = cfg.topics.length === 1 ? TITLE[cfg.topics[0]] : bir ? GROUPS[g1] : "";
+      if (nm1) {
+        document.title = nm1.replace(/^[^\wʻʼ‘’'«]+\s/, "") + " — viktorina | Kuvonch Academy";
+        $(".hero h1").innerHTML = '<span style="font-size:.62em;display:inline-block;line-height:1.2">' + esc(nm1) + "</span>";
+        $(".hero .lead").textContent = cfg.topics.length === 1 ? "Shu mavzu tanlangan. Darhol «Xona ochish»ni bosing yoki pastdan yana mavzu qo'shing." : cfg.topics.length + " ta mavzu tanlangan. Darhol «Xona ochish»ni bosing yoki pastdan o'zgartiring.";
+      }
+      var cj1 = $("#cJoin"), st1 = $("#setup"); if (cj1 && st1) st1.parentNode.insertBefore(cj1, st1.nextSibling);
+    }
+    if (FANP && !/[?&]kod=/.test(location.search)) {
+      // sahifa fan nomi bilan ochiladi; o'quvchining «kod bilan kirish» oynasi pastga tushadi
+      if (!MAT) {
+        var fn = FANP[1].replace(/^\S+\s/, ""), fe = FANP[1].split(" ")[0];
+        document.title = fn + " viktorinasi — Kuvonch Academy";
+        $(".hero h1").innerHTML = esc(fe) + " " + esc(fn) + " <span>viktorinasi</span>";
+        $(".hero .lead").innerHTML = "Savollar faqat shu fandan chiqadi. Pastdan mavzularni tanlang yoki darhol «Xona ochish»ni bosing. <a href=\"viktorina.html\">Boshqa fanlar</a>";
+      }
+      var cj = $("#cJoin"), st0 = $("#setup"); if (cj && st0) st0.parentNode.insertBefore(cj, st0.nextSibling);
     }
     $("#selDaraja").onclick = function () { cfg.topics = ["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"]; cfg.cmode = "jami"; cfg.count = 100; cfg.lvl = "prog"; syncTopics(); $$("#lvlOpts .opt").forEach(function (b) { b.classList.toggle("on", b.dataset.v === "prog"); }); saveCfg(); toast("Daraja testi: 11 sinf, 100 savol, osondan qiyinga"); };
     /* 🏫 Sinf bo'yicha: sinfni tanlang — shu sinf dasturidagi hamma fanlar mavzulari ulanadi */

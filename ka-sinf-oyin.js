@@ -172,6 +172,12 @@
     var fan = "all";
     var fq = (/[?&]fan=([a-z]+)/i.exec(location.search) || [])[1];
     if (fq && FANS.some(function (f) { return f[0] === fq; })) fan = fq;
+    // fan havolasi bilan kelganda (?fan=geografiya) oldingi o'yindan qolgan boshqa fan mavzulari ergashmasin — shu fan mavzulari tanlanadi
+    if (fan !== "all" && fan !== "mat" && fan !== "bz" && M.REJIM !== "mat" && !/[?&]mavzu=/.test(location.search)) (function () {
+      var f0 = FANS.filter(function (f) { return f[0] === fan; })[0], g0 = f0 && f0[2]; if (!g0) return;
+      var ids = TOPICS.filter(function (t) { return g0.indexOf(t[2]) > -1 && !(po.noOpen && M.isOpen(t[0])); }).map(function (t) { return t[0]; });
+      if (ids.length && !(sel.length && sel.every(function (id) { return ids.indexOf(id) > -1; }))) { sel.splice(0, sel.length); ids.forEach(function (id) { sel.push(id); }); }
+    })();
     el.innerHTML =
       '<div class="ks-fans" role="toolbar" aria-label="Fanlar">' + FANS.filter(function (f) { return !(po.noOpen && f[0] === "bz") && (!f.ota || f[0] === fan); }).map(function (f) { return '<button type="button" data-f="' + f[0] + '">' + esc(f[1]) + "</button>"; }).join("") + "</div>" +
       '<input class="ks-field ks-tsearch" type="search" placeholder="🔎 Mavzu qidirish: ' + (M.REJIM === "mat" ? "kasr, logarifm, foiz, vektor" : "lug\'at, poytaxt, Om qonuni") + '…" aria-label="Mavzu qidirish" autocomplete="off">' +
@@ -205,7 +211,7 @@
         $(".cnt", tg).textContent = on ? on + " / " + rows.length : rows.length + " ta";
         tg.classList.toggle("has", on > 0);
       });
-      chips.innerHTML = sel.length ? sel.map(function (id) { return '<span class="ks-chip">' + esc(TITLE[id] || id) + '<button type="button" data-id="' + id + '" aria-label="Olib tashlash">×</button></span>'; }).join("") +
+      chips.innerHTML = sel.length ? (sel.length > 24 ? '<span class="ks-chip"><b>✅ ' + sel.length + " ta mavzu tanlandi</b></span>" : "") + (sel.length > 24 ? [] : sel).map(function (id) { return '<span class="ks-chip">' + esc(TITLE[id] || id) + '<button type="button" data-id="' + id + '" aria-label="Olib tashlash">×</button></span>'; }).join("") +
         '<button type="button" class="ks-chipclr">Tozalash</button>' : '<span class="ks-dim">Hali mavzu tanlanmagan — quyidan bitta yoki bir nechtasini belgilang.</span>';
       if (onChange) onChange(sel);
     }
