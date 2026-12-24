@@ -2850,5 +2850,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki bola uning aldovini bilib qolgani va davom ettirish xavfli bo'lib qolgani uchun", "Chunki u tarozini sotib olmoqchi bo'lgani uchun", "Chunki bozor kuni tugagan edi"],
     javob: 0,
     izoh: "Aldov yashirin bo'lganda foyda keltiradi, lekin sir ochilgach obro'yu daromad xavf ostida qoladi. Halol bo'lish esa uzoq muddatda ishonchni saqlaydi."
+  },
+  {
+    id: "ez-348", mavzu: "mantiq", sarlavha: "Ikki ariq",
+    matn: "Qishloqning ikki chetida ikki dehqon o'z ariqlarini qazidi. Birinchisi avval suv qaysi tomonga oqishini o'lchab, ariqni asta-sekin qiyalatib qazidi. Ikkinchisi esa tezroq tugatish uchun ariqni o'ylamasdan, uy turgan past joy tomon to'g'ri chiziqda qazdi. Bahorda yomg'irdan so'ng ikkinchi ariqning suvi to'xtamay oqib, uylar tomon bostirib keldi.",
+    savol: "Nima uchun ikkinchi ariq suvi uylar tomon bostirib keldi?",
+    variantlar: ["Chunki ikkinchi dehqon ariqni juda chuqur qazigan edi", "Chunki ariq uy turgan past joyga qarab qazilgan, suv esa doim pastga oqadi", "Chunki bahor yomg'iri faqat uylar tomonga yog'gan edi"],
+    javob: 1,
+    izoh: "Suv pastga qarab oqadi. Ariqni yo'nalishini o'ylamasdan qazish suvni o'zi kutmagan joyga olib boradi. Ish boshlashdan oldin yo'nalishni rejalashtirish kerak."
   }
 ];
