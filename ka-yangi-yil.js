@@ -2,9 +2,10 @@
  *  ka-qish.js dekabr va yanvarda yuklaydi. Qishki bezak yoniq bo'lsa:
  *   • tepada miltillovchi rangli gulchambar (matn va tugmalarga xalaqit bermaydi — bosib bo'lmaydi);
  *   • sahifa orqasida oltin/qizil/yashil nurlar va yengil donador tekstura;
- *   • 🎵 tugma: xalq kuylari (Jingle Bells, Deck the Halls, We Wish You a Merry Christmas — mualliflik huquqi yo'q)
- *     brauzerning o'zida sintez qilinadi, fayl yuklanmaydi; faqat bosilganda chaladi, o'zi chalmaydi;
- *   • tugmada Yangi yilgacha qolgan kunlar.
+ *   • 🎵 pleyer: xalq kuylari (Jingle Bells, Deck the Halls, We Wish You a Merry Christmas — public domain),
+ *     haqiqiy cholg'ular bilan yozilgan (audio/yangi-yil/*.mp3, tools/yangi-yil-musiqa.py). O'zi chalmaydi —
+ *     faqat bosilganda; fayl ham shundagina yuklanadi. ⏭ keyingi kuy, 🔊/🔇 ovoz, ✕ yopish; telefon qulf ekranidan ham boshqariladi;
+ *   • tugmada Yangi yilgacha qolgan to'liq kunlar.
  *  Qishki bezak (❄) o'chirilsa — bu ham yo'qoladi. Sinash: ?oy=12
  */
 (function () {
@@ -24,85 +25,119 @@
     "@keyframes kyyMil{0%,100%{opacity:.95;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}",
     ".kyy-gul i{animation:kyyMil 1.6s ease-in-out infinite}",
     ".kyy-gul i:nth-child(3n){animation-delay:.55s}.kyy-gul i:nth-child(3n+1){animation-delay:1.1s}",
-    ".kyy-tug{position:fixed;z-index:941;height:40px;padding:0 13px 0 11px;display:flex;align-items:center;gap:7px;border-radius:20px;border:1px solid rgba(255,214,120,.55);background:linear-gradient(135deg,rgba(150,20,48,.92),rgba(16,96,64,.92));color:#fff;font:700 13px/1 'Golos Text',system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 3px rgba(255,214,120,.12);-webkit-tap-highlight-color:transparent;transition:transform .15s}",
-    ".kyy-tug:active{transform:scale(.95)}.kyy-tug:focus-visible{outline:3px solid #ffd479;outline-offset:2px}",
-    ".kyy-tug b{font-size:17px;line-height:1}.kyy-tug small{font:700 11px/1 'Golos Text',sans-serif;color:#ffe7a8}",
+    ".kyy-pl{position:fixed;z-index:941;display:flex;align-items:center;gap:8px;font:700 13px/1.15 'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+    ".kyy-pl.kyy-ong{flex-direction:row-reverse}",
+    "html.ka-yorug .kyy-pl{filter:invert(1) hue-rotate(180deg)}",
+    ".kyy-tug{flex:0 0 auto;height:40px;padding:0 13px 0 11px;display:flex;align-items:center;gap:7px;border-radius:20px;border:1px solid rgba(255,214,120,.55);background:linear-gradient(135deg,rgba(150,20,48,.94),rgba(16,96,64,.94));color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 3px rgba(255,214,120,.12);-webkit-tap-highlight-color:transparent;transition:transform .15s,box-shadow .3s}",
+    ".kyy-tug:hover{box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 3px rgba(255,214,120,.3),0 0 18px rgba(255,200,80,.35)}",
+    ".kyy-tug:active{transform:scale(.95)}.kyy-pl button:focus-visible{outline:3px solid #ffd479;outline-offset:2px}",
+    ".kyy-tug b{font-size:16px;line-height:1;display:grid;place-items:center}.kyy-tug small{font:700 11.5px/1 inherit;color:#ffe7a8;white-space:nowrap}",
     ".kyy-tug[aria-pressed=true]{background:linear-gradient(135deg,#d4243f,#139a5d);box-shadow:0 0 0 3px rgba(255,214,120,.45),0 0 22px rgba(255,200,80,.55)}",
-    "@keyframes kyyAyl{to{transform:rotate(360deg)}}.kyy-tug[aria-pressed=true] b{animation:kyyAyl 3s linear infinite}",
-    "@media (max-width:520px){.kyy-tug small{display:none}.kyy-tug{width:40px;padding:0;justify-content:center}}",
-    ".kyy-tug.kyy-k{width:30px;height:30px;padding:0;justify-content:center;opacity:.85}.kyy-tug.kyy-k small{display:none}.kyy-tug.kyy-k b{font-size:14px}",
-    "@media (prefers-reduced-motion:reduce){.kyy-gul i,.kyy-tug b{animation:none!important}}",
-    "@media print{.kyy-fon,.kyy-don,.kyy-gul,.kyy-tug{display:none!important}}",
-    "html:fullscreen .kyy-gul,html:fullscreen .kyy-tug{display:none}"
+    ".kyy-pan{display:flex;align-items:center;gap:4px;height:44px;padding:0 6px 0 10px;border-radius:22px;color:#fff;background:linear-gradient(135deg,rgba(20,14,40,.9),rgba(40,10,30,.88));border:1px solid rgba(255,214,120,.38);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 28px rgba(0,0,0,.42);max-width:min(330px,calc(100vw - 70px));animation:kyyOch .28s cubic-bezier(.2,.8,.2,1.2)}",
+    ".kyy-pan[hidden]{display:none}",
+    "@keyframes kyyOch{from{opacity:0;transform:translateX(-10px) scale(.92)}to{opacity:1;transform:none}}",
+    ".kyy-ong .kyy-pan{animation-name:kyyOchO}@keyframes kyyOchO{from{opacity:0;transform:translateX(10px) scale(.92)}to{opacity:1;transform:none}}",
+    ".kyy-nom{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;margin-right:2px}",
+    ".kyy-nom b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(90deg,#fff,#ffe7a8);-webkit-background-clip:text;background-clip:text;color:transparent}",
+    ".kyy-nom small{font-size:10.5px;font-weight:600;color:rgba(255,231,168,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".kyy-jr{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:2px}",
+    ".kyy-jr i{display:block;height:100%;background:linear-gradient(90deg,#ff4d6d,#ffd23f,#3ddc97);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear}",
+    ".kyy-pan button{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}",
+    ".kyy-pan button:hover{background:rgba(255,214,120,.22)}.kyy-pan button:active{transform:scale(.92)}",
+    ".kyy-pan [data-a=yop]{background:transparent;color:rgba(255,255,255,.6);font-size:13px;width:26px}",
+    ".kyy-eq{display:flex;align-items:flex-end;gap:2px;height:16px;width:16px;flex:0 0 auto}",
+    ".kyy-eq i{flex:1;height:30%;border-radius:1px;background:linear-gradient(#ffd23f,#ff4d6d)}",
+    ".kyy-chal .kyy-eq i{animation:kyyEq .9s ease-in-out infinite alternate}",
+    ".kyy-eq i:nth-child(2){animation-delay:-.3s!important}.kyy-eq i:nth-child(3){animation-delay:-.6s!important}.kyy-eq i:nth-child(4){animation-delay:-.15s!important}",
+    "@keyframes kyyEq{0%{height:20%}50%{height:100%}100%{height:45%}}",
+    "@media (max-width:520px){.kyy-tug small{display:none}.kyy-tug{width:40px;padding:0;justify-content:center}.kyy-pan{height:40px}}",
+    ".kyy-k .kyy-tug{width:30px;height:30px;padding:0;justify-content:center;opacity:.9}.kyy-k .kyy-tug small{display:none}.kyy-k .kyy-tug b{font-size:13px}",
+    ".kyy-k .kyy-pan{height:38px;padding-left:8px}.kyy-k .kyy-pan button{width:30px;height:30px}",
+    "@media (prefers-reduced-motion:reduce){.kyy-gul i,.kyy-eq i,.kyy-pan{animation:none!important}}",
+    "@media print{.kyy-fon,.kyy-don,.kyy-gul,.kyy-pl{display:none!important}}",
+    "html:fullscreen .kyy-gul,html:fullscreen .kyy-pl{display:none}"
   ].join("\n");
 
-  // ---------- kuylar (xalq kuylari, public domain). [nota, davomiylik (chorak = 1)] ----------
+  // ---------- kuylar: haqiqiy cholg'ular bilan yozilgan audio (audio/yangi-yil/*.mp3) ----------
+  // Kuylar xalq kuylari (public domain); aranjirovka va yozuv — Kuvonch Academy (tools/yangi-yil-musiqa.py).
   var KUY = [
-    { n: "Jingle Bells", t: 168, s: "E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,E4 1,D4 1,D4 1,E4 1,D4 2,G4 2,E4 1,E4 1,E4 2,E4 1,E4 1,E4 2,E4 1,G4 1,C4 1.5,D4 .5,E4 4,F4 1,F4 1,F4 1.5,F4 .5,F4 1,E4 1,E4 1,E4 .5,E4 .5,G4 1,G4 1,F4 1,D4 1,C4 4" },
-    { n: "We Wish You a Merry Christmas", t: 150, s: "G4 1,C5 1,C5 .5,D5 .5,C5 .5,B4 .5,A4 1,A4 1,A4 1,D5 1,D5 .5,E5 .5,D5 .5,C5 .5,B4 1,G4 1,G4 1,E5 1,E5 .5,F5 .5,E5 .5,D5 .5,C5 1,A4 1,G4 .5,G4 .5,A4 1,D5 1,B4 1,C5 3" },
-    { n: "Deck the Halls", t: 140, s: "G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2,G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,D4 .5,E4 .5,F4 .5,D4 .5,E4 1.5,D4 .5,C4 1,B3 1,C4 2,D4 1.5,E4 .5,F4 1,D4 1,E4 1.5,F4 .5,G4 1,D4 1,E4 .5,F#4 .5,G4 1,A4 .5,B4 .5,C5 1,B4 1,A4 1,G4 2,G4 1.5,F4 .5,E4 1,D4 1,C4 1,D4 1,E4 1,C4 1,A4 .5,A4 .5,A4 .5,A4 .5,G4 1.5,F4 .5,E4 1,D4 1,C4 2" }
+    { f: "jingle-bells", n: "Jingle Bells", m: "J. Pierpont, 1857" },
+    { f: "deck-the-halls", n: "Deck the Halls", m: "xalq kuyi" },
+    { f: "we-wish-you", n: "We Wish You a Merry Christmas", m: "xalq kuyi" }
   ];
-  var YARIM = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 };
-  function chastota(n) { var m = /^([A-G]#?)(\d)$/.exec(n); var k = YARIM[m[1]] + (+m[2] + 1) * 12; return 440 * Math.pow(2, (k - 69) / 12); }
+  var ASOS = (function () {
+    var s = D.currentScript || D.querySelector('script[src*="ka-yangi-yil.js"]');
+    return s ? s.src.replace(/[^\/]*(\?.*)?$/, "") : "/";
+  })();
+  function hol() { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function holSaqla(o) { try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
 
-  var ac = null, bosh = null, chal = false, navbat = 0, kuyI = 0, tm = 0;
-  function qongiroq(f, t, dav) { // qo'ng'iroqsimon ovoz: asosiy + 2 garmonika, sekin so'nadi
-    [[1, .55, "triangle"], [2, .18, "sine"], [3.01, .07, "sine"]].forEach(function (h) {
-      var o = ac.createOscillator(), g = ac.createGain();
-      o.type = h[2]; o.frequency.value = f * h[0];
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(h[1], t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.35, dav * 1.6));
-      o.connect(g); g.connect(bosh); o.start(t); o.stop(t + Math.max(0.4, dav * 1.7));
-    });
+  var au = null, chal = false, kuyI = 0, ochiq = false, ovozsiz = false;
+  (function () { var h = hol(); kuyI = (h.i | 0) % KUY.length; ovozsiz = !!h.m; })();
+  function audio() {
+    if (au) return au;
+    au = new Audio(); au.preload = "none"; au.volume = .55; au.muted = ovozsiz;
+    au.setAttribute("playsinline", ""); // iPhone: to'liq ekranga chiqmasin
+    au.addEventListener("ended", function () { keyingi(1); });
+    au.addEventListener("timeupdate", jarayon);
+    au.addEventListener("playing", function () { chal = true; holat(); });
+    au.addEventListener("pause", function () { chal = false; holat(); });
+    au.addEventListener("error", function () { if (chal) keyingi(1); });
+    return au;
   }
-  function bass(f, t, dav) {
-    var o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f / 4;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dav * .9);
-    o.connect(g); g.connect(bosh); o.start(t); o.stop(t + dav);
-  }
-  function kuyChal(k) {
-    var beat = 60 / k.t, t = ac.currentTime + 0.08, sch = 0;
-    k.s.split(",").forEach(function (x) {
-      var p = x.trim().split(" "), d = +p[1] * beat;
-      qongiroq(chastota(p[0]), t, d);
-      if (sch % 2 === 0 && +p[1] >= 1) bass(chastota(p[0]), t, d);
-      t += d; sch += +p[1];
-    });
-    return (t - ac.currentTime) * 1000;
-  }
-  function keyingi() {
-    if (!chal) return;
-    var k = KUY[kuyI % KUY.length]; kuyI++;
-    yoz(k.n);
-    var ms = kuyChal(k);
-    tm = setTimeout(keyingi, ms + 1600);
+  function yukla(i, t) {
+    var a = audio(); kuyI = (i + KUY.length) % KUY.length;
+    a.src = ASOS + "audio/yangi-yil/" + KUY[kuyI].f + ".mp3";
+    if (t) { var q = function () { a.removeEventListener("loadedmetadata", q); try { a.currentTime = t; } catch (e) {} }; a.addEventListener("loadedmetadata", q); }
+    media();
   }
   function yoq() {
+    var a = audio();
+    if (!a.src) { var h = hol(); yukla(kuyI, h.t || 0); }
+    ochiq = true; chal = true; holat();
+    var p = a.play(); if (p && p.catch) p.catch(function () { chal = false; holat(); });
+  }
+  function toxta() { if (au) au.pause(); chal = false; holat(); }
+  function keyingi(d) { var o = chal || (au && !au.paused); yukla(kuyI + d, 0); if (o) yoq(); else holat(); }
+  function jarayon() {
+    if (!pan || !au) return;
+    var d = au.duration || 0, x = d ? au.currentTime / d : 0;
+    pan.querySelector(".kyy-jr i").style.transform = "scaleX(" + x.toFixed(4) + ")";
+  }
+  function media() {
+    if (!("mediaSession" in navigator)) return;
     try {
-      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); bosh = ac.createGain(); bosh.gain.value = .16; bosh.connect(ac.destination); }
-      if (ac.state === "suspended") ac.resume();
-    } catch (e) { return; }
-    bosh.gain.cancelScheduledValues(ac.currentTime); bosh.gain.setValueAtTime(.16, ac.currentTime);
-    chal = true; tug.setAttribute("aria-pressed", "true"); keyingi();
+      navigator.mediaSession.metadata = new MediaMetadata({ title: KUY[kuyI].n, artist: "Kuvonch Academy · Yangi yil kuylari", album: "Yangi yil", artwork: [{ src: ASOS + "icon-512.png", sizes: "512x512", type: "image/png" }] });
+      navigator.mediaSession.setActionHandler("play", yoq);
+      navigator.mediaSession.setActionHandler("pause", toxta);
+      navigator.mediaSession.setActionHandler("nexttrack", function () { keyingi(1); });
+      navigator.mediaSession.setActionHandler("previoustrack", function () { keyingi(-1); });
+    } catch (e) {}
   }
-  function ochir() {
-    chal = false; clearTimeout(tm); tug.setAttribute("aria-pressed", "false"); yoz();
-    if (ac) { bosh.gain.setTargetAtTime(0.0001, ac.currentTime, .08); setTimeout(function () { if (!chal && ac) { ac.close(); ac = null; } }, 600); }
-  }
+  addEventListener("pagehide", function () { holSaqla({ i: kuyI, t: au ? Math.floor(au.currentTime) : 0, m: ovozsiz }); });
 
   // ---------- Yangi yilgacha ----------
-  function qoldi() { // Toshkent vaqti (UTC+5)
+  function qoldi() { // to'liq kunlar, Toshkent vaqti (UTC+5); yanvarda -1
     var now = Date.now() + 5 * 3600e3, d = new Date(now), y = d.getUTCFullYear();
-    var maqsad = Date.UTC(d.getUTCMonth() === 0 ? y : y + 1, 0, 1);
-    if (d.getUTCMonth() === 0) return 0;
-    return Math.ceil((maqsad - now) / 864e5);
+    if (d.getUTCMonth() === 0) return -1;
+    return Math.floor((Date.UTC(y + 1, 0, 1) - now) / 864e5);
   }
-  var tug, fon, don, gul;
-  function yoz(kuy) {
-    var q = qoldi(), mat = q > 0 ? q + " kun" : "Yangi yil!";
-    tug.innerHTML = "<b>" + (chal ? "🎵" : "🎄") + "</b><small>" + (chal && kuy ? kuy.replace(/ .*/, "") + "…" : mat) + "</small>";
-    tug.title = (q > 0 ? "Yangi yilgacha " + q + " kun qoldi. " : "Yangi yil muborak! ") + (chal ? "Musiqani to'xtatish" : "Yangi yil kuylarini yoqish");
+  function qoldiMatn() { var q = qoldi(); return q < 0 ? "Yangi yil!" : q === 0 ? "Bugun tunda!" : q + " kun"; }
+  var tug, pan, quti, fon, don, gul;
+  function holat() {
+    if (!tug) return;
+    var q = qoldi(), k = KUY[kuyI];
+    tug.setAttribute("aria-pressed", String(chal));
+    tug.innerHTML = "<b>" + (chal ? '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>' : "🎵") + "</b><small>" + qoldiMatn() + "</small>";
+    tug.title = (q > 0 ? "Yangi yilgacha " + q + " kun qoldi. " : q === 0 ? "Yangi yil bugun tunda! " : "Yangi yil muborak! ") + (chal ? "Musiqani to'xtatish" : "Yangi yil kuylarini yoqish");
     tug.setAttribute("aria-label", tug.title);
+    quti.classList.toggle("kyy-ochiq", ochiq);
+    quti.classList.toggle("kyy-chal", chal);
+    pan.hidden = !ochiq;
+    pan.querySelector(".kyy-nom b").textContent = k.n;
+    pan.querySelector(".kyy-nom small").textContent = (kuyI + 1) + "/" + KUY.length + " · " + k.m;
+    var m = pan.querySelector("[data-a=ovoz]");
+    m.textContent = ovozsiz ? "🔇" : "🔊"; m.setAttribute("aria-label", ovozsiz ? "Ovozni yoqish" : "Ovozsiz"); m.setAttribute("aria-pressed", String(ovozsiz));
   }
 
   function gulchambar() {
@@ -114,16 +149,17 @@
     g.innerHTML = h; return g;
   }
 
-  // 🎵 tugma ❄ tugma ustida turadi (❄ o'zi bo'sh burchak topadi); ❄ bo'lmasa — chap pastda
+  // 🎵 pleyer ❄ tugma ustida turadi (❄ o'zi bo'sh burchak topadi); ❄ bo'lmasa — chap pastda
   function joyla() {
-    if (!tug) return;
-    var q = D.querySelector(".ka-qtugma"), r = q && !q.hidden && q.getBoundingClientRect();
+    if (!quti) return;
+    var q = D.querySelector(".ka-qtugma"), r = q && !q.hidden && q.getBoundingClientRect(), W = H.clientWidth;
+    var chap = true, kichik = W <= 520;
     if (r && r.width) {
-      var chap = r.left + r.width / 2 < H.clientWidth / 2, kichik = q.classList.contains("ka-qk") || H.clientWidth <= 520;
-      tug.classList.toggle("kyy-k", kichik);
-      tug.style.top = Math.max(30, r.top - (kichik ? 36 : 48)) + "px"; tug.style.bottom = "auto";
-      if (chap) { tug.style.left = r.left + "px"; tug.style.right = "auto"; } else { tug.style.right = (H.clientWidth - r.right) + "px"; tug.style.left = "auto"; }
-    } else { tug.style.left = "10px"; tug.style.right = "auto"; tug.style.top = "auto"; tug.style.bottom = "58px"; }
+      chap = r.left + r.width / 2 < W / 2; kichik = kichik || q.classList.contains("ka-qk");
+      quti.style.top = Math.max(30, r.top - (kichik ? 38 : 50)) + "px"; quti.style.bottom = "auto";
+      if (chap) { quti.style.left = r.left + "px"; quti.style.right = "auto"; } else { quti.style.right = (W - r.right) + "px"; quti.style.left = "auto"; }
+    } else { quti.style.left = "10px"; quti.style.right = "auto"; quti.style.top = "auto"; quti.style.bottom = "58px"; }
+    quti.classList.toggle("kyy-k", kichik); quti.classList.toggle("kyy-ong", !chap);
   }
 
   function qur() {
@@ -133,26 +169,40 @@
     fon = D.createElement("div"); fon.className = "kyy-fon"; fon.setAttribute("aria-hidden", "true");
     don = D.createElement("div"); don.className = "kyy-don"; don.setAttribute("aria-hidden", "true");
     gul = gulchambar();
-    tug = D.createElement("button"); tug.type = "button"; tug.className = "kyy-tug"; tug.setAttribute("aria-pressed", "false");
-    tug.onclick = function () { if (chal) { ochir(); try { localStorage.setItem(KEY, "0"); } catch (e) {} } else { yoq(); try { localStorage.setItem(KEY, "1"); } catch (e) {} } };
-    D.body.appendChild(fon); D.body.appendChild(don); D.body.appendChild(gul); D.body.appendChild(tug);
-    yoz(); joyla();
+    quti = D.createElement("div"); quti.className = "kyy-pl"; quti.setAttribute("role", "region"); quti.setAttribute("aria-label", "Yangi yil kuylari");
+    quti.innerHTML = '<button type="button" class="kyy-tug" aria-pressed="false"></button>' +
+      '<div class="kyy-pan" hidden>' +
+      '<span class="kyy-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+      '<span class="kyy-nom"><b></b><small></small><span class="kyy-jr"><i></i></span></span>' +
+      '<button type="button" data-a="keyingi" aria-label="Keyingi kuy" title="Keyingi kuy">⏭</button>' +
+      '<button type="button" data-a="ovoz"></button>' +
+      '<button type="button" data-a="yop" aria-label="Pleyerni yopish" title="Yopish">✕</button></div>';
+    tug = quti.firstChild; pan = quti.lastChild;
+    tug.onclick = function () { if (chal) toxta(); else yoq(); };
+    pan.onclick = function (e) {
+      var b = e.target.closest && e.target.closest("button"); if (!b) return;
+      var a = b.getAttribute("data-a");
+      if (a === "keyingi") keyingi(1);
+      else if (a === "ovoz") { ovozsiz = !ovozsiz; if (au) au.muted = ovozsiz; holat(); }
+      else if (a === "yop") { toxta(); ochiq = false; holat(); tug.focus(); }
+    };
+    D.body.appendChild(fon); D.body.appendChild(don); D.body.appendChild(gul); D.body.appendChild(quti);
+    holat(); joyla();
   }
   function buz() {
     if (!window.kaYangiYil.yoniq) return;
     window.kaYangiYil.yoniq = false;
-    if (chal) ochir();
-    [fon, don, gul, tug].forEach(function (e) { if (e && e.parentNode) e.parentNode.removeChild(e); });
-    tug = null;
+    toxta(); ochiq = false;
+    [fon, don, gul, quti].forEach(function (e) { if (e && e.parentNode) e.parentNode.removeChild(e); });
+    tug = pan = quti = null;
   }
   // qishki bezak holatiga ergashadi
   function tekshir() {
     var q = window.kaQish;
     if (q && q.yoniq) qur(); else buz();
-    if (window.kaYangiYil.yoniq) joyla();
+    if (window.kaYangiYil.yoniq) { joyla(); if (!chal) holat(); }
   }
   var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (gul && gul.parentNode) { var y = gulchambar(); gul.parentNode.replaceChild(y, gul); gul = y; } joyla(); }, 200); });
-  D.addEventListener("visibilitychange", function () { if (D.hidden && chal) ochir(); });
   function start() { tekshir(); setInterval(tekshir, 1000); }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
 })();

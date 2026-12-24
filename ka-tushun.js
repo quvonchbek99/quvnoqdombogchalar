@@ -137,7 +137,7 @@
   /* ---------- uslub ---------- */
   var CSS =
     ".kt-tab{position:fixed;right:0;top:46%;z-index:938;width:40px;height:46px;border:0;border-radius:16px 0 0 16px;background:linear-gradient(135deg,#ffcb45,#ff8a3d);color:#2a1200;font-size:21px;line-height:1;cursor:pointer;padding:0 0 0 2px;box-shadow:-6px 8px 22px -8px rgba(255,138,61,.9);transition:width .2s,transform .2s;-webkit-tap-highlight-color:transparent}" +
-    ".kt-tab:hover,.kt-tab:focus-visible{width:48px;outline:none}.kt-tab.yangi{animation:ktq 2.2s ease-in-out 3}" +
+    ".kt-tab:hover,.kt-tab:focus-visible{width:48px;outline:none}@media (max-width:520px){.kt-tab{width:30px;height:40px;font-size:17px;padding:0;opacity:.92}.kt-tab:hover,.kt-tab:focus-visible{width:36px}}.kt-tab.yangi{animation:ktq 2.2s ease-in-out 3}" +
     "@keyframes ktq{0%,100%{transform:translateX(0)}12%{transform:translateX(-7px) rotate(-8deg)}24%{transform:translateX(0)}36%{transform:translateX(-5px) rotate(6deg)}48%{transform:translateX(0)}}" +
     "@media (prefers-reduced-motion:reduce){.kt-tab.yangi{animation:none}}" +
     ".kt-chip{position:fixed;z-index:961;border:0;border-radius:999px;background:linear-gradient(135deg,#ffcb45,#ff8a3d);color:#2a1200;font:700 14px/1 \"Golos Text\",system-ui,sans-serif;padding:10px 14px;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.6)}" +

@@ -130,6 +130,7 @@
     "header.en .fasl-chip,header.site .fasl-chip{padding:4px 9px 4px 7px;font-size:12px;flex:0 0 auto}",
     "header.site .fasl-chip b{display:none}header.site .fasl-chip{padding:4px 6px}",
     "@media (max-width:900px){header.en .fasl-chip b{display:none}header.en .fasl-chip{padding:4px 6px}}",
+    "@media (max-width:430px){.knav-head .fasl-chip b{display:none}.knav-head .fasl-chip{padding:5px 7px}}",
     // akkount tugmasi
     "html[data-fasl] .acc-chip{border-color:color-mix(in srgb,var(--fasl-a) 55%,#243252)}",
     ".acc-chip:not(.acc-fixed){position:relative}",
