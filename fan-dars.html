@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mavzuni o'qish — Kuvonch Academy</title>
+<meta name="description" content="Mavzuni mustaqil o'qing: aqliy xarita, asosiy tushunchalar, konspekt, mashq va yakuniy test. 80% va undan yuqori natijaga mavzu sertifikati.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5ee6c7">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1220;--bg-soft:#111a2e;--card:#141f38;--border:#243252;--text:#eef2ff;--text-dim:#9fb0d0;--accent:#5ee6c7;--accent-2:#7c9bff;--gold:#ffd479}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 90px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:60px 0 0}
+h1{font-size:clamp(23px,5vw,34px);line-height:1.2;margin:14px 0 4px}
+h2{font-size:20px;margin:26px 0 10px}
+.dim{color:var(--text-dim)}.kichik{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);font-family:inherit;font-weight:700;font-size:15px;line-height:1.25;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--accent-2)}
+.btn.go{background:linear-gradient(135deg,#5ee6c7,#7c9bff);color:#07101f;border:0}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--bg);padding:10px 0;margin-top:14px}
+.tabs button{min-height:52px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);font-family:inherit;font-weight:700;font-size:13.5px;line-height:1.2;cursor:pointer;padding:4px 2px}
+.tabs button[aria-selected=true]{background:var(--accent-2);color:#0a1020;border-color:transparent}
+.xr{display:block;width:100%;border-radius:16px;border:1px solid var(--border);margin:14px 0;background:#fff}
+.tush{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0}
+.tush h3{margin:0 0 4px;font-size:18px;line-height:1.3}
+.tush p{margin:0 0 8px}
+.kw{display:flex;gap:6px;flex-wrap:wrap}
+.kw span{border:1px solid var(--border);background:var(--bg-soft);border-radius:999px;padding:2px 11px;font-size:14px}
+.fakt{border-top:1px solid var(--border);padding:12px 0}
+.fakt b{display:block}.fakt .j{color:var(--accent)}
+.ai{border:1px solid var(--accent-2);border-radius:16px;padding:16px;margin:16px 0;background:var(--card);overflow-wrap:anywhere}
+textarea{width:100%;min-height:340px;border-radius:14px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);padding:14px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
+.sav{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:16px;margin-top:12px}
+.sav .q{font-size:19px;font-weight:700;line-height:1.4;margin:8px 0 14px;overflow-wrap:anywhere}
+.sav .q img{display:block;max-width:100%;max-height:260px;border-radius:12px;margin:0 auto 10px}
+.var{display:grid;gap:8px}
+.var button{min-height:50px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--border);background:var(--bg-soft);color:var(--text);font-family:inherit;font-weight:600;font-size:16px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
+.var button.tan{border-color:var(--accent-2)}
+.var button.ha{border-color:#2fbf71;background:#134a2f;color:#fff}
+.var button.yoq{border-color:#e05252;background:#5a1f24;color:#fff}
+.iz{margin-top:12px;border-left:4px solid var(--accent);padding:4px 12px}
+.pr{height:8px;border-radius:9px;background:var(--border);overflow:hidden}.pr i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.nat{text-align:center;padding:24px 16px}.nat .big{font-size:52px;font-weight:900;line-height:1.1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;border-radius:12px;padding:10px 18px;font-weight:700;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+body.testda .kt-tab,body.testda .kt-tan{display:none!important}
+#bosma{display:none}
+@media print{body{background:#fff!important;color:#000!important}body>*{display:none!important}body>#bosma{display:block!important;color:#000;background:#fff;font:12pt/1.5 Georgia,serif;white-space:pre-wrap}}
+</style>
+<script async src="statistika.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="btn" id="orqa" href="fan.html">← Mavzular</a><a class="btn" id="pdf" target="_blank" rel="noopener" hidden>📕 Darslik (PDF)</a></div>
+<h1 id="nom">Mavzu yuklanmoqda…</h1>
+<div class="dim" id="bolim"></div>
+<div class="tabs" role="tablist" aria-label="Dars bosqichlari">
+<button type="button" role="tab" data-t="oqish" aria-selected="true">📖<br>O'qish</button>
+<button type="button" role="tab" data-t="konspekt" aria-selected="false">✍️<br>Konspekt</button>
+<button type="button" role="tab" data-t="mashq" aria-selected="false">🏋️<br>Mashq</button>
+<button type="button" role="tab" data-t="test" aria-selected="false">🎓<br>Test</button>
+</div>
+<main>
+<section id="p-oqish" role="tabpanel"><p class="dim">⏳ Dars tayyorlanmoqda…</p></section>
+<section id="p-konspekt" role="tabpanel" hidden>
+<p class="dim">O'z so'zlaringiz bilan yozing. Yozganingiz shu qurilmada o'zi saqlanadi.</p>
+<textarea id="kon" aria-label="Konspekt" placeholder="Mavzudan eng muhim fikrlarni yozing…"></textarea>
+<div class="row"><button class="btn go" type="button" id="kTayyor">📋 Tayyor konspektni qo'shish</button><button class="btn" type="button" id="kChop">🖨 Chop etish / PDF</button><button class="btn" type="button" id="kNusxa">📄 Nusxa olish</button></div>
+</section>
+<section id="p-mashq" role="tabpanel" hidden></section>
+<section id="p-test" role="tabpanel" hidden></section>
+</main>
+<div class="row" id="qoshni"></div>
+</div>
+<div id="bosma"></div>
+<script src="ka-fanlar-royxat.js?v=20261224d"></script>
+<script src="ka-darslik-pdf.js?v=20261224m"></script>
+<script src="ka-bolimlar.js?v=20261224m"></script>
+<script src="ka-mavzular.js?v=20261224d"></script>
+<script>
+/* 📖 Mavzu darsi: o'qish → konspekt → mashq → yakuniy test (80% va yuqori — mavzu sertifikati).
+ * Ma'lumot: bo'lim mavzulari — KA_BOLIM.mavzu(id) (aqliy xarita, izoh, savollar); umumiy mavzular (f1, k1 …) — kaSavol generatorlari.
+ * Natija: localStorage["ka.dars"] = {<id>: {o:1 — o'qildi, p: eng yaxshi foiz, c, n: sertifikat natijasi}} — fan.html ham o'qiydi. ES5. */
+(function () {
+  "use strict";
+  var F = window.KA_FANLAR, M = window.KA_MAVZU, B = window.KA_BOLIM, OTISH = 0.8, TEST_N = 15;
+  var $ = function (s) { return document.querySelector(s); };
+  function par(k) { return ((new RegExp("[?&]" + k + "=([a-z0-9]+)", "i").exec(location.search)) || [])[1] || ""; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function matn(h) { var d = document.createElement("div"); d.innerHTML = String(h == null ? "" : h).replace(/<br\s*\/?>/gi, " "); return (d.textContent || "").replace(/\s+/g, " ").trim(); }
+  function aral(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function mat(el) { try { if (M.math) M.math(el); } catch (e) {} }
+  function toast(t) { var e = document.createElement("div"); e.className = "toast"; e.setAttribute("role", "status"); e.textContent = t; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2200); }
+  function hol(id, y) { // o'qish/yozish: mavzu holati
+    var o = {}; try { o = JSON.parse(localStorage.getItem("ka.dars") || "{}") || {}; } catch (e) {}
+    var x = o[id] || {}; if (!y) return x;
+    for (var k in y) x[k] = y[k]; o[id] = x; try { localStorage.setItem("ka.dars", JSON.stringify(o)); } catch (e) {} return x;
+  }
+
+  var id = par("mavzu"), S = F.BY[par("f")] || null;
+  var T = M ? M.TOPICS.filter(function (t) { return t[0] === id; })[0] : null;
+  if (!T) { $("#nom").textContent = "Mavzu topilmadi"; $("#p-oqish").innerHTML = '<p>Havola eskirgan bo\'lishi mumkin.</p><a class="btn go" href="fan.html">📚 Fanlar ro\'yxati</a>'; $(".tabs").hidden = true; return; }
+  if (!S) M.FANS.forEach(function (f) { if (!S && (f.oz || f[2] || []).indexOf(T[2]) > -1) F.L.forEach(function (s) { if (!S && (s.fans.indexOf(f[0]) > -1 || (s.bolim && s.bolim.test(f[0])))) S = s; }); });
+  var toliq = T[1], qisqa = toliq.replace(/^[^·]*·\s*/, ""), bolimNom = toliq.indexOf("·") > 0 ? toliq.split("·")[0].trim() : (S ? S.nom : "");
+  var sinf = +((/(\d+)-sinf/.exec(toliq) || [])[1] || 0);
+  document.title = qisqa + " — " + bolimNom + " — Kuvonch Academy";
+  $("#nom").textContent = qisqa; $("#bolim").textContent = (S ? S.i + " " : "") + bolimNom;
+  $("#orqa").href = S ? "fan.html?f=" + S.k : "fan.html";
+  var qator = M.TOPICS.filter(function (t) { return t[2] === T[2]; }), oz = qator.indexOf(T);
+  function havola(t) { return "fan-dars.html?" + (S ? "f=" + S.k + "&" : "") + "mavzu=" + t[0]; }
+  $("#qoshni").innerHTML = (oz > 0 ? '<a class="btn" href="' + havola(qator[oz - 1]) + '">← Oldingi mavzu</a>' : "") + (oz < qator.length - 1 ? '<a class="btn" href="' + havola(qator[oz + 1]) + '">Keyingi mavzu →</a>' : "");
+
+  /* ---------- ma'lumot ---------- */
+  var D = { tush: [], rasm: [], sav: [], ochiq: [] }; // tush: [{e, t, x, k:[]}]; sav: [{q, a, w, iz, r}]
+  var QADAM = [["w", "📍", "Qayerda?"], ["q", "⏳", "Qachon?"], ["k", "👤", "Kim?"], ["n", "❓", "Nega?"], ["r", "✅", "Natijasi nima?"]];
+  function sav(p) {
+    if (!p || p.q == null || p.a == null) return null;
+    var a = String(p.a), bor = {}, w = []; bor[matn(a)] = 1;
+    (p.w || []).forEach(function (x) { x = String(x); var k = matn(x); if (k && !bor[k]) { bor[k] = 1; w.push(x); } });
+    return w.length ? { q: String(p.q), a: a, w: w, iz: [].concat(p.steps || []).join("<br>"), r: p.r || null } : null;
+  }
+  function yig(n) { // generatorli umumiy mavzu: turli darajadan takrorlanmas savollar
+    var out = [], bor = {};
+    for (var i = 0; i < n * 14 && out.length < n; i++) {
+      var p = null; try { p = sav(window.kaSavol.get(id, 1 + Math.floor(out.length * 3 / n))); } catch (e) {}
+      if (!p || bor[matn(p.q)]) continue; bor[matn(p.q)] = 1; out.push(p);
+    }
+    return out;
+  }
+  function kalitSav(br) { // aqliy xaritadan: kalit so'z qaysi tushunchaga tegishli (faqat bitta tushunchada uchraydigan so'zlar)
+    var out = [], son = {};
+    br.forEach(function (b) { (b.k || []).forEach(function (w) { son[w] = (son[w] || 0) + 1; }); });
+    if (br.length < 3) return out;
+    br.forEach(function (b, i) {
+      (b.k || []).forEach(function (w) {
+        if (son[w] > 1) return;
+        var s = sav({ q: "«" + esc(w) + "» qaysi tushunchaga tegishli?", a: esc(b.t), w: aral(br.filter(function (_, j) { return j !== i; })).slice(0, 3).map(function (x) { return esc(x.t); }), steps: b.x ? [esc(b.t + ": " + b.x)] : [] });
+        if (s) out.push(s);
+      });
+    });
+    return aral(out);
+  }
+  function tayyor(d) {
+    if (d) {
+      var it = d.it, m = d.m, br = (it.map && it.map.br) || [];
+      br.forEach(function (b) { D.tush.push({ e: b.e || "📌", t: b.t, x: b.x || "", k: b.k || [] }); });
+      if (!br.length && it.x && typeof it.x === "object") QADAM.forEach(function (q) { if (it.x[q[0]]) D.tush.push({ e: q[1], t: q[2], x: it.x[q[0]], k: [] }); });
+      if (m.k === "ibrohim") D.rasm.push("it-img/g-" + it.id + ".jpg");
+      [].concat(it.img || []).forEach(function (s) { s = String(s); D.rasm.push(s.indexOf("../") === 0 ? s.slice(3) + ".jpg" : B.imgOf(m, s)); });
+      (it.q || []).forEach(function (x) { if (x.t === "f") D.ochiq.push(x); else { var s = sav(B.conv(m, x)); if (s) D.sav.push(s); } });
+      D.kal = kalitSav(br);
+      var u = window.KA_DARSLIK_PDF && KA_DARSLIK_PDF[m.k]; if (u) { $("#pdf").href = u; $("#pdf").hidden = false; }
+    } else D.sav = yig(24);
+    D.kal = D.kal || [];
+    if (!D.sav.length && !D.tush.length) { $("#p-oqish").innerHTML = '<p>Mavzu yuklanmadi. Internetni tekshirib, sahifani yangilang.</p><button class="btn go" type="button" onclick="location.reload()">🔄 Yangilash</button>'; return; }
+    oqish(); mashqBosh(); testBosh();
+    var h = location.hash.slice(1); if (/^(konspekt|mashq|test)$/.test(h)) och(h);
+  }
+
+  /* ---------- bosqichlar ---------- */
+  function och(t) {
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-t") === t)); });
+    ["oqish", "konspekt", "mashq", "test"].forEach(function (k) { $("#p-" + k).hidden = k !== t; });
+    document.body.classList.toggle("testda", t === "test" || t === "mashq");
+    try { history.replaceState(null, "", "#" + t); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  $(".tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) och(b.getAttribute("data-t")); });
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-och]"); if (b) och(b.getAttribute("data-och")); });
+
+  /* ---------- 1. O'qish ---------- */
+  function oqish() {
+    var el = $("#p-oqish"), h = "";
+    h += D.rasm.map(function (r) { return '<img class="xr" src="' + esc(r) + '" alt="' + esc(qisqa) + ' — mavzu rasmi" loading="lazy" onerror="this.remove()">'; }).join("");
+    h += '<div class="row"><button class="btn go" type="button" id="aiB">🤖 Kuvi to\'liq tushuntirsin</button></div><div class="ai" id="ai" hidden></div>';
+    if (D.tush.length) h += "<h2>Asosiy tushunchalar</h2>" + D.tush.map(function (t) {
+      return '<div class="tush"><h3>' + esc(t.e) + " " + esc(t.t) + "</h3>" + (t.x ? "<p>" + esc(t.x) + "</p>" : "") + (t.k.length ? '<div class="kw">' + t.k.map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("") + "</div>" : "") + "</div>";
+    }).join("");
+    if (D.sav.length) h += "<h2>Bilib oling</h2>" + D.sav.slice(0, 20).map(function (s) {
+      return '<div class="fakt">' + (s.r && M.img ? M.img(s.r).replace("<img", '<img style="max-width:100%;max-height:220px;border-radius:12px"') : "") + "<b>" + s.q + '</b><span class="j">' + s.a + "</span>" + (s.iz ? '<div class="dim">' + s.iz + "</div>" : "") + "</div>";
+    }).join("");
+    if (D.ochiq.length) h += "<h2>O'ylab ko'ring</h2>" + D.ochiq.map(function (x) { return '<div class="fakt"><b>' + esc(x.q) + "</b>" + (x.e ? '<details class="dim"><summary>Namuna javob</summary>' + esc(x.e) + "</details>" : "") + "</div>"; }).join("");
+    h += '<div class="row"><button class="btn go" type="button" id="oqdim">✅ O\'qib bo\'ldim</button><button class="btn" type="button" data-och="konspekt">✍️ Konspekt yozish</button></div>';
+    el.innerHTML = h; mat(el);
+    $("#oqdim").onclick = function () { hol(id, { o: 1 }); toast("✅ O'qildi. Endi mashq qiling!"); och("mashq"); };
+    $("#aiB").onclick = kuvi;
+    var eski = ""; try { eski = localStorage.getItem("ka.dars.ai." + id) || ""; } catch (e) {}
+    if (eski) kuvi(eski);
+  }
+  function kuviYuk() {
+    if (window.KuviAI) return Promise.resolve(window.KuviAI);
+    return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "kuvi-ai/kuvi-ai.js?v=20261223a"; s.onload = function () { window.KuviAI ? ok(window.KuviAI) : no(new Error("Kuvi yuklanmadi")); }; s.onerror = function () { no(new Error("internet yo'q yoki sekin")); }; document.head.appendChild(s); });
+  }
+  function faktlar() {
+    return D.tush.map(function (t) { return "- " + t.t + ": " + t.x + (t.k.length ? " (" + t.k.join(", ") + ")" : ""); }).concat(D.sav.slice(0, 14).map(function (s) { return "- " + matn(s.q) + " — " + matn(s.a) + (s.iz ? ". " + matn(s.iz) : ""); })).join("\n").slice(0, 5000);
+  }
+  function kuvi(eski) {
+    var q = $("#ai"), b = $("#aiB"), tayyorM = typeof eski === "string" ? eski : ""; q.hidden = false;
+    q.innerHTML = '<div id="aiM" class="dim">⏳ Kuvi dars tayyorlayapti…</div><p class="dim kichik">🤖 Bu matnni sun\'iy intellekt yozgan, xato bo\'lishi mumkin. Muhim ma\'lumotni darslikdan tekshiring.</p>';
+    var el = $("#aiM"); b.disabled = true;
+    kuviYuk().then(function (K) {
+      if (tayyorM) { el.className = ""; K.chiz(el, tayyorM); b.disabled = false; b.textContent = "🔄 Boshqacha tushuntirsin"; return; }
+      return K.bilim().then(function (W) {
+        var tz = K.tizim(W, { skill: ["formula", "til"], sheva: false, asos: "Sen — Kuvi, Kuvonch Academy ustozisan. O'quvchi mavzuni darslik kabi MUSTAQIL o'qiydi. To'liq, tartibli dars matni yoz: qisqa kirish; sarlavhali 3–5 bo'lim (ta'rif, qanday ishlashi yoki sabab-oqibat, misollar); hayotiy misol; ko'p uchraydigan xato; oxirida 3–5 bandli xulosa. Sodda o'zbek tilida, " + (sinf ? sinf + "-sinf o'quvchisi" : "o'quvchi") + " tushunadigan qilib. Quyidagi tekshirilgan ma'lumotlarga zid gap yozma; aniq bilmagan sana, son yoki ismni umuman yozma." });
+        return K.sora({ tizim: tz, sinf: sinf || undefined, max: 3000, tur: false, xabarlar: [{ role: "user", content: bolimNom + ": «" + qisqa + "» mavzusini to'liq tushuntir.\n\nTekshirilgan ma'lumotlar:\n" + faktlar() }],
+          onJavob: function (j) { el.className = ""; K.chiz(el, j); } });
+      }).then(function (x) {
+        if (!x || !x.javob) throw new Error("javob bo'sh keldi");
+        el.className = ""; K.chiz(el, x.javob); try { localStorage.setItem("ka.dars.ai." + id, x.javob); } catch (e) {}
+        b.disabled = false; b.textContent = "🔄 Boshqacha tushuntirsin";
+      });
+    }).catch(function (e) { b.disabled = false; el.className = ""; el.textContent = "Kuvi hozir javob bera olmadi (" + (e && e.message || "xato") + "). Birozdan keyin qayta bosing — pastdagi dars matni baribir ochiq."; });
+  }
+
+  /* ---------- 2. Konspekt ---------- */
+  var KK = "ka.konspekt." + id, kon = $("#kon"); try { kon.value = localStorage.getItem(KK) || ""; } catch (e) {}
+  function konSaqla() { try { if (kon.value.trim()) localStorage.setItem(KK, kon.value); else localStorage.removeItem(KK); } catch (e) {} }
+  kon.addEventListener("input", konSaqla);
+  $("#kTayyor").onclick = function () {
+    var L = ["MAVZU: " + qisqa, bolimNom, ""];
+    if (D.tush.length) { L.push("REJA"); D.tush.forEach(function (t, i) { L.push((i + 1) + ". " + t.t); }); L.push("", "ASOSIY TUSHUNCHALAR"); D.tush.forEach(function (t) { L.push("• " + t.t + (t.x ? " — " + t.x : "") + (t.k.length ? " Kalit so'zlar: " + t.k.join(", ") + "." : "")); }); L.push(""); }
+    if (D.sav.length) { L.push("ESLAB QOLING"); D.sav.slice(0, 10).forEach(function (s) { L.push("• " + matn(s.q) + " — " + matn(s.a) + (s.iz ? ". " + matn(s.iz) : "")); }); L.push(""); }
+    L.push("MENING XULOSAM: ");
+    kon.value = (kon.value.trim() ? kon.value.replace(/\s+$/, "") + "\n\n" : "") + L.join("\n"); konSaqla(); toast("📋 Qo'shildi — o'zingizga moslab tahrirlang");
+  };
+  $("#kChop").onclick = function () { if (!kon.value.trim()) return toast("Avval konspekt yozing"); $("#bosma").textContent = kon.value; window.print(); };
+  $("#kNusxa").onclick = function () {
+    if (!kon.value.trim()) return toast("Avval konspekt yozing");
+    var eski = function () { kon.select(); try { document.execCommand("copy"); toast("📄 Nusxa olindi"); } catch (e) { toast("Matnni qo'lda belgilab nusxa oling"); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(kon.value).then(function () { toast("📄 Nusxa olindi"); }, eski); else eski();
+  };
+
+  /* ---------- savol chizish (mashq va test) ---------- */
+  function chizSav(el, s, i, n, tugadi) {
+    var v = aral([s.a].concat(aral(s.w).slice(0, 3)));
+    el.innerHTML = '<div class="sav"><div class="pr"><i style="width:' + (i / n * 100) + '%"></i></div><p class="dim kichik" style="margin:8px 0 0">' + (i + 1) + "-savol / " + n + '</p><div class="q">' + (s.r && M.img ? M.img(s.r) : "") + s.q + '</div><div class="var"></div><div class="past"></div></div>';
+    var box = el.querySelector(".var");
+    v.forEach(function (x) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = x; b.onclick = function () { tugadi(x, b, box); }; box.appendChild(b); });
+    box.boyoq = function (tanlangan) { Array.prototype.forEach.call(box.children, function (c, k) { c.disabled = true; if (v[k] === s.a) c.classList.add("ha"); else if (v[k] === tanlangan) c.classList.add("yoq"); }); };
+    mat(el);
+  }
+
+  /* ---------- 3. Mashq: har javobdan keyin izoh, xato savol qaytadi ---------- */
+  function mashqBosh() {
+    var el = $("#p-mashq");
+    el.innerHTML = '<p>Har javobdan keyin izoh chiqadi. Xato qilgan savolingiz oxirida yana beriladi.</p><button class="btn go" type="button">▶ Mashqni boshlash</button>';
+    el.querySelector("button").onclick = function () {
+      var Q = aral(D.sav).slice(0, 15).concat(D.kal.slice(0, 5)), i = 0, togri = 0, jami = Q.length;
+      (function keyingi() {
+        if (i >= Q.length) {
+          el.innerHTML = '<div class="sav nat"><div class="big">💪</div><p>Birinchi urinishda ' + togri + " / " + jami + ' to\'g\'ri. Xatolarni ham tuzatdingiz.</p><div class="row" style="justify-content:center"><button class="btn go" type="button" data-och="test">🎓 Yakuniy testga o\'tish</button><button class="btn" type="button" id="mY">🔁 Yana mashq</button></div></div>';
+          $("#mY").onclick = function () { mashqBosh(); el.querySelector("button").click(); }; return;
+        }
+        var s = Q[i], qayta = i >= jami;
+        chizSav(el, s, i, Q.length, function (x, b, box) {
+          var ok = x === s.a; box.boyoq(x); if (ok && !qayta) togri++; if (!ok) Q.push(s);
+          var p = el.querySelector(".past"); p.innerHTML = '<div class="iz"><b>' + (ok ? "✅ To'g'ri" : "❌ To'g'ri javob: " + s.a) + "</b>" + (s.iz ? "<br>" + s.iz : "") + '</div><div class="row"><button class="btn go" type="button">Keyingi →</button></div>';
+          mat(p); i++; p.querySelector("button").onclick = keyingi; p.querySelector("button").focus({ preventScroll: true }); p.scrollIntoView({ block: "nearest" });
+        });
+      })();
+    };
+  }
+
+  /* ---------- 4. Yakuniy test: natija oxirida, 80% va yuqori — sertifikat ---------- */
+  function sertifikat(c, n, qaytaYubor) {
+    if (!window.kaOyinSert) return toast("Sertifikat yuklanmoqda — birozdan keyin bosing");
+    window.kaOyinSert.done(toliq, c, n, { kind: "MAVZU SERTIFIKATI", noSend: !qaytaYubor });
+  }
+  function testBosh() {
+    var el = $("#p-test"), x = hol(id), n = Math.min(TEST_N, D.sav.length + D.kal.length);
+    el.innerHTML = "<p><b>" + n + " ta savol.</b> Javoblar oxirida tekshiriladi. " + Math.ceil(n * OTISH - 1e-9) + " ta va undan ko'p to'g'ri javob (80%) — <b>mavzu sertifikati</b>.</p>" +
+      (x.p != null ? '<p class="dim">Eng yaxshi natijangiz: ' + x.p + "%</p>" : "") +
+      '<div class="row"><button class="btn go" type="button" id="tB">🎓 Testni boshlash</button>' + (x.c ? '<button class="btn" type="button" id="tS">📜 Sertifikatimni ochish</button>' : "") + "</div>";
+    if (x.c) $("#tS").onclick = function () { sertifikat(x.c, x.n, false); };
+    $("#tB").onclick = function () {
+      var bosh = function () { test(el, n); };
+      if (window.kaOyinSert) window.kaOyinSert.ask(bosh, { matn: "80% va undan yuqori natijada shu mavzu bo'yicha sertifikat beriladi va natijangiz o'qituvchiga yuboriladi.", tugma: "🎓 Testni boshlash" }); else bosh();
+    };
+  }
+  function test(el, n) {
+    var a = D.sav; if (!B.has(id)) a = yig(TEST_N) || D.sav; // generatorli mavzu — har safar yangi savollar
+    var Q = aral(aral(a).slice(0, n)); if (Q.length < n) Q = aral(Q.concat(aral(D.kal).slice(0, n - Q.length)));
+    var J = [], i = 0; n = Q.length;
+    (function keyingi() {
+      if (i >= n) return natija(el, Q, J);
+      chizSav(el, Q[i], i, n, function (x, b, box) {
+        Array.prototype.forEach.call(box.children, function (c) { c.classList.toggle("tan", c === b); }); J[i] = x;
+        var p = el.querySelector(".past"); if (p.firstChild) return;
+        p.innerHTML = '<div class="row"><button class="btn go" type="button">' + (i === n - 1 ? "Yakunlash ✔" : "Keyingi →") + "</button></div>";
+        p.querySelector("button").onclick = function () { i++; keyingi(); }; p.scrollIntoView({ block: "nearest" });
+      });
+    })();
+  }
+  function natija(el, Q, J) {
+    var n = Q.length, c = 0; Q.forEach(function (s, k) { if (J[k] === s.a) c++; });
+    var p = Math.round(c / n * 100), otdi = c / n >= OTISH - 1e-9, x = hol(id), y = { p: Math.max(p, x.p || 0) };
+    if (otdi) { y.o = 1; if (!x.c || c / n >= x.c / x.n) { y.c = c; y.n = n; } } hol(id, y);
+    var xato = Q.map(function (s, k) { return [s, J[k]]; }).filter(function (z) { return z[1] !== z[0].a; });
+    el.innerHTML = '<div class="sav nat"><div class="big">' + p + "%</div><p><b>" + c + " / " + n + " to'g'ri.</b> " + (otdi ? "🎉 Mavzuni tugatdingiz — sertifikat sizniki!" : "Sertifikat uchun kamida " + Math.ceil(n * OTISH - 1e-9) + " ta to'g'ri javob kerak. Xatolarni ko'rib chiqib, qayta urining.") + '</p><div class="row" style="justify-content:center">' +
+      (otdi ? '<button class="btn go" type="button" id="nS">📜 Sertifikatni olish</button>' : "") + '<button class="btn' + (otdi ? "" : " go") + '" type="button" id="nQ">🔁 Qayta topshirish</button><button class="btn" type="button" data-och="oqish">📖 Mavzuni qayta o\'qish</button></div></div>' +
+      (xato.length ? "<h2>Xatolar ustida ishlash</h2>" + xato.map(function (z) { return '<div class="fakt"><b>' + z[0].q + '</b><div class="dim">Siz: ' + z[1] + '</div><span class="j">✔ ' + z[0].a + "</span>" + (z[0].iz ? '<div class="dim">' + z[0].iz + "</div>" : "") + "</div>"; }).join("") : "");
+    mat(el); window.scrollTo(0, 0);
+    $("#nQ").onclick = function () { test(el, n); };
+    try { if (window.kaAccount) window.kaAccount.addCoins(Math.min(10, Math.ceil(c / 2)), "Mavzu testi: " + qisqa); } catch (e) {}
+    // akkauntli o'quvchining natijasi (o'tmagan bo'lsa ham) akkauntiga yoziladi; o'qituvchi jadvaliga — sertifikat bilan
+    try { var A = window.kaAccount, u = A && A.me(); if (u && u.cloud) A.cloud().then(function (K) { if (K) return K.session().then(function () { return K.sendResult("Mavzu testi: " + toliq, c, n, u); }); }).catch(function () {}); } catch (e) {}
+    if (otdi) { $("#nS").onclick = function () { sertifikat(c, n, false); }; sertifikat(c, n, true); }
+  }
+
+  M.prep([id]).then(function () { return B.mavzu(id); }).then(tayyor).catch(function () { tayyor(null); });
+})();
+</script>
+<script src="akkount.js"></script>
+<script src="ka-til.js"></script>
+</body>
+</html>
