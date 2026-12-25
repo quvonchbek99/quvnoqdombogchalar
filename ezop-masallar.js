@@ -2882,5 +2882,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki chumoli unga ataylab oziq bermadi", "Chunki u yozda oziqni tejamay, tez sarflab yubordi", "Chunki qish o'tgan yildagidan qisqa bo'ldi"],
     javob: 1,
     izoh: "Sichqon yozda zaxira qilmadi va topganini darhol sarfladi. Chumoli esa kelajakni o'ylab, oziqni oldindan to'plagan edi. Kelajak uchun rejalashtirish va resursni tejab ishlatish muhim."
+  },
+  {
+    id: "ez-352", mavzu: "ochko'zlik", sarlavha: "Tovuq va dehqon",
+    matn: "Bir dehqonning hovlisida bitta tovuq bor edi, u har kuni bittadan tuxum qo'yardi. Dehqon bir kunda tuxumlarning hammasini olishni xohlab, tovuqning ichida ko'p tuxum yashiringan deb o'yladi. U tovuqni so'yib, ichini ochganda, u yerda hech qanday tuxum topilmadi. Shunda dehqon kundalik foydasini ham yo'qotib, tovuqdan ham ayrilib qoldi.",
+    savol: "Dehqon tovuqni so'yganidan keyin nima yuz berdi?",
+    variantlar: ["Tuxumlar ikki baravar ko'paydi", "Hech narsa topilmadi va endi har kuni tuxum olish imkoniyati ham qolmadi", "Tovuq boshqa joyga ko'chib ketib, yana tuxum qo'ydi"],
+    javob: 1,
+    izoh: "Dehqon tovuqning ichidan ko'p tuxum chiqadi deb o'ylab, uni so'ydi. Natijada kundalik foydani ham yo'qotdi. Bir vaqtning o'zida ko'proq olishga intilish ko'pincha bor narsani ham yo'qotishga olib keladi."
   }
 ];
