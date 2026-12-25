@@ -42,6 +42,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
 .hint{font-size:12.5px;color:var(--dim)}
 code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;word-break:break-all}
 [hidden]{display:none!important}
+/* ish paneli: bayram gulchirog'i sarlavhani, Kuvi esa jadval tugmalarini to'smasin */
+.kyy-gul,.kvfab,.kvtip{display:none!important}
 body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{display:none!important}
 .an{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.an{grid-template-columns:1fr}}
 .alist{display:flex;flex-direction:column;gap:6px}.alist div{display:flex;justify-content:space-between;gap:8px;background:#0e1628;border:1px solid var(--bd);border-radius:10px;padding:7px 10px;font-size:13.5px;cursor:pointer}.alist div:hover{border-color:var(--ac2)}
@@ -207,7 +209,7 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
 
   <section class="card" id="pay">
     <h3 style="margin:0 0 4px">🧾 To'lov cheklari</h3>
-    <p class="hint">Yuborilgan cheklar. Chekni ko'rib, «✅ 1 yilga tasdiqlash» ni bosing — so'ralgan tarif (🎒 O'quvchi Pro yoki 🎓 O'qituvchi Pro) akkauntda o'zi ochiladi.</p>
+    <p class="hint">Yuborilgan cheklar. Chekni ko'rib, «✅ 1 yilga tasdiqlash» ni bosing — so'ralgan tarif (🎒 O'quvchi Pro yoki 🎓 O'qituvchi Pro) akkauntda o'zi ochiladi. 🎄 Baraban sovg'asi faqat yutilgan muddatga (30/60/90 kun) ochiladi.</p>
     <div id="payl"></div>
     <div class="msg" id="paymsg"></div>
   </section>
@@ -257,7 +259,7 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
 </div>
 </div>
 
-<script src="ka-bulut.js"></script>
+<script src="ka-bulut.js?v=20261225"></script>
 <script>
 (function () {
   "use strict";
@@ -537,7 +539,13 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
   var K = window.kaCloud, $ = function (s) { return document.querySelector(s); };
   var users = null, names = {}, PLAN_N = { oquvchi: "🎒 O'quvchi Pro", oqituvchi: "🎓 O'qituvchi Pro" };
   function cell(tr, t) { var e = document.createElement("td"); e.textContent = t; tr.appendChild(e); return e; }
-  function btn(t, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.style.marginRight = "6px"; b.onclick = fn; return b; }
+  function btn(t, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = t; b.style.marginRight = "6px";
+    // amal tugamaguncha tugma (va qatordoshlari) qulflanadi — ikki marta bosilib ketmasin
+    b.onclick = async function () {
+      if (b.disabled) return; var all = b.parentNode ? [].slice.call(b.parentNode.querySelectorAll("button")) : [b];
+      all.forEach(function (x) { x.disabled = true; });
+      try { await fn(); } finally { all.forEach(function (x) { x.disabled = false; }); }
+    }; return b; }
   function say(id, t, ok) { var m = $(id); m.className = "msg" + (ok ? " ok" : ""); m.textContent = t; }
 
   async function loadUsers() { if (!users) { users = await K.listUsers(1000); users.forEach(function (u) { names[u.uid] = u.name + (u.group ? " (" + u.group + ")" : ""); }); } return users; }
@@ -567,11 +575,11 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
       var row = document.createElement("div"); row.style.marginTop = "8px";
       var sov = /\[SOVGA:(\d+)\]/.exec(x.note || "");
       if (sov) { var sd = +sov[1]; row.appendChild(btn("🎄 Sovg'a: " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga tasdiqlash", async function () {
-        try { await K.approvePayment(x.id, x.uid, sd, x.plan); say("#paymsg", "🎄 " + (x.name || x.uid) + ": sovg'a " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga ochildi", true); loadPayments(); loadPremium(); }
+        try { await K.approvePayment(x.id, x.uid, sd, x.plan); say("#paymsg", "🎄 " + (x.name || x.uid) + ": sovg'a " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga ochildi", true); await loadPayments(); loadPremium(); }
         catch (e) { say("#paymsg", "Xato: " + (e && e.code || e)); }
       })); }
-      row.appendChild(btn("✅ 1 yilga tasdiqlash", async function () {
-        try { await K.approvePayment(x.id, x.uid, 365, x.plan); say("#paymsg", "✅ " + (x.name || x.uid) + ": " + PLAN_N[x.plan || "oquvchi"] + " 1 yilga ochildi", true); loadPayments(); loadPremium(); }
+      else row.appendChild(btn("✅ 1 yilga tasdiqlash", async function () {
+        try { await K.approvePayment(x.id, x.uid, 365, x.plan); say("#paymsg", "✅ " + (x.name || x.uid) + ": " + PLAN_N[x.plan || "oquvchi"] + " 1 yilga ochildi", true); await loadPayments(); loadPremium(); }
         catch (e) { say("#paymsg", "Bo'lmadi: " + (e && e.code || "xato")); }
       }));
       row.appendChild(btn("❌ Rad etish", async function () {
@@ -586,28 +594,39 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
   async function loadPremium() {
     try {
       await loadUsers();
-      var list = await K.listPremium(), tb = $("#t3 tbody"); tb.innerHTML = "";
+      var list = await K.listPremium(), tb = $("#t3 tbody"), seen = {}; tb.innerHTML = "";
+      list.forEach(function (p) { var n = names[p.uid]; if (n) seen[n] = (seen[n] || 0) + 1; });
+      var UZOQ = Date.now() + 3 * 365 * 86400000; // 3 yildan uzoq muddat — ehtimol xato bosilgan, tepaga chiqadi
+      list.sort(function (a, b) { return (b.until || 0) - (a.until || 0); });
       list.forEach(function (p) {
-        var tr = document.createElement("tr"); cell(tr, names[p.uid] || p.uid); cell(tr, PLAN_N[p.plan || "oquvchi"]);
+        var tr = document.createElement("tr"); cell(tr, (names[p.uid] || p.uid) + (seen[names[p.uid]] > 1 ? " · ID " + p.uid.slice(0, 5) : "")); cell(tr, PLAN_N[p.plan || "oquvchi"]);
         var active = p.until && p.until > new Date();
-        cell(tr, (p.until ? p.until.toLocaleDateString("uz-UZ") : "—") + (active ? "" : " (tugagan)"));
+        var far = p.until && +p.until > UZOQ, dc = cell(tr, (far ? "⚠️ " : "") + (p.until ? p.until.toLocaleDateString("uz-UZ") : "—") + (active ? "" : " (tugagan)"));
+        if (far) { dc.style.color = "var(--gold)"; dc.title = "Muddat 3 yildan uzoq"; }
         var td = document.createElement("td");
-        td.appendChild(btn("+30 kun", function () { grant(p.uid, 30, p.plan); })); td.appendChild(btn("+1 yil", function () { grant(p.uid, 365, p.plan); }));
-        td.appendChild(btn(p.plan === "oqituvchi" ? "→ O'quvchi Pro" : "→ O'qituvchi Pro", function () { grant(p.uid, 0, p.plan === "oqituvchi" ? "oquvchi" : "oqituvchi"); }));
-        td.appendChild(btn("Bekor qilish", async function () { await K.revokePremium(p.uid); loadPremium(); }));
+        td.appendChild(btn("📅 Muddatni tuzatish", function () { return fixUntil(p); }));
+        td.appendChild(btn("+30 kun", function () { return grant(p.uid, 30, p.plan); })); td.appendChild(btn("+1 yil", function () { return grant(p.uid, 365, p.plan); }));
+        td.appendChild(btn(p.plan === "oqituvchi" ? "→ O'quvchi Pro" : "→ O'qituvchi Pro", function () { return grant(p.uid, 0, p.plan === "oqituvchi" ? "oquvchi" : "oqituvchi"); }));
+        td.appendChild(btn("Bekor qilish", async function () { if (!confirm((names[p.uid] || p.uid) + ": obuna butunlay bekor qilinsinmi?")) return; await K.revokePremium(p.uid); await loadPremium(); }));
         tr.appendChild(td); tb.appendChild(tr);
       });
       if (!list.length) { var e = document.createElement("tr"); cell(e, "Hozircha obunachi yo'q."); tb.appendChild(e); }
     } catch (e) { say("#pmsg", "Yuklab bo'lmadi: " + (e && e.code || "xato")); }
   }
+  async function fixUntil(p) {
+    var v = prompt((names[p.uid] || p.uid) + "\nBugundan boshlab necha kun qolsin? (30 = 1 oy, 365 = 1 yil)", "365"); if (v === null) return;
+    var n = Math.floor(+v); if (!(n >= 1 && n <= 36500)) { say("#pmsg", "1 dan 36500 gacha son kiriting."); return; }
+    try { await K.setPremiumUntil(p.uid, Date.now() + n * 86400000, p.plan); say("#pmsg", "✅ " + (names[p.uid] || p.uid) + ": muddat bugundan " + n + " kun qilib qo'yildi", true); await loadPremium(); }
+    catch (e) { say("#pmsg", "Bo'lmadi: " + (e && e.code || "xato")); }
+  }
   async function grant(uid, days, plan) {
     plan = plan || $("#pplan").value;
-    try { await K.grantPremium(uid, days, plan); say("#pmsg", "✅ " + (names[uid] || uid) + ": " + PLAN_N[plan] + (days ? " +" + days + " kun berildi" : " — tarif o'zgartirildi"), true); loadPremium(); }
+    try { await K.grantPremium(uid, days, plan); say("#pmsg", "✅ " + (names[uid] || uid) + ": " + PLAN_N[plan] + (days ? " +" + days + " kun berildi" : " — tarif o'zgartirildi"), true); await loadPremium(); }
     catch (e) { say("#pmsg", "Bo'lmadi: " + (e && e.code || "xato")); }
   }
   $("#pgo").onclick = async function () {
     var uid = $("#pu").value.trim(), q = $("#pq").value.trim().toLowerCase(), res = $("#pres"); res.innerHTML = "";
-    if (uid) { res.appendChild(btn("UID ga 30 kun berish", function () { grant(uid, 30); })); res.appendChild(btn("90 kun", function () { grant(uid, 90); })); return; }
+    if (uid) { res.appendChild(btn("UID ga 30 kun berish", function () { return grant(uid, 30); })); res.appendChild(btn("90 kun", function () { return grant(uid, 90); })); return; }
     if (!q) { say("#pmsg", "Ism yoki UID kiriting."); return; }
     try {
       var found = (await loadUsers()).filter(function (u) { return (u.name || "").toLowerCase().indexOf(q) >= 0; }).slice(0, 10);
@@ -615,7 +634,7 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
       found.forEach(function (u) {
         var d = document.createElement("div"); d.style.margin = "6px 0";
         var s = document.createElement("span"); s.textContent = u.name + (u.group ? " (" + u.group + ") " : " "); s.style.marginRight = "8px"; d.appendChild(s);
-        d.appendChild(btn("30 kun", function () { grant(u.uid, 30); })); d.appendChild(btn("90 kun", function () { grant(u.uid, 90); })); d.appendChild(btn("1 yil", function () { grant(u.uid, 365); }));
+        d.appendChild(btn("30 kun", function () { return grant(u.uid, 30); })); d.appendChild(btn("90 kun", function () { return grant(u.uid, 90); })); d.appendChild(btn("1 yil", function () { return grant(u.uid, 365); }));
         res.appendChild(d);
       });
     } catch (e) { say("#pmsg", "Qidirib bo'lmadi: " + (e && e.code || "xato")); }
