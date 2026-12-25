@@ -305,6 +305,7 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
     <button type="button" data-q="Menga mashq bering">🎯 Mashq</button>
     <button type="button" data-mtopen="1" class="mtqk" hidden>📚 Mavzular</button>
     <button type="button" data-mtx="1" class="mtqk" hidden>🧠 Tushuntir</button>
+    <button type="button" data-ms="1">📄 Sertifikat testi</button>
     <button type="button" data-rep="1">🔁 Takrorla</button>
     <button type="button" data-sum="1">📊 Natija</button>
   </div>
@@ -385,6 +386,11 @@ kbd{font:600 11px "Golos Text",sans-serif;border:1px solid var(--line);border-bo
   <input id="mtQ" type="search" placeholder="Qidiring: foiz, kvadrat tenglama, logarifm, uchburchak, 63…" aria-label="Mavzu qidirish" autocomplete="off">
   <p class="note">Mavzuni tanlang — Kuvi shu mavzudan savol beradi, javobingizni tekshiradi va tushuntiradi. Ovoz bilan ham bo'ladi: «kvadrat tenglama mavzusidan savol ber».</p>
   <div id="mtL" class="mtl"></div>
+</div></div>
+<div class="sheet" id="sMs" role="dialog" aria-modal="true" aria-labelledby="msH"><div class="in">
+  <h2 id="msH">📄 Milliy sertifikat: to'liq test <button class="ib" type="button" data-close aria-label="Yopish">✕</button></h2>
+  <p class="note">Imtihon tuzilishida: 45 topshiriq, 150 daqiqa, oq varaqda. Hammaga bepul, akkaunt shart emas. Yakunlagach, har savolda «Kuvi tushuntirsin» tugmasi chiqadi.</p>
+  <div class="mtl"><button type="button" class="mti" data-msv="1">1-variant<small>45 topshiriq · 150 daqiqa</small></button><button type="button" class="mti" data-msv="2">2-variant<small>45 topshiriq · 150 daqiqa</small></button><button type="button" class="mti" data-msv="f">📘 Formulalar va savollar<small>9 bo'lim, 153 ta savol</small></button></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1615,6 +1621,8 @@ async function send(text, o) {
   text = String(text || "").trim().slice(0, 600); if (!text && !o.img) return;
   if (!text) text = "Rasmdagi topshiriqni qadam-baqadam yechib ber";
   poke(); unlockAudio(); hideGo(); stopSpeak(true); deepOff();
+  // «milliy sertifikat testini ber» — to'liq variantlar oynasi
+  if (!o.img && /sertifikat/i.test(text) && /(test|variant|sinov|imtihon)/i.test(text) && !/(nima|qanday|qachon|necha|qayer|haqida)/i.test(text)) { openSheet("#sMs"); say("Mana, milliy sertifikatning to'liq testlari. Variantni tanlang!"); return; }
   var c = cur(), gen = ++askGen, ut = (o.img ? "📷 " : "") + text;
   if (!o.img) likeFrom(text);
   // «dars qilamiz», «boshladik», «savol ber», "let's start" — tanishuv tugadi, darsga o'tamiz
@@ -1767,6 +1775,7 @@ $("#vNo").addEventListener("click", function () { C.vAsk = "no"; saveCfg(); clos
 $("#qk").addEventListener("click", function (e) {
   var b = e.target.closest("button"); if (!b) return;
   if (b.hasAttribute("data-sum")) { unlockAudio(); hideGo(); sessionSum(); return; }
+  if (b.hasAttribute("data-ms")) { stopSpeak(); openSheet("#sMs"); return; }
   if (b.hasAttribute("data-mtopen")) { openMt(); return; }
   if (b.hasAttribute("data-mtx")) { if (!C.mt) { openMt(); return; } unlockAudio(); hideGo(); send("«" + C.mt.s + "» mavzusini tushuntirib ber"); return; }
   if (b.hasAttribute("data-rep")) { var la = cur().h.filter(function (x) { return x.r === "a"; }).pop(); if (la) { unlockAudio(); hideGo(); say(la.t, afterSpeak); } return; }
@@ -1774,6 +1783,10 @@ $("#qk").addEventListener("click", function (e) {
 });
 $("#bNew").addEventListener("click", function () { stopSpeak(); askGen++; CH[C.mode] = { h: [], st: {} }; saveChat(); intro(true); toast("Yangi suhbat"); });
 
+$("#sMs").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-msv]"); if (!b) return; var v = b.getAttribute("data-msv"), u = v === "f" ? "ms-formulalar.html" : "ms-variant.html?v=" + v;
+  stopSpeak(); try { window.top.location.href = new URL(u, location.href).href; } catch (x) { location.href = u; }
+});
 /* ================= Sozlamalar va tarix ================= */
 function openSheet(id) { $$(".sheet").forEach(function (s) { s.classList.remove("on"); }); $(id).classList.add("on"); }
 function closeSheets() { $$(".sheet").forEach(function (s) { s.classList.remove("on"); }); camStop(); }

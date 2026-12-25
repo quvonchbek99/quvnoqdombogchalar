@@ -42,6 +42,7 @@ table{border-collapse:collapse;width:100%;margin:14px 0}td,th{border:1px solid #
 .oc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .oc input{font:18px "Times New Roman",serif;width:130px;padding:8px 10px;border:1.5px solid #111;border-radius:4px;background:#fff;color:#111}
 .oc input.t{border-color:#0a5a22;background:#e6f6ea}.oc input.x{border-color:#96101b;background:#fdeaea}
+.y button{display:block;margin-top:8px;padding:8px 14px;min-height:44px;font-size:14px}
 .y{margin-top:10px;padding:8px 12px;border:1px solid #999;background:#f6f6f6;border-radius:6px}
 svg{display:block;margin:4px 0 10px;max-width:100%}svg *{vector-effect:non-scaling-stroke}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
@@ -53,7 +54,7 @@ svg{display:block;margin:4px 0 10px;max-width:100%}svg *{vector-effect:non-scali
 </head>
 <body><div class="w">
 <div id="bosh">
-<p class="ui"><a href="sertifikat.html">← Milliy sertifikat</a></p>
+<p class="ui"><a href="sertifikat.html">← Milliy sertifikat</a> · <a href="ai-ustoz.html">Kuvi ustoz</a></p>
 <h1>Matematika fanidan to'liq sinov varianti</h1>
 <table><tr><th>Topshiriqlar</th><th>Turi</th></tr><tr><td>1–32</td><td>Bitta to'g'ri javobli test</td></tr><tr><td>33–35</td><td>Moslashtirish (A–F)</td></tr><tr><td>36–45</td><td>Javobi yoziladigan, a va b qismli</td></tr><tr><td><b>Jami 45 ta</b></td><td><b>150 daqiqa</b></td></tr></table>
 <div class="vs" id="vs"></div>
@@ -147,10 +148,18 @@ function baho(){$("#vaqt").textContent=h.s+" daqiqa";$("#vaqt").className="";con
  for(const x of ITEM){const t=tog(x);(g[x.b]=g[x.b]||[0,0])[1]++;if(t)g[x.b][0]++;
   if(x.r!=null){const l=document.querySelectorAll(`#${x.id} .v label`);l[x.r].classList.add("t");if(!t&&bor(x))l[h.j[x.id]].classList.add("x")}else document.getElementById(x.id).classList.add(t?"t":"x")}
  [...$("#nav").children].forEach((e,i)=>{e.className=ITEM.filter(x=>x.no===i+1).every(tog)?"t":"x"});
- document.querySelectorAll(".y").forEach(e=>e.hidden=false);
+ document.querySelectorAll(".y").forEach(e=>{e.hidden=false;const b=document.createElement("button");b.type="button";b.textContent="🤖 Kuvi tushuntirsin";b.onclick=()=>kuviga(+e.closest(".q").id.slice(1));e.append(b)});
  $("#natija").innerHTML=`<h2>Natija: 55 ta javobdan ${h.ok} tasi to'g'ri (${Math.round(h.ok/55*100)}%)</h2><table><tr><th>Bo'lim</th><th>To'g'ri</th></tr>${Object.keys(BOL).filter(b=>g[b]).map(b=>`<tr><td>${BOL[b]}</td><td>${g[b][0]} / ${g[b][1]}</td></tr>`).join("")}</table><p>Bu sertifikat bali emas: haqiqiy ball Rasch modeli bilan, barcha qatnashchilar natijasiga qarab hisoblanadi.</p><button id="qayta">Qaytadan ishlash</button>`;
  $("#natija").hidden=false;$("#qayta").onclick=()=>{if(confirm("Javoblar o'chirilib, variant qaytadan boshlansinmi?")){try{localStorage.removeItem(key(n))}catch(e){}och(n)}}}
 document.querySelectorAll("#tugat,#tugat2").forEach(b=>b.onclick=()=>{const q=45-$("#nav").querySelectorAll(".b").length;if(confirm(q?`${q} ta topshiriq to'liq bajarilmagan. Baribir yakunlaysizmi?`:"Variantni yakunlaysizmi?"))yakun()});
+// xato savolni Kuvi AI ga yuborish: tekshirilgan yechim ham beriladi, Kuvi adashmasin
+function kuviga(no){const v=V[n];let s,j,y;
+ const men=x=>bor(x)?(x.r!=null?(no<33?document.querySelectorAll(`#${x.id} .v label span`)[h.j[x.id]].textContent:v.m.v[h.j[x.id]]):h.j[x.id]):"javob bermadim";
+ const it=ITEM.filter(x=>x.no===no);
+ if(no<33){const q=v.y[no-1];s=q[1];j=q[2][0];y=q[3]}else if(no<36){const q=v.m.q[no-33];s=v.m.s.split(". ")[0]+". "+q[0]+"ni toping.";j=q[1];y=q[2]}else{const q=v.o[no-36];s=q[1]+" a) "+q[2][0]+" b) "+q[3][0];j="a) "+fmt(q[2][1])+"; b) "+fmt(q[3][1]);y=q[4]}
+ const t=`Milliy sertifikat testidagi savolni menga sodda qilib, qadam-baqadam tushuntirib ber.\nSavol: ${s}\nTo'g'ri javob: ${j}\nQisqa yechim: ${y}\nMening javobim: ${it.map(x=>(x.c?x.c+") ":"")+men(x)).join("; ")}`;
+ window.open("kuvi-ai.html?rejim=javob&q="+encodeURIComponent(t),"_blank")}
 $("#chop").onclick=()=>print();$("#orqa").onclick=royxat;royxat();
+{const v=+new URLSearchParams(location.search).get("v");if(V[v-1])och(v-1)}
 </script>
 </body></html>
