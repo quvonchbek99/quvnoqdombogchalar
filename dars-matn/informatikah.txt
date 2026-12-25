@@ -1,0 +1,458 @@
+@@ithm1
+Scratch — bloklardan dastur yig'iladigan muhit. Dastur foydalanuvchi harakatiga javob beradi.
+## Interfeys
+Sahna (natija), bloklar palitrasi, kod maydoni, spraytlar ro'yxati. Interfeys — foydalanuvchi va dastur uchrashadigan joy: tugmalar, ko'rsatma, ekran.
+## Sprayt
+O'z kostyumi, ovozi va kodiga ega qahramon. Bitta loyihada ko'p sprayt bir vaqtda ishlaydi.
+## Hodisalar
+Kod biror voqeadan boshlanadi:
+- yashil bayroq bosilganda;
+- tugma bosilganda;
+- sprayt bosilganda;
+- xabar olinganda.
+## Xabar (broadcast)
+Spraytlar bir-biriga signal yuboradi. Kalit tegdi → broadcast «eshik_och» → eshik «eshik_och ni olganda» kostyumini almashtiradi.
+## Raqamli dunyo
+Kompyuter ichida hammasi 0 va 1 — ikkilik kod: tok yo'q yoki bor. 5 soni — 101. 8 ta shunday belgi — 1 bayt. Rasm, ovoz, sizning o'yiningiz ham oxir-oqibat shu ikki belgidan iborat.
+| 1 = 1
+| 2 = 10
+| 3 = 11
+| 4 = 100
+| 5 = 101
+## Topshiriq
+Ikki sprayt suhbatini xabarlar yordamida tuzing: biri savol beradi, ikkinchisi javob qaytaradi.
+## Xulosa
+- Hodisa boshlaydi, xabar bog'laydi.
+@@ithm2
+O'zgaruvchi — dastur ishlayotganda qiymat saqlaydigan nomli joy. U o'yin ochkosi, hayotlar soni, vaqt bo'lishi mumkin.
+## Yaratish
+Variables → Make a Variable → nom. «a» emas, «Ochkolar» deb nomlang: bir oydan keyin ham tushunasiz.
+## Ikki asosiy blok
+- set Ochkolar to 0: qiymatni o'rnatadi, eskisi yo'qoladi.
+- change Ochkolar by 1: borini oshiradi yoki kamaytiradi.
+Kuzatamiz:
+- Ochko 5, change by 3 → 8.
+- Ochko 12, set to 0 → 0.
+- Hayot 3, change by -1 → 2.
+## Boshlang'ich qiymat
+Bayroq bosilganda albatta set qiling. Aks holda o'tgan o'yin ochkosi qolib ketadi — eng ko'p uchraydigan xato.
+## Qamrov
+- For all sprites: hamma sprayt ko'radi — umumiy ochko.
+- For this sprite only: faqat shu sprayt — har dushmanning o'z tezligi.
+## Hisoblashda ishlatish
+say (join "Sizning ochkongiz: " Ochkolar)
+Tezlik = Ochkolar / 10 + 3: ochko oshsa, o'yin qiyinlashadi.
+## Matn dasturida
+| ochko = 0
+| ochko = ochko + 3
+| print(ochko)
+## Topshiriq
+Olma ushlash o'yini: ushlansa +1, tushib ketsa hayot −1.
+## Xulosa
+- set — yangidan, change — ustiga.
+@@ithm3
+Shart dasturga qaror qabul qilishni o'rgatadi.
+## If
+agar <shart> unda: shart True (rost) bo'lsa, ichidagi bloklar bajariladi, False bo'lsa — o'tkazib yuboriladi.
+## If ... else
+Rostda birinchi yo'l, yolg'onda ikkinchisi. Har doim bittasi bajariladi.
+| agar Ochko > 10
+|     "Yutdingiz!" de
+| aks holda
+|     "Yana urinib ko'ring" de
+## Taqqoslash
+>, <, =. Ochko = 10 bo'lganda «Ochko > 10» yolg'on! 10 ham kirsin desangiz: Ochko > 9 yoki (Ochko > 10 yoki Ochko = 10).
+## Murakkab shart
+- va (and): ikkalasi rost.
+- yoki (or): kamida bittasi.
+- emas (not): teskarisi.
+## To'qnashuv
+- touching (Mushuk)? — spraytga tegish.
+- touching color? — rangga tegish: labirint devori.
+- touching edge? — chet.
+## Nega forever?
+Shart bitta marta tekshirilsa, o'yin boshida tegmagan bo'ladi va dastur tugaydi. forever ichiga qo'ysangiz, doimiy tekshiradi.
+| doim
+|     agar devorga tegsa
+|         boshlang'ich joyga bor
+## Tegib tursa...
+Hayot birdan 0 ga tushib ketadimi? Tekkandan keyin orqaga suring yoki 1 soniya kuting.
+## Topshiriq
+Labirint o'yini tuzing: devor — qaytaradi, xazina — g'alaba.
+## Xulosa
+- Shart savol, forever qorovul.
+@@ithm4
+Dastur foydalanuvchi bilan gaplashadi: so'raydi, javobni tekshiradi.
+## Ask va answer
+ask "Yoshingiz nechada?" and wait → javob answer blokida saqlanadi. Keyingi savol eskisini o'chiradi, shuning uchun darhol o'zgaruvchiga oling: set Yosh to answer.
+## Nega tekshiramiz?
+Yoshga «besh yuz» yoki −3 yozishlari mumkin. Validatsiya — kiritilgan ma'lumot qoidaga mosligini tekshirish.
+- Oraliq: 5 dan katta VA 120 dan kichik.
+- Mavjudlik: bo'sh emasmi (uzunligi > 0).
+- Ro'yxat: faqat «ha» yoki «yo'q».
+- Uzunlik: parol kamida 8 belgi.
+## Qayta so'rash
+| Yoshingiz? deb so'ra
+| takrorla (javob > 5 va javob < 120) bo'lguncha
+|     "5 dan 120 gacha son yozing" de
+|     Yoshingiz? deb so'ra
+| Yosh ni javob ga teng qil
+## Yaxshi xabar
+«Xato!» — yordam bermaydi. «Iltimos, 1–10 oralig'ida son yozing» — nima qilishni aytadi. Ohang muloyim bo'lsin.
+## Pythonda
+| yosh = int(input("Yosh: "))
+| while yosh < 5 or yosh > 120:
+|     yosh = int(input("Qayta kiriting: "))
+## Chegarani sinash
+4, 5, 6 va 119, 120, 121 ni kiriting. Shartda = bor-yo'qligi shu yerda bilinadi.
+## Topshiriq
+Uch savolli viktorina: noto'g'ri formatdagi javob qayta so'ralsin.
+## Xulosa
+- So'ra, tekshir, tushuntir, qayta so'ra.
+@@ithm5
+O'yinni jonli qiladigan uch narsa: ko'rinish, vaqt, kutilmaganlik.
+## Kostyum
+Looks → switch costume / next costume. Ikki kostyumni almashtirib, yurishni ko'rsatamiz:
+| doim
+|     keyingi kostyum
+|     0.2 soniya kut
+Kutishni 0,1 qilsangiz — tezroq. Kostyumlar tahririda tasvirni o'zgartirish, markazini belgilash mumkin.
+## Wait va timer
+- wait 1 seconds: shu kodni to'xtatib turadi, boshqa kodlar ishlayveradi.
+- timer: loyiha boshidan soniyalar. reset timer — nolga.
+Teskari sanoq:
+| Vaqt ni 30 ga teng qil
+| takrorla Vaqt = 0 bo'lguncha
+|     1 soniya kut
+|     Vaqt ni -1 ga o'zgartir
+| "Vaqt tugadi" xabarini tarqat
+## Fon (backdrop)
+Boshlanish ekrani, daraja, yakun — har biri alohida fon. switch backdrop to «g'alaba». «Fon almashganda» hodisasi ham bor.
+## Random — tasodif
+pick random 1 to 6 — kubik. go to x: (random −220 to 220) y: 170 — olma har safar boshqa joydan tushadi.
+Kutish: wait (random 1 to 3).
+Kompyuter tasodifi aslida formula bilan hosil qilinadi, lekin o'yin uchun yetarli.
+## Topshiriq
+30 soniyali o'yin: yulduz tasodifiy joyda chiqadi, bosilsa ochko.
+## Xulosa
+- Kostyum — harakat, timer — hayajon, random — kutilmaganlik.
+@@ithm6
+Dasturning xatosiz ishlashi tasodif emas, sinov natijasidir.
+## Sinov jadvali
+Ustunlar: № | nimani sinaymiz | kiritish | kutilgan natija | chiqqan natija | holat.
+1 | ochko qo'shilishi | olmaga tegish | 0 → 1 | 0 → 1 | to'g'ri
+2 | chegara | 121 yosh | xabar chiqadi | chiqmadi | xato!
+Kutilgan natijani sinashdan OLDIN yozing.
+## Sinov ma'lumoti
+Oddiy (25), chegaraviy (5, 120), noto'g'ri (−1, «abc»).
+## Qora quti va oq quti
+- Qora quti: ichiga qaramay, faqat kirish va chiqish tekshiriladi.
+- Oq quti: kodni ko'rib, har bir shart yo'li sinaladi. if ... else bo'lsa — kamida ikki sinov.
+## Debug — nosozlikni topish
+1. Xatoni takrorlay oling.
+2. Qayerda buzilishini toraytiring: kod qismini uzib qo'ying.
+3. O'zgaruvchi qiymatini ekranga chiqaring.
+4. Bitta narsani o'zgartirib, qayta sinang.
+O'rdakcha usuli: kodni qatorma-qator ovoz chiqarib tushuntiring — xato ko'pincha o'zi ko'rinadi.
+## Xato turlari
+Sintaktik (yozuv), bajarilish paytidagi (nolga bo'lish), mantiqiy (ishlaydi, lekin noto'g'ri).
+## Loyihani baholash
+Talablar bajarildimi, qulaymi, nimani yaxshilash kerak? Do'stingiz ko'rsatmasiz o'ynab ko'rsin.
+## Topshiriq
+O'z o'yiningizga olti sinovli jadval tuzing.
+## Xulosa
+- Avval kut, keyin sina, so'ng solishtir.
+@@ithm7
+HTML — veb-sahifa tuzilmasini belgilaydigan til (HyperText Markup Language). Dasturlash tili emas, belgilash tili.
+## Teg
+Ochuvchi va yopuvchi: <p>Salom</p>. Ichidagisi — element mazmuni.
+## Eng kichik sahifa
+| <!DOCTYPE html>
+| <html lang="uz">
+|   <head>
+|     <meta charset="utf-8">
+|     <title>Mening sahifam</title>
+|   </head>
+|   <body>
+|     <h1>Assalomu alaykum!</h1>
+|     <p>Bu mening birinchi sahifam.</p>
+|   </body>
+| </html>
+## Qismlari
+- <!DOCTYPE html> — HTML5 ekanini bildiradi.
+- head — ko'rinmaydigan ma'lumot; title — brauzer yorlig'idagi nom.
+- body — ekranda ko'rinadigan hamma narsa.
+## Asosiy teglar
+h1–h6 — sarlavhalar (h1 eng katta), p — xatboshi, br — yangi qator (yopilmaydi), strong — muhim, em — urg'u, hr — chiziq.
+## Joylashish qoidasi
+Oxirgi ochilgan birinchi yopiladi: <p><strong>matn</strong></p>.
+## Saqlash
+Notepad yoki VS Code → «index.html», kodlash UTF-8 → brauzerda ochish. O'zgartirsangiz: saqlash va F5.
+## Topshiriq
+O'zingiz haqingizda sarlavha va uch xatboshili sahifa yarating.
+## Xulosa
+- head — miya, body — tana.
+@@ithm8
+Sahifalarni bog'laydigan narsa — havola. «Gipermatn» so'zi shundan.
+## a tegi
+| <a href="https://kuvonch.uz">Kuvonch Academy</a>
+href — manzil, orasidagi matn — bosiladigan joy.
+- Boshqa sahifa: href="haqimda.html".
+- Shu sahifadagi joy: href="#rasmlar" va <h2 id="rasmlar">.
+- Pochta: href="mailto:ism@sayt.uz".
+- Yangi oynada: target="_blank".
+## Navigatsiya
+| <nav>
+|   <a href="index.html">Bosh sahifa</a>
+|   <a href="galereya.html">Galereya</a>
+| </nav>
+Menyu har sahifada bir joyda va bir xil bo'lsin.
+## img tegi
+| <img src="rasm/togh.jpg" alt="Zomin tog'lari" width="400">
+- src — fayl manzili. Yopuvchi tegi yo'q.
+- alt — rasm yuklanmasa yoki ko'zi ojiz foydalanuvchi uchun matn. Doim yozing.
+- width, height — pikselda. Faqat bittasini bersangiz, nisbat saqlanadi.
+Eski align="right" atributi o'rniga hozir CSS ishlatiladi: style="float:right".
+## Rasm chiqmasa
+Nomi (katta-kichik harf farq qiladi), papkasi, kengaytmasini (.jpg yoki .png) tekshiring.
+## Rasm havola bo'lsin
+| <a href="togh.html"><img src="kichik.jpg" alt="Tog' haqida"></a>
+## Topshiriq
+Uch sahifali sayt tuzib, menyu bilan bog'lang.
+## Xulosa
+- href — qayerga, src — qayerdan.
+@@ithm9
+CSS — sahifa ko'rinishini belgilaydigan til. HTML — skelet, CSS — kiyim.
+## style atributi
+| <p style="color: navy; font-size: 18px;">Matn</p>
+Tuzilishi: xossa: qiymat; — nuqta-vergul bilan ajratiladi.
+## Shrift
+- font-family: Arial, sans-serif — birinchisi topilmasa, keyingisi (zaxira) ishlaydi. Har kompyuterda har xil shrift bor.
+- font-size: 16px — oddiy matn.
+- font-weight: bold.
+## Rang
+- Nomi bilan: red, green, navy.
+- Kod bilan: #RRGGBB — qizil, yashil, ko'k, har biri 00 dan FF gacha (0–255).
+#FF0000 — qizil, #FFFF00 — sariq, #000000 — qora, #FFFFFF — oq.
+Jami 256 × 256 × 256 = 16 777 216 rang.
+## Fon
+background-color: #F0F8FF. body ga berilsa — butun sahifa. Matn va fon keskin farq qilsin.
+## Tekislash
+text-align: left, center, right, justify.
+## Bir joyda yozish
+Har tegga takrorlamaslik uchun head ichida:
+| <style>
+|   body { background-color: #FAFAFA; font-family: Arial, sans-serif; }
+|   h1 { color: darkgreen; text-align: center; }
+| </style>
+Bitta o'zgarish barcha h1 ga ta'sir qiladi.
+## Topshiriq
+Sahifangizga uch rangli palitra tanlang va qo'llang.
+## Xulosa
+- HTML — nima, CSS — qanday.
+@@ithm10
+Sahifa tayyor. Unga ro'yxat qo'shamiz va dunyoga ko'rsatamiz.
+## Ro'yxatlar
+| <ol>
+|   <li>Unni elang</li>
+|   <li>Xamir qoring</li>
+| </ol>
+ol — tartibli, raqam bilan. ul — tartibsiz, nuqta bilan. li — har bir band, faqat ol yoki ul ichida.
+Ichma-ich ro'yxat: li ichida yangi ul.
+Xossalar: <ol type="A">, <ol start="5">.
+## Saytni joylashtirish
+Hozircha sahifa faqat sizning kompyuteringizda. Internetga chiqarish uchun:
+1. Domen: sayt nomi — maktabim.uz. Ro'yxatdan o'tkaziladi, yiliga to'lanadi. Uy manziliga o'xshaydi.
+2. Hosting: fayllar turadigan, doim yoniq server. Uyning o'ziga o'xshaydi.
+3. Fayllarni yuklash.
+4. DNS: domen nomini server IP manziliga bog'laydi — telefon kitobi.
+Bepul boshlash: GitHub Pages, Netlify — domen ularning nomi ostida bo'ladi.
+## Chiqarishdan oldin
+- Havolalar ishlaydimi?
+- Telefonda ko'rinishi?
+- Rasmlar yengilmi (500 KB dan kam)?
+- Shaxsiy telefon, manzil yozilmaganmi?
+- Rasmlarga ruxsat bormi?
+## Topshiriq
+Retsept sahifasi: masalliqlar — ul, qadamlar — ol.
+## Xulosa
+- Domen — manzil, hosting — uy.
+@@ithm11
+Tarmoq — ma'lumot almashish uchun ulangan ikki yoki undan ortiq qurilma.
+## Hajmiga ko'ra
+- PAN: shaxsiy, bir necha metr — quloqchin va telefon, Bluetooth.
+- LAN: lokal, bitta bino — maktab, uy. Tez, egasi bitta.
+- MAN: shahar miqyosida.
+- WAN: global, shahar va mamlakatlararo. Bank filiallari.
+WLAN — simsiz LAN (Wi-Fi).
+## Internet
+Tarmoqlar tarmog'i, eng katta WAN. Har qurilmaning IP manzili bor. Ma'lumot paketlarga bo'linib, turli yo'ldan borib, manzilda yig'iladi — xatni bo'laklab yuborgandek.
+Internet va veb bir narsa emas: veb-sahifalar — internet xizmatlaridan biri, pochta va o'yinlar ham bor.
+## Foydasi
+- Fayl va papka ulashish.
+- Bitta printerdan hamma foydalanadi.
+- Muloqot, birgalikda ishlash.
+- Markaziy zaxira nusxa.
+## Kamchiligi
+Virus tarqalishi, ruxsatsiz kirish, server buzilsa ish to'xtashi.
+## Tezlik
+Mbit/s bilan o'lchanadi. 1 bayt = 8 bit. 80 Mbit/s tarmoqda 100 MB fayl: 100 × 8 : 80 = 10 soniya.
+## Topshiriq
+Uyingizdagi ulangan qurilmalarni sanab, tarmoq turini aniqlang.
+## Xulosa
+- PAN < LAN < WAN.
+@@ithm12
+Tarmoq ulanish vositalari va qurilmalardan iborat.
+## Kabellar
+- Mis (o'ralgan juftlik, Ethernet): elektr signal, arzon, 100 metrgacha.
+- Optik tola: shisha tola ichida yorug'lik. Juda tez, uzoq masofa, xalaqitga chidamli, lekin qimmat va nozik. Qit'alararo suv osti kabellari shunday.
+## Simsiz
+Wi-Fi, Bluetooth, mobil aloqa — radioto'lqin. Qulay, ammo devor va masofa susaytiradi, begona ham tutishi mumkin.
+## Qurilmalar
+- NIC (tarmoq kartasi): har qurilmada, noyob MAC manzili bor.
+- Hub: kelgan signalni hammaga yuboradi — eskirgan.
+- Switch: faqat kerakli qurilmaga yuboradi — tarmoq bo'sh bo'ladi.
+- Router (marshrutizator): turli tarmoqlarni bog'laydi, uy tarmog'ini internetga chiqaradi, eng yaxshi yo'lni tanlaydi.
+- WAP: simsiz ulanish nuqtasi.
+- Modem: provayder signalini kompyuter tiliga o'giradi.
+Uydagi «Wi-Fi quti» odatda router + switch + WAP + modem birgalikda.
+## O'xshatish
+Hub — megafon, switch — pochtachi, router — xalqaro pochta markazi.
+## Wi-Fi yaxshi ishlashi uchun
+Routerni markazga, balandroqqa, mikroto'lqinli pechdan uzoqqa qo'ying.
+## Topshiriq
+Kompyuter xonangizdagi qurilmalarni toping va ulanishini chizing.
+## Xulosa
+- Switch ichkarida, router tashqariga.
+@@ithm13
+Tarmoqda ba'zi kompyuterlar xizmat qiladi, boshqalari foydalanadi.
+## Server va mijoz
+Server — xizmat ko'rsatadigan kuchli kompyuter. Mijoz — so'rov yuboruvchi.
+Brauzer (mijoz) «sahifani ber» deydi → veb-server yuboradi.
+Turlari: fayl serveri, printer serveri, pochta, veb, ma'lumotlar bazasi, proksi.
+Tengdoshlar (peer-to-peer) tarmog'ida alohida server yo'q — uy uchun yetadi.
+## Topologiya — ulanish shakli
+- Yulduz: hamma switchga ulanadi. Bitta kabel uzilsa, faqat bittasi uziladi. Switch buzilsa — hammasi. Eng keng tarqalgan.
+- Shina: hamma bitta umumiy kabelda. Arzon, lekin kabel uzilsa tarmoq to'xtaydi. Eskirgan.
+- Halqa: aylana bo'ylab.
+- To'r (mesh): ko'p yo'l, ishonchli, qimmat.
+## Loyihalash
+1. Nechta foydalanuvchi, nima ish?
+2. Qurilmalar ro'yxati.
+3. Kabel uzunligi va narxi.
+4. Xavfsizlik.
+5. Diagramma.
+Diagrammada belgilar, nomlar va ulanishlar aniq ko'rsatiladi.
+Hisob: 20 kompyuter, o'rtacha 15 m kabel: 300 m, zaxira 10 foiz: 330 m. 24 portli switch: 20 kompyuter + printer + server + router = 23 port.
+## Topshiriq
+10 kompyuterli xona uchun yulduz topologiyasini chizing.
+## Xulosa
+- Yulduz — ishonchli, markazni asra.
+@@ithm14
+Tarmoqqa ulangan har narsa hujumga ham ochiq. Himoya qatlam-qatlam quriladi.
+## Zararli dasturlar
+- Virus: faylga yopishib, ko'payadi.
+- Chuvalchang (worm): tarmoq orqali o'zi tarqaladi.
+- Troyan: foydali dastur niqobida.
+- Spyware: kuzatadi, parol o'g'irlaydi.
+- Ransomware: fayllarni qulflab, pul so'raydi.
+Antivirus + yangilanishlar + zaxira nusxa.
+## Fayervol
+Kiruvchi va chiquvchi ma'lumotni qoida bo'yicha filtrlaydi — darvozadagi qorovul.
+## Parol
+Uzun (12+), noyob, taxmin qilib bo'lmaydigan. To'rt tasodifiy so'z: esda qoladi va kuchli. Ikki bosqichli tasdiqlash. Tug'ilgan kun va «123456» — bir zumda topiladi.
+4 xonali PIN: 10 × 10 × 10 × 10 = 10 000 variant xolos.
+## Shifrlash
+Ma'lumotni kalitsiz o'qib bo'lmaydigan holga keltirish. HTTPS sahifalar shifrlangan. Ochiq Wi-Fi'da bank ilovasiga kirmang.
+## Foydalanuvchi huquqlari
+O'quvchi — o'qiydi, o'qituvchi — o'zgartiradi, administrator — hammasi. Har kimga faqat zarurini berish xavfni kamaytiradi.
+## Eng zaif bo'g'in — odam
+Fishing: «Tezda parolni tasdiqlang!» Shoshirish — aldov belgisi.
+## Hujum bo'lsa
+Tarmoqdan uzing, kattalarga ayting, parolni boshqa qurilmadan almashtiring.
+## Topshiriq
+Sinf tarmog'i uchun olti qoidali xavfsizlik varaqasi tuzing.
+## Xulosa
+- Qulf, qorovul, kalit va hushyorlik.
+@@ithm15
+Animatsiya — ozgina farqli rasmlarning tez almashishi. Ko'z ularni uzluksiz harakat deb ko'radi.
+## Kadrlar soni
+Kino — soniyada 24 kadr, multfilm ko'pincha 12. 5 soniyalik lavha 12 FPS da: 5 × 12 = 60 rasm.
+## Storyboard
+Kadrlar eskizi — komiksga o'xshash reja. Har katakda: rasm, harakat, ovoz, davomiyligi. Kompyuterga o'tirishdan oldin chiziladi: qog'ozda tuzatish arzon.
+## Pencil2D
+Bepul, qo'lda chiziladigan animatsiya dasturi.
+- Timeline: vaqt chizig'i.
+- Keyframe: asosiy kadr — harakatning boshlanishi va oxiri.
+- Onion skin: oldingi kadr xira ko'rinib turadi, siljishni moslash oson.
+- Play: tekshirish, FPS ni o'zgartirish.
+## Qatlamlar
+- Bitmap: fon.
+- Vector yoki bitmap: qahramon.
+- Sound: tovush.
+- Camera.
+Fon alohida bo'lsa, har kadrda qayta chizilmaydi.
+## Jonli harakat sirlari
+- Cho'zilish va siqilish: koptok yerga tekkanda yassilanadi.
+- Sekin boshlanish va tugash.
+- Tayyorgarlik: sakrashdan oldin cho'nqayish.
+## Koptok mashqi
+12 kadr: tepada rasmlar zich, pastda siyrak — tezlashish seziladi.
+## Topshiriq
+4 katakli storyboard chizib, 3 soniyalik animatsiya yarating: 3 × 12 = 36 kadr.
+## Xulosa
+- Reja → asosiy kadr → oraliq → tovush.
+@@ithm16
+Yaxshi video qimmat kameradan emas, yaxshi rejadan chiqadi.
+## Auditoriya va maqsad
+Kim ko'radi, nimani his qilsin yoki bilsin, qancha davom etsin? Bolalarga — qisqa va yorqin, buyurtmachiga — talab ro'yxatiga mos.
+## Suratga olish
+- Gorizontal, mahkam: ikki qo'l yoki shtativ.
+- Yorug'lik qahramon yuzida, orqasida deraza bo'lmasin.
+- Uchdan bir qoidasi: qahramon markazda emas, chiziq kesishgan joyda.
+- Har kadrni 3 soniya erta boshlab, kech tugating.
+- Zoom'ni kam ishlating: yaxshisi yaqin boring. Raqamli zoom sifatni buzadi.
+## Kadr turlari
+Umumiy (joy), o'rta (harakat), yirik (his-tuyg'u). Almashtirib turish zeriktirmaydi.
+## Montaj
+1. Fayllarni import qilish.
+2. Trim: kerakli qismini qoldirish.
+3. Tartiblash: hikoya boshi, o'rtasi, oxiri.
+4. Sarlavha, izoh, rasm.
+5. O'tish: ko'pincha oddiy kesish eng yaxshi.
+6. Musiqa: ovozdan past.
+7. Eksport: MP4, 1080p.
+## Odob
+Suratga olingan odam roziligi. Kulgili bo'lsa ham birovni kamsitadigan video joylanmaydi.
+## Hisob
+8 kadr, o'rtacha 5 soniya + 5 soniya sarlavha: 45 soniya.
+## Topshiriq
+«Bir kasb egasi» haqida 45 soniyali video tayyorlang.
+## Xulosa
+- Reja, yorug'lik, kesish.
+@@ithm17
+Yomon tasvirni kechirishadi, yomon ovozni — yo'q. Tovush ustida alohida ishlanadi.
+## Audacity
+Bepul ovoz yozish va tahrirlash dasturi. Ekranda to'lqin: balandi — kuchli ovoz, tekis joyi — sukunat.
+## Yozish
+- Jim xona, parda va gilam aks-sadoni yutadi.
+- Mikrofon og'izdan 15–20 sm.
+- Avval sinov: to'lqin tepaga urilib kesilmasin.
+- Boshida 2 soniya jim turing: shovqinni o'chirishga namuna.
+## Narration — diktor matni
+Matnni oldindan yozing, qisqa gaplar bilan. Daqiqasiga taxminan 120 so'z: 60 soniya video — 120 so'z. Jilmayib gapirsangiz, ovozda seziladi.
+## Tahrirlash
+- Selection: sichqoncha bilan qismni belgilash, Space — eshitish.
+- Delete: xatoni kesish.
+- Noise Reduction: shovqinni kamaytirish.
+- Fade In / Fade Out: asta kuchayish va susayish.
+- Amplify: balandlik.
+- Musiqani alohida trekda, ovozdan past qo'yish.
+## Saqlash
+Loyiha (.aup3) — keyin tahrirlash uchun. Eksport: MP3 — kichik, WAV — sifatli.
+## Mualliflik huquqi
+Mashhur qo'shiqni ruxsatsiz ishlatib bo'lmaydi. Erkin litsenziyali kutubxonadan oling, shartini o'qing, muallifni yozing. Yoki o'zingiz chaling!
+## Topshiriq
+Bir daqiqalik «Maktab yangiliklari» audio lavhasini yozing.
+## Xulosa
+- Jim yoz, kes, tozala, eksport qil.
