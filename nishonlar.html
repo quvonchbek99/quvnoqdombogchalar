@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Academy nishonlari — Kuvonch Academy</title>
+<meta name="description" content="Mashrapov Quvonchbekning Claude Academy kurslari bo'yicha olingan nishonlari (badges).">
+<style>
+:root{
+  --siyoh:#4c1d95; --binafsha:#7c3aed; --kok:#2563eb; --olov:#f97316;
+  --fon:#faf7ff; --oq:#ffffff; --matn:#1f1235; --kul:#6b6480;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--fon); color:var(--matn); line-height:1.6;
+}
+.bosh{
+  background:linear-gradient(135deg,var(--siyoh),var(--binafsha) 45%,var(--kok));
+  color:#fff; padding:56px 20px 64px; text-align:center;
+}
+.bosh h1{font-size:clamp(26px,5vw,42px); font-weight:800; letter-spacing:-.5px}
+.bosh p{margin-top:10px; opacity:.92; font-size:clamp(14px,2.4vw,18px)}
+.hisob{
+  display:inline-flex; align-items:center; gap:10px; margin-top:22px;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+  padding:10px 20px; border-radius:999px; font-weight:700; backdrop-filter:blur(4px);
+}
+.hisob b{font-size:26px}
+.ichki{max-width:1180px; margin:0 auto; padding:34px 18px 70px}
+.izoh{
+  background:var(--oq); border:1px solid #ece6f7; border-left:5px solid var(--olov);
+  border-radius:14px; padding:16px 18px; margin-bottom:28px; color:var(--kul);
+}
+.panjara{
+  display:grid; gap:20px;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+}
+.karta{
+  background:var(--oq); border:1px solid #ece6f7; border-radius:16px;
+  overflow:hidden; display:flex; flex-direction:column;
+  box-shadow:0 2px 10px rgba(76,29,149,.06);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.karta:hover{transform:translateY(-4px); box-shadow:0 10px 26px rgba(76,29,149,.14)}
+.karta img{width:100%; height:auto; display:block; background:#eee}
+.tana{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1}
+.nom{font-weight:700; font-size:15px; line-height:1.35}
+.sana{font-size:12.5px; color:var(--kul)}
+.tasdiq{
+  margin-top:auto; align-self:flex-start; text-decoration:none;
+  font-size:13px; font-weight:600; color:var(--binafsha);
+  border:1px solid #e4d9fb; border-radius:999px; padding:6px 13px;
+}
+.tasdiq:hover{background:#f3ecff}
+.oyoq{text-align:center; color:var(--kul); font-size:13.5px; padding:0 18px 50px}
+.oyoq a{color:var(--binafsha)}
+</style>
+</head>
+<body>
+
+<header class="bosh">
+  <h1>Claude Academy nishonlari</h1>
+  <p>Mashrapov Quvonchbek — Kuvonch Academy</p>
+  <div class="hisob">🏅 <b id="soni">21</b> ta nishon</div>
+</header>
+
+<main class="ichki">
+  <p class="izoh">
+    Har bir nishon Claude Academy kursini to'liq tugatib, yakuniy testdan o'tgandan keyin beriladi.
+    «Tasdiqlash» tugmasi orqali nishonning haqiqiyligini Claude Academy saytida tekshirish mumkin.
+  </p>
+
+  <div class="panjara" id="panjara"></div>
+</main>
+
+<p class="oyoq">
+  Manba: <a href="https://academy.claude.com" target="_blank" rel="noopener">academy.claude.com</a> ·
+  <a href="index.html">Kuvonch Academy bosh sahifasi</a>
+</p>
+
+<script>
+const N = [
+ ["01-claude-101.png","Claude 101","17.12.2026","9c07ec71-69bb-403f-9378-aed209e7f027"],
+ ["02-claude-cowork.png","Introduction to Claude Cowork","17.12.2026","7bf05858-35a1-41ae-82e9-8d9d065860a7"],
+ ["03-claude-tag.png","Introduction to Claude Tag","18.12.2026","db4f6a15-c606-4e53-86b4-2020b491c80a"],
+ ["04-claude-code-101.png","Claude Code 101","18.12.2026","e3e0c74b-dadd-46b2-a92d-342c787827dd"],
+ ["05-mcp.png","Introduction to Model Context Protocol","18.12.2026","ee3c381d-7d94-4e0b-8ce3-4bec0c2facd9"],
+ ["06-tool-use.png","Tool use with the Messages API","18.12.2026","423fa239-5072-4375-beb4-729b97ee405d"],
+ ["07-evals.png","Introduction to evals","19.12.2026","4f55dd2a-a0e5-4691-9498-46dd03c5fef5"],
+ ["08-human-agent-teams.png","Building effective human-agent teams","19.12.2026","2d89577a-5c19-42e6-b2c1-8cf2c146182e"],
+ ["09-ai-capabilities.png","AI capabilities and limitations","19.12.2026","538fa91b-2f1e-42a6-99d0-510913003024"],
+ ["10-ai-fluency-framework.png","AI Fluency: Framework and foundations","20.12.2026","4e93e26a-cb80-48a1-98d6-8e234d2e1754"],
+ ["11-deploying-enterprise.png","Deploying Claude Enterprise with confidence","20.12.2026","b1203208-4e37-474a-be7a-58f4593cedd5"],
+ ["12-ai-fluency-educators.png","AI Fluency for educators","20.12.2026","9dae40f5-3f7f-4946-b7ab-49be63b80693"],
+ ["13-claude-code-in-action.png","Claude Code in action","22.12.2026","a74e60ff-8935-4a2c-bec6-79f0717b119d"],
+ ["14-claude-platform-101.png","Claude Platform 101","22.12.2026","9e03cc7e-e0f3-4b8c-bfaf-a81b677f837a"],
+ ["15-ai-fluency-students.png","AI Fluency for students","22.12.2026","0429940b-2681-421f-8acc-4478d76695bb"],
+ ["16-ai-fluency-nonprofits.png","AI Fluency for nonprofits","23.12.2026","f849ea9e-4668-40aa-ad4b-1d36a7027e8a"],
+ ["17-ai-fluency-small-businesses.png","AI Fluency for small businesses","23.12.2026","d162c563-991e-42a3-afc4-7cd76d45f1ed"],
+ ["18-teaching-ai-fluency.png","Teaching AI Fluency","23.12.2026","86145657-ce7d-4722-9d3b-58d4374028d5"],
+ ["19-mcp-advanced.png","Model Context Protocol: Advanced topics","25.12.2026","40a76694-5b08-43dd-9e79-ffec6eea55a1"],
+ ["20-build-an-mcp-server.png","Build an MCP server","25.12.2026","e9e32959-ea9e-4472-869f-60a53272b2a6"],
+ ["21-give-claude-the-right-context.png","Give Claude the right context","25.12.2026","fb939eab-08b6-4742-b501-6a5d5579297d"]
+];
+
+const panjara = document.getElementById("panjara");
+document.getElementById("soni").textContent = N.length;
+
+N.slice().reverse().forEach(([fayl, nom, sana, id]) => {
+  const k = document.createElement("article");
+  k.className = "karta";
+  k.innerHTML =
+    '<img loading="lazy" alt="' + nom + ' nishoni" src="nishonlar/' + fayl + '">' +
+    '<div class="tana">' +
+      '<div class="nom">' + nom + '</div>' +
+      '<div class="sana">Berilgan sana: ' + sana + '</div>' +
+      '<a class="tasdiq" target="_blank" rel="noopener" href="https://academy.claude.com/badges/' + id + '">Tasdiqlash ↗</a>' +
+    '</div>';
+  panjara.appendChild(k);
+});
+</script>
+
+</body>
+</html>
