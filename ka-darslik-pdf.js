@@ -184,3 +184,5 @@ window.KA_DARSLIK_PDF = {
  "fransuzk": "https://api.infoedu.uz/wp-content/uploads/2026/01/fransuz_tili_10_uzb.pdf",
  "nemisl": "https://api.infoedu.uz/wp-content/uploads/2026/01/nemis_tili_11_uzb.pdf"
 };
+/*! dars-matn/<kalit>.txt — to'liq dars matni yozilgan bo'limlar (fan-dars.html o'qiydi, fan.html belgilaydi) */
+window.KA_DARS_MATN = ["biologiyae", "biologiyag", "biologiyah", "biologiyaj", "biologiyak", "biologiyal"];

@@ -35,6 +35,7 @@ h2{font-size:20px;margin:26px 0 10px}
 .tush p{margin:0 0 8px}
 .kw{display:flex;gap:6px;flex-wrap:wrap}
 .kw span{border:1px solid var(--border);background:var(--bg-soft);border-radius:999px;padding:2px 11px;font-size:14px}
+.matn{font-size:18px;line-height:1.7}.matn h3{font-size:20px;line-height:1.3;margin:22px 0 6px}.matn p{margin:0 0 12px}.matn ul{margin:0 0 12px;padding-left:22px}.matn li{margin:4px 0}
 .fakt{border-top:1px solid var(--border);padding:12px 0}
 .fakt b{display:block}.fakt .j{color:var(--accent)}
 textarea{width:100%;min-height:340px;border-radius:14px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);padding:14px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
@@ -81,7 +82,7 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
 </div>
 <div id="bosma"></div>
 <script src="ka-fanlar-royxat.js?v=20261224d"></script>
-<script src="ka-darslik-pdf.js?v=20261224m"></script>
+<script src="ka-darslik-pdf.js?v=20261225a"></script>
 <script src="ka-bolimlar.js?v=20261224m"></script>
 <script src="ka-mavzular.js?v=20261224d"></script>
 <script>
@@ -176,9 +177,26 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-och]"); if (b) och(b.getAttribute("data-och")); });
 
   /* ---------- 1. O'qish ---------- */
+  // dars-matn/<bo'lim kaliti>.txt: "@@<mavzu id>" bilan ajratilgan matnlar; "## " — sarlavha, "- " — ro'yxat, qolgani — xatboshi
+  function bezak(t) {
+    var h = "", ul = false;
+    t.split("\n").forEach(function (q) {
+      q = q.trim(); if (!q) return; var li = q.indexOf("- ") === 0;
+      if (ul && !li) { h += "</ul>"; ul = false; } if (li && !ul) { h += "<ul>"; ul = true; }
+      h += li ? "<li>" + esc(q.slice(2)) + "</li>" : q.indexOf("## ") === 0 ? "<h3>" + esc(q.slice(3)) + "</h3>" : "<p>" + esc(q) + "</p>";
+    });
+    return h + (ul ? "</ul>" : "");
+  }
+  function matnYuk(k) {
+    if ((window.KA_DARS_MATN || []).indexOf(k) < 0 || !window.fetch) return Promise.resolve("");
+    return fetch("dars-matn/" + k + ".txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var b = t.split(/^@@/m).filter(function (x) { return x.split("\n")[0].trim() === id; })[0]; return b ? b.slice(b.indexOf("\n") + 1) : "";
+    }).catch(function () { return ""; });
+  }
   function oqish() {
     var el = $("#p-oqish"), h = "";
     h += D.rasm.map(function (r) { return '<img class="xr" src="' + esc(r) + '" alt="' + esc(qisqa) + ' — mavzu rasmi" loading="lazy" onerror="this.remove()">'; }).join("");
+    if (D.matn) h += '<article class="matn">' + bezak(D.matn) + "</article>";
     if (D.tush.length) h += "<h2>Asosiy tushunchalar</h2>" + D.tush.map(function (t) {
       return '<div class="tush"><h3>' + esc(t.e) + " " + esc(t.t) + "</h3>" + (t.x ? "<p>" + esc(t.x) + "</p>" : "") + (t.k.length ? '<div class="kw">' + t.k.map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("") + "</div>" : "") + "</div>";
     }).join("");
@@ -286,7 +304,7 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
     if (otdi) { $("#nS").onclick = function () { sertifikat(c, n, false); }; sertifikat(c, n, true); }
   }
 
-  M.prep([id]).then(function () { return B.mavzu(id); }).then(tayyor).catch(function () { tayyor(null); });
+  M.prep([id]).then(function () { return B.mavzu(id); }).then(function (d) { return d ? matnYuk(d.m.k).then(function (t) { D.matn = t; tayyor(d); }) : tayyor(null); }).catch(function () { tayyor(null); });
 })();
 </script>
 <script src="akkount.js"></script>
