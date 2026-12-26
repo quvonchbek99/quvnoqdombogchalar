@@ -2914,5 +2914,20 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u hosilni shu zahoti olishni xohlardi", "Chunki u kelajakdagi foydani o'ylab, bugun ish boshladi", "Chunki qo'shnilari uni buning uchun majburlagan edi"],
     javob: 1,
     izoh: "Chol o'zi hosilni ko'rmasligini bilsa ham, keyingi avlod uchun ekdi. Uzoq muddatli foyda ko'pincha bugungi sabr va mehnat bilan boshlanadi."
+  },
+  {
+    id: "ez-356",
+    mavzu: "ehtiyotkorlik",
+    sarlavha: "Oshpaz va sho'rva",
+    matn: "Oshpaz har bir taomga tuzni ko'z bilan solar edi. Bir kuni u tuzni ikki marta qo'shib yubordi va sho'rva juda sho'r bo'lib qoldi. Hech kim uni ichmadi, mehmonlar ham ortiqcha tuzdan xafa bo'lib ketishdi.",
+    savol: "Sho'rva nima uchun yeb bo'lmas holga keldi?",
+    variantlar: [
+      "Tuz o'lchamasdan, ikki marta solingani uchun",
+      "Tuz juda oz solingani uchun",
+      "Oshpaz uni juda uzoq qaynatgani uchun"
+    ],
+    javob: 0,
+    izoh: "Tuzni aniq o'lchamasdan, ikki marta solgani taomni buzdi. Har qanday ishni shoshmasdan va hisob bilan bajarish kerak."
   }
 ];
+
