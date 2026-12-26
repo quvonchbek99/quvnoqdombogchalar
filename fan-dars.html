@@ -36,7 +36,7 @@ h2{font-size:20px;margin:26px 0 10px}
 .kw{display:flex;gap:6px;flex-wrap:wrap}
 .kw span{border:1px solid var(--border);background:var(--bg-soft);border-radius:999px;padding:2px 11px;font-size:14px}
 .matn{font-size:18px;line-height:1.7}.matn h3{font-size:20px;line-height:1.3;margin:22px 0 6px}.matn p{margin:0 0 12px}.matn ul{margin:0 0 12px;padding-left:22px}.matn li{margin:4px 0}.matn pre{margin:0 0 12px;padding:10px 12px;overflow-x:auto;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid currentColor;border-radius:8px}
-.bahsli{border:2px dashed #d97706;border-radius:14px;padding:12px 14px;margin:0 0 16px}.bahsli b{display:block;margin-bottom:4px}.bbelgi{display:block;font-size:14px;font-weight:600;border-left:4px solid #d97706;padding-left:8px;margin:6px 0}
+.korik{border-left:4px solid #3b82f6;padding:6px 10px;margin:0 0 16px;font-size:15px}.bahsli{border:2px dashed #d97706;border-radius:14px;padding:12px 14px;margin:0 0 16px}.bahsli b{display:block;margin-bottom:4px}.bbelgi{display:block;font-size:14px;font-weight:600;border-left:4px solid #d97706;padding-left:8px;margin:6px 0}
 .fakt{border-top:1px solid var(--border);padding:12px 0}
 .fakt b{display:block}.fakt .j{color:var(--accent)}
 textarea{width:100%;min-height:340px;border-radius:14px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);padding:14px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
@@ -207,9 +207,18 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
     adfm1: [/50-yillarida/, "Said Ahmad qachon qamalgani: bu testda 50-yillar, boshqa sinf testida 1947-yil."],
     tsfm6: [/Boburnoma/, "«Boburnoma»ga Behzod rasm ishlagani aniq emas."]
   }[id];
+  // 🔎 O'qituvchi ko'rib chiqadigan mavzular: xato topilmagan, lekin darslik bilan solishtirilmagan. Ko'rilgach id'ni o'chiring.
+  var KORIK = [
+    [/^(neim[2-5]|frim[35])$/, "davlat tuzilishi va ta'lim tizimiga oid ma'lumotlarni"],
+    [/^fr[abcd]m\d+$/, "so'zlarning o'qilishini (qavs ichida taxminiy yozilgan)"],
+    [/^(jtem1[12]|jtfm1[12]|jtggm10|jthhm10)$/, "sport qoidalari va o'lchamlarni"],
+    [/^(jtllm[23]|jtem16)$/, "birinchi yordam qoidalarini"],
+    [/^(mucm7|muem13|mufm[13]|mugm[567])$/, "maqomga oid ma'lumotlarni"]
+  ].filter(function (x) { return x[0].test(id); })[0];
   function belgi(q) { return BAHSLI && BAHSLI[0].test(q) ? '<span class="bbelgi">⚠️ Bahsli ma\'lumot — o\'qituvchidan so\'rang</span>' : ""; }
   function oqish() {
     var el = $("#p-oqish"), h = BAHSLI ? '<div class="bahsli" role="note"><b>⚠️ Bahsli ma\'lumot</b>' + esc(BAHSLI[1]) + " O'qituvchi tekshiradi.</div>" : "";
+    if (KORIK) h += '<p class="korik" role="note">🔎 Bu mavzudagi ' + esc(KORIK[1]) + " o'qituvchingiz bilan aniqlashtiring.</p>";
     h += D.rasm.map(function (r) { return '<img class="xr" src="' + esc(r) + '" alt="' + esc(qisqa) + ' — mavzu rasmi" loading="lazy" onerror="this.remove()">'; }).join("");
     if (D.matn) h += '<article class="matn">' + bezak(D.matn) + "</article>";
     if (D.tush.length) h += "<h2>Asosiy tushunchalar</h2>" + D.tush.map(function (t) {
