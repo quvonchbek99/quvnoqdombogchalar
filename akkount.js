@@ -502,14 +502,14 @@
   // chip logotip/menyuni yopmasligi uchun tepada joy qoldiramiz (o'yin canvas sahifalaridan tashqari)
   try { if (!document.querySelector("canvas")) { var pt = parseFloat(getComputedStyle(document.body).paddingTop) || 0; document.body.style.paddingTop = (pt + 44) + "px"; } } catch (e) {}
   // ---------- Ko'rinish: rang mavzusi va fasl bezagi — har akkauntning o'z tanlovi (shu qurilmada + bulutda) ----------
-  var KOR_MAVZU = { q: ["Yorqin quvnoq", ["#1b0f52", "#ffab2e", "#5aa2ff"]], asl: ["Asl tungi", ["#060a1a", "#35f0c4", "#a27bff"]], a: ["Yumshoq tungi", ["#0b1020", "#2dd4bf", "#8b5cf6"]],
+  var KOR_MAVZU = { k: ["Kuvonch 2.0", ["#0e1424", "#ffb340", "#7c8cff"]], q: ["Yorqin quvnoq", ["#1b0f52", "#ffab2e", "#5aa2ff"]], asl: ["Asl tungi", ["#060a1a", "#35f0c4", "#a27bff"]], a: ["Yumshoq tungi", ["#0b1020", "#2dd4bf", "#8b5cf6"]],
     b: ["Toza kunduzgi", ["#f6f4ef", "#16a34a", "#2563eb"]], c: ["O'zbek milliy", ["#0f2347", "#14b8a6", "#d4a017"]] };
   var KOR_BEZAK = [["oy", "📅", "Oyga mos"], ["havo", "🌡", "Ob-havoga mos"], ["qish", "❄️", "Qish"], ["bahor", "🌸", "Bahor"], ["yoz", "☀️", "Yoz"], ["kuz", "🍂", "Kuz"], ["off", "🚫", "Bezaksiz"]];
   function korJoriy() {
-    var m = "q", b = "oy";
-    try { m = window.kaMavzu ? window.kaMavzu.joriy() : (localStorage.getItem("ka.mavzu") || "q"); } catch (e) {}
+    var m = "k", b = "oy";
+    try { m = window.kaMavzu ? window.kaMavzu.joriy() : (localStorage.getItem("ka.mavzu") || "k"); } catch (e) {}
     try { var o = JSON.parse(localStorage.getItem("ka.bezak") || "null"); if (o && o.u === curId()) b = o.v; } catch (e) {}
-    return { mavzu: KOR_MAVZU[m] ? m : "q", bezak: b };
+    return { mavzu: KOR_MAVZU[m] ? m : "k", bezak: b };
   }
   function korQoy(o) {
     if (!o || !me()) return;
@@ -550,7 +550,7 @@
     }).then(function (d) {
       var cu = me(); if (!cu || cu !== u) return;
       cu.korTs = Date.now();
-      if (d && (d.mavzu || d.bezak)) { cu.koris = { mavzu: d.mavzu || "q", bezak: d.bezak || "oy" }; korQoy(cu.koris); }
+      if (d && (d.mavzu || d.bezak)) { cu.koris = { mavzu: d.mavzu || "k", bezak: d.bezak || "oy" }; korQoy(cu.koris); }
       saveLocal();
     }, function () {});
   }
