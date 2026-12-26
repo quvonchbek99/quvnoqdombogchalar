@@ -277,7 +277,7 @@
   function loadState() { try { return JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) { return null; } }
   function clearState() { try { localStorage.removeItem(SKEY); } catch (e) {} }
   function topicTitle(id) { var h = $("#" + id + " h2"); if (h) return h.textContent.replace(/^\s*\d+\.\s*/, "").trim(); try { var t = window.kaSavol && window.kaSavol.title(id); if (t && t !== id) return t; } catch (e) {} return (window.KA_MAVZULAR || []).filter(function (m) { return m.id === id; }).map(function (m) { return m.n; })[0] || id; }
-  function topicHref(id) { return (/mashqlar\.html$/.test(location.pathname) ? "" : "mashqlar.html") + "#" + id; }
+  function topicHref(id) { return (/mashqlar\.html$/.test(location.pathname.replace(/\/([\w-]+)$/, "/$1.html")) ? "" : "mashqlar.html") + "#" + id; }
   function lvName(l) { return l === 1 ? "Oson" : l === 2 ? "O'rta" : l === 3 ? "Murakkab" : "Aralash"; }
 
   /* ---------- Test o'ynash ---------- */

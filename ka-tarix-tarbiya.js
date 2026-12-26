@@ -16,7 +16,7 @@
     ['tarbiya-7.html', '7-sinf tarbiya'], ['tarbiya-8.html', '8-sinf tarbiya'],
     ['umida-huquq.html', '⚖️ 8-sinf huquq']
   ];
-  var joriy = (location.pathname.split('/').pop() || '').toLowerCase();
+  var joriy = (location.pathname.replace(/\/([\w-]+)$/, "/$1.html").split('/').pop() || '').toLowerCase();
 
   var css = '.ttm{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0 2px;padding:6px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12)}' +
     '.ttm-h{display:flex;align-items:center;padding:0 8px;font-weight:900;font-size:14px;color:#ffd25a;white-space:nowrap}' +

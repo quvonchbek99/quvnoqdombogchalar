@@ -31,7 +31,7 @@
 
   // Reklama ruxsat etilgan sahifalar (qolganlarida — yo'q)
   var RUXSAT = /^\/(index\.html)?$|^\/(mashqlar|noldan-pigacha|qollanma|sat-dars|desmos|sertifikat|yonalish|era-\d+)\.html$|^\/(english|rus-tili)\/([a-z0-9-]+\.html)?$/;
-  if (!RUXSAT.test(location.pathname)) return;
+  if (!RUXSAT.test(location.pathname.replace(/\/([\w-]+)$/, "/$1.html"))) return;
 
   var LABEL = { uz: "Reklama", ru: "Реклама", en: "Advertisement", kk: "Жарнама", ky: "Жарнама" };
   var til = "uz"; try { til = localStorage.getItem("ka.til") || "uz"; } catch (e) {}

@@ -72,7 +72,7 @@ window.KARTALAR = window.KARTALAR || [
     return h ? '<div class="dk-grid">' + h + "</div>" : '<div class="dk-empty">Karta ma\'lumotlari hali kiritilmagan.</div>';
   }
   function tola(el) {
-    var donatda = /donat\.html$/.test(location.pathname) || el.getAttribute("data-reyting") === "yoq";
+    var donatda = /donat\.html$/.test(location.pathname.replace(/\/([\w-]+)$/, "/$1.html")) || el.getAttribute("data-reyting") === "yoq";
     return '<h3>💳 Karta orqali qo\'llab-quvvatlash</h3>' +
       '<p class="dk-sub">Istalgan summa: 10 000 so\'m (bir kofe) · 50 000 so\'m (bir hafta) · 150 000 so\'m (bir oy server). «Nusxa olish» ni bosing.</p>' +
       kartalar() +

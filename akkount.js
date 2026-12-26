@@ -1696,7 +1696,7 @@
   try { if (!window.kaDaraxt && !/[?&]daraxt=0/.test(location.search)) { var ds = document.createElement("script"); ds.src = CLOUD_SRC.replace(/ka-bulut\.js$/, "ka-daraxt.js"); ds.async = true; document.head.appendChild(ds); } } catch (e) {}
   // 🏆 Kunlik chempionat e'loni — bosh sahifalarda kuniga 1 marta qisqa xabar
   try {
-    if (/^\/(index\.html)?$|\/(mashqlar|matematika|virtual|sertifikat)\.html$/.test(location.pathname)) setTimeout(function () {
+    if (/^\/(index\.html)?$|\/(mashqlar|matematika|virtual|sertifikat)\.html$/.test(location.pathname.replace(/\/([\w-]+)$/, "/$1.html"))) setTimeout(function () {
       try {
         var d = Math.floor((Date.now() + 5 * 3600000) / 86400000); if (+localStorage.getItem("ka.chemp.elon") === d) return; localStorage.setItem("ka.chemp.elon", String(d));
         var a = document.createElement("a"); a.href = "chempionat.html#kmKun"; a.className = "ka-chemp-elon";
