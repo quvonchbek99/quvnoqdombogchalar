@@ -99,6 +99,9 @@
     if (!reja.length) reja = d.tush.map(function (t) { return t.t; });
     S.push({ k: d.bolim, html: '<h1 class="ks-h">' + esc(n) + '</h1><div class="ks-hint">Kuvonch Academy · kuvonch.uz</div>' });
     if (reja.length > 1) S.push({ k: "Reja", html: '<h2 class="ks-h">Dars rejasi</h2><div class="ks-card"><ol class="ks-ol">' + reja.slice(0, 7).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div>" });
+    var B = labMavzu(d);
+    if (B && B.j.length) S.push({ k: "Tayyorgarlik", html: '<h2 class="ks-h">🧰 Kerakli jihozlar</h2><div class="ks-card"><table class="kp-jd"><tbody>' + B.j.slice(0, 5).map(function (x) { return "<tr><td>" + x[0] + " <b>" + esc(x[1]) + "</b></td><td>" + esc(x[2]) + "</td></tr>"; }).join("") + "</tbody></table></div>" });
+    if (B && B.ks.length) S.push({ k: "Kattaliklar", html: '<h2 class="ks-h">📏 Kattaliklar</h2><div class="ks-card"><table class="kp-jd"><thead><tr><th>Kattalik</th><th>Belgisi</th><th>Birligi</th><th>Formula, qiymat</th></tr></thead><tbody>' + B.ks.slice(0, 5).map(function (x) { return "<tr><td><b>" + esc(x[0]) + "</b></td><td>" + esc(x[1]) + "</td><td>" + esc(x[2]) + "</td><td>" + esc(x[3]) + "</td></tr>"; }).join("") + "</tbody></table></div>" });
     d.rasm.slice(0, 3).forEach(function (r) { S.push({ k: "Rasmga qarang", html: '<img class="kp-r" src="' + esc(r) + '" alt="' + esc(n) + '" onerror="this.alt=\'Rasm yuklanmadi\'">' }); });
     asos.forEach(function (x) {
       var b = bolak(x.q);
@@ -232,9 +235,26 @@
       (M.uy ? qadam("Uyga", "Uyga vazifa", "<p>" + esc(M.uy) + "</p>") : "");
   }
 
+  /* ---------- 🧪 laboratoriya: shu mavzuga jihoz, kattalik va tajriba (ka-lab-data.js, ka-lab.js) ---------- */
+  function labFan(d) { var f = fanKalit(d); return /^ekologiya/i.test(d.bolim || "") ? "biologiya" : f; }
+  function labMavzu(d) { return window.KA_LAB ? window.KA_LAB.mavzu(labFan(d), nomToza(d.nom), d.matn) : null; }
+  function labHtml(d) {
+    var B = labMavzu(d); if (!B) return ""; var f = labFan(d);
+    function j(b, r) { return '<div class="kp-jq"><table class="kp-jt"><thead><tr>' + b.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>" + r.map(function (x) { return "<tr>" + x.map(function (y, i) { return "<td>" + (i ? esc(y) : "<b>" + esc(y) + "</b>") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>"; }
+    return "<h2>🧰 Kerakli jihozlar</h2>" + j(["Jihoz", "Nima uchun", "Yo'q bo'lsa, o'rniga"], B.j.map(function (x) { return [x[0] + " " + x[1], x[2], x[3]]; })) + (B.k.length ? "<h2>📏 Kattaliklar</h2>" + j(["Kattalik", "Belgisi", "Birligi", "Formula yoki qiymat", "O'lchash"], B.k.map(function (x) { return x.slice(0, 5); })) : "") +
+      '<h2>🧪 Virtual laboratoriya</h2>' + (B.aniq ? "" : '<p class="kp-d">Aynan shu mavzuga alohida tajriba yo\'q, fan bo\'yicha umumiysi berildi.</p>') + '<div class="kp-lt"></div><div class="kp-lo"></div><p><a class="btn" href="laboratoriya.html?f=' + f + '">' + "Fanning barcha laboratoriyalari →</a></p>";
+  }
+  // el ichidagi laboratoriyani ishga tushiradi (ka-lab.js shu paytda yuklanadi)
+  function labOch(el, d) {
+    var B = labMavzu(d), o = el.querySelector(".kp-lo"), t = el.querySelector(".kp-lt"); if (!B || !o || o.getAttribute("data-b")) return; o.setAttribute("data-b", 1);
+    function bosh() { var K = window.KA_LAB; function och(id) { Array.prototype.forEach.call(t.children, function (b) { b.className = "btn" + (b.getAttribute("data-l") === id ? " go" : ""); }); K.mount(o, id); } if (B.l.length > 1) { t.innerHTML = B.l.map(function (id) { return '<button type="button" class="btn" data-l="' + id + '">' + K.S[id].e + " " + esc(K.S[id].n) + "</button>"; }).join(""); t.onclick = function (e) { var b = e.target.closest("button"); if (b) och(b.getAttribute("data-l")); }; } och(B.l[0]); }
+    if (window.KA_LAB.mount) return bosh();
+    var s = document.createElement("script"); s.src = "ka-lab.js?v=20261227b"; s.onload = bosh; s.onerror = function () { o.removeAttribute("data-b"); o.textContent = "Laboratoriya yuklanmadi. Internetni tekshirib, qayta oching."; }; document.head.appendChild(s);
+  }
+
   /* ---------- ko'rinish ---------- */
   var st = document.createElement("style");
-  st.textContent = ".kp-p{margin:0 0 .55em;text-align:left;font:600 clamp(18px,3.1vmin,34px)/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}.kp-p:last-child{margin:0}.kp-m{color:#ffd479}.ks-ov.light .kp-m{color:#8a4b00}.kp-n{font-size:.45em;opacity:.65}.kp-r{max-width:92vw;max-height:74vh;border-radius:16px;background:#fff}.kp-kod{margin:0 0 .6em;text-align:left;overflow:auto;font:600 clamp(15px,2.4vmin,26px)/1.5 ui-monospace,Menlo,Consolas,monospace}.ks-ov.light .ks-btn{color:#0b1220}.ks-op{overflow-wrap:anywhere}.ks-q img,.ks-op img{max-width:100%;max-height:30vh}" +
+  st.textContent = ".kp-jd{border-collapse:collapse;width:100%;text-align:left;font:600 clamp(15px,2.6vmin,28px)/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}.kp-jd td,.kp-jd th{padding:.45em .6em;border-top:1px solid rgba(127,140,180,.35);vertical-align:top}.kp-jd tr:first-child td,.kp-jd th{border-top:0}.kp-jd th{font-size:.75em;opacity:.7}.kp-jq{overflow-x:auto;border:1px solid var(--border,#243252);border-radius:14px;margin:8px 0 18px}.kp-jt{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}.kp-jt td,.kp-jt th{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--border,#243252)}.kp-jt th{border-top:0;font-size:14px;color:var(--text-dim,#9fb0d0)}.kp-lt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.kp-p{margin:0 0 .55em;text-align:left;font:600 clamp(18px,3.1vmin,34px)/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}.kp-p:last-child{margin:0}.kp-m{color:#ffd479}.ks-ov.light .kp-m{color:#8a4b00}.kp-n{font-size:.45em;opacity:.65}.kp-r{max-width:92vw;max-height:74vh;border-radius:16px;background:#fff}.kp-kod{margin:0 0 .6em;text-align:left;overflow:auto;font:600 clamp(15px,2.4vmin,26px)/1.5 ui-monospace,Menlo,Consolas,monospace}.ks-ov.light .ks-btn{color:#0b1220}.ks-op{overflow-wrap:anywhere}.ks-q img,.ks-op img{max-width:100%;max-height:30vh}" +
     ".kp-vd{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}.kp-vd a{display:block;padding:14px 16px;border-radius:14px;border:1px solid var(--border,#243252);background:var(--card,#141f38);color:var(--text,#eef2ff);text-decoration:none}.kp-vd a:hover{border-color:var(--accent-2,#7c9bff)}.kp-vd b{display:block;font-size:17px;line-height:1.3}.kp-vd span,.kp-d{color:var(--text-dim,#9fb0d0);font-size:15px}" +
     ".kp-b{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--border,#243252)}.kp-v{font-weight:800;color:var(--accent,#5ee6c7);font-size:15px;padding-top:3px}.kp-b h3{margin:0 0 6px;font-size:19px;line-height:1.3}.kp-b p{margin:0 0 8px}.kp-b ol{margin:0 0 8px;padding-left:22px}.kp-b li{margin:5px 0}.kp-j{color:var(--accent,#5ee6c7)}@media(max-width:480px){.kp-b{grid-template-columns:1fr;gap:2px}}" +
     ".kp-oyna{border:0;border-radius:18px;padding:18px 20px 22px;width:min(760px,94vw);max-height:88vh;overflow:auto;background:var(--bg,#0b1220);color:var(--text,#eef2ff);font:16px/1.6 system-ui,sans-serif}.kp-oyna::backdrop{background:rgba(0,0,0,.6)}.kp-yop{float:right;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border,#243252);background:transparent;color:inherit;font-size:18px;cursor:pointer}" +
@@ -250,6 +270,7 @@
   }
   function norm(d) { ["tush", "sav", "ochiq", "rasm"].forEach(function (k) { d[k] = d[k] || []; }); return d; }
   window.KA_PLUS = {
+    lab: function (d) { return labHtml(norm(d)); }, labOch: function (el, d) { labOch(el, norm(d)); }, labMavzu: labMavzu,
     nomToza: nomToza, videolar: videolar, metod: metod, slaydlar: slaydlar,
     video: function (d) { return videoHtml(norm(d)); }, metodHtml: function (d) { return metodHtml(norm(d)); }, chop: function (d) { chop(norm(d)); },
     slayd: function (d) { return window.kaSlayd && window.kaSlayd.present(slaydlar(norm(d)), d.test); }
@@ -268,13 +289,14 @@
     o.addEventListener("click", function (e) { if (e.target === o || e.target.classList.contains("kp-yop")) { if (o.close) o.close(); else o.remove(); } });
     if (o.showModal) o.showModal(); else { o.setAttribute("open", ""); o.style.cssText = "position:fixed;top:5vh;left:3vw;z-index:99999"; }
     try { if (window.KA_MAVZU && KA_MAVZU.math) KA_MAVZU.math(o); } catch (e) {}
+    return o;
   }
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("section.topic[id]"), function (sec) {
       var s = sec.querySelector(".ks-btn[data-open]"); if (!s || sec.querySelector("[data-kp]")) return;
-      [["metod", "🧑‍🏫 Metod"], ["video", "🎬 Video"]].forEach(function (z) {
+      [["lab", "🧪 Lab"], ["metod", "🧑‍🏫 Metod"], ["video", "🎬 Video"]].forEach(function (z) {
         var b = document.createElement("button"); b.type = "button"; b.className = "ks-btn"; b.setAttribute("data-kp", z[0]); b.textContent = z[1];
-        b.onclick = function () { var d = mat(sec); oyna(z[1] + " · " + d.nom, z[0] === "video" ? videoHtml(d) : metodHtml(d)); };
+        b.onclick = function () { var d = mat(sec); var o = oyna(z[1] + " · " + d.nom, z[0] === "video" ? videoHtml(d) : z[0] === "lab" ? labHtml(d) : metodHtml(d)); if (z[0] === "lab") labOch(o, d); };
         s.parentNode.insertBefore(b, s.nextSibling);
       });
     });

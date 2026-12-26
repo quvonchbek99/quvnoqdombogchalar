@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual laboratoriya — barcha fanlar | Kuvonch Academy</title>
+<meta name="description" content="Barcha fanlar uchun virtual laboratoriyalar, kerakli jihozlar jadvali, kattaliklar va birliklar o'zgartirgichi. Bepul, telefonda ham ishlaydi.">
+<link rel="canonical" href="https://kuvonch.uz/laboratoriya.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kuvonch Academy">
+<meta property="og:title" content="Virtual laboratoriya — barcha fanlar">
+<meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5ee6c7">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="ka-nav.css">
+<style>
+:root{--bg:#0b1220;--bg-soft:#111a2e;--card:#141f38;--border:#243252;--text:#eef2ff;--text-dim:#9fb0d0;--accent:#5ee6c7;--accent-2:#7c9bff;--gold:#ffd479}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(124,155,255,.16),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(94,230,199,.1),transparent 60%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;color:#000;padding:8px;z-index:99}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:26px 0 14px}
+.hero .big{font-size:56px;line-height:1;width:84px;height:84px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:linear-gradient(135deg,rgba(94,230,199,.22),rgba(124,155,255,.28));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.hero h1{margin:0;font-size:clamp(26px,5vw,38px)}
+.hero p{margin:4px 0 0;color:var(--text-dim)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.stats span{background:var(--bg-soft);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:700}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);font:700 14.5px/1 inherit;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--accent-2)}
+.btn.go{background:linear-gradient(135deg,#5ee6c7,#7c9bff);color:#07101f;border:0}
+.search{flex:1 1 240px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:#0d1528;color:var(--text);padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.chips button{flex:0 0 auto;border:1px solid var(--border);background:var(--bg-soft);color:var(--text-dim);border-radius:999px;padding:7px 14px;font:700 13.5px/1 inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--accent-2);color:#0a1020;border-color:transparent}
+details.sec{margin:12px 0;border:1px solid var(--border);border-radius:18px;background:rgba(20,31,56,.7);overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .n{margin-left:auto;font-size:13px;color:var(--text-dim);font-weight:700}
+details.sec>summary::after{content:"▾";color:var(--text-dim);transition:transform .2s}
+details.sec[open]>summary::after{transform:rotate(180deg)}
+.sec-a{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 10px}
+.sec-a a{font-size:13px;min-height:34px;padding:0 12px}
+ol.tl{list-style:none;margin:0;padding:0 10px 12px}
+li.t{border-top:1px solid rgba(36,50,82,.7);padding:10px 8px}
+.t-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.t-h .nm{flex:1 1 260px;font-weight:650}
+.t-h a.nm{min-height:0;padding:0;font-size:16px;text-decoration:none}.t-h a.nm:hover{text-decoration:underline}
+.hol{font-size:12.5px;font-weight:700;color:var(--accent);margin-left:8px;white-space:nowrap}
+.t-h .q{font-size:12px;color:var(--text-dim);font-weight:600;margin-left:6px}
+.t-h a,.t-h button{min-height:36px;font-size:13.5px;padding:0 12px}
+.og{display:none;margin:10px 0 2px;gap:10px;flex-direction:column}
+li.t.open .og{display:flex}
+.og h4{margin:4px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim)}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.gg a{display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:10px 12px;border-radius:14px;border:1px solid var(--border);background:#0f1830;transition:transform .15s,border-color .15s}
+.gg a:hover{transform:translateY(-2px);border-color:var(--accent)}
+.gg a b{font-size:14.5px}.gg a span{font-size:12px;color:var(--text-dim);line-height:1.35}
+.gg a.tv{border-color:rgba(255,212,121,.6);background:linear-gradient(135deg,rgba(255,212,121,.14),#0f1830)}
+.gg a.tv b::after{content:" ⭐ tavsiya";font-size:11px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0 40px}
+.grid a{text-decoration:none;padding:18px;border-radius:18px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.grid a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.grid a i{font-style:normal;font-size:36px}.grid a b{font-size:18px}.grid a span{color:var(--text-dim);font-size:13px}
+.empty{color:var(--text-dim);padding:20px 0}
+.load{color:var(--text-dim);padding:30px 0;text-align:center}
+footer{color:var(--text-dim);font-size:13px;text-align:center;padding:30px 0 50px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px}.tabs button,.lar button{font-family:inherit;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--bg-soft);color:var(--text)}
+.tabs button{min-height:52px;border-radius:14px;font-size:15px;padding:6px}.tabs button[aria-selected=true]{background:var(--accent-2);color:#0a1020;border-color:transparent}
+.lar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.lar button{min-height:44px;border-radius:12px;padding:8px 14px;font-size:15px;text-align:left}.lar button[aria-pressed=true]{border-color:var(--accent);background:rgba(94,230,199,.14)}
+.jad{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--card);margin:12px 0}.jad table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}.jad th,.jad td{padding:11px 14px;text-align:left;border-top:1px solid var(--border);vertical-align:top}.jad th{border-top:0;font-size:14px;color:var(--text-dim)}.jad td b{white-space:nowrap}.jad input[type=checkbox]{width:22px;height:22px;accent-color:#5ee6c7}
+.bel{font-weight:800;color:var(--accent);white-space:nowrap}
+.konv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--card)}.konv label{font-weight:700;font-size:14px;color:var(--text-dim)}.konv select,.konv input{display:block;width:100%;min-height:46px;margin-top:4px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);padding:0 12px;font:600 17px/1.2 inherit;font-family:inherit}.konv output{grid-column:1/-1;font-size:clamp(20px,4vw,28px);font-weight:800;color:var(--accent);overflow-wrap:anywhere}
+h2.b{margin:30px 0 4px;font-size:23px}
+@media(max-width:640px){.jad table{min-width:0}.jad thead{display:none}.jad tr{display:block;padding:12px 14px;border-top:1px solid var(--border)}.jad tr:first-child{border-top:0}.jad td{display:block;border:0;padding:2px 0}.jad td[data-n]::before{content:attr(data-n) ": ";color:var(--text-dim)}.jad td b{white-space:normal;font-size:18px}}
+</style>
+<script async src="statistika.js"></script>
+</head>
+<body>
+<a class="skip" href="#asosiy">Asosiy qismga o'tish</a>
+<div class="wrap">
+<header class="knav-head top">
+<a class="brand" href="index.html"><span class="brand-badge">π</span>Kuvonch Academy</a>
+<nav class="knav" aria-label="Bo'limlar">
+<a href="live/"><i class="ni rd">🔴</i>Live</a>
+<a href="matematika.html"><i class="ni bl">📐</i>Matematika</a>
+<a href="english/"><i class="ni pr">🇬🇧</i>Ingliz tili</a>
+<a href="rus-tili/"><i class="ni rs">🇷🇺</i>Rus tili</a>
+<a href="fan.html" data-fanlar-oyna><i class="ni gd">📚</i>Fanlar</a>
+<a href="ibrohim.html"><i class="ni gd">📜</i>Ibrohim</a>
+<a href="daraja-log.html"><i class="ni bl">√</i>Daraja·Log</a>
+<a href="avtotestonline/"><i class="ni rd">🚗</i>Avtotest kursi</a>
+<details class="kdd"><summary><i class="ni gd">🗂️</i>Bo'limlar<b aria-hidden="true">▾</b></summary><div class="kdd-p"><div class="kdd-h">Maxsus bo'limlar</div><div class="kdd-g"><a href="fan.html"><i class="ni">📚</i>Barcha fanlar</a><a href="fizika.html"><i class="ni">🧪</i>Fizika lab</a><a href="ibrohim-tarix.html"><i class="ni">🏛️</i>Ibrohim tarix</a><a href="robototexnika.html"><i class="ni">🤖</i>Robototexnika</a><a href="dron.html"><i class="ni">🚁</i>Dron</a><a href="avtotest/"><i class="ni">🚗</i>Avtotest</a><a href="viktorina.html?fan=zakovat"><i class="ni">🦉</i>Zakovat</a><a href="iq.html"><i class="ni">💡</i>IQ markazi</a><a href="iqtidor.html"><i class="ni">🔮</i>Iqtidor testi</a></div><div class="kdd-h">Boshqa bo'limlar</div><div class="kdd-g"><a href="oyinlar.html"><i class="ni">🎮</i>O'yinlar</a><a href="sinf-oyinlari.html"><i class="ni">🎯</i>Sinf o'yinlari</a><a href="kuvi-ai.html"><i class="ni">🗣</i>Kuvi AI</a><a href="donat.html"><i class="ni">☕</i>Donat</a><a href="darsliklar.html"><i class="ni">📘</i>Darsliklar</a><a href="milliy-oyinlar.html"><i class="ni">🪀</i>Bolalikdagi o'yinlar</a><a href="desmos.html"><i class="ni">📈</i>Desmos (SAT)</a><a href="skaner.html"><i class="ni">📷</i>Karta skaneri</a><a href="havolalar.html"><i class="ni">🔗</i>Havolalar</a></div></div></details>
+</nav>
+<script src="ka-menyu.js" defer></script>
+<script src="ka-fanlar-oyna.js?v=20261224q" defer></script>
+</header>
+</div>
+<main id="asosiy" class="wrap">
+<div id="ilova"><div class="load">⏳ Laboratoriya yuklanmoqda…</div></div>
+</main>
+<footer>Kuvonch Academy · virtual laboratoriya</footer>
+<script src="ka-fanlar-royxat.js?v=20261227a"></script>
+<script src="ka-lab-data.js?v=20261227b"></script>
+<script src="ka-lab.js?v=20261227b"></script>
+<script>
+/* 🧪 Virtual laboratoriya: laboratoriya.html — fanlar; ?f=<fan> — laboratoriya, jihozlar, kattaliklar; &lab=<id>; #jihoz, #kattalik. ES5 */
+(function () {
+  "use strict";
+  var K = window.KA_LAB, F = window.KA_FANLAR, box = document.getElementById("ilova"), f = K.f;
+  function par(k) { return ((new RegExp("[?&]" + k + "=([^&#]+)").exec(location.search)) || [])[1] || ""; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var MATN = { k: "matematika", nom: "Matematika", i: "📐" }, key = par("f"), D = K.F[key];
+  function nom(k) { return k === "matematika" ? MATN : F.BY[k]; }
+  if (!D) {
+    var nL = Object.keys(K.S).length;
+    box.innerHTML = '<div class="hero"><div class="big">🧪</div><div><h1>Virtual laboratoriya</h1><p>Fanni tanlang: ' + nL + ' ta interaktiv laboratoriya, kerakli jihozlar va kattaliklar jadvali.</p></div></div><div class="grid">' + Object.keys(K.F).map(function (k) { var s = nom(k); return '<a href="laboratoriya.html?f=' + k + '"><i>' + s.i + "</i><b>" + esc(s.nom) + "</b><span>" + K.F[k].l.length + " laboratoriya · " + K.F[k].j.length + " jihoz · " + K.F[k].k.length + " kattalik</span></a>"; }).join("") + '</div><h2 class="b">🔁 Birliklar o\'zgartirgichi</h2><div id="konv"></div>';
+    konv(document.getElementById("konv")); return;
+  }
+  var S = nom(key); document.title = S.nom + " laboratoriyasi — Kuvonch Academy";
+  var BK = "ka.jihoz." + key, BOR = {}; try { BOR = JSON.parse(localStorage.getItem(BK) || "{}") || {}; } catch (e) {}
+  box.innerHTML = '<div class="hero"><div class="big">' + S.i + "</div><div><h1>" + esc(S.nom) + ' laboratoriyasi</h1><p>Tajriba qiling, natijani jadvalga yozing, hisobotni chop eting.</p></div></div><div class="bar"><a class="btn" href="laboratoriya.html">← Barcha fanlar</a><a class="btn go" href="' + (key === "matematika" ? "matematika.html" : "fan.html?f=" + key) + '">📽 Mavzular va slaydlar</a>' + D.h.map(function (h) { return '<a class="btn" href="' + h[0] + '">' + esc(h[1]) + "</a>"; }).join("") + "</div>" +
+    '<div class="tabs" role="tablist"><button type="button" role="tab" data-t="lab">🧪 Laboratoriya</button><button type="button" role="tab" data-t="jihoz">🧰 Jihozlar</button><button type="button" role="tab" data-t="kattalik">📏 Kattaliklar</button></div><section id="t-lab"><div class="lar" role="toolbar" aria-label="Laboratoriyalar"></div><div id="oyna"></div></section><section id="t-jihoz" hidden></section><section id="t-kattalik" hidden></section>';
+  function och(t) { ["lab", "jihoz", "kattalik"].forEach(function (k) { document.getElementById("t-" + k).hidden = k !== t; box.querySelector('[data-t="' + k + '"]').setAttribute("aria-selected", String(k === t)); }); try { history.replaceState(null, "", location.pathname + location.search + (t === "lab" ? "" : "#" + t)); } catch (e) {} }
+  box.querySelector(".tabs").onclick = function (e) { var b = e.target.closest("button"); if (b) och(b.getAttribute("data-t")); };
+  // laboratoriyalar
+  var L = D.l.map(function (x) { return x[0]; }), lar = box.querySelector(".lar"), bosh = par("lab");
+  lar.innerHTML = L.map(function (id) { return '<button type="button" data-l="' + id + '">' + K.S[id].e + " " + esc(K.S[id].n) + "</button>"; }).join("");
+  function lab(id) { Array.prototype.forEach.call(lar.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-l") === id)); }); K.mount(document.getElementById("oyna"), id); }
+  lar.onclick = function (e) { var b = e.target.closest("button"); if (b) lab(b.getAttribute("data-l")); };
+  lab(L.indexOf(bosh) > -1 ? bosh : L[0]);
+  // jihozlar
+  function jtab(q) { return "<table><thead><tr><th>Bor</th><th>Jihoz</th><th>Nima uchun kerak</th><th>Yo'q bo'lsa, o'rniga</th></tr></thead><tbody>" + D.j.map(function (x, i) { return '<tr><td data-n="Menda bor">' + (q ? BOR[i] ? "☑" : "☐" : '<input type="checkbox" data-i="' + i + '" aria-label="' + esc(x[1]) + ' bor"' + (BOR[i] ? " checked" : "") + ">") + "</td><td><b>" + x[0] + " " + esc(x[1]) + "</b></td><td>" + esc(x[2]) + '</td><td data-n="O\'rniga">' + esc(x[3]) + "</td></tr>"; }).join("") + "</tbody></table>"; }
+  var J = document.getElementById("t-jihoz"); J.innerHTML = '<h2 class="b">🧰 Kerakli jihozlar jadvali</h2><p class="load" style="text-align:left;padding:0">Xonangizda borini belgilang, ro\'yxat shu qurilmada saqlanadi.</p><div class="jad">' + jtab() + '</div><div class="bar"><button type="button" class="btn go" id="jc">🖨 Chop etish</button><b id="js"></b></div>';
+  function sana() { var n = D.j.filter(function (x, i) { return BOR[i]; }).length; document.getElementById("js").textContent = n + " / " + D.j.length + " ta bor"; } sana();
+  J.addEventListener("change", function (e) { var i = e.target.getAttribute("data-i"); if (i == null) return; if (e.target.checked) BOR[i] = 1; else delete BOR[i]; try { localStorage.setItem(BK, JSON.stringify(BOR)); } catch (x) {} sana(); });
+  document.getElementById("jc").onclick = function () { K.chop("<h2>" + esc(S.nom) + ": kerakli jihozlar jadvali</h2>" + jtab(1) + "<p>kuvonch.uz</p>"); };
+  // kattaliklar
+  function kj(b, r) { return "<table><thead><tr>" + b.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>" + r.map(function (x) { return "<tr>" + x.map(function (y, i) { return '<td data-n="' + b[i] + '">' + (i ? i === 1 ? '<span class="bel">' + esc(y) + "</span>" : esc(y) : "<b>" + esc(y) + "</b>") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; }
+  var fk = /^(fizika|kimyo|astronomiya|matematika|texnologiya|informatika)$/.test(key), ks = kj(["Kattalik", "Belgisi", "Birligi", "Formula yoki qiymat", "Nima bilan o'lchanadi"], D.k.map(function (x) { return x.slice(0, 5); }));
+  var Q = document.getElementById("t-kattalik"); Q.innerHTML = '<h2 class="b">📏 Kattaliklar jadvali</h2><div class="jad">' + ks + '</div><div class="bar"><button type="button" class="btn go" id="kc">🖨 Chop etish</button></div><h2 class="b">🔁 Birliklar o\'zgartirgichi</h2><div id="konv"></div>' + (/^(fizika|kimyo|astronomiya)$/.test(key) ? '<h2 class="b">🔢 Doimiy sonlar</h2><div class="jad">' + kj(["Nomi", "Belgisi", "Qiymati"], K.D) + "</div>" : "") + (fk ? '<h2 class="b">✖️ Old qo\'shimchalar</h2><div class="jad">' + kj(["Nomi", "Belgisi", "Ko'paytuvchi"], K.P) + "</div>" : "");
+  document.getElementById("kc").onclick = function () { K.chop("<h2>" + esc(S.nom) + ": kattaliklar jadvali</h2>" + ks + "<p>kuvonch.uz</p>"); };
+  konv(document.getElementById("konv"));
+  och(/^#(jihoz|kattalik)$/.test(location.hash) ? location.hash.slice(1) : "lab");
+
+  function konv(el) {
+    el.className = "konv"; el.innerHTML = '<label>Kattalik<select data-a></select></label><label>Qiymat<input data-q type="text" inputmode="decimal" value="1"></label><label>Birlikdan<select data-x></select></label><label>Birlikka<select data-y></select></label><output aria-live="polite"></output>';
+    var a = el.querySelector("[data-a]"), q = el.querySelector("[data-q]"), x = el.querySelector("[data-x]"), y = el.querySelector("[data-y]"), o = el.querySelector("output");
+    a.innerHTML = K.B.map(function (b, i) { return '<option value="' + i + '">' + b[0] + "</option>"; }).join("");
+    function yoz(v) { if (!isFinite(v)) return "—"; if (v === 0) return "0"; var m = Math.abs(v); if (m >= 1e9 || m < 1e-4) { var e = Math.floor(Math.log(m) / Math.LN10 + 1e-9); return f(v / Math.pow(10, e), 4) + " · 10" + String(e).replace(/[-0-9]/g, function (c) { return c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]; }); } return f(v, Math.max(0, Math.min(8, 5 - Math.floor(Math.log(m) / Math.LN10)))); }
+    function his() { var B = K.B[a.value], v = parseFloat(String(q.value).replace(/\s/g, "").replace(",", ".").replace("−", "-")), u = B[1][x.value], w = B[1][y.value], r; if (isNaN(v)) { o.textContent = "Son kiriting"; return; } if (B[0] === "Temperatura") { var c = u[0] === "°C" ? v : u[0] === "K" ? v - 273.15 : (v - 32) / 1.8; if (c < -273.15 - 1e-9) { o.textContent = "Bunday sovuq harorat bo'lmaydi: eng pasti −273,15 °C"; return; } r = w[0] === "°C" ? c : w[0] === "K" ? c + 273.15 : c * 1.8 + 32; r = Math.round(r * 1e6) / 1e6; } else r = v * u[1] / w[1]; o.textContent = yoz(v) + " " + u[0] + " = " + yoz(r) + " " + w[0]; }
+    function bir() { var h = K.B[a.value][1].map(function (u, i) { return '<option value="' + i + '">' + u[0] + "</option>"; }).join(""); x.innerHTML = y.innerHTML = h; x.value = K.B[a.value][0] === "Tezlik" ? 1 : Math.min(3, K.B[a.value][1].length - 1); y.value = 0; his(); }
+    a.onchange = bir; q.oninput = x.onchange = y.onchange = his; bir();
+  }
+})();
+</script>
+<script src="akkount.js"></script>
+<script src="ka-til.js"></script>
+</body>
+</html>

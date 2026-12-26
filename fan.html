@@ -159,12 +159,12 @@ footer{color:var(--text-dim);font-size:13px;text-align:center;padding:30px 0 50p
     }).join("");
     var cls = CLASS.map(function (c) { return '<a href="' + c[0] + '?mavzu=' + id + '"><b>' + c[1] + '</b><span>' + c[2] + '</span></a>'; }).join("");
     return '<li class="t" data-s="' + esc(nm.toLowerCase()) + '"><div class="t-h"><a class="nm" href="' + dars(s, id) + '">' + esc(nm) + holat(id) + '</a>' +
-      '<a class="btn go" href="' + dars(s, id) + '">📖 O\'qish</a><a class="btn" href="' + dars(s, id) + '#slayd">📽 Slayd</a><a class="btn" href="' + dars(s, id) + '#video">🎬 Video</a><a class="btn" href="' + dars(s, id) + '#metod">🧑‍🏫 Metod</a><a class="btn" href="' + dars(s, id) + '#test">🎓 Test</a><button type="button" class="btn" data-og aria-expanded="false">🎮 O\'yinlar</button></div>' +
+      '<a class="btn go" href="' + dars(s, id) + '">📖 O\'qish</a><a class="btn" href="' + dars(s, id) + '#slayd">📽 Slayd</a><a class="btn" href="' + dars(s, id) + '#video">🎬 Video</a><a class="btn" href="' + dars(s, id) + '#metod">🧑‍🏫 Metod</a><a class="btn" href="' + dars(s, id) + '#lab">🧪 Lab</a><a class="btn" href="' + dars(s, id) + '#test">🎓 Test</a><button type="button" class="btn" data-og aria-expanded="false">🎮 O\'yinlar</button></div>' +
       '<div class="og"><h4>' + esc(s.nom) + ' — shu mavzuga moslangan o\'yinlar</h4><div class="gg">' + own + '</div><h4>Sinf o\'yinlari (shu mavzu savollari bilan)</h4><div class="gg">' + cls + '</div></div></li>';
   }
   if (!S) {
     document.title = "Fanlar — Kuvonch Academy";
-    box.innerHTML = '<div class="hero"><div class="big">📚</div><div><h1>Fanlar</h1><p>Fanni tanlang — har bir mavzuda dars, konspekt, mashq, test va o\'yinlar</p></div></div><div class="grid">' +
+    box.innerHTML = '<div class="hero"><div class="big">📚</div><div><h1>Fanlar</h1><p>Fanni tanlang — har bir mavzuda dars, konspekt, mashq, test va o\'yinlar</p><p><a class="btn" href="laboratoriya.html">🧪 Barcha fanlar laboratoriyasi</a></p></div></div><div class="grid">' +
       '<a href="matematika.html"><i>📐</i><b>Matematika</b><span>Mavzular, testlar, o\'yinlar</span></a><a href="english/"><i>🇬🇧</i><b>Ingliz tili</b><span>So\'zlar, grammatika, o\'yinlar</span></a><a href="rus-tili/"><i>🇷🇺</i><b>Rus tili</b><span>Darslar, padejlar, o\'yinlar</span></a>' +
       F.L.map(function (s) { var n = sections(s).reduce(function (a, x) { return a + x.topics.length; }, 0); return '<a href="fan.html?f=' + s.k + '"><i>' + s.i + '</i><b>' + esc(s.nom) + '</b><span>' + n + ' ta mavzu · dars, konspekt, test</span></a>'; }).join("") + '</div>';
     return;
@@ -180,7 +180,7 @@ footer{color:var(--text-dim);font-size:13px;text-align:center;padding:30px 0 50p
   if (secs.length && !secs[0].umumiy) M.FANS.forEach(function (f) { if (f.yig && f[0] === (S.vik || key)) vk = f[0]; });
   var html = '<div class="hero"><div class="big">' + S.i + '</div><div><h1>' + esc(S.nom) + '</h1><p>Mavzuni o\'qing, konspekt yozing, mashq qiling. Yakuniy testda 80% va undan yuqori natijaga 📜 mavzu sertifikati beriladi.</p><div class="stats"><span>📚 ' + secs.length + ' bo\'lim</span><span>🧩 ' + total + ' mavzu</span><span>📜 ' + tugagan + ' mavzu tugatildi</span></div></div></div>' +
     '<div class="bar">' + (keyingi ? '<a class="btn go" href="' + dars(S, keyingi[0]) + '">📖 ' + (tugagan ? "Davom ettirish" : "O\'qishni boshlash") + '</a>' : '') + (vk ? '<a class="btn" href="viktorina.html?fan=' + vk + '">⚡ Sinf uchun viktorina</a>' : '') + '<a class="btn" href="live/">🔴 Live xona</a>' +
-    S.extra.map(function (e) { return '<a class="btn" href="' + e[0] + '">' + esc(e[1]) + '</a>'; }).join("") + '</div>' +
+    '<a class="btn" href="laboratoriya.html?f=' + S.k + '">🧪 Laboratoriya, jihozlar, kattaliklar</a>' + S.extra.map(function (e) { return '<a class="btn" href="' + e[0] + '">' + esc(e[1]) + '</a>'; }).join("") + '</div>' +
     '<div class="bar"><input class="search" type="search" placeholder="🔎 Mavzu qidirish…" aria-label="Mavzu qidirish"></div>' +
     (secs.length > 1 ? '<div class="chips" role="toolbar" aria-label="Bo\'limlar"><button type="button" aria-pressed="true" data-c="">Hammasi</button>' + secs.map(function (x, i) { return '<button type="button" aria-pressed="false" data-c="' + i + '">' + esc(x.nom.replace(/^⭐ Umumiy mavzular · /, "⭐ ")) + '</button>'; }).join("") + '</div>' : '') +
     (secs.length ? secs.map(function (x, i) {
