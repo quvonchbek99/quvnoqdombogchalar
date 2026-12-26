@@ -26,7 +26,7 @@ h2{font-size:20px;margin:26px 0 10px}
 .btn.go{background:linear-gradient(135deg,#5ee6c7,#7c9bff);color:#07101f;border:0}
 .btn:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--bg);padding:10px 0;margin-top:14px}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:10px 0;margin-top:14px}
 .tabs button{min-height:52px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);font-family:inherit;font-weight:700;font-size:13.5px;line-height:1.2;cursor:pointer;padding:4px 2px}
 .tabs button[aria-selected=true]{background:var(--accent-2);color:#0a1020;border-color:transparent}
 .xr{display:block;width:100%;border-radius:16px;border:1px solid var(--border);margin:14px 0;background:#fff}
@@ -60,17 +60,20 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="btn" id="orqa" href="fan.html">← Mavzular</a><a class="btn" id="pdf" target="_blank" rel="noopener" hidden>📕 Darslik (PDF)</a></div>
+<div class="top"><a class="btn" id="orqa" href="fan.html">← Mavzular</a><a class="btn" id="pdf" target="_blank" rel="noopener" hidden>📕 Darslik (PDF)</a><button class="btn go" type="button" id="slayd" hidden>📽 Slayd</button></div>
 <h1 id="nom">Mavzu yuklanmoqda…</h1>
 <div class="dim" id="bolim"></div>
 <div class="tabs" role="tablist" aria-label="Dars bosqichlari">
 <button type="button" role="tab" data-t="oqish" aria-selected="true">📖<br>O'qish</button>
+<button type="button" role="tab" data-t="video" aria-selected="false">🎬<br>Video</button>
 <button type="button" role="tab" data-t="konspekt" aria-selected="false">✍️<br>Konspekt</button>
 <button type="button" role="tab" data-t="mashq" aria-selected="false">🏋️<br>Mashq</button>
 <button type="button" role="tab" data-t="test" aria-selected="false">🎓<br>Test</button>
+<button type="button" role="tab" data-t="metod" aria-selected="false">🧑‍🏫<br>Metod</button>
 </div>
 <main>
 <section id="p-oqish" role="tabpanel"><p class="dim">⏳ Dars tayyorlanmoqda…</p></section>
+<section id="p-video" role="tabpanel" hidden></section>
 <section id="p-konspekt" role="tabpanel" hidden>
 <p class="dim">O'z so'zlaringiz bilan yozing. Yozganingiz shu qurilmada o'zi saqlanadi.</p>
 <textarea id="kon" aria-label="Konspekt" placeholder="Mavzudan eng muhim fikrlarni yozing…"></textarea>
@@ -78,14 +81,17 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
 </section>
 <section id="p-mashq" role="tabpanel" hidden></section>
 <section id="p-test" role="tabpanel" hidden></section>
+<section id="p-metod" role="tabpanel" hidden></section>
 </main>
 <div class="row" id="qoshni"></div>
 </div>
 <div id="bosma"></div>
-<script src="ka-fanlar-royxat.js?v=20261224d"></script>
+<script src="ka-fanlar-royxat.js?v=20261227a"></script>
 <script src="ka-darslik-pdf.js?v=202612260911"></script>
 <script src="ka-bolimlar.js?v=20261226a"></script>
 <script src="ka-mavzular.js?v=20261224d"></script>
+<script src="ka-slayd.js?v=20261227a"></script>
+<script src="ka-dars-plus.js?v=20261227a"></script>
 <script>
 /* 📖 Mavzu darsi: o'qish → konspekt → mashq → yakuniy test (80% va yuqori — mavzu sertifikati).
  * Ma'lumot: bo'lim mavzulari — KA_BOLIM.mavzu(id) (aqliy xarita, izoh, savollar); umumiy mavzular (f1, k1 …) — kaSavol generatorlari.
@@ -109,7 +115,7 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
   var id = par("mavzu"), S = F.BY[par("f")] || null;
   var T = M ? M.TOPICS.filter(function (t) { return t[0] === id; })[0] : null;
   if (!T) { $("#nom").textContent = "Mavzu topilmadi"; $("#p-oqish").innerHTML = '<p>Havola eskirgan bo\'lishi mumkin.</p><a class="btn go" href="fan.html">📚 Fanlar ro\'yxati</a>'; $(".tabs").hidden = true; return; }
-  if (!S) M.FANS.forEach(function (f) { if (!S && (f.oz || f[2] || []).indexOf(T[2]) > -1) F.L.forEach(function (s) { if (!S && (s.fans.indexOf(f[0]) > -1 || (s.bolim && s.bolim.test(f[0])))) S = s; }); });
+  if (!S) M.FANS.forEach(function (f) { if (!S && (f.oz || f[2] || []).indexOf(T[2]) > -1) F.L.concat(F.T || []).forEach(function (s) { if (!S && (s.fans.indexOf(f[0]) > -1 || (s.bolim && s.bolim.test(f[0])))) S = s; }); });
   var toliq = T[1], qisqa = toliq.replace(/^[^·]*·\s*/, ""), bolimNom = toliq.indexOf("·") > 0 ? toliq.split("·")[0].trim() : (S ? S.nom : "");
   var sinf = +((/(\d+)-sinf/.exec(toliq) || [])[1] || 0);
   document.title = qisqa + " — " + bolimNom + " — Kuvonch Academy";
@@ -162,14 +168,14 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
     } else D.sav = yig(24);
     D.kal = D.kal || [];
     if (!D.sav.length && !D.tush.length) { $("#p-oqish").innerHTML = '<p>Mavzu yuklanmadi. Internetni tekshirib, sahifani yangilang.</p><button class="btn go" type="button" onclick="location.reload()">🔄 Yangilash</button>'; return; }
-    oqish(); mashqBosh(); testBosh();
-    var h = location.hash.slice(1); if (/^(konspekt|mashq|test)$/.test(h)) och(h);
+    oqish(); mashqBosh(); testBosh(); plus();
+    var h = location.hash.slice(1); if (/^(video|konspekt|mashq|test|metod)$/.test(h)) och(h); else if (h === "slayd") $("#slayd").click();
   }
 
   /* ---------- bosqichlar ---------- */
   function och(t) {
     Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-t") === t)); });
-    ["oqish", "konspekt", "mashq", "test"].forEach(function (k) { $("#p-" + k).hidden = k !== t; });
+    ["oqish", "video", "konspekt", "mashq", "test", "metod"].forEach(function (k) { $("#p-" + k).hidden = k !== t; });
     document.body.classList.toggle("testda", t === "test" || t === "mashq");
     try { history.replaceState(null, "", "#" + t); } catch (e) {}
     window.scrollTo(0, 0);
@@ -231,6 +237,16 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
     h += '<div class="row"><button class="btn go" type="button" id="oqdim">✅ O\'qib bo\'ldim</button><button class="btn" type="button" data-och="konspekt">✍️ Konspekt yozish</button></div>';
     el.innerHTML = h; mat(el);
     $("#oqdim").onclick = function () { hol(id, { o: 1 }); toast("✅ O'qildi. Endi mashq qiling!"); och("mashq"); };
+  }
+
+  /* ---------- Slayd, video, metod (ka-dars-plus.js) ---------- */
+  function plus() {
+    var P = window.KA_PLUS; if (!P) { $('[data-t="video"]').hidden = $('[data-t="metod"]').hidden = true; return; }
+    var d = { id: id, nom: qisqa, bolim: bolimNom, sinf: sinf, fan: S ? S.k : "", matn: D.matn, tush: D.tush, sav: D.sav, ochiq: D.ochiq, rasm: D.rasm, test: function () { och("test"); } };
+    $("#p-video").innerHTML = P.video(d);
+    $("#p-metod").innerHTML = P.metodHtml(d) + '<div class="row"><button class="btn go" type="button" id="mChop">🖨 Rejani chop etish</button></div>';
+    $("#mChop").onclick = function () { P.chop(d); };
+    $("#slayd").hidden = false; $("#slayd").onclick = function () { P.slayd(d); }; mat($("#p-metod"));
   }
 
   /* ---------- 2. Konspekt ---------- */

@@ -86,7 +86,12 @@
     if (!sec || !sec.classList.contains("topic")) return false;
     if (window.kaMavzuOch) window.kaMavzuOch(sec);
     if (window.kaSavol && kaSavol.ready) { try { kaSavol.ready(); } catch (e) {} }
-    var D = build(sec, id), i = 0, frag = 0;
+    return present(build(sec, id), function (title) { var tb = $(".test-start-btn", sec); if (tb) tb.click(); else if (window.openTest) window.openTest(id, title); });
+  }
+  // D = {title, S:[{k: yorliq, html, quiz?}]} — tayyor slaydlarni ko'rsatadi (fan-dars.html ham ishlatadi: ka-dars-plus.js)
+  function present(D, onTest) {
+    if (cur) cur.close();
+    var i = 0, frag = 0;
     var ov = document.createElement("div"); ov.className = "ks-ov" + (ls("ks.3d") === "0" ? "" : " d3") + (ls("ks.light") === "1" ? " light" : "");
     ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Slaydlar: " + D.title);
     ov.innerHTML = '<div class="ks-top"><b></b><button type="button" data-ks="d3" title="3D o\'tish">🧊</button><button type="button" data-ks="light" title="Yorug\' / qorong\'i">☀</button><button type="button" data-ks="full" title="To\'liq ekran">⛶</button><button type="button" data-ks="close" title="Yopish">✕</button></div>' +
@@ -136,7 +141,7 @@
       else if (a === "d3") { ov.classList.toggle("d3"); ls("ks.3d", ov.classList.contains("d3") ? "1" : "0"); paintBtns(); }
       else if (a === "light") { ov.classList.toggle("light"); ls("ks.light", ov.classList.contains("light") ? "1" : "0"); paintBtns(); }
       else if (a === "full") { try { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (x) {} }
-      else if (a === "test") { close(); var tb = $(".test-start-btn", sec); if (tb) tb.click(); else if (window.openTest) window.openTest(id, D.title); }
+      else if (a === "test") { close(); if (onTest) onTest(D.title); }
     });
     // telefonda surish
     var sx = 0, sy = 0;
@@ -168,6 +173,6 @@
     var m = /[?&]slayd=([a-z0-9]+)/i.exec(location.search);
     if (m) setTimeout(function () { open(m[1]); }, 300);
   }
-  window.kaSlayd = { open: open, current: function () { return cur; } };
+  window.kaSlayd = { open: open, present: present, current: function () { return cur; } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
