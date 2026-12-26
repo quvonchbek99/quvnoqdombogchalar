@@ -2956,5 +2956,17 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "Quyonlar mulk uchun janjallashib, o'zlari uchun imkoniyatni yo'qotdi. Kelishmovchilik ko'pincha uchinchi tomonga foyda keltiradi."
+  },
+  {
+    id: "ez-359", mavzu: "sabr", sarlavha: "Kal odam va pashsha",
+    matn: "Kal bir odamning boshiga pashsha qo'nib oldi va uni haydashga urinardi. Pashsha uchib ketar, lekin darhol qaytib kelib, yana boshiga qo'nardi. Odam shapaloq urib qo'lini silkitar, ammo har gal pashsha chaqqonlik bilan qochib qolardi. Oxiri jahli chiqqan odam o'zini qattiq urib yubordi-yu, boshi og'rib ketdi.",
+    savol: "Kal odam nega o'z boshini og'ritib qo'ydi?",
+    variantlar: [
+      "Chunki pashsha uni qattiq chaqib, og'riq qoldirgan edi",
+      "Chunki u boshini sovuq suv bilan yuvmoqchi bo'lgan edi",
+      "Chunki u sabrini yo'qotib, pashshani tutishga shoshilib, o'z boshiga urdi"
+    ],
+    javob: 2,
+    izoh: "Kal odam pashshani tutolmay, sabrini yo'qotdi va g'azabini o'ziga qaratdi. Kichik muammoga haddan ortiq jahl qilish ko'pincha o'zimizga zarar keltiradi."
   }
 ];
