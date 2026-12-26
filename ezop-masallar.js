@@ -2942,6 +2942,19 @@ window.EZOP_MASALLAR = [
     ],
     javob: 1,
     izoh: "Dehqon faqat hozirgi foydasiga qaradi va otning yillik sadoqatini unutdi. Minnatdorchilik va vijdon foyda bilan bir xil o'lchanmaydi."
+  },
+  {
+    id: "ez-358",
+    mavzu: "hamkorlik",
+    sarlavha: "Janjallashgan quyonlar",
+    matn: "Ikki quyon o'rmon chetida yiqilgan bitta pishgan olmani ko'rib qoldi. Ikkalasi ham uni o'ziniki deb da'vo qilib, bir-biriga baqirib tortishib ketdi. Janjal shu darajaga yetdiki, ular charchab, olmaga yaqinlashishga ham holi qolmadi. Shu payt tulki sekin kelib, olmani olib ketdi.",
+    savol: "Quyonlar olmani nega qo'ldan boy berdi?",
+    variantlar: [
+      "Chunki ular olmani birgalikda yeyishga rozi bo'lishmagan edi",
+      "Chunki ular o'zaro tortishib, olmani tulkiga qoldirdi",
+      "Chunki olma juda baland shoxda osilib turgan edi"
+    ],
+    javob: 1,
+    izoh: "Quyonlar mulk uchun janjallashib, o'zlari uchun imkoniyatni yo'qotdi. Kelishmovchilik ko'pincha uchinchi tomonga foyda keltiradi."
   }
 ];
-
