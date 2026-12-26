@@ -36,6 +36,7 @@ h2{font-size:20px;margin:26px 0 10px}
 .kw{display:flex;gap:6px;flex-wrap:wrap}
 .kw span{border:1px solid var(--border);background:var(--bg-soft);border-radius:999px;padding:2px 11px;font-size:14px}
 .matn{font-size:18px;line-height:1.7}.matn h3{font-size:20px;line-height:1.3;margin:22px 0 6px}.matn p{margin:0 0 12px}.matn ul{margin:0 0 12px;padding-left:22px}.matn li{margin:4px 0}.matn pre{margin:0 0 12px;padding:10px 12px;overflow-x:auto;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid currentColor;border-radius:8px}
+.bahsli{border:2px dashed #d97706;border-radius:14px;padding:12px 14px;margin:0 0 16px}.bahsli b{display:block;margin-bottom:4px}.bbelgi{display:block;font-size:14px;font-weight:600;border-left:4px solid #d97706;padding-left:8px;margin:6px 0}
 .fakt{border-top:1px solid var(--border);padding:12px 0}
 .fakt b{display:block}.fakt .j{color:var(--accent)}
 textarea{width:100%;min-height:340px;border-radius:14px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);padding:14px;font-family:inherit;font-size:16px;line-height:1.6;resize:vertical}
@@ -196,15 +197,26 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
       var b = t.split(/^@@/m).filter(function (x) { return x.split("\n")[0].trim() === id; })[0]; return b ? b.slice(b.indexOf("\n") + 1) : "";
     }).catch(function () { return ""; });
   }
+  // ⚠️ Bahsli ma'lumotlar: javob o'zgartirilmagan, o'qituvchi tekshirguncha belgi turadi. Hal bo'lgach shu qatorni o'chiring.
+  var BAHSLI = {
+    jtgm16: [/1155/, "Damashq qachon egallangani: testda 1155-yil, boshqa manbalarda 1154-yil."],
+    them27: [/16 bola/, "Shomahmudovlar oilasi olgan bolalar soni: bir darsda 16, boshqasida 15."],
+    utkm13: [/ko.plab yetim/, "Shomahmudovlar oilasi olgan bolalar soni: bir darsda 15, boshqasida 16."],
+    trem17: [/2016-yilda UNESCO/, "Navro'z UNESCO ro'yxatiga kirgan yil: darslikda 2016, ilk kiritilishi 2009-yil."],
+    adim14: [/1947-yilda/, "Said Ahmad qachon qamalgani: bu testda 1947-yil, boshqa sinf testida 50-yillar."],
+    adfm1: [/50-yillarida/, "Said Ahmad qachon qamalgani: bu testda 50-yillar, boshqa sinf testida 1947-yil."],
+    tsfm6: [/Boburnoma/, "«Boburnoma»ga Behzod rasm ishlagani aniq emas."]
+  }[id];
+  function belgi(q) { return BAHSLI && BAHSLI[0].test(q) ? '<span class="bbelgi">⚠️ Bahsli ma\'lumot — o\'qituvchidan so\'rang</span>' : ""; }
   function oqish() {
-    var el = $("#p-oqish"), h = "";
+    var el = $("#p-oqish"), h = BAHSLI ? '<div class="bahsli" role="note"><b>⚠️ Bahsli ma\'lumot</b>' + esc(BAHSLI[1]) + " O'qituvchi tekshiradi.</div>" : "";
     h += D.rasm.map(function (r) { return '<img class="xr" src="' + esc(r) + '" alt="' + esc(qisqa) + ' — mavzu rasmi" loading="lazy" onerror="this.remove()">'; }).join("");
     if (D.matn) h += '<article class="matn">' + bezak(D.matn) + "</article>";
     if (D.tush.length) h += "<h2>Asosiy tushunchalar</h2>" + D.tush.map(function (t) {
       return '<div class="tush"><h3>' + esc(t.e) + " " + esc(t.t) + "</h3>" + (t.x ? "<p>" + esc(t.x) + "</p>" : "") + (t.k.length ? '<div class="kw">' + t.k.map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("") + "</div>" : "") + "</div>";
     }).join("");
     if (D.sav.length) h += "<h2>Bilib oling</h2>" + D.sav.slice(0, 20).map(function (s) {
-      return '<div class="fakt">' + (s.r && M.img ? M.img(s.r).replace("<img", '<img style="max-width:100%;max-height:220px;border-radius:12px"') : "") + "<b>" + s.q + '</b><span class="j">' + s.a + "</span>" + (s.iz ? '<div class="dim">' + s.iz + "</div>" : "") + "</div>";
+      return '<div class="fakt">' + (s.r && M.img ? M.img(s.r).replace("<img", '<img style="max-width:100%;max-height:220px;border-radius:12px"') : "") + "<b>" + s.q + "</b>" + belgi(s.q) + '<span class="j">' + s.a + "</span>" + (s.iz ? '<div class="dim">' + s.iz + "</div>" : "") + "</div>";
     }).join("");
     if (D.ochiq.length) h += "<h2>O'ylab ko'ring</h2>" + D.ochiq.map(function (x) { return '<div class="fakt"><b>' + esc(x.q) + "</b>" + (x.e ? '<details class="dim"><summary>Namuna javob</summary>' + esc(x.e) + "</details>" : "") + "</div>"; }).join("");
     h += '<div class="row"><button class="btn go" type="button" id="oqdim">✅ O\'qib bo\'ldim</button><button class="btn" type="button" data-och="konspekt">✍️ Konspekt yozish</button></div>';
@@ -233,7 +245,7 @@ body.testda .kt-tab,body.testda .kt-tan{display:none!important}
   /* ---------- savol chizish (mashq va test) ---------- */
   function chizSav(el, s, i, n, tugadi) {
     var v = aral([s.a].concat(aral(s.w).slice(0, 3)));
-    el.innerHTML = '<div class="sav"><div class="pr"><i style="width:' + (i / n * 100) + '%"></i></div><p class="dim kichik" style="margin:8px 0 0">' + (i + 1) + "-savol / " + n + '</p><div class="q">' + (s.r && M.img ? M.img(s.r) : "") + s.q + '</div><div class="var"></div><div class="past"></div></div>';
+    el.innerHTML = '<div class="sav"><div class="pr"><i style="width:' + (i / n * 100) + '%"></i></div><p class="dim kichik" style="margin:8px 0 0">' + (i + 1) + "-savol / " + n + '</p><div class="q">' + (s.r && M.img ? M.img(s.r) : "") + s.q + belgi(s.q) + '</div><div class="var"></div><div class="past"></div></div>';
     var box = el.querySelector(".var");
     v.forEach(function (x) { var b = document.createElement("button"); b.type = "button"; b.innerHTML = x; b.onclick = function () { tugadi(x, b, box); }; box.appendChild(b); });
     box.boyoq = function (tanlangan) { Array.prototype.forEach.call(box.children, function (c, k) { c.disabled = true; if (v[k] === s.a) c.classList.add("ha"); else if (v[k] === tanlangan) c.classList.add("yoq"); }); };
