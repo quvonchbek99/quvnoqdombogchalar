@@ -1,4 +1,4 @@
-/* Kuvonch Academy — teoremalar ro'yxati (teorema-oyini.html). Geometriyaning asosiy qismi pogorelov-1.js dan olinadi (POG_DATA[].x),
+/* Kuvonch Academy — teoremalar ro'yxati (teorema-oyini.html va viktorina). O'zgartirsangiz: node tools/teorema-savollar.js, keyin node tools/bolimlar.js. Geometriyaning asosiy qismi pogorelov-1.js dan olinadi (POG_DATA[].x),
    aksioma, yasash usuli va takrorlar chiqarib tashlanadi; qolgan bo'limlar shu yerda yozilgan. */
 (function(){
 "use strict";
@@ -90,13 +90,45 @@ var ISBOT=[
 ["Teng yonli uchburchak xossasi",["ABC da CA = CB bo'lsin.","CAB va CBA uchburchaklarni solishtiramiz: CA = CB, CB = CA.","C burchak umumiy.","TBT alomati bo'yicha bu uchburchaklar teng.","Mos burchaklar teng: ∠A = ∠B."]],
 ["Varinyon teoremasi",["ABCD to'rtburchak tomonlari o'rtalari K, L, M, N bo'lsin.","ABC uchburchakda KL — o'rta chiziq: KL ∥ AC, KL = ½AC.","ADC uchburchakda NM — o'rta chiziq: NM ∥ AC, NM = ½AC.","Demak, KL va NM parallel va teng.","Shuning uchun KLMN — parallelogramm."]]
 ];
+// bir-biriga juda yaqin teoremalar bitta savolda variant bo'lib chiqmaydi
+var YAQIN=[["p3.1","p3.2","p3.3","p9.9"],["p11.2","p11.3","p11.4","p11.5"],["p11.2","p3.1"],["p11.2","p3.2"],["p11.2","p3.3"],["p7.5","p17.5"],["p8.1","p8.2","p18.1"],["p12.3","p12.4"],["p5.9","p7.6","p13.1"],["p10.8","p18.6"],["p9.5","p9.6","p18.3"],["p6.3","p6.4","p6.5","p6.1","p6.2"],["p4.9","p2.4"],["p6.6","p6.7"],["p10.2","p10.3"],["p11.8","p11.9"],["p4.2","p4.3","p4.1"],["p9.3","p9.7"],["p7.2","p7.3","p12.2"]];
+// ---- chizmalar ----
+function S(b,w,h){return '<svg class="sv" viewBox="0 0 '+(w||240)+' '+(h||170)+'" fill="none" stroke="#f1f4ff" stroke-width="2" font-family="system-ui,sans-serif" font-size="14" role="img" aria-label="Teorema chizmasi">'+b+'</svg>'}
+function t(x,y,s){return '<text x="'+x+'" y="'+y+'" fill="#f1f4ff" stroke="none">'+s+'</text>'}
+var Y='stroke="#fbbf24"';
+var CH={
+"p7.2":S('<path d="M95 100H155V60H95z" stroke="none"/><path d="M90 105L140 105L90 65z"/><path d="M90 105h50v50h-50z"/><path d="M90 65v40h-40v-40z"/><path '+Y+' d="M90 65L140 105L180 55L130 15z"/>'+t(108,136,"b²")+t(60,91,"a²")+t(128,66,"c²")),
+"p6.6":S('<path d="M20 150H225M20 150L190 15"/><path '+Y+' d="M70 150L63 116M120 150L106 82M170 150L149 48"/>'+t(38,166,"a")+t(90,166,"a")+t(140,166,"a")+t(28,126,"b")+t(70,92,"b")+t(113,58,"b")),
+"p6.10":S('<path d="M20 145H220L100 20z"/><path '+Y+' d="M20 145L160 82M220 145L60 82M100 20L120 145"/>'+t(118,98,"G")),
+"p6.8":S('<path d="M20 145H220L100 20z"/><path '+Y+' d="M60 82H160"/>'+t(104,76,"a")+t(110,163,"2a")),
+"p6.9":S('<path d="M20 140H220L170 30H75z"/><path '+Y+' d="M47 85H195"/>'+t(118,24,"a")+t(118,158,"b")+t(100,79,"(a + b) : 2")),
+"p5.4":S('<circle cx="165" cy="85" r="55"/><path '+Y+' d="M15 85L145 34M15 85L145 136"/>'+t(4,78,"P")+t(142,26,"A")+t(142,154,"B")),
+"p5.3":S('<circle cx="120" cy="85" r="70"/><path d="M64 127H176"/><path '+Y+' d="M120 15V155"/><path d="M120 117h10v10"/><circle cx="120" cy="85" r="2.5" fill="#f1f4ff"/><path d="M90 122v10M150 122v10"/>'),
+"p11.8":S('<circle cx="120" cy="88" r="70"/><path d="M59 122L112 18L181 122"/><path '+Y+' d="M59 122L120 88L181 122"/>'+t(108,42,"α")+t(112,112,"2α")),
+"p11.9":S('<circle cx="120" cy="88" r="70"/><path d="M50 88H190"/><path '+Y+' d="M50 88L155 27L190 88"/><path d="M146 32l5 9l9-5"/><circle cx="120" cy="88" r="2.5" fill="#f1f4ff"/>'),
+"p11.10":S('<circle cx="120" cy="85" r="70"/><path '+Y+' d="M53 65L187 105M95 20L140 152"/>'+t(38,62,"A")+t(193,112,"B")+t(82,16,"C")+t(140,168,"D")+t(122,80,"S")),
+"p11.11":S('<circle cx="165" cy="85" r="55"/><path '+Y+' d="M12 85L145 34"/><path d="M12 85L217 104"/>'+t(2,78,"P")+t(140,26,"T")+t(98,108,"A")+t(222,110,"B")),
+"p2.3":S('<path d="M30 30L210 140M30 140L210 30"/><path '+Y+' d="M95 70a30 30 0 0 0 0 30M145 70a30 30 0 0 1 0 30"/>'+t(76,90,"α")+t(156,90,"α")),
+"p4.6":S('<path d="M20 135H230M20 135L100 25L170 135"/><path '+Y+' d="M192 135a22 22 0 0 0-34-18"/>'+t(42,129,"α")+t(96,52,"β")+t(172,112,"α + β")),
+"p11.7":S('<path d="M20 140H220L90 20z"/><path '+Y+' d="M90 20L104 140"/>'+t(40,75,"b")+t(162,75,"c")+t(56,158,"m")+t(158,158,"n")),
+"p13.8":S('<circle cx="120" cy="85" r="70"/><path '+Y+' d="M56 57L150 22L187 105L87 147z"/>'+t(66,72,"α")+t(145,46,"β")+t(98,96,"180° − α")),
+"q1":S('<path d="M20 145H220L100 20z"/><path '+Y+' d="M100 20L117 145M20 145L152 74M220 145L64 76"/>'+t(96,14,"A")+t(6,150,"B")+t(224,150,"C")+t(112,163,"D")+t(158,72,"E")+t(48,74,"F")),
+"q0":S('<path d="M20 120H140L70 15z"/><path d="M140 120H225" stroke-dasharray="5 4"/><path '+Y+' d="M25 40L230 125"/>',240,150),
+"q4":S('<path d="M20 145H200L110 -11z" transform="translate(5 12) scale(.95)"/><circle cx="118" cy="105" r="3" fill="#fbbf24"/><path '+Y+' d="M118 105V150M118 105L68 76M118 105L155 84"/>'+t(124,134,"x")+t(84,100,"y")+t(134,86,"z")),
+"q5":S('<circle cx="120" cy="85" r="70"/><path d="M56 57L150 22L187 105L87 147z"/><path '+Y+' d="M56 57L187 105M150 22L87 147"/>'+t(40,55,"A")+t(152,17,"B")+t(193,112,"C")+t(76,163,"D")),
+"q10":S('<path d="M20 60L110 15L220 70L90 155z"/><path '+Y+' d="M65 37L165 42L155 112L55 107z"/>'),
+"q12":S('<path d="M40 130H200L98 55z"/><path '+Y+' d="M40 130A47.4 47.4 0 0 1 98 55A63.3 63.3 0 0 1 200 130"/><path d="M40 130A80 80 0 0 1 200 130"/>'),
+"p17.6":S('<path d="M20 130L75 85H230L180 130z"/><path d="M95 105V20"/><path '+Y+' d="M95 20L160 112M95 105L160 112"/><path d="M152 128L170 92"/>',250,150),
+"p22.8":S('<ellipse cx="120" cy="25" rx="58" ry="12"/><path d="M62 25V143M178 25V143"/><path d="M62 143a58 12 0 0 0 116 0"/><circle '+Y+' cx="120" cy="84" r="58"/>')
+};
+function dav(x){if(/^p(3\.5|8\.5|17\.6|18\.9)$/.test(x.id))return null;var m=/^(.{12,200}?sa,) (.{4,130})$/.exec(x.t);return m&&!/<|\[\[/.test(m[1].slice(-3))?{a:m[1],b:m[2]}:null}
 function yasa(){
   var out=[],aks=[],usul=0;
   (window.POG_DATA||[]).forEach(function(p,i){p.x.forEach(function(z,j){var k=(i+1)+"."+(j+1);
     if(AKS[k]){aks.push({n:z[0],t:z[1]});return}if(USUL[k]||TAKROR[k]){usul++;return}
     out.push({id:"p"+k,b:i<14?"pl":"st",s:i+1,n:NOM[k]||z[0],t:z[1],i:z[2]||""})})});
   Q.forEach(function(q,i){out.push({id:"q"+i,b:q[0],s:100+i,n:q[1],t:q[2],i:q[3]})});
-  return {t:out,aks:aks,isbot:ISBOT,atama:(window.POG_DATA||[]).reduce(function(a,p){return a.concat(p.a.map(function(z){return {n:z[0],ru:z[1],en:z[2],t:z[3]}}))},[])};
+  return {yaqin:YAQIN,chizma:CH,davomi:dav,t:out,aks:aks,isbot:ISBOT,atama:(window.POG_DATA||[]).reduce(function(a,p){return a.concat(p.a.map(function(z){return {n:z[0],ru:z[1],en:z[2],t:z[3]}}))},[])};
 }
 window.TEOREMALAR=yasa;
 })();
