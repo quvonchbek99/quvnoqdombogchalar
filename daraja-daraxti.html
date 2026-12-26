@@ -7,77 +7,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daraja daraxti — har bir fan bo'yicha 1–11-sinf, darajani aniqlash testi va sertifikat | Kuvonch Academy</title>
 <meta name="description" content="26 fan, 1–11-sinf, 3 300+ mavzu. Noldan darajani aniqlash testi, mavzular daraxti, mavzu va sinf testlari, o'zi yechgan o'quvchiga sertifikat.">
+<meta name="ka-mavzu" content="mos">
 <meta name="theme-color" content="#2f9e44">
 <link rel="icon" href="icon-192.png">
 <link rel="canonical" href="https://kuvonch.uz/daraja-daraxti.html">
 <style>
-:root{--bg:#f3f8ef;--card:#fff;--bd:#dfe8d6;--tx:#1c2a17;--dim:#66765e;--g:#2f9e44;--b:#5b3fd6;--o:#ff8a2a;--bad:#e5484d;
-  --l0:#e9e6dc;--l1:#d6e9c4;--l2:#ffe08a;--l3:#9bd770;--l4:#2f9e44}
+:root{--dd-bg:#f3f8ef;--dd-card:#fff;--dd-soft:#f4f8f0;--dd-bd:#d5e0ca;--dd-tx:#1c2a17;--dd-dim:#55654d;--dd-g:#237a36;--dd-gt:#1f7a33;--dd-b:#5b3fd6;--dd-o:#ff9a3d;--dd-bad:#d3343a;
+  --dd-l0:#e4e7df;--dd-l1:#c3d3e6;--dd-l2:#ffd35c;--dd-l3:#7cc653;--dd-l4:#1f8a3b;--dd-sel:var(--dd-sel);--dd-okb:#e8f6e3;--dd-nob:#ffeeee;--dd-lb:#e3f2db;--dd-help:#9a4708}
+/* To'q mavzular (ka-fasl.js): fon ham, matn ham birga almashadi */
+html.ka-t-q,html.ka-t-a,html.ka-t-c{--dd-bg:var(--bg);--dd-card:var(--card);--dd-soft:var(--panel-2);--dd-bd:var(--line);--dd-tx:var(--text);--dd-dim:var(--text-dim);--dd-gt:#8be49b;--dd-b:#b9a8ff;--dd-bad:#ff8a8f;
+  --dd-l0:#7d89a8;--dd-l1:#8fb8ea;--dd-sel:#3b3480;--dd-okb:#14452c;--dd-nob:#55232f;--dd-lb:#1d4a35;--dd-help:#ffc27a}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-a{color:var(--b)}
+html,body{margin:0;background:var(--dd-bg);color:var(--dd-tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--dd-b)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 14px 90px}
 header{display:flex;justify-content:space-between;gap:10px;padding:14px 0;flex-wrap:wrap}
-header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
+header a{color:var(--dd-dim);text-decoration:none;font-weight:600;font-size:14px}
 .fanlar{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
-.fanlar button{flex:none;border:1px solid var(--bd);background:#fff;border-radius:999px;padding:7px 12px;font:700 13.5px/1 inherit;cursor:pointer;color:var(--tx);white-space:nowrap}
-.fanlar button.on{background:var(--g);color:#fff;border-color:var(--g)}
-.hero{background:linear-gradient(130deg,#1f7a33,#2f9e44 45%,#8bc34a);color:#fff;border-radius:22px;padding:18px 20px;margin:4px 0 14px;position:relative;overflow:hidden}
+.fanlar button{flex:none;border:1px solid var(--dd-bd);background:var(--dd-card);color:var(--dd-tx);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;line-height:1;font-family:inherit;cursor:pointer;color:var(--dd-tx);white-space:nowrap}
+.fanlar button.on{background:var(--dd-g);color:#fff;border-color:var(--dd-g)}
+.hero{background:linear-gradient(130deg,#12512a,#1f7a33 55%,#3b8a2c);color:#fff;border-radius:22px;padding:18px 20px;margin:4px 0 14px;position:relative;overflow:hidden}
 .hero h1{margin:0 0 4px;font-size:clamp(22px,4.6vw,32px)}
 .hero p{margin:0 0 10px;opacity:.95;font-size:14.5px}
 .hero .big{position:absolute;right:14px;top:6px;font-size:76px;opacity:.25}
 .bar{height:12px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
 .hstat{display:flex;justify-content:space-between;font-size:13.5px;margin-top:6px;font-weight:700;flex-wrap:wrap;gap:6px}
 .hb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:800 14px/1 inherit;cursor:pointer;background:var(--g);color:#fff;text-decoration:none}
-.btn.w{background:#fff;color:var(--g)}.btn.o{background:var(--o)}.btn.l{background:#eaf5e3;color:#1f7a33}.btn.s{padding:7px 10px;font-size:12.5px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;line-height:1;font-family:inherit;cursor:pointer;background:var(--dd-g);color:#fff;text-decoration:none}
+.btn.w{background:#fff;color:#1f7a33}.btn.o{background:var(--dd-o);color:#2a1200}.btn.l{background:var(--dd-lb);color:var(--dd-gt)}.btn.s{padding:7px 10px;font-size:12.5px;border-radius:10px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin:0 0 10px}
-.legend span{display:inline-flex;gap:5px;align-items:center}.dot{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--l0)}
-.dot.v1{background:var(--l1)}.dot.v2{background:var(--l2)}.dot.v3{background:var(--l3)}.dot.v4{background:var(--l4)}
-/* Daraxt: pastda ildiz (1-sinf), tepada toj (11-sinf) */
-.tree{position:relative;display:flex;flex-direction:column-reverse;gap:16px;padding:10px 0 30px}
-.tree:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;border-radius:10px;background:linear-gradient(90deg,#7a5230,#a8774a 50%,#7a5230)}
-.crown{text-align:center;font-size:44px;line-height:1;position:relative;z-index:1;order:999}
-.roots{text-align:center;position:relative;z-index:1;font-size:13px;color:var(--dim);font-weight:700}
-.br{position:relative;width:calc(50% - 26px);background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;box-shadow:0 2px 0 #e3ecd9;z-index:1}
-.br:nth-child(even){align-self:flex-start}.br:nth-child(odd){align-self:flex-end}
-.br:after{content:"";position:absolute;top:28px;width:26px;height:8px;background:#8b5e3c;border-radius:4px}
-.br:nth-child(even):after{right:-26px}.br:nth-child(odd):after{left:-26px}
-.br.here{outline:3px solid var(--o);outline-offset:2px}
-.bh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-.bh h2{margin:0;font-size:18px}.bh small{color:var(--dim);font-weight:600;font-size:12.5px}
-.pin{background:var(--o);color:#fff;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800}
-.mini{height:7px;background:#eef2ea;border-radius:9px;overflow:hidden;margin:8px 0}.mini i{display:block;height:100%;background:var(--g)}
-.src{font-size:12px;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 4px}
-.leaves{display:flex;flex-wrap:wrap;gap:6px}
-.leaf{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px 999px 999px 4px;padding:6px 10px 6px 7px;font:600 12.5px/1.25 inherit;cursor:pointer;background:var(--l0);color:var(--tx);text-align:left;max-width:100%}
-.leaf .e{font-size:17px;line-height:1}.leaf.v1{background:var(--l1)}.leaf.v2{background:var(--l2)}.leaf.v3{background:var(--l3)}.leaf.v4{background:var(--l4);color:#fff}
-.leaf .c{font-size:11px}
-.ba{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-@media(max-width:720px){.tree:before{left:14px}.br,.br:nth-child(even),.br:nth-child(odd){width:calc(100% - 40px);align-self:flex-end}.br:nth-child(even):after,.br:nth-child(odd):after{left:-26px;right:auto}.crown{text-align:left;padding-left:0}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--dd-dim);margin:0 0 10px}
+.legend span{display:inline-flex;gap:5px;align-items:center}.dot{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--dd-l0)}
+.dot.v1{background:var(--dd-l1)}.dot.v2{background:var(--dd-l2)}.dot.v3{background:var(--dd-l3)}.dot.v4{background:var(--dd-l4)}
+/* Bosh qism: keyingi qadam + kichik daraxt */
+.hg{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:center}
+.next{background:#fff;color:#1c2a17;border-radius:16px;padding:12px 14px;margin-top:12px}
+.next small{display:block;color:#55654d;font-weight:700;font-size:13px}.next b{display:block;font-size:18px;line-height:1.3;margin:2px 0 10px}
+.next .btn{min-height:48px;font-size:16px;padding:12px 20px}
+.hb .btn{min-height:44px}.hero .btn.g{background:rgba(255,255,255,.16);color:#fff}
+.dt{width:100%;max-width:230px;display:block;margin:0 auto}.dt [data-ochg]{cursor:pointer}
+/* Sinf tanlash, qidiruv, filtr */
+.sinflar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sinflar button{white-space:nowrap;min-width:62px;min-height:48px;flex:1 1 62px;max-width:110px;border:2px solid var(--dd-bd);background:var(--dd-card);color:var(--dd-tx);border-radius:14px;font-weight:800;font-size:15px;line-height:1.15;font-family:inherit;cursor:pointer;padding:5px 6px}
+.sinflar small{display:block;font-size:12px;font-weight:600;color:var(--dd-dim)}
+.sinflar button.on{border-color:var(--dd-o);box-shadow:inset 0 -4px 0 var(--dd-o)}
+.asbob{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.asbob input{flex:1 1 240px;min-height:46px;border:2px solid var(--dd-bd);border-radius:14px;background:var(--dd-card);color:var(--dd-tx);font-weight:600;font-size:16px;line-height:1.3;font-family:inherit;padding:8px 14px;min-width:0}
+.asbob input::placeholder{color:var(--dd-dim);opacity:1}
+.fl{display:flex;gap:6px;flex-wrap:wrap}.fl button{min-height:46px;border:2px solid var(--dd-bd);background:var(--dd-card);color:var(--dd-tx);border-radius:14px;font-weight:700;font-size:14px;line-height:1.3;font-family:inherit;padding:8px 12px;cursor:pointer}
+.fl button.on{background:var(--dd-g);border-color:var(--dd-g);color:#fff}
+/* Daraxt: chapda tana, har sinf — bitta shox; quyi sinf birinchi, bir vaqtda bitta sinf ochiq */
+.tree{position:relative;display:flex;flex-direction:column;gap:12px;padding:4px 0 20px 30px}
+.tree:before{content:"";position:absolute;left:7px;top:24px;bottom:30px;width:8px;border-radius:9px;background:#a8774a}
+.br{position:relative;background:var(--dd-card);border:1px solid var(--dd-bd);border-radius:18px;scroll-margin-top:76px}
+.br:before{content:"";position:absolute;left:-20px;top:30px;width:20px;height:6px;background:#a8774a}
+.br:after{content:"";position:absolute;left:-29px;top:23px;width:20px;height:20px;border-radius:50%;background:var(--dd-card);border:4px solid #a8774a}
+.br.here:after{border-color:var(--dd-o)}.br.tam:after{background:var(--dd-l4);border-color:var(--dd-l4)}
+.br.here{border:2px solid var(--dd-o)}
+.bh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;min-height:62px;border:0;background:none;color:var(--dd-tx);font:inherit;text-align:left;cursor:pointer;padding:10px 14px;border-radius:18px}
+.bh .n{font-size:19px;font-weight:800}.bh .s{margin-left:auto;color:var(--dd-dim);font-weight:600;font-size:13.5px}
+.bh .ar,.bk .ar{font-size:13px;transition:transform .2s}.bh[aria-expanded=true] .ar,.bk[aria-expanded=true] .ar{transform:rotate(180deg)}
+.pin{background:var(--dd-o);color:#2a1200;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.mini{height:7px;flex:1 0 100%;background:var(--dd-soft);border-radius:9px;overflow:hidden}.mini i{display:block;height:100%;background:var(--dd-l3)}
+.bb{padding:0 14px 14px}
+.src{font-size:15px;font-weight:800;margin:12px 0 6px}
+.bk{display:flex;width:100%;min-height:46px;align-items:center;gap:8px;border:0;border-radius:12px;background:var(--dd-soft);color:var(--dd-tx);font-weight:700;font-size:14px;line-height:1.3;font-family:inherit;cursor:pointer;padding:8px 12px;margin-top:8px;text-align:left}
+.bk .s{margin-left:auto;color:var(--dd-dim);font-weight:600;font-size:13px}
+.leaves{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.leaf{display:flex;align-items:center;gap:10px;min-height:54px;border:1px solid var(--dd-bd);border-radius:14px;padding:7px 12px 7px 8px;font-weight:600;font-size:15px;line-height:1.3;font-family:inherit;cursor:pointer;background:var(--dd-card);color:var(--dd-tx);text-align:left;min-width:0}
+.leaf .no{flex:none;width:36px;height:36px;border-radius:50% 50% 50% 8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:var(--dd-l0);color:#10180d}
+.leaf.v1 .no{background:var(--dd-l1)}.leaf.v2 .no{background:var(--dd-l2)}.leaf.v3 .no{background:var(--dd-l3)}.leaf.v4 .no{background:var(--dd-l4);color:#fff}
+.leaf .t{flex:1;min-width:0;overflow-wrap:anywhere}.leaf .t small{display:block;font-size:12.5px;font-weight:600;color:var(--dd-dim)}
+.leaf.nx{border:2px solid var(--dd-o)}
+.leaf:hover,.bk:hover{border-color:var(--dd-g);background:var(--dd-soft)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--dd-o);outline-offset:2px}
+.ba{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ba .btn{min-height:44px;font-size:14px}
+.yoq{padding:18px;text-align:center;color:var(--dd-dim)}
+@media(max-width:720px){.hg{grid-template-columns:1fr}.dt{max-width:210px}.leaves{grid-template-columns:1fr}.tree{padding-left:24px}.tree:before{left:3px}.br:before{left:-18px;width:18px}.br:after{left:-27px}.next .btn{width:100%;justify-content:center}.fl button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.kos-box{color-scheme:light}
 /* Test oynasi */
 .ov{position:fixed;inset:0;background:rgba(18,30,14,.55);display:none;align-items:center;justify-content:center;z-index:9000;padding:10px}.ov.on{display:flex}
-.box{background:#fff;border-radius:20px;width:min(720px,100%);max-height:96vh;overflow:auto;padding:16px 16px 18px;position:relative}
+.box{color:var(--dd-tx);background:var(--dd-card);border-radius:20px;width:min(720px,100%);max-height:96vh;overflow:auto;padding:16px 16px 18px;position:relative}
 .box h3{margin:0 34px 2px 0;font-size:17px}
-.x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;border:1px solid var(--bd);background:#fff;font-size:17px;cursor:pointer}
-.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 12px}.dots i{width:18px;height:8px;border-radius:9px;background:#e8eee2}.dots i.c{background:var(--b)}.dots i.ok{background:var(--g)}.dots i.no{background:var(--bad)}
+.x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;border:1px solid var(--dd-bd);background:var(--dd-card);color:var(--dd-tx);font-size:17px;cursor:pointer}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 12px}.dots i{width:18px;height:8px;border-radius:9px;background:var(--dd-l0)}.dots i.c{background:var(--dd-b)}.dots i.ok{background:var(--dd-g)}.dots i.no{background:var(--dd-bad)}
 .q{white-space:pre-wrap;font-size:17px;margin:0 0 12px;font-weight:600}
 .ch{display:flex;flex-direction:column;gap:8px}
-.ch button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--bd);background:#fff;border-radius:12px;padding:10px 12px;font:600 15.5px/1.4 inherit;cursor:pointer;color:var(--tx)}
-.ch button .l{width:28px;height:28px;border-radius:50%;border:2px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-.ch button.sel{border-color:var(--b);background:#f0edff}.ch button.sel .l{background:var(--b);color:#fff;border-color:var(--b)}
-.ch button.ok{border-color:var(--g);background:#ecf8e8}.ch button.no{border-color:var(--bad);background:#fff0f0}
-.ord{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.ord .seq{min-height:40px;border:2px dashed var(--bd);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px}
-.ord .seq div{background:#f0edff;border-radius:8px;padding:6px 10px;font-weight:600}
-.fb{margin-top:12px;border-radius:12px;padding:10px 12px;display:none}.fb.on{display:block}.fb.ok{background:#ecf8e8;border:1px solid #c4e6b8}.fb.no{background:#fff0f0;border:1px solid #ffc9cb}
+.ch button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--dd-bd);background:var(--dd-card);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15.5px;line-height:1.4;font-family:inherit;cursor:pointer;color:var(--dd-tx)}
+.ch button .l{width:28px;height:28px;border-radius:50%;border:2px solid var(--dd-bd);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.ch button.sel{border-color:var(--dd-b);background:var(--dd-sel)}.ch button.sel .l{background:#5b3fd6;color:#fff;border-color:var(--dd-b)}
+.ch button.ok{border-color:var(--dd-g);background:var(--dd-okb)}.ch button.no{border-color:var(--dd-bad);background:var(--dd-nob)}
+.ord{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.ord .seq{min-height:40px;border:2px dashed var(--dd-bd);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.ord .seq div{background:var(--dd-sel);border-radius:8px;padding:6px 10px;font-weight:600}
+.fb{margin-top:12px;border-radius:12px;padding:10px 12px;display:none}.fb.on{display:block}.fb.ok{background:var(--dd-okb);border:1px solid #c4e6b8}.fb.no{background:var(--dd-nob);border:1px solid #ffc9cb}
 .qa{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}.qa .sp{flex:1}
-.help{font-size:12.5px;color:#b45309;margin-top:6px;display:none}.help.on{display:block}
-.res{text-align:center;padding:8px 0}.res .big{font-size:44px;font-weight:900;color:var(--g)}
+.help{font-size:12.5px;color:var(--dd-help);margin-top:6px;display:none}.help.on{display:block}
+.res{text-align:center;padding:8px 0}.res .big{font-size:44px;font-weight:900;color:var(--dd-g)}
 .weak{text-align:left;max-width:520px;margin:10px auto;font-size:14px}.weak li{margin:3px 0}
 .pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.pick select{font:700 15px inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--bd)}
-.note{font-size:12.5px;color:var(--dim);margin-top:16px}
+.pick select{background:var(--dd-card);color:var(--dd-tx);font-weight:700;font-size:15px;line-height:1.3;font-family:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--dd-bd)}
+.note{font-size:12.5px;color:var(--dd-dim);margin-top:16px}
 </style>
 <script async src="statistika.js"></script>
 </head>
@@ -86,6 +116,9 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
 <header><a href="index.html">← Kuvonch Academy</a><span><a href="daraja-test.html">🧮 Matematika darajasi (100 savol)</a> · <a href="sat-kurs.html">🎯 SAT Math kursi</a> · <a href="umumiy-bilim.html">🌐 Umumiy bilimlar</a></span></header>
 <nav class="fanlar" id="fanlar" aria-label="Fanlar"></nav>
 <section class="hero" id="hero"></section>
+<div class="sinflar" id="sinflar" role="group" aria-label="Sinfni tanlash"></div>
+<div class="asbob"><input id="qid" type="search" placeholder="🔎 Mavzuni qidiring…" aria-label="Mavzuni qidirish" autocomplete="off">
+<div class="fl" id="fl" role="group" aria-label="Holat bo'yicha saralash"></div></div>
 <div class="legend">
   <span><i class="dot"></i>Boshlanmagan</span><span><i class="dot v1"></i>Urinib ko'rilgan</span><span><i class="dot v2"></i>Tanish (50)</span>
   <span><i class="dot v3"></i>Malakali (80)</span><span><i class="dot v4"></i>Mukammal (100)</span>
@@ -147,30 +180,88 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
       if (p && G.g <= p.g && i < FAN.g.length - 1) continue; if (done < t.length) return G.g; }
     return FAN.g[FAN.g.length - 1].g;
   }
-  function render() {
-    var tot = 0, got = 0, all = 0, prof = 0;
-    FAN.g.forEach(function (G) { topics(G).forEach(function (x) { var l = lv(x.src.k, x.m[0]); tot += 100; got += PTS[l]; all++; if (l >= 3) prof++; }); });
-    var p = st.place[FAN.k], here = hereGrade();
-    $("#hero").innerHTML = '<div class="big">' + FAN.e + '</div><h1>🌳 ' + esc(FAN.n) + ' — daraja daraxti</h1><p>' + FAN.g[0].g + "–" + FAN.g[FAN.g.length - 1].g + "-sinf · " + all + " mavzu" +
-      (p ? " · Darajangiz: <b>" + (p.g ? p.g + "-sinf" : "boshlang'ich") + "</b> (" + new Date(p.at).toLocaleDateString("uz-UZ") + ")" : " · Darajangizni bilish uchun testdan boshlang") + "</p>" +
-      '<div class="bar"><i style="width:' + (got / tot * 100) + '%"></i></div><div class="hstat"><span>' + got + " / " + tot + " ball</span><span>" + prof + " / " + all + " mavzu malakali · " + Math.round(got / tot * 100) + "%</span></div>" +
-      '<div class="hb"><button class="btn w" type="button" data-a="place">🧭 Darajani aniqlash (noldan)</button><button class="btn o" type="button" data-a="go">▶ Davom etish</button>' +
-      '<button class="btn l" type="button" data-a="fansert"' + (prof < all ? " disabled" : "") + '>🎓 Fan sertifikati</button></div>';
-    var h = '<div class="roots">🌱 Ildiz — eng quyi sinf</div>';
-    FAN.g.forEach(function (G) {
-      var t = topics(G), pr = t.filter(function (x) { return lv(x.src.k, x.m[0]) >= 3; }).length, sc = t.reduce(function (a, x) { return a + PTS[lv(x.src.k, x.m[0])]; }, 0);
-      h += '<section class="br' + (G.g === here ? " here" : "") + '" id="g' + G.g + '"><div class="bh"><h2>' + G.g + "-sinf " + (G.g === here ? '<span class="pin">📍 Siz shu yerdasiz</span>' : "") + "</h2><small>" + pr + "/" + t.length + " malakali</small></div>" +
-        '<div class="mini"><i style="width:' + (sc / (t.length * 100) * 100) + '%"></i></div>';
-      G.s.forEach(function (s) {
-        if (G.s.length > 1 || s.n) h += '<div class="src">' + esc(s.n || FAN.n) + "</div>";
-        h += '<div class="leaves">' + s.m.map(function (m) { var l = lv(s.k, m[0]); return '<button type="button" class="leaf v' + l + '" data-g="' + G.g + '" data-s="' + s.k + '" data-m="' + esc(m[0]) + '" title="' + esc(NOM[l]) + '"><span class="e">' + (m[2] || "🍃") + "</span>" + esc(m[1]) + (l === 4 ? ' <span class="c">★</span>' : "") + "</button>"; }).join("") + "</div>";
-      });
-      h += '<div class="ba"><button class="btn s" type="button" data-gt="' + G.g + '">📝 Sinf testi</button><button class="btn s l" type="button" data-gs="' + G.g + '"' + (pr < t.length ? " disabled" : "") + '>🎓 ' + G.g + "-sinf sertifikati</button>" +
-        G.s.filter(function (s) { return s.p; }).map(function (s) { return '<a class="btn s l" href="' + s.p + '">📖 ' + esc(s.n || "Darslik") + "</a>"; }).join("") + "</div></section>";
+  function gr(g) { return FAN.g.filter(function (x) { return x.g === g; })[0]; }
+  function nextTopic() { var g = hereGrade(), t = topics(gr(g)).filter(function (x) { return lv(x.src.k, x.m[0]) < 3; })[0]; return t ? { g: g, src: t.src, m: t.m, i: t.src.m.indexOf(t.m) } : null; }
+  // Windows bayroq emojilarini harf qilib ko'rsatadi (DE, KZ) — o'rniga xarita
+  var WIN = /Windows/.test(navigator.userAgent);
+  function emo(e) { return WIN && /^\ud83c[\udde6-\uddff]/.test(e || "") ? "🗺️" : (e || "🍃"); }
+  function norm(x) { return String(x).toLowerCase().replace(/[‘’ʻʼ'`]/g, ""); }
+  var ui = { g: null, b: {}, q: "", f: "all" }, FL = [["all", "Hammasi"], ["new", "Boshlanmagan"], ["go", "O'rganilmoqda"], ["ok", "O'zlashtirilgan"]], BL = 10;
+  function mosmi(l) { return ui.f === "all" || (ui.f === "new" ? l === 0 : ui.f === "go" ? l === 1 || l === 2 : l >= 3); }
+  function hisob(G) { var t = topics(G), r = { n: t.length, ok: 0, sc: 0, l: [] }; t.forEach(function (x) { var l = lv(x.src.k, x.m[0]); r.l.push(l); r.sc += PTS[l]; if (l >= 3) r.ok++; }); r.p = Math.round(r.sc / r.n); return r; }
+  /* Kichik daraxt: pastki shox — eng quyi sinf, barg rangi — o'zlashtirish */
+  function daraxtSvg(H, here) {
+    var n = FAN.g.length, st0 = n > 1 ? Math.min(24, 200 / (n - 1)) : 0, y0 = 232, C = ["#a9c4a4", "#a8cdf5", "#ffd35c", "#8fdc5f", "#d8ff9e"], o = "", top = y0 - st0 * (n - 1) - 14;
+    o += '<path d="M106 266 Q113 200 112 ' + top + " L118 " + top + ' Q117 200 124 266 Z" fill="#c08a55"/>';
+    FAN.g.forEach(function (G, i) {
+      var y = y0 - st0 * i, d = i % 2 ? 1 : -1, len = 88 - i * (n > 6 ? 4 : 6), h = H[i], L = h.l.slice().sort(function (a, b) { return b - a; }), x2 = 115 + d * len;
+      o += '<g data-ochg="' + G.g + '"><title>' + G.g + "-sinf: " + h.p + '%</title><rect x="' + (d > 0 ? 118 : 4) + '" y="' + (y - 16) + '" width="108" height="24" fill="transparent"/><path d="M115 ' + (y + 6) + " Q" + (115 + d * len / 2) + " " + y + " " + x2 + " " + (y - 6) + '" stroke="#c08a55" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      for (var k = 0; k < 7; k++) { var u = .3 + k * .115, lx = 115 + d * len * u, ly = y + 6 - 11 * u + (k % 2 ? 6 : -6), l = L[Math.floor(k * L.length / 7)] | 0;
+        o += '<ellipse cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" rx="6.5" ry="4" transform="rotate(' + (d * (k % 2 ? 35 : -35)) + " " + lx.toFixed(1) + " " + ly.toFixed(1) + ')" fill="' + C[l] + '"/>'; }
+      o += '<circle cx="' + x2 + '" cy="' + (y - 6) + '" r="10" fill="' + (G.g === here ? "#ff9a3d" : "#fff") + '"/><text x="' + x2 + '" y="' + (y - 2) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#2a1200">' + G.g + "</text></g>";
     });
-    h += '<div class="crown">🌳</div>';
-    $("#tree").innerHTML = h;
+    [[115, top - 2, 24, 17], [98, top + 6, 17, 12], [132, top + 6, 17, 12]].forEach(function (c) { o = '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="' + c[2] + '" ry="' + c[3] + '" fill="#6fbf5a"/>' + o; });
+    return '<svg class="dt" viewBox="0 0 230 270" aria-hidden="true">' + o + "</svg>";
   }
+  function barg(G, s, m, i, nx) {
+    var l = lv(s.k, m[0]), me = nx && nx.src === s && nx.m === m;
+    return '<button type="button" class="leaf v' + l + (me ? " nx" : "") + '" data-g="' + G.g + '" data-s="' + s.k + '" data-m="' + esc(m[0]) + '"><span class="no">' + (l === 4 ? "★" : l === 3 ? "✓" : i + 1) + '</span><span class="t">' + emo(m[2]) + " " + esc(m[1]) + "<small>" + (me ? "👉 Keyingi qadam" : NOM[l] + (PTS[l] ? " · " + PTS[l] + " ball" : "")) + "</small></span></button>";
+  }
+  function ich(G, nx, saralash) {
+    var h = "", topildi = 0;
+    G.s.forEach(function (s) {
+      var bosh = G.s.length > 1 || s.n ? '<div class="src">' + esc(s.n || FAN.n) + "</div>" : "";
+      if (saralash) {
+        var r = s.m.map(function (m, i) { return mosmi(lv(s.k, m[0])) && (!ui.q || norm(m[1]).indexOf(ui.q) >= 0 || String(i + 1) === ui.q) ? barg(G, s, m, i, nx) : ""; }).filter(Boolean);
+        topildi += r.length; if (r.length) h += bosh + '<div class="leaves">' + r.join("") + "</div>"; return;
+      }
+      h += bosh;
+      if (s.m.length <= BL + 4) { h += '<div class="leaves">' + s.m.map(function (m, i) { return barg(G, s, m, i, nx); }).join("") + "</div>"; return; }
+      var ni = -1; s.m.some(function (m, i) { if (lv(s.k, m[0]) < 3) { ni = i; return true; } return false; }); if (ni < 0) ni = 0;
+      for (var a = 0; a < s.m.length;) {
+        var z = s.m.length - a <= BL + 3 ? s.m.length : a + BL, part = s.m.slice(a, z), key = s.k + ":" + a, on = key in ui.b ? ui.b[key] : ni >= a && ni < z, ok = part.filter(function (m) { return lv(s.k, m[0]) >= 3; }).length;
+        h += '<button type="button" class="bk" data-blk="' + key + '" data-on="' + (on ? 1 : 0) + '" aria-expanded="' + on + '">🌿 ' + (a + 1) + "–" + z + '-mavzular<span class="s">' + ok + "/" + part.length + '</span><span class="ar">▼</span></button>';
+        if (on) h += '<div class="leaves">' + part.map(function (m, i) { return barg(G, s, m, a + i, nx); }).join("") + "</div>";
+        a = z;
+      }
+    });
+    return { h: h, n: topildi };
+  }
+  function shoxlar() {
+    var here = hereGrade(), nx = nextTopic(), sar = !!ui.q || ui.f !== "all", h = "", jami = 0;
+    FAN.g.forEach(function (G) {
+      var H = hisob(G), on = sar || G.g === ui.g, B = on ? ich(G, nx, sar) : null;
+      if (sar) { if (!B.n) return; jami += B.n; }
+      h += '<section class="br' + (G.g === here ? " here" : "") + (H.ok === H.n ? " tam" : "") + '" id="g' + G.g + '"><button type="button" class="bh" data-och="' + G.g + '" aria-expanded="' + on + '"><span class="n">' + G.g + "-sinf</span>" + (G.g === here ? '<span class="pin">📍 Siz shu yerdasiz</span>' : "") +
+        '<span class="s">' + (sar ? B.n + " ta topildi" : H.ok + "/" + H.n + " mavzu") + '</span>' + (sar ? "" : '<span class="ar">▼</span>') + '<span class="mini"><i style="width:' + H.p + '%"></i></span></button>';
+      if (on) {
+        h += '<div class="bb">' + B.h;
+        if (!sar) h += '<div class="ba"><button class="btn" type="button" data-gt="' + G.g + '">📝 ' + G.g + "-sinf testi</button>" +
+          G.s.filter(function (s) { return s.p; }).map(function (s) { return '<a class="btn l" href="' + s.p + '">📖 Darslik' + (s.n ? ": " + esc(s.n) : "") + "</a>"; }).join("") +
+          (H.ok === H.n ? '<button class="btn o" type="button" data-gs="' + G.g + '">🎓 Sinf sertifikati</button>' : "") + "</div>";
+        h += "</div>";
+      }
+      h += "</section>";
+    });
+    $("#tree").innerHTML = h || '<p class="yoq">Mos mavzu topilmadi. Boshqa so\'z yozing yoki «Hammasi»ni tanlang.</p>';
+    document.querySelectorAll("#sinflar button").forEach(function (b) { var x = !sar && +b.getAttribute("data-ochg") === ui.g; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); });
+    $("#fl").innerHTML = FL.map(function (f) { return '<button type="button" data-fl="' + f[0] + '" aria-pressed="' + (f[0] === ui.f) + '"' + (f[0] === ui.f ? ' class="on"' : "") + ">" + f[1] + "</button>"; }).join("");
+  }
+  function render() {
+    var H = FAN.g.map(hisob), got = 0, all = 0, prof = 0, here = hereGrade(), nx = nextTopic(), p = st.place[FAN.k];
+    H.forEach(function (h) { got += h.sc; all += h.n; prof += h.ok; });
+    if (!gr(ui.g)) ui.g = here;
+    var a = FAN.g[0].g, z = FAN.g[FAN.g.length - 1].g;
+    $("#hero").innerHTML = '<div class="hg"><div><h1>🌳 ' + esc(FAN.n) + " — daraja daraxti</h1><p>" + (a === z ? a : a + "–" + z) + "-sinf · " + all + " mavzu" +
+      (p ? " · Darajangiz: <b>" + (p.g ? p.g + "-sinf" : "boshlang'ich") + "</b>" : "") + "</p>" +
+      '<div class="bar"><i style="width:' + (got / all) + '%"></i></div><div class="hstat"><span>' + prof + " / " + all + " mavzu o'zlashtirildi</span><span>" + Math.round(got / all) + "%</span></div>" +
+      '<div class="next">' + (nx ? "<small>Keyingi qadam: " + nx.g + "-sinf" + (nx.src.n ? " · " + esc(nx.src.n) : "") + " · " + (nx.i + 1) + "-mavzu</small><b>" + esc(nx.m[1]) + '</b><button class="btn o" type="button" data-a="go">▶ ' + (got ? "Davom etish" : "Boshlash") + "</button>"
+        : '<small>Barakalla!</small><b>🏆 Hamma mavzu o\'zlashtirildi</b><button class="btn o" type="button" data-a="fansert">🎓 Fan sertifikati</button>') + "</div>" +
+      '<div class="hb"><button class="btn g" type="button" data-a="place">🧭 Darajamni aniqlash</button></div></div>' + daraxtSvg(H, here) + "</div>";
+    $("#sinflar").innerHTML = FAN.g.map(function (G, i) { return '<button type="button" data-ochg="' + G.g + '">' + G.g + "-sinf<small>" + H[i].p + "%</small></button>"; }).join("");
+    shoxlar();
+  }
+  function ochSinf(g) { ui.g = g; ui.q = ""; ui.f = "all"; $("#qid").value = ""; shoxlar(); var el = document.getElementById("g" + g); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
   /* ---------- Test oynasi ---------- */
   var Q = null;
@@ -178,11 +269,11 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
     try { if (window.kaOyinSert && !kaOyinSert.full()) { kaOyinSert.ask(function () { open(cfg); }); return; } } catch (e) {}
     Q = cfg; Q.i = 0; Q.res = []; Q.help = false; $("#ov").classList.add("on"); try { window.kaDoska && kaDoska.on(cfg.title); } catch (e) {} show();
   }
-  function close() { $("#ov").classList.remove("on"); try { window.kaDoska && kaDoska.off(); } catch (e) {} Q = null; render(); }
+  function close() { $("#ov").classList.remove("on"); try { window.kaDoska && kaDoska.off(); } catch (e) {} Q = null; if (ui.g !== -1 && hisob(gr(ui.g)).ok === hisob(gr(ui.g)).n) ui.g = hereGrade(); render(); }
   function loading(t) { $("#ov").classList.add("on"); $("#box").innerHTML = '<p style="text-align:center;padding:30px">⏳ ' + esc(t || "Savollar yuklanmoqda…") + "</p>"; }
   function show() {
     var q = Q.items[Q.i];
-    var h = '<button class="x" type="button" data-a="x" aria-label="Yopish">✕</button><h3>' + esc(Q.title) + "</h3><small style=\"color:var(--dim)\">" + (Q.i + 1) + "-savol / " + Q.items.length + (q.tag ? " · " + esc(q.tag) : "") + "</small>" +
+    var h = '<button class="x" type="button" data-a="x" aria-label="Yopish">✕</button><h3>' + esc(Q.title) + "</h3><small style=\"color:var(--dd-dim)\">" + (Q.i + 1) + "-savol / " + Q.items.length + (q.tag ? " · " + esc(q.tag) : "") + "</small>" +
       '<div class="dots">' + Q.items.map(function (_, i) { return '<i class="' + (i < Q.res.length ? (Q.res[i] ? "ok" : "no") : i === Q.i ? "c" : "") + '"></i>'; }).join("") + "</div><div class=\"q\">" + esc(q.q) + "</div>";
     if (q.t === "o") h += '<div class="ord"><small>Bandlarni to\'g\'ri tartibda bosing:</small><div class="seq" id="seq"></div></div><div class="ch">' + q.ch.map(function (c) { return '<button type="button" data-o="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + '</div><button class="btn s l" type="button" data-a="reset" style="margin-top:6px">↺ Qaytadan</button>';
     else h += '<div class="ch">' + q.ch.map(function (c, k) { return '<button type="button" data-c="' + esc(c) + '"><span class="l">' + "ABCDEF"[k] + "</span>" + esc(c) + "</button>"; }).join("") + "</div>";
@@ -235,6 +326,7 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
     }
     var cn = coins(c * 3);
     var again = Q.kind === "topic" ? '<button class="btn" type="button" data-rt="1">🔄 Qayta yechish</button>' : '<button class="btn" type="button" data-rg="1">🔄 Yangi sinf testi</button>';
+    if (Q.kind === "topic" && lv(Q.src, Q.mid) >= 3 && nextTopic()) again = '<button class="btn o" type="button" data-a="go">▶ Keyingi mavzu</button>' + again;
     result(Q.title, c, n, msg + (cn ? "<p>+" + cn + " 🪙</p>" : ""), again);
   }
   function topicTest(g, src, mid) {
@@ -291,17 +383,17 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
     }
     ask();
   }
-  function goHere() { close(); var el = document.getElementById("g" + hereGrade()); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
-  function cont() {
-    var g = hereGrade(), G = FAN.g.filter(function (x) { return x.g === g; })[0];
-    var t = topics(G).filter(function (x) { return lv(x.src.k, x.m[0]) < 3; })[0];
-    if (t) topicTest(g, t.src.k, t.m[0]); else gradeTest(g);
-  }
+  function goHere() { close(); ochSinf(hereGrade()); }
+  function cont() { var t = nextTopic(); if (t) topicTest(t.g, t.src.k, t.m[0]); else gradeTest(hereGrade()); }
 
   /* ---------- Hodisalar ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-fan],[data-g],[data-gt],[data-gs],[data-a],[data-c],[data-o],[data-rt],[data-rg]"); if (!t) return;
-    if (t.hasAttribute("data-fan")) { var k = t.getAttribute("data-fan"); FAN = ALL.filter(function (f) { return f.k === k; })[0]; try { localStorage.setItem("ka.fandaraja.fan", k); history.replaceState(null, "", "?fan=" + k); } catch (er) {} fanBar(); render(); scrollHere(); return; }
+    var t = e.target.closest("[data-och],[data-ochg],[data-blk],[data-fl],[data-fan],[data-g],[data-gt],[data-gs],[data-a],[data-c],[data-o],[data-rt],[data-rg]"); if (!t) return;
+    if (t.hasAttribute("data-ochg")) return ochSinf(+t.getAttribute("data-ochg"));
+    if (t.hasAttribute("data-och")) { if (ui.q || ui.f !== "all") return; var og = +t.getAttribute("data-och"); if (ui.g === og) { ui.g = -1; shoxlar(); qayt('[data-och="' + og + '"]'); } else { ochSinf(og); qayt('[data-och="' + og + '"]'); } return; }
+    if (t.hasAttribute("data-blk")) { var bk = t.getAttribute("data-blk"); ui.b[bk] = t.getAttribute("data-on") !== "1"; shoxlar(); qayt('[data-blk="' + bk + '"]'); return; }
+    if (t.hasAttribute("data-fl")) { ui.f = t.getAttribute("data-fl"); shoxlar(); qayt('[data-fl="' + ui.f + '"]'); return; }
+    if (t.hasAttribute("data-fan")) { var k = t.getAttribute("data-fan"); FAN = ALL.filter(function (f) { return f.k === k; })[0]; try { localStorage.setItem("ka.fandaraja.fan", k); history.replaceState(null, "", "?fan=" + k); } catch (er) {} ui = { g: null, b: {}, q: "", f: "all" }; $("#qid").value = ""; fanBar(); render(); return; }
     if (t.hasAttribute("data-c")) { if (Q && !Q.checked) { Q.sel = t.getAttribute("data-c"); document.querySelectorAll("[data-c]").forEach(function (b) { b.classList.toggle("sel", b === t); }); } return; }
     if (t.hasAttribute("data-o")) { if (Q && !Q.checked) { Q.seq.push(t.getAttribute("data-o")); t.disabled = true; var d = document.createElement("div"); d.textContent = Q.seq.length + ". " + t.getAttribute("data-o"); $("#seq").appendChild(d); } return; }
     if (t.hasAttribute("data-g")) return topicTest(+t.getAttribute("data-g"), t.getAttribute("data-s"), t.getAttribute("data-m"));
@@ -324,8 +416,9 @@ header a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
     if (Q && Q.items && !Q.done) { var q = Q.items[Q.i]; t += "\nO'quvchi yechayotgan savol (" + (q.tag || "") + "):\n" + q.q + "\nVariantlar: " + (q.ch || []).join(" | ") + "\nJavobni to'g'ridan-to'g'ri aytma, yo'l-yo'riq ber."; }
     return t;
   };
-  function scrollHere() { setTimeout(function () { var el = document.getElementById("g" + hereGrade()); if (el && st.place[FAN.k]) el.scrollIntoView({ block: "center" }); }, 60); }
-  fanBar(); render(); scrollHere();
+  function qayt(q) { var e = document.querySelector(q); if (e) e.focus({ preventScroll: true }); } // qayta chizilgach fokus joyida qoladi
+  $("#qid").addEventListener("input", function () { ui.q = norm(this.value.trim()); shoxlar(); });
+  fanBar(); render();
 })();
 </script>
 <script src="ka-effektlar.js"></script>
