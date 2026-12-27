@@ -23,6 +23,7 @@ a{color:var(--dd-b)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 14px 90px}
 header{display:flex;justify-content:space-between;gap:10px;padding:14px 0;flex-wrap:wrap}
 header a{color:var(--dd-dim);text-decoration:none;font-weight:600;font-size:14px}
+html.ka-t-k header,html.ka-t-k header a{color:#dfe6fb}
 .fanlar{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
 .fanlar button{flex:none;border:1px solid var(--dd-bd);background:var(--dd-card);color:var(--dd-tx);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;line-height:1;font-family:inherit;cursor:pointer;color:var(--dd-tx);white-space:nowrap}
 .fanlar button.on{background:var(--dd-g);color:#fff;border-color:var(--dd-g)}
@@ -78,12 +79,13 @@ header a{color:var(--dd-dim);text-decoration:none;font-weight:600;font-size:14px
 .leaf .no{flex:none;width:36px;height:36px;border-radius:50% 50% 50% 8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:var(--dd-l0);color:#10180d}
 .leaf.v1 .no{background:var(--dd-l1)}.leaf.v2 .no{background:var(--dd-l2)}.leaf.v3 .no{background:var(--dd-l3)}.leaf.v4 .no{background:var(--dd-l4);color:#fff}
 .leaf .t{flex:1;min-width:0;overflow-wrap:anywhere}.leaf .t small{display:block;font-size:12.5px;font-weight:600;color:var(--dd-dim)}
+.yash{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.leaf{position:relative}
 .leaf.nx{border:2px solid var(--dd-o)}
 .leaf:hover,.bk:hover{border-color:var(--dd-g);background:var(--dd-soft)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--dd-o);outline-offset:2px}
 .ba{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ba .btn{min-height:44px;font-size:14px}
 .yoq{padding:18px;text-align:center;color:var(--dd-dim)}
-@media(max-width:720px){.hg{grid-template-columns:1fr}.dt{max-width:210px}.leaves{grid-template-columns:1fr}.tree{padding-left:24px}.tree:before{left:3px}.br:before{left:-18px;width:18px}.br:after{left:-27px}.next .btn{width:100%;justify-content:center}.fl button{flex:1 1 auto}}
+@media(max-width:720px){.sinflar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}.sinflar button{flex:0 0 66px}.hg{grid-template-columns:1fr}.dt{max-width:150px}.leaves{grid-template-columns:1fr}.tree{padding-left:24px}.tree:before{left:3px}.br:before{left:-18px;width:18px}.br:after{left:-27px}.next .btn{width:100%;justify-content:center}.fl button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .kos-box{color-scheme:light}
 /* Test oynasi */
@@ -120,8 +122,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div class="asbob"><input id="qid" type="search" placeholder="🔎 Mavzuni qidiring…" aria-label="Mavzuni qidirish" autocomplete="off">
 <div class="fl" id="fl" role="group" aria-label="Holat bo'yicha saralash"></div></div>
 <div class="legend">
-  <span><i class="dot"></i>Boshlanmagan</span><span><i class="dot v1"></i>Urinib ko'rilgan</span><span><i class="dot v2"></i>Tanish (50)</span>
-  <span><i class="dot v3"></i>Malakali (80)</span><span><i class="dot v4"></i>Mukammal (100)</span>
+  <span><i class="dot"></i>Boshlanmagan</span><span><i class="dot v1"></i>Urinib ko'rilgan</span><span><i class="dot v2"></i>Tanish — 60%+</span>
+  <span><i class="dot v3"></i>Malakali — 85%+</span><span><i class="dot v4"></i>Mukammal — 2-marta xatosiz</span>
 </div>
 <div class="tree" id="tree"></div>
 <p class="note"><b>Qanday ishlaydi:</b> «Darajani aniqlash» testi eng quyi sinfdan boshlab har sinfdan 6 ta savol beradi; 5 tasini to'g'ri topsangiz — keyingi sinfga o'tasiz. To'xtagan joyingiz — sizning darajangiz. Har bir barg — bitta mavzu: testini 85% va undan yuqori, <b>Kuvi yordamisiz</b> yechsangiz — mavzu «Malakali» bo'ladi va <b>mavzu sertifikati</b> beriladi; ikkinchi marta xatosiz yechsangiz — «Mukammal». Sinf testi barcha mavzulardan savol beradi. Sinfning hamma mavzusi «Malakali» bo'lsa — <b>sinf sertifikati</b>. Natijalar shu qurilmada saqlanadi va o'qituvchi jadvaliga yuboriladi. Savollar maktab darsliklari mavzulari asosida Kuvonch Academy tomonidan tuzilgan.</p>
@@ -205,7 +207,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   }
   function barg(G, s, m, i, nx) {
     var l = lv(s.k, m[0]), me = nx && nx.src === s && nx.m === m;
-    return '<button type="button" class="leaf v' + l + (me ? " nx" : "") + '" data-g="' + G.g + '" data-s="' + s.k + '" data-m="' + esc(m[0]) + '"><span class="no">' + (l === 4 ? "★" : l === 3 ? "✓" : i + 1) + '</span><span class="t">' + emo(m[2]) + " " + esc(m[1]) + "<small>" + (me ? "👉 Keyingi qadam" : NOM[l] + (PTS[l] ? " · " + PTS[l] + " ball" : "")) + "</small></span></button>";
+    return '<button type="button" class="leaf v' + l + (me ? " nx" : "") + '" data-g="' + G.g + '" data-s="' + s.k + '" data-m="' + esc(m[0]) + '"><span class="no">' + (l === 4 ? "★" : l === 3 ? "✓" : i + 1) + '</span><span class="t">' + emo(m[2]) + " " + esc(m[1]) + "<small>" + (me ? "👉 Keyingi qadam" : l ? NOM[l] : '<span class="yash">Boshlanmagan</span>') + "</small></span></button>";
   }
   function ich(G, nx, saralash) {
     var h = "", topildi = 0;
@@ -244,7 +246,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       h += "</section>";
     });
     $("#tree").innerHTML = h || '<p class="yoq">Mos mavzu topilmadi. Boshqa so\'z yozing yoki «Hammasi»ni tanlang.</p>';
-    document.querySelectorAll("#sinflar button").forEach(function (b) { var x = !sar && +b.getAttribute("data-ochg") === ui.g; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); });
+    document.querySelectorAll("#sinflar button").forEach(function (b) { var x = !sar && +b.getAttribute("data-ochg") === ui.g; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); if (x) { var p = b.parentNode; p.scrollLeft = b.offsetLeft - p.offsetLeft - (p.clientWidth - b.offsetWidth) / 2; } });
     $("#fl").innerHTML = FL.map(function (f) { return '<button type="button" data-fl="' + f[0] + '" aria-pressed="' + (f[0] === ui.f) + '"' + (f[0] === ui.f ? ' class="on"' : "") + ">" + f[1] + "</button>"; }).join("");
   }
   function render() {
