@@ -3008,5 +3008,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u o'z kuchiga nisbatan ortiqcha ish qilishga urindi", "Chunki qo'chqor uni o'zi chaqirgan edi", "Chunki cho'pon uni ovlashni oldindan rejalashtirgan edi"],
     javob: 0,
     izoh: "Qarg'a qo'chqorni ko'tara olishini tekshirmay, o'z imkoniyatidan katta ish qildi. Mantiqiy xulosa: avval o'z kuchingni va vaziyatni baholab olmasdan, o'zingdan katta ishga kirishma."
+  },
+  {
+    id: "ez-364", mavzu: "mehnat", sarlavha: "Chol va olma daraxti",
+    matn: "Bir chol yo'l chetiga olma niholini ekayotgan edi. Shu payt qo'shnisi o'tib qolib, kulib dedi: \"Bu nihol meva berguncha yillar o'tadi, sen esa o'zing necha yil yashaysan deb o'ylaysan?\" Chol bel bog'lab ishini davom ettirdi. \"Men bu daraxtni o'zim uchun emas, nevaralarim uchun ekyapman\", dedi u. Yillar o'tib, o'sha nihol salqin soya beradigan katta daraxtga aylandi va uning shirin olmalari yerga to'kildi.",
+    savol: "Chol yillar kerak bo'lishini bilsa ham, nega daraxt ekdi?",
+    variantlar: ["Chunki u olma daraxti tez hosil berishini bilardi", "Chunki u mevasini o'zi emas, keyingi avlod ko'rishini tushunardi", "Chunki qo'shnisi unga bu ish uchun pul berishga va'da bergan edi"],
+    javob: 1,
+    izoh: "Chol daraxtning mevasini o'zi ko'rmasligini bilsa ham, ekishning foydasini keyingi avlod olishini tushundi. Mantiqiy xulosa: ba'zi ishlarning natijasi uzoq vaqtdan keyin bo'ladi, shuning uchun uzoq muddatli foyda uchun bugun harakat qilish kerak."
   }
 ];
