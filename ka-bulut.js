@@ -648,12 +648,9 @@
             if ((await c.F.getDoc(c.F.doc(c.db, "admins", me.uid))).exists()) {
               var have = {}; (await c.F.getDocs(c.F.query(c.F.collection(c.db, "reyting"), c.F.limit(2000)))).forEach(function (d) { have[d.id] = d.data().coins | 0; });
               var all = await c.F.getDocs(c.F.query(c.F.collection(c.db, "users"), c.F.orderBy("coins", "desc"), c.F.limit(1000)));
-              var b = c.F.writeBatch(c.db), k = 0;
-              all.forEach(function (d) {
-                var x = d.data(); if (have[d.id] === (x.coins | 0)) return;
-                b.set(c.F.doc(c.db, "reyting", d.id), { name: String(x.name || ""), group: String(x.group || ""), av: x.av | 0, coins: x.coins | 0 }); k++;
-              });
-              if (k) await b.commit();
+              // Har biri alohida yoziladi: qoidalar bitta paketda ko'p hujjatni tekshira olmaydi (suv/seriya ham users bilan teng bo'lishi shart)
+              var yoq = []; all.forEach(function (d) { if (have[d.id] !== (d.data().coins | 0)) yoq.push(d.id); });
+              for (var k = 0; k < yoq.length; k += 10) await Promise.all(yoq.slice(k, k + 10).map(function (id) { return mirror(c, id, true); }));
             }
           } catch (e) {}
         }
