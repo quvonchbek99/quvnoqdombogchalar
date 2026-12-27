@@ -243,12 +243,14 @@ service cloud.firestore {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name','group','tel','tg','ish','at'])
+        && request.resource.data.keys().hasOnly(['name','group','tel','tg','ish','tash','at'])
         && str(request.resource.data.tel, 20)
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && request.resource.data.group is string && request.resource.data.group.size() <= 20
         && request.resource.data.tg is string && request.resource.data.tg.size() <= 40
-        && request.resource.data.ish is string && request.resource.data.ish.size() <= 120;
+        && request.resource.data.ish is string && request.resource.data.ish.size() <= 120
+        // korxona/tashkilot nomi (2026-12-27)
+        && request.resource.data.get('tash', '') is string && request.resource.data.get('tash', '').size() <= 120;
     }
 
     // 🎁 Sovg'a: tasdiqlangan o'qituvchi yoki admin o'quvchiga tanga yuboradi; o'quvchi o'zi oladi (2026-12-21)
@@ -266,6 +268,61 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.to == request.auth.uid && resource.data.olindi == false
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['olindi','olAt'])
         && request.resource.data.olindi == true && request.resource.data.olAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // 🏫 Ustoz va maktab sahifalari (2026-12-27): xona.html?x={id}
+    // xona/{id} — muqova (nom, fanlar): havolani bilgan ko'radi, ro'yxatini faqat admin oladi, yozish faqat adminga.
+    // xonaKalit/{id} — kirish kodi va egasi: faqat admin va egasi. xona/{id}/ichki — faqat a'zolarga (yopiq qism).
+    function xonaEga(id) {
+      return signedIn() && get(/databases/$(database)/documents/xonaKalit/$(id)).data.egasi == request.auth.uid;
+    }
+    function xonaFaol(id) {
+      let x = get(/databases/$(database)/documents/xona/$(id)).data;
+      return x.faol == true && x.until > request.time;
+    }
+    function xonaAzo(id) {
+      return signedIn() && exists(/databases/$(database)/documents/xona/$(id)/azolar/$(request.auth.uid));
+    }
+    match /xona/{id} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && id.matches('^[a-z0-9-]{3,40}$')
+        && request.resource.data.keys().hasOnly(['tur','nom','tashkilot','ustoz','maktab','fanlar','bolimlar','ustozlar','faol','until','at'])
+        && request.resource.data.tur in ['ustoz','maktab']
+        && str(request.resource.data.nom, 80)
+        && request.resource.data.fanlar is list && request.resource.data.fanlar.size() <= 40
+        && request.resource.data.bolimlar is list && request.resource.data.bolimlar.size() <= 30
+        && request.resource.data.ustozlar is list && request.resource.data.ustozlar.size() <= 100
+        && request.resource.data.faol is bool && request.resource.data.until is timestamp;
+      allow delete: if isAdmin();
+      match /azolar/{uid} {
+        allow read: if isAdmin() || (signedIn() && request.auth.uid == uid) || xonaEga(id);
+        allow create: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['kod','name','group','at'])
+          && request.resource.data.kod == get(/databases/$(database)/documents/xonaKalit/$(id)).data.kod
+          && xonaFaol(id)
+          && request.resource.data.name == get(/databases/$(database)/documents/users/$(uid)).data.name
+          && request.resource.data.group == get(/databases/$(database)/documents/users/$(uid)).data.group
+          && request.resource.data.at == request.time;
+        allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid) || xonaEga(id);
+      }
+      match /ichki/{doc} {
+        allow read: if isAdmin() || xonaEga(id) || (xonaAzo(id) && xonaFaol(id));
+        allow create, update: if (isAdmin() || (xonaEga(id) && xonaFaol(id))) && doc == 'asosiy'
+          && request.resource.data.keys().hasOnly(['elon','havolalar','at'])
+          && request.resource.data.elon is string && request.resource.data.elon.size() <= 2000
+          && request.resource.data.havolalar is list && request.resource.data.havolalar.size() <= 60;
+        allow delete: if isAdmin();
+      }
+    }
+    match /xonaKalit/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.egasi == request.auth.uid);
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['kod','egasi','nom'])
+        && request.resource.data.kod is string && request.resource.data.kod.matches('^[A-Z0-9]{8}$')
+        && request.resource.data.egasi is string;
       allow delete: if isAdmin();
     }
 

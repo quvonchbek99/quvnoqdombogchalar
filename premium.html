@@ -78,8 +78,10 @@ table.cmp th.tp{color:#c9b8ff}
     </div>
     <div class="plan t" id="oqituvchi">
       <h3>🎓 O'qituvchi Pro</h3>
-      <div class="price"><b id="tprice">—</b><span id="tper"></span></div>
-      <ul><li>O'quvchi Pro'dagi hammasi</li><li>🤖 AI dars slaydlari, test va uy vazifasi — cheksiz</li><li>📊 O'qituvchi paneli: o'z guruhlaringiz natijalari, CSV (Excel)</li><li>Faqat tasdiqlangan o'qituvchi profili uchun</li></ul>
+      <div class="price"><b id="tprice">39 000 so'm</b><span id="tper">/ 1 oy</span></div>
+      <div class="price" style="margin:0 0 4px"><b style="font-size:20px">149 000 so'm</b><span>/ 6 oy</span></div>
+      <small id="taks" style="color:var(--ac);font-weight:700"></small>
+      <ul><li>O'quvchi Pro'dagi hammasi</li><li>🤖 AI dars slaydlari, test va uy vazifasi — cheksiz</li><li>📊 O'qituvchi paneli: o'z guruhlaringiz natijalari, CSV (Excel)</li><li>🏫 O'zingiz va maktabingiz uchun alohida yopiq sahifa: havola va QR kod</li><li>Faqat tasdiqlangan o'qituvchi profili uchun</li></ul>
     </div>
   </div>
   <table class="cmp"><thead><tr><th>Imkoniyat</th><th>Bepul</th><th class="pro">🎒 O'quvchi Pro</th><th class="tp">🎓 O'qituvchi Pro</th></tr></thead><tbody>
@@ -109,8 +111,9 @@ table.cmp th.tp{color:#c9b8ff}
 
 <script>
 /* To'lov ma'lumotlari — o'qituvchi shu yerni to'ldiradi. Bo'sh qoldirilsa "tez orada" deb ko'rsatiladi. */
-/* teacherPrice — O'qituvchi Pro narxi (masalan: "100 000 so'm / 1 yil"). Bo'sh bo'lsa: "narxi Telegram orqali kelishiladi". */
-var PAY = { price: "30 000 so'm / 1 yil", teacherPrice: "", card: "Humo 9860 1301 3808 2859 yoki Visa 4916 9909 0854 3579 (Quvonchbek Mashrapov)", telegram: "@miir1999" };
+/* O'qituvchi Pro: 1 oy 39 000, 6 oy 149 000. Yangi yil narxi (1 oy 30 000) 2027-yil 15-yanvar oxirigacha, keyin o'zi 39 000 ga qaytadi. */
+var AKSIYA = Date.now() < Date.UTC(2027, 0, 15, 19); // 16-yanvar 00:00 Toshkent
+var PAY = { price: "bepul", teacherPrice: (AKSIYA ? "30 000" : "39 000") + " so'm / 1 oy yoki 149 000 so'm / 6 oy", card: "Humo 9860 1301 3808 2859 yoki Visa 4916 9909 0854 3579 (Quvonchbek Mashrapov)", telegram: "@miir1999" };
 </script>
 <script src="ka-bulut.js"></script>
 <script src="ka-effektlar.js"></script>
@@ -121,8 +124,8 @@ var PAY = { price: "30 000 so'm / 1 yil", teacherPrice: "", card: "Humo 9860 130
   var K = window.kaCloud, $ = function (s) { return document.querySelector(s); };
   var st = null, lastKey = "";
   (function () { var tp = document.getElementById("tprice"), per = document.getElementById("tper"); if (!tp) return;
-    var m = String(PAY.teacherPrice || "").match(/^(.*?)(\s*\/.*)?$/);
-    if (PAY.teacherPrice) { tp.textContent = m[1]; per.textContent = m[2] ? " " + m[2].trim() : ""; } else { tp.textContent = "Kelishiladi"; tp.style.fontSize = "20px"; per.textContent = " · Telegram " + (PAY.telegram || ""); } })();
+    tp.textContent = (AKSIYA ? "30 000" : "39 000") + " so'm"; per.textContent = "/ 1 oy";
+    var n = document.getElementById("taks"); if (AKSIYA) n.textContent = "🎄 Yangi yil narxi 15-yanvargacha. Keyin 1 oy 39 000 so'm."; else n.hidden = true; })();
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function fmtD(d) { if (d && !(d instanceof Date)) d = new Date(d); return d && !isNaN(d) ? d.toLocaleDateString("uz-UZ") : ""; }
@@ -141,7 +144,7 @@ var PAY = { price: "30 000 so'm / 1 yil", teacherPrice: "", card: "Humo 9860 130
       var bd = el("span", "badge ok", st.admin ? "👑 Admin" : st.plan === "oqituvchi" ? "🎓 O'qituvchi Pro faol" : st.teacher ? "🎒 O'quvchi Pro (bepul) faol" : "🎒 O'quvchi Pro faol"); box.appendChild(bd);
       box.appendChild(el("p", "sub", st.admin && !(st.until && st.until > new Date()) ? "Admin sifatida hamma imkoniyat cheklovsiz ochiq." : (st.free ? "🎉 O'quvchi Pro hammaga bepul — b" : fmtD(st.until) ? fmtD(st.until) + " gacha b" : "B") + "archa premium testlar va Kuvi cheklovsiz ochiq." + (st.plan === "oqituvchi" ? " AI slaydlar va o'qituvchi paneli ham ochiq." : "")));
       // o'qituvchi profili, lekin o'quvchi tarifi — O'qituvchi Pro'ga o'tish
-      if (!st.admin && tch && st.plan !== "oqituvchi") { box.appendChild(el("p", "sub", "Siz o'qituvchi profilidasiz — AI slaydlar va o'qituvchi paneli uchun 🎓 O'qituvchi Pro'ga o'ting:")); box.appendChild(chekBox("oqituvchi")); }
+      if (!st.admin && tch && st.plan !== "oqituvchi") { box.appendChild(el("p", "sub", "Siz o'qituvchi profilidasiz — AI slaydlar va o'qituvchi paneli uchun 🎓 O'qituvchi Pro'ga o'ting: " + PAY.teacherPrice + ". Karta: " + PAY.card + ". To'lagach chekni yuboring:")); box.appendChild(chekBox("oqituvchi")); }
       return;
     }
     box.appendChild(el("span", "badge", "Obuna yo'q"));
@@ -200,7 +203,7 @@ var PAY = { price: "30 000 so'm / 1 yil", teacherPrice: "", card: "Humo 9860 130
       wrap.appendChild(pk);
       var f = el("input"); f.type = "file"; f.accept = "image/*"; wrap.appendChild(f);
       var pv = el("img"); pv.hidden = true; wrap.appendChild(pv);
-      var note = el("textarea"); note.rows = 2; note.maxLength = 200; note.placeholder = "Izoh (ixtiyoriy): to'lov vaqti, karta oxirgi raqamlari..."; wrap.appendChild(note);
+      var note = el("textarea"); note.rows = 2; note.maxLength = 200; note.placeholder = "Izoh: 1 oy yoki 6 oy, to'lov vaqti, karta oxirgi raqamlari..."; wrap.appendChild(note);
       var send = el("button", "pri", "Chekni yuborish"); send.style.marginTop = "8px"; send.disabled = true; wrap.appendChild(send);
       var msg = el("div", "msg"); wrap.appendChild(msg);
       var data = null;

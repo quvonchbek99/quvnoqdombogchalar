@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1220">
+<title>Ustoz va maktab sahifasi — Kuvonch Academy</title>
+<meta name="description" content="Ustoz yoki maktabning Kuvonch Academy'dagi alohida sahifasi.">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1220;--card:#141f38;--bd:#2b3b60;--tx:#eef2ff;--dim:#a9b8d6;--ac:#5ee6c7;--bad:#ff9a9a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 90px}
+header{padding:16px 0;border-bottom:1px solid var(--bd)}header a{color:var(--dim);text-decoration:none;font-weight:600}
+h1{font-size:28px;line-height:1.2;margin:26px 0 4px;overflow-wrap:anywhere}h2{font-size:18px;margin:28px 0 10px}
+.sub{color:var(--dim);margin:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid a{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;color:var(--tx);text-decoration:none;font-weight:700}
+.grid a:hover,.grid a:focus-visible{border-color:var(--ac)}.grid i{font-style:normal;font-size:26px}
+button{background:#1b2947;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:11px 15px;font:700 14px/1.2 inherit;cursor:pointer}
+button.pri{background:var(--ac);border-color:var(--ac);color:#06231d}button:disabled{opacity:.5}
+input,textarea{width:100%;background:#0b1220;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:11px;font:inherit}
+label{display:block;font-weight:600;margin:10px 0}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg{color:var(--bad);min-height:1.4em;margin:6px 0 0}.msg.ok{color:var(--ac)}
+#elon{white-space:pre-wrap;overflow-wrap:anywhere}ul{padding:0;list-style:none;margin:0}li{border-top:1px solid var(--bd);padding:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;overflow-wrap:anywhere}li:first-child{border-top:0}li a{color:#8fd6ff;font-weight:600}
+</style>
+<script async src="statistika.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header><a href="index.html">← Kuvonch Academy</a></header>
+<h1 id="nom">Yuklanmoqda…</h1><p class="sub" id="sub"></p>
+<section class="card" id="kir" hidden><div id="kirt"></div><form id="kf" hidden><label>Kirish kodi<input id="kod" maxlength="8" autocomplete="off" autocapitalize="characters" required></label><button class="pri" type="submit">Qo'shilish</button></form><button class="pri" id="kb" type="button" hidden>Kirish yoki akkaunt ochish</button><p class="msg" id="km" role="status"></p></section>
+<main id="ich" hidden>
+  <section class="card" id="ega" hidden><b>Bu sahifani siz boshqarasiz</b><div class="btns"><button type="button" id="eq" class="pri">▦ Havola va QR</button><button type="button" id="et">✏️ E'lon va materiallar</button><button type="button" id="ea">👥 Qo'shilganlar</button></div>
+    <form id="ef" hidden><label>E'lon<textarea id="ee" rows="4" maxlength="2000"></textarea></label><label>Materiallar: har qatorda nomi | havolasi<textarea id="eh" rows="6" placeholder="1-mavzu slaydi | https://..."></textarea></label><button class="pri" type="submit">Saqlash</button></form><ul id="el" hidden></ul><p class="msg" id="em" role="status"></p></section>
+  <section class="card" id="elonb" hidden><b>📢 E'lon</b><div id="elon"></div></section>
+  <section id="fanb"><h2>Fanlar</h2><div class="grid" id="fan"></div></section>
+  <section id="bolb"><h2>Mashq va o'yinlar</h2><div class="grid" id="bol"></div></section>
+  <section id="matb" hidden><h2>Materiallar</h2><div class="card"><ul id="mat"></ul></div></section>
+  <section id="ustb" hidden><h2>Ustozlar</h2><div class="grid" id="ust"></div></section>
+</main>
+</div>
+<script src="ka-bulut.js?v=20261227x"></script>
+<script src="ka-fanlar-royxat.js?v=20261227a"></script>
+<script src="ka-xona.js?v=20261227"></script>
+<script src="akkount.js?v=20261227x"></script>
+<script>
+(function () {
+  "use strict";
+  var K = window.kaCloud, X = window.KA_XONA, $ = function (i) { return document.getElementById(i); };
+  var id = (/[?&]x=([a-z0-9-]{3,40})(&|$)/.exec(location.search) || [])[1], kod = ((/k=([A-Za-z0-9]{8})/.exec(location.hash) || [])[1] || "").toUpperCase();
+  var S = null, H = null, D = null, seen;
+  function show(i, on) { $(i).hidden = !on; }
+  function msg(i, t, ok) { $(i).textContent = t; $(i).className = "msg" + (ok ? " ok" : ""); }
+  function xato(e) { return e && e.code === "permission-denied" ? "Ruxsat yo'q." : "Internet bilan aloqa yo'q. Qayta urinib ko'ring."; }
+  function tile(box, href, i, t) { var a = document.createElement("a"), e = document.createElement("i"); a.href = href; e.textContent = i; a.appendChild(e); a.appendChild(document.createTextNode(t)); box.appendChild(a); }
+  function tiles(box, list, keys) { $(box).innerHTML = ""; list.forEach(function (f) { if (keys.indexOf(f.k) > -1) tile($(box), f.u, f.i, f.nom); }); }
+  function safe(u) { return /^https?:\/\//i.test(u); }
+
+  async function ochish() {
+    show("kir", false);
+    try { D = await K.xonaIchki(id); } catch (e) { kirish(xato(e)); return; }
+    show("ich", true); show("ega", H.ega || H.admin); chiz();
+  }
+  function chiz() {
+    tiles("fan", X.FAN, S.fanlar); tiles("bol", X.BOLIM, S.bolimlar); show("bolb", S.bolimlar.length);
+    $("elon").textContent = D.elon; show("elonb", !!D.elon);
+    $("mat").innerHTML = ""; D.havolalar.forEach(function (h) { if (!safe(h.u)) return; var l = document.createElement("li"), a = document.createElement("a"); a.href = h.u; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = h.t; l.appendChild(a); $("mat").appendChild(l); });
+    show("matb", $("mat").children.length); $("ust").innerHTML = "";
+    S.ustozlar.forEach(function (u) { tile($("ust"), "xona.html?x=" + encodeURIComponent(u.id), "🎓", u.nom); }); show("ustb", S.ustozlar.length);
+  }
+  function kirish(t, forma) { show("ich", false); show("kir", true); $("kirt").textContent = t; show("kf", !!forma); show("kb", false); msg("km", ""); }
+  async function qoshil(k) {
+    try { await K.xonaQoshil(id, k); H.azo = true; history.replaceState(null, "", location.pathname + location.search); await ochish(); }
+    catch (e) { kirish("Bu yopiq sahifa. Ustozingiz bergan kodni yozing.", true); msg("km", e && e.code === "permission-denied" ? "Kod noto'g'ri yoki almashtirilgan. Ustozingizdan yangisini so'rang." : e && e.code === "profil-yoq" ? "Avval akkauntingizda ism va guruhni to'ldiring." : xato(e)); }
+  }
+  async function yangila() {
+    try {
+      if (!S) { S = id ? await K.xona(id) : null; if (!S) { $("nom").textContent = "Sahifa topilmadi"; $("sub").textContent = "Havolani ustozingizdan qayta so'rang."; return; }
+        $("nom").textContent = S.nom; document.title = S.nom + " — Kuvonch Academy"; $("sub").textContent = [S.tashkilot, S.tur === "ustoz" && S.ustoz !== S.nom ? S.ustoz : ""].filter(function (t) { return t && t !== S.nom; }).join(" · "); }
+      H = await K.xonaHolat(id);
+    } catch (e) { S || ($("nom").textContent = "Sahifa yuklanmadi"); kirish(xato(e)); return; }
+    if (!H.signed) { kirish("Bu yopiq sahifa. Ko'rish uchun akkauntingizga kiring."); show("kb", true); return; }
+    if (!S.ochiq && !H.admin) { kirish(H.ega ? "Sahifa muddati tugagan yoki to'xtatilgan. Davom ettirish uchun Telegram: @miir1999" : "Bu sahifa hozircha yopiq. Ustozingizdan so'rang."); return; }
+    if (H.azo || H.ega || H.admin) return ochish();
+    if (kod) return qoshil(kod);
+    kirish("Bu yopiq sahifa. Ustozingiz bergan kodni yozing.", true);
+  }
+  $("kb").onclick = function () { window.kaAccount.open(); };
+  $("kf").onsubmit = function (e) { e.preventDefault(); qoshil($("kod").value); };
+  $("eq").onclick = function () { X.qr({ id: id, nom: S.nom, kod: H.kod }); };
+  $("et").onclick = function () { $("ee").value = D.elon; $("eh").value = D.havolalar.map(function (h) { return h.t + " | " + h.u; }).join("\n"); show("ef", $("ef").hidden); show("el", false); };
+  $("ef").onsubmit = async function (e) {
+    e.preventDefault(); var bad = 0, hs = [];
+    $("eh").value.split("\n").forEach(function (r) { if (!r.trim()) return; var i = r.lastIndexOf("|"), t = r.slice(0, i).trim(), u = r.slice(i + 1).trim(); if (i < 1 || !t || !safe(u)) bad++; else hs.push({ t: t, u: u }); });
+    if (bad) return msg("em", bad + " ta qator noto'g'ri. Namuna: 1-mavzu slaydi | https://...");
+    var n = { elon: $("ee").value.trim(), havolalar: hs };
+    try { await K.xonaIchkiSaqla(id, n); D = n; chiz(); show("ef", false); msg("em", "Saqlandi", true); } catch (er) { msg("em", xato(er)); }
+  };
+  $("ea").onclick = async function () {
+    if (!$("el").hidden) return show("el", false);
+    try {
+      var a = await K.xonaAzolar(id); show("ef", false); $("el").innerHTML = ""; show("el", true); msg("em", a.length ? "Jami: " + a.length : "Hali hech kim qo'shilmagan.", true);
+      a.sort(function (p, q) { return (p.group + p.name).localeCompare(q.group + q.name); }).forEach(function (u) {
+        var l = document.createElement("li"), b = document.createElement("button"); l.appendChild(document.createTextNode(u.name + (u.group ? " (" + u.group + ")" : ""))); b.type = "button"; b.textContent = "Chiqarish";
+        b.onclick = async function () { if (!confirm(u.name + " ro'yxatdan chiqarilsinmi?")) return; try { await K.xonaAzoOchir(id, u.uid); l.remove(); } catch (e) { msg("em", xato(e)); } }; l.appendChild(b); $("el").appendChild(l); });
+    } catch (e) { msg("em", xato(e)); }
+  };
+  // kirish holati o'zgarsa (akkaunt oynasidan) — qayta tekshirish
+  async function kuzat() { var u = await K.session(); if (u !== seen) { seen = u; await yangila(); } setTimeout(kuzat, 2500); }
+  kuzat();
+})();
+</script>
+</body>
+</html>

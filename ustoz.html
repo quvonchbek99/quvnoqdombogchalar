@@ -44,7 +44,7 @@ code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;word-bre
 [hidden]{display:none!important}
 /* ish paneli: bayram gulchirog'i sarlavhani, Kuvi esa jadval tugmalarini to'smasin */
 .kyy-gul,.kvfab,.kvtip{display:none!important}
-body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{display:none!important}
+body.tmode #xn,body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,body.tmode #tc{display:none!important}
 .an{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.an{grid-template-columns:1fr}}
 .alist{display:flex;flex-direction:column;gap:6px}.alist div{display:flex;justify-content:space-between;gap:8px;background:#0e1628;border:1px solid var(--bd);border-radius:10px;padding:7px 10px;font-size:13.5px;cursor:pointer}.alist div:hover{border-color:var(--ac2)}
 .alist small{color:var(--dim)}
@@ -53,11 +53,13 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
 .mx .c0{background:#5ee6c733}.mx .c1{background:#ffd47933}.mx .c2{background:#ff858540}.mx .ce{color:#55627e}
 .sdh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .legend{font-size:12px;color:var(--dim)}
+.xch{display:flex;flex-wrap:wrap;gap:6px}.xch label{flex-direction:row;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:7px 10px;cursor:pointer}.xch label:has(input:checked){border-color:var(--ac);background:#0f3b31}
+.xr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;color:var(--tx)}.xr>div{flex:1;min-width:200px}
 .skr{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:4px 0}.skr i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c),#fff8)}.skr span:last-child{white-space:nowrap;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
 @media print{.skr i{background:#888!important;border:1px solid #000}.skr span{color:#000!important}}
 .printonly{display:none}
 @media print{
-  body{background:#fff;color:#000;font-size:12px}header,#login,#noadmin,#needpro,#pay,#pm,#hm,#pt,#tc,.noprint,#modeb{display:none!important}
+  body{background:#fff;color:#000;font-size:12px}header,#login,#noadmin,#needpro,#xn,#pay,#pm,#hm,#pt,#tc,.noprint,#modeb{display:none!important}
   .card{border:1px solid #000;border-radius:6px;background:#fff;break-inside:avoid;padding:10px;margin:8px 0}.stat{background:#fff;border:1px solid #000}
   .tw{max-height:none!important;overflow:visible!important;border:none}.stat span,.stat b{color:#000!important}h1,h3,b{color:#000}th{position:static;background:#fff;color:#000;border-bottom:2px solid #000}td,th{border-bottom:1px solid #000;color:#000!important}
   .hi,.mid,.lo,.sub,.hint,.alist small,.legend{color:#000!important}.bar{display:none}.alist div{background:#fff;border:1px solid #000}
@@ -207,9 +209,34 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
     <div class="msg" id="tcmsg"></div>
   </section>
 
+  <section class="card" id="xn">
+    <h3 style="margin:0 0 4px">🏫 Ustoz va maktab sahifalari</h3>
+    <p class="hint">Har bir ustoz yoki maktabga alohida yopiq sahifa: o'z havolasi, QR kodi va siz tanlagan fanlar. Ichidagi e'lon va materiallarni faqat kod bilan qo'shilganlar ko'radi.</p>
+    <p><button class="pri" type="button" id="xauto">⚡ Hammasini avtomatik ochish</button> <span class="hint">O'qituvchi Pro'si bor, lekin sahifasi yo'q ustozlarga sahifa ochadi va muddatlarni tenglashtiradi.</span></p>
+    <p class="hint">Chekni tasdiqlaganingizda bu o'zi bajariladi: ustoz tasdiqlanadi, uning va tashkilotining sahifasi ochiladi, muddat Pro bilan birga tugaydi.</p>
+    <div class="msg" id="xamsg"></div>
+    <form id="xf">
+      <div class="row">
+        <label>Turi<select id="xtur"><option value="ustoz">🎓 Ustoz sahifasi</option><option value="maktab">🏫 Maktab / tashkilot sahifasi</option></select></label>
+        <label>Egasi (tasdiqlangan ustoz)<select id="xega"></select></label>
+        <label>Sahifa nomi<input id="xnom" maxlength="80" required placeholder="Aliyev Vali — matematika"></label>
+        <label>Tashkilot<input id="xtash" maxlength="120" placeholder="21-maktab"></label>
+        <label id="xmakl">Qaysi maktab sahifasida ko'rinsin<select id="xmak"></select></label>
+        <label>Havola nomi (lotin)<input id="xid" maxlength="40" pattern="[a-z0-9\-]{3,40}" required placeholder="aliyev-vali"></label>
+        <label>Muddati (shu kungacha)<input id="xun" type="date" required></label>
+        <label>Holati<select id="xfaol"><option value="1">✅ Ochiq</option><option value="0">⏸ To'xtatilgan</option></select></label>
+      </div>
+      <b style="display:block;margin:14px 0 6px">Fanlari</b><div class="xch" id="xfan"></div>
+      <b style="display:block;margin:14px 0 6px">Qo'shimcha bo'limlar (kuchaytirish)</b><div class="xch" id="xbol"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="pri" type="submit" id="xgo">Sahifa ochish</button><button type="button" id="xyangi" hidden>Bekor qilish</button><span class="msg" id="xmsg"></span></div>
+    </form>
+    <h4 style="margin:16px 0 6px">Ochilgan sahifalar</h4>
+    <div id="xl" class="hint">Yuklanmoqda…</div>
+  </section>
+
   <section class="card" id="pay">
     <h3 style="margin:0 0 4px">🧾 To'lov cheklari</h3>
-    <p class="hint">Yuborilgan cheklar. Chekni ko'rib, «✅ 1 yilga tasdiqlash» ni bosing — so'ralgan tarif (🎒 O'quvchi Pro yoki 🎓 O'qituvchi Pro) akkauntda o'zi ochiladi. 🎄 Baraban sovg'asi faqat yutilgan muddatga (30/60/90 kun) ochiladi.</p>
+    <p class="hint">Yuborilgan cheklar. Chekni ko'rib, to'langan muddatni (1 oy, 6 oy yoki 1 yil) bosing — so'ralgan tarif (🎒 O'quvchi Pro yoki 🎓 O'qituvchi Pro) akkauntda o'zi ochiladi. 🎄 Baraban sovg'asi faqat yutilgan muddatga (30/60/90 kun) ochiladi.</p>
     <div id="payl"></div>
     <div class="msg" id="paymsg"></div>
   </section>
@@ -259,7 +286,9 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
 </div>
 </div>
 
-<script src="ka-bulut.js?v=20261225"></script>
+<script src="ka-bulut.js?v=20261227x"></script>
+<script src="ka-fanlar-royxat.js?v=20261227a"></script>
+<script src="ka-xona.js?v=20261227"></script>
 <script>
 (function () {
   "use strict";
@@ -578,10 +607,10 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
         try { await K.approvePayment(x.id, x.uid, sd, x.plan); say("#paymsg", "🎄 " + (x.name || x.uid) + ": sovg'a " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga ochildi", true); await loadPayments(); loadPremium(); }
         catch (e) { say("#paymsg", "Xato: " + (e && e.code || e)); }
       })); }
-      else row.appendChild(btn("✅ 1 yilga tasdiqlash", async function () {
-        try { await K.approvePayment(x.id, x.uid, 365, x.plan); say("#paymsg", "✅ " + (x.name || x.uid) + ": " + PLAN_N[x.plan || "oquvchi"] + " 1 yilga ochildi", true); await loadPayments(); loadPremium(); }
+      else [[30, "1 oy"], [180, "6 oy"], [365, "1 yil"]].forEach(function (md) { row.appendChild(btn("✅ " + md[1] + "ga", async function () {
+        try { await K.approvePayment(x.id, x.uid, md[0], x.plan); say("#paymsg", "✅ " + (x.name || x.uid) + ": " + PLAN_N[x.plan || "oquvchi"] + " " + md[1] + "ga ochildi", true); await loadPayments(); loadPremium(); if (x.plan === "oqituvchi") await avtoBitta(x.uid, x.name || "Ustoz"); }
         catch (e) { say("#paymsg", "Bo'lmadi: " + (e && e.code || "xato")); }
-      }));
+      })); });
       row.appendChild(btn("❌ Rad etish", async function () {
         var r = prompt("Rad etish sababi (o'quvchi ko'radi):", "Chek aniq emas yoki summa mos kelmadi"); if (r === null) return;
         try { await K.rejectPayment(x.id, r); say("#paymsg", "Rad etildi.", true); loadPayments(); } catch (e) { say("#paymsg", "Bo'lmadi: " + (e && e.code || "xato")); }
@@ -655,6 +684,121 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
     } catch (e) { k.textContent = "Yuklab bo'lmadi: " + (e && e.code || "xato"); }
   }
 
+  /* ===== 🏫 Ustoz va maktab sahifalari ===== */
+  var XL = [], XT = [], XE = null, X = window.KA_XONA;
+  function chk(box, list, on) { box.innerHTML = ""; list.forEach(function (f) { var l = document.createElement("label"), i = document.createElement("input"); i.type = "checkbox"; i.value = f.k; i.checked = on.indexOf(f.k) > -1; l.appendChild(i); l.appendChild(document.createTextNode(f.i + " " + f.nom)); box.appendChild(l); }); }
+  function picked(box) { return [].slice.call(box.querySelectorAll("input:checked")).map(function (i) { return i.value; }); }
+  function opts(sel, list, v) { sel.innerHTML = ""; list.forEach(function (o) { var e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; sel.appendChild(e); }); sel.value = v || ""; }
+  function dstr(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function xForm(x) {
+    XE = x || null; x = x || { tur: "ustoz", nom: "", tashkilot: "", egasi: "", maktab: "", id: "", fanlar: [], bolimlar: ["viktorina", "oyinlar"], until: new Date(Date.now() + 30 * 86400000), faol: true };
+    $("#xtur").value = x.tur; $("#xnom").value = x.nom; $("#xtash").value = x.tashkilot; $("#xid").value = x.id; $("#xid").disabled = !!XE; $("#xun").value = dstr(x.until || new Date()); $("#xfaol").value = x.faol ? "1" : "0";
+    var ega = [["", "— tanlanmagan —"]].concat(XT.map(function (t) { return [t.uid, t.name + (t.group ? " (" + t.group + ")" : "")]; }));
+    if (x.egasi && !XT.some(function (t) { return t.uid === x.egasi; })) ega.push([x.egasi, (x.ustoz || x.egasi) + " (tasdig'i olingan)"]);
+    opts($("#xega"), ega, x.egasi);
+    opts($("#xmak"), [["", "— yo'q —"]].concat(XL.filter(function (y) { return y.tur === "maktab" && y.id !== x.id; }).map(function (y) { return [y.id, y.nom]; })), x.maktab);
+    $("#xmakl").hidden = x.tur === "maktab"; chk($("#xfan"), X.FAN, x.fanlar); chk($("#xbol"), X.BOLIM, x.bolimlar);
+    $("#xgo").textContent = XE ? "💾 Saqlash" : "Sahifa ochish"; $("#xyangi").hidden = !XE;
+  }
+  $("#xtur").onchange = function () { $("#xmakl").hidden = this.value === "maktab"; };
+  $("#xega").onchange = async function () {
+    var u = this.value, t = XT.filter(function (y) { return y.uid === u; })[0]; if (!t || XE) return;
+    if (!$("#xtash").value) { var a = (await K.teacherContacts())[u]; if (a && $("#xega").value === u) $("#xtash").value = a.tash || ""; }
+    if (!$("#xnom").value) { $("#xnom").value = t.name; $("#xnom").oninput(); }
+  };
+  $("#xnom").oninput = function () { if (!XE) $("#xid").value = X.slug($("#xnom").value); };
+  $("#xyangi").onclick = function () { xForm(); say("#xmsg", ""); };
+  $("#xf").onsubmit = async function (e) {
+    e.preventDefault(); var id = $("#xid").value.trim(), tur = $("#xtur").value, uid = $("#xega").value, t = XT.filter(function (y) { return y.uid === uid; })[0];
+    if (!XE && XL.some(function (y) { return y.id === id; })) return say("#xmsg", "Bu havola nomi band. Boshqasini yozing.");
+    var x = { id: id, tur: tur, nom: $("#xnom").value.trim(), tashkilot: $("#xtash").value.trim(), egasi: uid, ustoz: t ? t.name : (XE && XE.egasi === uid ? XE.ustoz : ""), maktab: tur === "maktab" ? "" : $("#xmak").value,
+      fanlar: picked($("#xfan")), bolimlar: picked($("#xbol")), ustozlar: XE && tur === "maktab" ? XE.ustozlar : [], until: new Date($("#xun").value + "T23:59:59+05:00"), faol: $("#xfaol").value === "1", kod: XE && XE.kod || X.kod() };
+    if (!x.nom) return say("#xmsg", "Sahifa nomini yozing."); if (!x.fanlar.length) return say("#xmsg", "Kamida bitta fan tanlang.");
+    $("#xgo").disabled = true;
+    try { await K.xonaSaqla(x, XL); say("#xmsg", "✅ Saqlandi: " + x.nom, true); await loadXona(); if (!XE0(x.id)) X.qr(x); }
+    catch (er) { say("#xmsg", "Bo'lmadi: " + (er && er.code || "xato")); }
+    $("#xgo").disabled = false;
+  };
+  // ⚡ Avtomat: ustoz tasdig'i → ustoz sahifasi → tashkilot sahifasi → muddat. Takror chaqirilsa ikkinchi nusxa ochilmaydi.
+  function yangiId(s, L) { var b = X.slug(s); if (b.length < 3) b = "sahifa-" + X.kod().toLowerCase().slice(0, 5); b = b.slice(0, 36); var id = b, n = 2; while (L.some(function (y) { return y.id === id; })) id = b + "-" + n++; return id; }
+  function nk(s) { return X.slug(s).replace(/-/g, ""); }
+  async function avto(uid, name) {
+    var r = await Promise.all([K.xonalar(), K.listTeachers(), K.listPremium(), K.teacherContacts(), K.listUsers(1000)]), L = r[0];
+    var t = r[1].filter(function (y) { return y.uid === uid; })[0], p = r[2].filter(function (y) { return y.uid === uid && y.plan === "oqituvchi" && y.until > new Date(); })[0], a = r[3][uid] || {}, u = r[4].filter(function (y) { return y.uid === uid; })[0] || {};
+    if (!p) return { nom: name, xato: "O'qituvchi Pro faol emas" };
+    name = (t && t.name) || u.name || a.name || name;
+    if (!t) await K.approveTeacher(uid, name, u.group || "", []);
+    var min = L.filter(function (y) { return y.tur === "ustoz" && y.egasi === uid; }), fan = X.fanTop(a.ish + " " + a.tash), m = null, tash = a.tash || (min[0] && min[0].tashkilot) || "";
+    if (!min.length && !fan.length) return { nom: name, uid: uid, tash: tash, until: p.until, fanyoq: true };
+    if (min.length) fan = min[0].fanlar;
+    if (tash) {
+      m = L.filter(function (y) { return y.tur === "maktab" && nk(y.tashkilot || y.nom) === nk(tash) && nk(tash); })[0];
+      if (!m) { m = { id: yangiId(tash, L), tur: "maktab", nom: tash, tashkilot: tash, egasi: "", ustoz: "", maktab: "", fanlar: fan.slice(), bolimlar: ["viktorina", "oyinlar", "sertifikat"], ustozlar: [], faol: true, until: p.until, kod: X.kod() }; await K.xonaSaqla(m, L); L = await K.xonalar(); }
+      else { var f2 = m.fanlar.concat(fan.filter(function (k) { return m.fanlar.indexOf(k) < 0; })), kech = !m.until || p.until > m.until; if (kech || f2.length > m.fanlar.length) { m.fanlar = f2; if (kech) m.until = p.until; await K.xonaSaqla(m, L); L = await K.xonalar(); } }
+    }
+    var x = min[0] && L.filter(function (y) { return y.id === min[0].id; })[0], yangi = !x;
+    if (yangi) x = { id: yangiId(name, L), tur: "ustoz", nom: name, tashkilot: tash, egasi: uid, ustoz: name, maktab: m ? m.id : "", fanlar: fan, bolimlar: X.BOLIM.map(function (b) { return b.k; }), ustozlar: [], faol: true, until: p.until, kod: X.kod() };
+    if (yangi || +x.until !== +p.until || (m && !x.maktab)) { x.until = p.until; if (m && !x.maktab) x.maktab = m.id; await K.xonaSaqla(x, L); }
+    xBor[x.id] = 1; if (m) xBor[m.id] = 1;
+    return { nom: name, x: x, m: m, tg: a.tg, yangi: yangi };
+  }
+  function xabar(r) {
+    return "Assalomu alaykum, " + r.nom + "! Kuvonch Academy'dagi sahifangiz tayyor, muddati " + r.x.until.toLocaleDateString("uz-UZ") + " gacha.\n\n🎓 Sizning sahifangiz:\n" + X.link(r.x) + (r.m ? "\n\n🏫 " + r.m.nom + " sahifasi:\n" + X.link(r.m) : "") + "\n\nO'quvchilar havola yoki QR orqali kirib, akkaunti bilan qo'shiladi. E'lon va materiallarni sahifaning o'zida yozasiz.";
+  }
+  function natija(r) {
+    var d = document.createElement("dialog"); d.style.cssText = "border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:520px;width:94vw;background:var(--card);color:var(--tx)";
+    var h = document.createElement("b"); h.textContent = "✅ " + r.nom + ": hammasi tayyor"; d.appendChild(h);
+    var t = document.createElement("textarea"); t.rows = 11; t.readOnly = true; t.value = xabar(r); t.style.cssText = "width:100%;margin:10px 0;background:#0b1220;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:14px/1.45 inherit"; d.appendChild(t);
+    var w = document.createElement("div"); w.style.cssText = "display:flex;gap:6px;flex-wrap:wrap"; d.appendChild(w);
+    var c = btn("📋 Xabarni nusxalash", async function () { try { await navigator.clipboard.writeText(t.value); c.textContent = "Nusxalandi ✓"; } catch (e) { t.select(); } }); w.appendChild(c);
+    if (r.tg) w.appendChild(btn("✈️ Telegram @" + r.tg, function () { window.open("https://t.me/" + r.tg, "_blank", "noopener"); }));
+    w.appendChild(btn("▦ Ustoz QR", function () { X.qr(r.x); })); if (r.m) w.appendChild(btn("▦ Maktab QR", function () { X.qr(r.m); }));
+    w.appendChild(btn("Yopish", function () { d.close(); })); d.onclose = function () { d.remove(); }; document.body.appendChild(d); d.showModal();
+  }
+  // fani yozilmagan ustoz: forma to'ldirib qo'yiladi, admin faqat fanini belgilaydi
+  function fanSora(r) {
+    xForm(); $("#xega").value = r.uid; $("#xnom").value = r.nom; $("#xtash").value = r.tash; $("#xid").value = yangiId(r.nom, XL); $("#xun").value = dstr(r.until);
+    say("#xmsg", r.nom + " fanini yozmagan. Fanini belgilab, «Sahifa ochish»ni bosing."); $("#xf").scrollIntoView();
+  }
+  async function avtoBitta(uid, name) {
+    say("#xamsg", "⏳ " + name + " uchun sahifa ochilmoqda…", true);
+    try { var r = await avto(uid, name); await loadTeachers(); await loadXona(); if (r.fanyoq) { say("#xamsg", ""); fanSora(r); } else if (r.xato) say("#xamsg", r.nom + ": " + r.xato); else { say("#xamsg", "✅ " + r.nom + ": sahifalar tayyor", true); natija(r); } }
+    catch (e) { say("#xamsg", "Sahifa ochilmadi: " + (e && e.code || e) + ". «⚡ Hammasini avtomatik ochish»ni bosib qayta urinib ko'ring."); }
+  }
+  $("#xauto").onclick = async function () {
+    var b = this; b.disabled = true; var ok = 0, yq = [], bad = 0, last = null;
+    try {
+      var l = (await K.listPremium()).filter(function (p) { return p.plan === "oqituvchi" && p.until > new Date(); }); await loadUsers();
+      for (var i = 0; i < l.length; i++) { say("#xamsg", "⏳ " + (i + 1) + " / " + l.length, true); try { var r = await avto(l[i].uid, names[l[i].uid] || "Ustoz"); if (r.fanyoq) yq.push(r); else if (r.x) { ok++; } } catch (e) { bad++; } }
+      await loadTeachers(); await loadXona();
+      say("#xamsg", "✅ Tayyor: " + ok + " ta ustoz" + (yq.length ? ". Fani yozilmagan: " + yq.map(function (y) { return y.nom; }).join(", ") : "") + (bad ? ". Xato: " + bad : ""), !bad);
+      if (yq.length) fanSora(yq[0]);
+    } catch (e) { say("#xamsg", "Bo'lmadi: " + (e && e.code || "xato")); }
+    b.disabled = false;
+  };
+  var xBor = {}; function XE0(id) { var r = xBor[id]; xBor[id] = 1; return r; }
+  async function loadXona() {
+    var box = $("#xl");
+    try {
+      var r = await Promise.all([K.xonalar(), K.listTeachers()]); XL = r[0]; XT = r[1]; box.innerHTML = "";
+      if (!Object.keys(xBor).length) XL.forEach(function (x) { xBor[x.id] = 1; });
+      if (!XL.length) box.textContent = "Hali sahifa ochilmagan.";
+      XL.forEach(function (x) {
+        var d = document.createElement("div"), t = document.createElement("div"); d.className = "xr";
+        var b = document.createElement("b"); b.textContent = (x.tur === "maktab" ? "🏫 " : "🎓 ") + x.nom; t.appendChild(b);
+        var h = document.createElement("div"); h.className = "hint"; h.textContent = (x.ochiq ? "✅ " : "⏸ ") + (x.until ? x.until.toLocaleDateString("uz-UZ") + " gacha" : "") + (x.tashkilot ? " · " + x.tashkilot : "") + " · " + x.fanlar.length + " ta fan · kod " + x.kod; t.appendChild(h); d.appendChild(t);
+        d.appendChild(btn("▦ Havola va QR", function () { X.qr(x); }));
+        var a = document.createElement("a"); a.href = "xona.html?x=" + x.id; a.textContent = "Ochish ↗"; a.target = "_blank"; a.style.cssText = "color:#7dd3fc;font-weight:700"; d.appendChild(a);
+        if (x.ochiq && x.until - Date.now() < 7 * 86400000) h.textContent = "⚠️ 7 kun ichida tugaydi · " + h.textContent;
+        d.appendChild(btn("⚙️ Kuchaytirish", function () { xForm(x); say("#xmsg", ""); $("#xn").scrollIntoView(); }));
+        d.appendChild(btn("🔑 Kodni almashtirish", async function () { if (!confirm("Eski QR va havola ishlamay qoladi (qo'shilganlar qoladi). Almashtirilsinmi?")) return; try { x.kod = X.kod(); await K.xonaSaqla(x, XL); await loadXona(); X.qr(x); } catch (e) { say("#xmsg", "Bo'lmadi: " + (e && e.code || "xato")); } }));
+        d.appendChild(btn("🗑", async function () { if (!confirm(x.nom + " sahifasi, materiallari va a'zolar ro'yxati butunlay o'chirilsinmi?")) return; try { await K.xonaOchir(x, XL); await loadXona(); } catch (e) { say("#xmsg", "Bo'lmadi: " + (e && e.code || "xato")); } }));
+        box.appendChild(d);
+      });
+      xForm();
+    } catch (e) { box.textContent = "Yuklab bo'lmadi: " + (e && e.code || "xato") + " (Firestore qoidalari yangilanganmi?)"; }
+  }
+
   async function loadTeachers() {
     var box = $("#tcl"); box.textContent = "Yuklanmoqda…";
     try {
@@ -671,7 +815,7 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
         if (al && al.tel) {
           var ta = document.createElement("a"); ta.href = "tel:" + al.tel.replace(/[^\d+]/g, ""); ta.textContent = "📞 " + al.tel; ta.style.cssText = "color:#7dd3fc;font-weight:700"; ci.appendChild(ta);
           if (al.tg) { var tg = document.createElement("a"); tg.href = "https://t.me/" + al.tg; tg.target = "_blank"; tg.rel = "noopener"; tg.textContent = "✈️ @" + al.tg; tg.style.color = "#7dd3fc"; ci.appendChild(tg); }
-          if (al.ish) { var ij = document.createElement("span"); ij.textContent = "🏫 " + al.ish; ij.style.opacity = ".8"; ci.appendChild(ij); }
+          if (al.ish || al.tash) { var ij = document.createElement("span"); ij.textContent = "🏫 " + [al.tash, al.ish].filter(Boolean).join(" · "); ij.style.opacity = ".8"; ci.appendChild(ij); }
         } else { ci.textContent = "📵 aloqa raqami yozilmagan"; ci.style.opacity = ".7"; }
         d.appendChild(ci);
         var gi = document.createElement("input"); gi.placeholder = "guruhlari: 05-25, 10-26"; gi.value = u.group || ""; gi.style.cssText = "flex:1;min-width:160px;background:#0b1220;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px 10px"; d.appendChild(gi);
@@ -747,7 +891,7 @@ body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,body.tmode #pt,bo
   };
 
   // Panel ochilganda (o'qituvchi tasdiqlangach) yuklash
-  var t = setInterval(function () { if (!$("#app").hidden) { clearInterval(t); if (document.body.classList.contains("tmode")) return; loadStats(); $("#statRe").onclick = loadStats; loadTeachers(); loadPayments(); loadPremium(); loadTests(); loadHomiylar(); } }, 500);
+  var t = setInterval(function () { if (!$("#app").hidden) { clearInterval(t); if (document.body.classList.contains("tmode")) return; loadStats(); $("#statRe").onclick = loadStats; loadTeachers(); loadXona(); loadPayments(); loadPremium(); loadTests(); loadHomiylar(); } }, 500);
 })();
 </script>
 </body>
