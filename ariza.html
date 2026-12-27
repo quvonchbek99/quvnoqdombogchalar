@@ -16,13 +16,14 @@
 <meta property="og:url" content="https://kuvonch.uz/ariza.html">
 <meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap">
+<script>/* Reklama sahifasi: robot, bayram bezagi va yordamchi oynalar yuklanmasin, faqat statistika */window.__kaDzLd=window.__kaKuviFabL=window.__kaTushunL=window.__kaAdsLd=1</script>
 <script async src="statistika.js"></script>
 <style>
 :root{--v:#5a2bd4;--b:#2a46dc;--o:#ff9628;--ink:#24164f;--mut:#635a85;--line:#d6d0ee}
 *{box-sizing:border-box}
 body{margin:0;background:#f3f1fc;color:var(--ink);font:16px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2{font-family:Unbounded,"Golos Text",system-ui,sans-serif;margin:0;text-wrap:balance}
-.hero{background:linear-gradient(170deg,var(--v),var(--b));color:#fff;padding:18px 0 110px}
+.hero{background:linear-gradient(170deg,var(--v),var(--b));color:#fff;padding:12px 0 104px}
 .w{max-width:1040px;margin:0 auto;padding:0 18px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .top a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
@@ -60,6 +61,11 @@ input[type=text],input[type=tel]{width:100%;font:inherit;color:inherit;backgroun
 .done h2{font-size:25px}
 .done .btn{margin-top:18px}
 pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font:15px/1.5 inherit;font-family:inherit;margin:14px 0 0;overflow-wrap:anywhere}
+.nam{display:block;margin:0 0 18px;color:var(--mut);font-size:14px;text-decoration:none;text-align:center}
+.nam img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:6px}
+.nam b{color:var(--v);text-decoration:underline}
+.tg{background:#fff;border:2px solid var(--v);color:var(--v);margin-top:10px}
+.yoki{text-align:center;color:var(--mut);font-size:14px;margin:10px 0 0}
 [hidden]{display:none!important}
 @media(max-width:800px){.main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:430px){.box{padding:20px 16px}.op label{gap:8px;padding:8px 10px;font-size:15px}}
@@ -67,26 +73,28 @@ pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font
 </head>
 <body>
 <header class="hero"><div class="w">
-<div class="top"><a class="br" href="index.html">Kuvonch Academy</a><a href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+<div class="top"><a class="br" href="index.html">Kuvonch Academy</a><a class="tgl" href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram</a></div>
 <h1>Ustoz, sizning ham o'z saytingiz bo'lsin!</h1>
-<p>Ism va telefon raqamingizni qoldiring. O'zimiz bog'lanamiz.</p>
+<p>Test, viktorina va o'yinlar bir joyda, sizning ismingiz bilan. Tayyor qilib beramiz.</p>
 </div></header>
 <main class="w main">
 <section class="box">
+<a class="nam" id="nam" href="index.html" target="_blank"><img src="ariza-namuna.jpg" width="800" height="296" alt="kuvonch.uz saytining ko'rinishi">Tayyor namuna: <b>kuvonch.uz</b></a>
 <form id="f" novalidate>
-<fieldset><legend>Sizga nima kerak?</legend><div class="op">
+<fieldset id="xz"><legend>Sizga nima kerak?</legend><div class="op">
 <label><input type="radio" name="xizmat" value="sayt" checked><span>Shaxsiy sayt</span></label>
 <label><input type="radio" name="xizmat" value="pro"><span>O'qituvchi Pro</span></label>
 <label><input type="radio" name="xizmat" value="markaz"><span>Markaz uchun</span></label>
 <label><input type="radio" name="xizmat" value="klass"><span>AI master-klass</span></label>
 </div></fieldset>
-<div class="f"><label class="l" for="ism">Ism va familiya</label><input type="text" id="ism" autocomplete="name" maxlength="80" aria-describedby="e-ism"><div class="er" id="e-ism"></div></div>
+<div class="f"><label class="l" for="ism">Ismingiz</label><input type="text" id="ism" autocomplete="name" maxlength="80" aria-describedby="e-ism"><div class="er" id="e-ism"></div></div>
 <div class="f"><label class="l" for="tel">Telefon raqam</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" maxlength="22" placeholder="+998 90 123 45 67" aria-describedby="e-tel"><div class="er" id="e-tel"></div></div>
-<div class="f"><label class="l" for="fan">Faningiz va ish joyingiz (ixtiyoriy)</label><input type="text" id="fan" maxlength="140"></div>
 <div class="hp" aria-hidden="true"><label>Veb-sayt<input type="text" id="veb" tabindex="-1" autocomplete="off"></label></div>
 <label class="ok"><input type="checkbox" id="roz" aria-describedby="e-roz"><span>18 yoshdan kattaman, raqamim bog'lanish uchun saqlanishiga roziman. <a href="maxfiylik.html" target="_blank">Maxfiylik</a></span></label>
 <div class="er" id="e-roz" style="margin:-8px 0 14px"></div>
-<button class="btn" id="yub" type="submit">Ariza yuborish</button>
+<button class="btn" id="yub" type="submit">Menga qo'ng'iroq qiling</button>
+<p class="yoki">Narxini bilmoqchimisiz? Shu yerda so'rang:</p>
+<a class="btn tg tgl" href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram'da yozish</a>
 </form>
 <div class="done" id="tayyor" hidden tabindex="-1"><h2>Arizangiz qabul qilindi</h2><p>Rahmat, <b id="tIsm"></b>! Ko'rsatgan raqamingizga bog'lanamiz.</p><a class="btn" href="sinf-oyinlari.html">Saytni ko'rib turish</a></div>
 <div class="done" id="qol" hidden tabindex="-1"><h2>Ariza hali yuborilmadi</h2><p>Ulanishda xato bo'ldi. Quyidagi matnni nusxalab, Telegram'da yuboring.</p><pre id="qMatn"></pre><button class="btn" id="nus" type="button">Matnni nusxalash</button><a class="btn" href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram'ni ochish</a><p class="nt"><a href="#" id="qayt">Arizaga qaytish</a></p></div>
@@ -95,7 +103,6 @@ pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font
 <h2>Saytingizda bo'ladi</h2>
 <ul class="list" id="ls"></ul>
 <div class="eq"><b>Bir marta yasaladi</b>Har bir darsingizda ishlaydi.</div>
-<p class="nt">Namuna: <a href="index.html">kuvonch.uz</a></p>
 </aside>
 </main>
 <script>
@@ -106,7 +113,10 @@ var $=function(i){return document.getElementById(i)};
 var NOM={sayt:"Shaxsiy sayt",pro:"O'qituvchi Pro",markaz:"Maktab yoki markaz uchun",klass:"AI master-klass"};
 $("ls").innerHTML=["O'z ismingiz va faningiz","Test va jonli viktorina","O'yinlar va sertifikat","AI yordamchi"].map(function(x){return '<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L19 7"/></svg></i><b>'+x+'</b></li>'}).join("");
 var P=new URLSearchParams(location.search),x=P.get("x"),manba=(P.get("m")||"sayt").replace(/[^\w-]/g,"").slice(0,30);
-if(NOM[x])document.querySelector('[name=xizmat][value='+x+']').checked=true;
+if(NOM[x]){document.querySelector('[name=xizmat][value='+x+']').checked=true;$("xz").hidden=true}
+function hodisa(n){try{gtag("event",n,{manba:manba})}catch(e){}try{ym(113775848,"reachGoal",n)}catch(e){}}
+document.querySelectorAll(".tgl").forEach(function(a){a.addEventListener("click",function(){hodisa("telegram_bosildi")})});
+$("f").addEventListener("focusin",function(){hodisa("ariza_boshlandi")},{once:true});
 function toza(i){return $(i).value.replace(/\s+/g," ").trim()}
 function telefon(s){var d=s.replace(/\D/g,"");if(d.length===9)d="998"+d;return /^998\d{9}$/.test(d)||(/^\s*\+/.test(s)&&d.length>=10&&d.length<=15&&d.indexOf("998")!==0)?"+"+d:""}
 function xato(i,t){$("e-"+i).textContent=t;$(i).setAttribute("aria-invalid",t?"true":"false");return !!t}
@@ -115,18 +125,18 @@ var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 $("f").addEventListener("submit",function(e){
   e.preventDefault();
   var tel=telefon($("tel").value),harf=/\p{L}{2}/u;
-  var b=[["ism",toza("ism").split(" ").filter(function(w){return harf.test(w)}).length>1?"":"Ism va familiyangizni yozing"],["tel",tel?"":"Raqamni to'liq yozing, masalan +998 90 123 45 67"],["roz",$("roz").checked?"":"Davom etish uchun shu katakni belgilang"]].filter(function(q){return xato(q[0],q[1])});
+  var b=[["ism",toza("ism").split(" ").filter(function(w){return harf.test(w)}).length?"":"Ismingizni yozing"],["tel",tel?"":"Raqamni to'liq yozing, masalan +998 90 123 45 67"],["roz",$("roz").checked?"":"Davom etish uchun shu katakni belgilang"]].filter(function(q){return xato(q[0],q[1])});
   if(b.length){$(b[0][0]).focus();return}
-  var d={id:id,xizmat:document.querySelector("[name=xizmat]:checked").value,ism:toza("ism"),telefon:tel,fan:toza("fan"),manba:manba,rozi:true,veb:$("veb").value};
+  var d={id:id,xizmat:document.querySelector("[name=xizmat]:checked").value,ism:toza("ism"),telefon:tel,fan:"",manba:manba,rozi:true,veb:$("veb").value};
   $("yub").disabled=true;$("yub").textContent="Yuborilmoqda...";
   var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
   (ENDPOINT?fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d),signal:c.signal}).then(function(r){return r.json()}):Promise.reject()).then(function(r){
     if(!r||!r.ok)throw 0;
-    $("tIsm").textContent=d.ism;korsat("tayyor");
+    $("tIsm").textContent=d.ism;korsat("tayyor");hodisa("ariza_yuborildi");
   }).catch(function(){
-    $("qMatn").textContent="Ariza: "+NOM[d.xizmat]+"\nIsm: "+d.ism+"\nTelefon: "+d.telefon+(d.fan?"\nFan, ish joyi: "+d.fan:"");
+    $("qMatn").textContent="Ariza: "+NOM[d.xizmat]+"\nIsm: "+d.ism+"\nTelefon: "+d.telefon;
     korsat("qol");
-  }).then(function(){clearTimeout(t);$("yub").disabled=false;$("yub").textContent="Ariza yuborish"});
+  }).then(function(){clearTimeout(t);$("yub").disabled=false;$("yub").textContent="Menga qo'ng'iroq qiling"});
 });
 $("nus").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText($("qMatn").textContent):Promise.reject()).then(function(){b.textContent="Nusxalandi"},function(){getSelection().selectAllChildren($("qMatn"));b.textContent="Belgilandi, endi nusxalang"})};
 $("qayt").onclick=function(e){e.preventDefault();korsat("f")};
