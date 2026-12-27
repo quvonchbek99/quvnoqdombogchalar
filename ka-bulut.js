@@ -304,6 +304,18 @@
         await c.F.setDoc(c.F.doc(c.db, "sozlama", u.uid), { mavzu: String(o.mavzu || "q").slice(0, 8), bezak: String(o.bezak || "oy").slice(0, 8), at: c.F.serverTimestamp() });
         return true; } catch (e) { return false; }
     },
+    // Daraja daraxti natijalari: daraja/{uid} — faqat egasi. qosh(eskiMatn) birlashtirilgan matnni qaytaradi; bitta tranzaksiyada,
+    // shuning uchun ikki qurilma bir vaqtda yozsa ham natija yo'qolmaydi. Internet bo'lmasa yoki yozilmasa — null.
+    darajaSinx: async function (qosh) {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return null;
+        var ref = c.F.doc(c.db, "daraja", u.uid);
+        return await c.F.runTransaction(c.db, async function (tx) {
+          var s = await tx.get(ref), eski = s.exists() ? String(s.data().j || "") : "", yangi = qosh(eski);
+          if (!yangi || yangi.length > 400000) return null;
+          if (yangi !== eski) tx.set(ref, { j: yangi, at: c.F.serverTimestamp() });
+          return yangi;
+        }); } catch (e) { return null; }
+    },
     ochOquvchi: ochOquvchi,   // {name, group, pw, av, jins} -> {uid, holat: "yangi"|"bor"}
     ballOquvchi: ballOquvchi, // ({name, group, pw}, {coins, correct, answered, total, topic})
     uzError: uzError,
@@ -820,7 +832,7 @@
       return out;
     },
     deleteProfile: async function () {
-      try { var c = await load(), u = c.auth.currentUser; if (u) { try { await c.F.deleteDoc(c.F.doc(c.db, "reyting", u.uid)); } catch (e2) {} await c.F.deleteDoc(c.F.doc(c.db, "users", u.uid)); } } catch (e) {}
+      try { var c = await load(), u = c.auth.currentUser; if (u) { try { await c.F.deleteDoc(c.F.doc(c.db, "reyting", u.uid)); } catch (e2) {} try { await c.F.deleteDoc(c.F.doc(c.db, "daraja", u.uid)); } catch (e3) {} await c.F.deleteDoc(c.F.doc(c.db, "users", u.uid)); } } catch (e) {}
     },
     // O'qituvchi: admins/{uid} hujjati bormi
     isAdmin: async function () {

@@ -152,6 +152,15 @@ service cloud.firestore {
         && request.resource.data.bezak in ['oy','havo','qish','bahor','yoz','kuz','off'];
     }
 
+    // Daraja daraxti natijalari (qaysi mavzu qanday o'zlashtirilgani): faqat egasi o'qiydi va yozadi (2026-12-27)
+    match /daraja/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['j','at'])
+        && request.resource.data.j is string && request.resource.data.j.size() <= 400000
+        && request.resource.data.at == request.time;
+    }
+
     // Reyting uchun ochiq nusxa: faqat ism, guruh, avatar va tanga. Qiymatlar users/{uid} dagi bilan aynan teng bo'lishi shart.
     match /reyting/{uid} {
       allow read: if signedIn();
