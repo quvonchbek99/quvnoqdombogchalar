@@ -36,7 +36,7 @@
 
   function heroQisqa() {
     var row = $(".hero .cta-row"); if (!row) return;
-    var keep = ["mashqlar.html", "mashqlar.html#grp-qoshimcha", "daraja-test.html", "sertifikat.html", "virtual.html?fan=mat"];
+    var keep = ["#sinflar", "matematika-texnikum.html", "mashqlar.html#grp-qoshimcha", "daraja-test.html", "sertifikat.html", "virtual.html?fan=mat"];
     var extra = 0;
     Array.prototype.forEach.call(row.querySelectorAll("a"), function (a) { if (keep.indexOf(a.getAttribute("href")) < 0) { a.classList.add("kmi-more"); extra++; } });
     if (!extra) return;
