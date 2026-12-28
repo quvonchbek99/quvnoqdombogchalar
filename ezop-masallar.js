@@ -3048,5 +3048,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u o'tinni bir kechada to'liq yoqib yuborgan edi", "Chunki o'tin namlanib qolgan edi", "Chunki qo'shnisi unga o'tin bermadi"],
     javob: 0,
     izoh: "Dehqon o'tinni bir necha kunga yetadigan qilib sarflash o'rniga, bir kechada hammasini yoqib yubordi. Mantiqiy xulosa: resursni tejamay bir zumda sarflasangiz, keyingi kunga hech narsa qolmaydi."
+  },
+  {
+    id: "ez-369", mavzu: "kamtarlik", sarlavha: "Ko'r kalamush",
+    matn: "Ko'r kalamush bir kuni onasining oldiga kelib, o'zini maqtay ketdi: dunyoda men kabi o'tkir ko'zli hayvon yo'q, deb baland ovozda aytdi. Onasi uning maqtanchoqligini bilsa-da, indamay tinglab o'tirdi. Shu payt yonidan o'tayotgan tulki unga qarab kulib dedi: sen yo'lingni ham ko'ra olmaysan, qanday qilib o'zingni o'tkir ko'zli deyishga jur'at etasan? Kalamush xijolat bo'lib, bir zum jim qoldi.",
+    savol: "Nega ko'r kalamush xijolat bo'ldi?",
+    variantlar: ["Chunki tulki uni urgan edi", "Chunki u o'zining ko'ra olmasligini inkor qilib, maqtangan edi", "Chunki onasi unga g'azablangan edi"],
+    javob: 1,
+    izoh: "Kalamush o'zining ko'rmasligini yashirib, o'tkir ko'zli deb maqtandi. Haqiqat ochilganda xijolat bo'lish tabiiy. Mantiqiy xulosa: o'zimizda yo'q fazilatni maqtash, oxir-oqibat bizni fosh qiladi."
   }
 ];
