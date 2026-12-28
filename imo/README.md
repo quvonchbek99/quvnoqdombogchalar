@@ -1,4 +1,4 @@
-# IMO kunlik postlar (@kuvonch_academy)
+# IMO kunlik postlar (@kuvonch_uz)
 
 Har kuni bitta IMO masalasi + yechimi, Instagram carousel (1080×1350) ko'rinishida.
 

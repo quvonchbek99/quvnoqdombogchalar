@@ -35,7 +35,7 @@ def page(post, i, n, s):
 <body><div class="top"><span class="badge">{post['badge']}</span><span class="num">{i}/{n}</span></div>
 <div class="kicker">{s.get('kicker','')}</div><h1>{s.get('title','')}</h1>
 <div class="body" style="--fs:{fs}px">{s['body']}</div>
-<div class="foot"><span><b>@kuvonch_academy</b> · kuvonch.uz</span><span>{'Davomi →' if i < n else 'Saqlab qo’ying 🔖'}</span></div>
+<div class="foot"><span><b>@kuvonch_uz</b> · kuvonch.uz</span><span>{'Davomi →' if i < n else 'Saqlab qo’ying 🔖'}</span></div>
 </body></html>"""
 
 def main(path):
