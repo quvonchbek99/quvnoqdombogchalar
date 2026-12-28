@@ -788,6 +788,18 @@
         return best;
       } catch (e) { return null; }
     },
+    // Shu vaqtda (grantAt) tasdiqlangan pulli O'qituvchi Pro cheki bormi. Sovg'a ([SOVGA:…]) sanalmaydi. Topilsa — chek kodi, yo'q bo'lsa "", xatoda null
+    paidGrant: async function (grantAt) {
+      try {
+        var c = await load(), u = c.auth.currentUser; if (!u) return null;
+        var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "payments"), c.F.where("uid", "==", u.uid), c.F.limit(20))), kod = "";
+        s.forEach(function (d) {
+          var x = d.data(), r = x.reviewed && x.reviewed.toMillis ? x.reviewed.toMillis() : 0;
+          if (x.status === "approved" && planOf(x.plan) === "oqituvchi" && Math.abs(r - grantAt) < 5000 && !/\[SOVGA:/.test(x.note || "")) kod = d.id.split("_").pop();
+        });
+        return kod;
+      } catch (e) { return null; }
+    },
     listPayments: async function () {
       var c = await load(), out = [];
       var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "payments"), c.F.orderBy("at", "desc"), c.F.limit(60)));
