@@ -71,7 +71,7 @@ pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font
 .nam img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:6px}
 .nam b{color:var(--v);text-decoration:underline}
 .tg{background:#fff;border:2px solid var(--v);color:var(--v);margin-top:10px}
-.yoki{text-align:center;color:var(--mut);font-size:14px;margin:10px 0 0}
+.yoki{text-align:center;color:var(--mut);font-size:15px;margin:12px 0 14px}
 [hidden]{display:none!important}
 @media(max-width:800px){.main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:430px){.box{padding:20px 16px}.op label{gap:8px;padding:8px 10px;font-size:15px}}
@@ -82,11 +82,12 @@ pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font
 <div class="top"><a class="br" href="index.html">Kuvonch Academy</a><a class="tgl" href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram</a></div>
 <h1>Ustoz, sizning ham o'z saytingiz bo'lsin!</h1>
 <p>Kuvonch.uz ichida ismingiz yozilgan alohida sahifa: o'quvchilar havola yoki QR kod bilan kiradi.</p>
-<div class="nx"><b style="font-size:20px">O'qituvchiga 1 oy Pro bepul</b><small>Raqamingizni qoldiring, ochib beramiz</small></div>
+<div class="nx"><b style="font-size:20px">O'qituvchiga 1 oy Pro bepul</b><small>Keyin xohlasangiz, oyiga 39 000 so'm</small></div>
 </div></header>
 <main class="w main">
 <section class="box">
-<div class="nam" id="nam"><img src="ariza-namuna2.jpg" width="800" height="420" alt="Ustoz sahifasi namunasi: ism, e'lon, fan va mashqlar">Sahifangiz shunday ko'rinadi (namuna)</div>
+<div id="tz"><a class="btn tgl" href="https://t.me/miir1999?text=Assalomu%20alaykum!%20Menga%20ustoz%20sahifasi%20kerak." target="_blank" rel="noopener noreferrer">Telegram'da yozish</a>
+<p class="yoki">Yoki raqamingizni qoldiring, o'zimiz qo'ng'iroq qilamiz:</p></div>
 <form id="f" novalidate>
 <fieldset id="xz" hidden><legend>Sizga nima kerak?</legend><div class="op">
 <label><input type="radio" name="xizmat" value="sayt"><span>Shaxsiy sayt</span></label>
@@ -99,15 +100,14 @@ pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font
 <div class="hp" aria-hidden="true"><label>Veb-sayt<input type="text" id="veb" tabindex="-1" autocomplete="off"></label></div>
 <label class="ok"><input type="checkbox" id="roz" aria-describedby="e-roz"><span>18 yoshdan kattaman, raqamim bog'lanish uchun saqlanishiga roziman. <a href="maxfiylik.html" target="_blank">Maxfiylik</a></span></label>
 <div class="er" id="e-roz" style="margin:-8px 0 14px"></div>
-<button class="btn" id="yub" type="submit">Menga qo'ng'iroq qiling</button>
+<button class="btn tg" id="yub" type="submit">Menga qo'ng'iroq qiling</button>
 <a class="btn tg" id="botAriza" href="https://t.me/kuvonch_agent_bot" target="_blank" rel="noopener noreferrer" hidden>Telegram orqali 1 bosishda ariza</a>
-<p class="yoki">Savolingiz bormi? O'zimdan so'rang:</p>
-<a class="btn tg tgl" href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram'da yozish</a>
 </form>
 <div class="done" id="tayyor" hidden tabindex="-1"><h2>Arizangiz qabul qilindi</h2><p>Rahmat, <b id="tIsm"></b>! Ko'rsatgan raqamingizga bog'lanamiz.</p><a class="btn" href="sinf-oyinlari.html">Saytni ko'rib turish</a></div>
 <div class="done" id="qol" hidden tabindex="-1"><h2>Ariza hali yuborilmadi</h2><p>Ulanishda xato bo'ldi. Quyidagi matnni nusxalab, Telegram'da yuboring.</p><pre id="qMatn"></pre><button class="btn" id="nus" type="button">Matnni nusxalash</button><a class="btn" href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram'ni ochish</a><p class="nt"><a href="#" id="qayt">Arizaga qaytish</a></p></div>
 </section>
 <aside class="box">
+<div class="nam" id="nam"><img src="ariza-namuna2.jpg" width="800" height="420" alt="Ustoz sahifasi namunasi: ism, e'lon, fan va mashqlar">Sahifangiz shunday ko'rinadi (namuna)</div>
 <h2>Nimalar bo'ladi</h2>
 <ul class="list" id="ls"></ul>
 <div class="eq"><b>O'quvchilarga Pro bepul</b>Ariza kerak emas, <a href="premium.html" target="_blank" style="color:var(--o)">akkauntga kirish</a> kifoya.</div>
@@ -133,7 +133,7 @@ $("f").addEventListener("focusin",function(){hodisa("ariza_boshlandi")},{once:tr
 function toza(i){return $(i).value.replace(/\s+/g," ").trim()}
 function telefon(s){var d=s.replace(/\D/g,"");if(d.length===9)d="998"+d;return /^998\d{9}$/.test(d)||(/^\s*\+/.test(s)&&d.length>=10&&d.length<=15&&d.indexOf("998")!==0)?"+"+d:""}
 function xato(i,t){$("e-"+i).textContent=t;$(i).setAttribute("aria-invalid",t?"true":"false");return !!t}
-function korsat(i){["f","tayyor","qol"].forEach(function(k){$(k).hidden=k!==i});if(i!=="f"){$(i).focus();$(i).scrollIntoView({block:"center"})}}
+function korsat(i){["f","tayyor","qol"].forEach(function(k){$(k).hidden=k!==i});$("tz").hidden=i!=="f";if(i!=="f"){$(i).focus();$(i).scrollIntoView({block:"center"})}}
 // Sekin internet: jami 60 soniya kutadi. Javob kechiksa yoki aloqa uzilsa, o'sha ID bilan qayta yuboradi (server takror qator qo'shmaydi).
 function yubor(d){return new Promise(function(ha,yoq){
   var c=new AbortController(),tugadi=false,soni=0,faol=0,soat=[];
