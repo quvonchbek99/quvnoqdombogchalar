@@ -3024,5 +3024,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki ot ko'p yeydi va ortiqcha xarajat qiladi", "Chunki cho'chqa foydali ish qilmasdi, ot esa xo'jalikka foyda keltirardi", "Chunki dehqon cho'chqadan ko'ra otni yaxshi ko'rmas edi"],
     javob: 1,
     izoh: "Dehqon uchun foydani faqat yeb yotgan jonzot emas, mehnat qilgan ot keltirardi. Mantiqiy xulosa: boshqalarga foyda keltirgan mehnat qadrlanadi, dangasalik esa oxir-oqibat zarar beradi."
+  },
+  {
+    id: "ez-366", mavzu: "vaqt", sarlavha: "Hasadgo'y qo'shni",
+    matn: "Ikki qo'shni yerini bir xil kuzda haydab, bir xil urug' ekdi. Birinchisi har kuni dalasiga chiqib, begona o'tlarni yulib, suv berib ishladi. Ikkinchisi esa kun bo'yi devor oshib qo'shnisining hosiliga qarab, uning yutug'idan xafa bo'lib yurdi. Bahorda birinchi qo'shnining dalasi gulga to'ldi, ikkinchisining yeri esa begona o'tga ko'milib qoldi.",
+    savol: "Nega ikkinchi qo'shnining yeri hosilsiz qoldi?",
+    variantlar: ["Chunki uning yeri boshqa yerdan unumsizroq edi", "Chunki u o'z dalasiga vaqt ajratmay, qo'shnisiga qarab yurdi", "Chunki qo'shnisi unga urug' bermadi"],
+    javob: 1,
+    izoh: "Urug' va yer bir xil edi, farq shundaki, ikkinchi qo'shni o'z ishini qilish o'rniga hasad bilan boshqaning yutug'iga qaradi. Mantiqiy xulosa: boshqalarning muvaffaqiyatiga qarab vaqtni yo'qotish o'z ishingni ham to'xtatadi."
   }
 ];
