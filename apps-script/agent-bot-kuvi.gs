@@ -17,6 +17,8 @@
  *  🎤 Ovozli xabar — Kuvi eshitadi (Groq Whisper, server orqali), javob beradi va (KUVI_OVOZ = HA) javobni ovoz bilan ham yuboradi.
  *  📚 Bilim bazasi — jadvaldagi «Bilim» varag'i: A — kalit so'zlar, B — ma'lumot. Savolga mos qatorlar Kuvi'ga beriladi,
  *     Kuvi Kuvonch Academy, kurslar, narx, manzil kabi savollarga shu ma'lumotga tayanib to'liq javob beradi (to'qimaydi).
+ *  📝 Ariza — ariza.html dagi «Telegram orqali 1 bosishda ariza» tugmasi (?start=ariza_<xizmat>_<manba>) yoki /ariza:
+ *     odam «Raqamimni yuborish» tugmasini bosadi, ism va raqam arizalar jadvaliga tushadi (ariza.gs orqali).
  *  ▶ kuviSinov    — Kuvi serveriga sinov savoli yuborib, javobni Log'da ko'rsatadi (Telegram'ga hech narsa yubormaydi)
  */
 
@@ -213,6 +215,7 @@ function kuviXabar_(token, s, props, cache, m, majburDaraja) {
   if (new Date().getTime() / 1000 - m.date > 600) return; // uzoq kutib qolgan eski xabarlar
   const shaxsiy = m.chat.type === 'private';
   let t = String(m.text || m.caption || '').trim();
+  if (shaxsiy && arizaXabar_(token, cache, m, t)) return;
   if (!shaxsiy) {
     const nom = botNomi_(token, props);
     // guruhda: faqat @bot deb murojaat qilsa, botga javob qaytarsa yoki /kuvi buyrug'i bo'lsa
@@ -256,6 +259,69 @@ function kuviXabar_(token, s, props, cache, m, majburDaraja) {
   }
   if (!t && !m.photo) return;
   kuviJavob_(token, s, props, cache, m, { matn: t, daraja: majburDaraja, ovoz: ovoz });
+}
+
+/* ================= Ariza: bitta tugma bilan (faqat shaxsiy chatda) ================= */
+
+const ARIZA_URL = 'https://script.google.com/macros/s/AKfycbxgZKR4jmWvKPT7jKPQLhdo8k32fNRY-IvUuPOFodDb4JIiFovAKlmyfPDandtfL20PnQ/exec'; // apps-script/ariza.gs
+const ARIZA_XIZMAT = { sayt: 'Shaxsiy sayt', pro: "O'qituvchi Pro", markaz: 'Maktab yoki markaz uchun', klass: 'AI master-klass' };
+const ARIZA_BEKOR = 'Bekor qilish';
+const ARIZA_BILIM = "Bu odam o'qituvchilar uchun xizmat reklamasidan kelgan. Xizmat: kuvonch.uz ichida ustozning ismi yozilgan yopiq sahifa (havola va QR kod), jonli viktorina, testlar, o'yinlar, sertifikat, AI slayd va test, guruh natijalari (Excel). O'qituvchiga 1 oy Pro bepul. Narx va muddat haqida o'zingdan aytma: «Quvonchbek ustoz qo'ng'iroq qilib aytadi» de. Ariza qoldirish uchun pastdagi «Raqamimni yuborish» tugmasini yoki /ariza ni taklif qil.";
+
+// Arizaga tegishli xabar bo'lsa ishlaydi va true qaytaradi
+function arizaXabar_(token, cache, m, t) {
+  const kalit = 'arz|' + m.chat.id;
+  const b = /^\/start\s+ariza(?:_(sayt|pro|markaz|klass))?(?:_([\w-]{1,30}))?$/i.exec(t);
+  if (b || /^\/ariza\b/i.test(t)) {
+    const a = { x: (b && b[1] || 'sayt').toLowerCase(), manba: b && b[2] || 'telegram' };
+    cache.put(kalit, JSON.stringify(a), 21600);
+    const ism = m.from.first_name || '';
+    kvYubor_(token, {
+      chat_id: m.chat.id, parse_mode: 'HTML',
+      text: 'Assalomu alaykum' + (ism ? ', ' + kvH_(ism) : '') + '! 👋 Men <b>Kuvi</b>, Quvonchbek ustozning AI yordamchisiman.\n\n' +
+        'Ariza: <b>' + ARIZA_XIZMAT[a.x] + '</b>\n\n' +
+        '👇 Pastdagi tugmani bossangiz, ismingiz va raqamingiz ustozga boradi va u sizga qo\'ng\'iroq qiladi.\n\n' +
+        '<i>Tugmani bosish bilan 18 yoshdan katta ekaningizni va raqamingiz bog\'lanish uchun saqlanishiga roziligingizni bildirasiz.</i> kuvonch.uz/maxfiylik.html\n\n' +
+        'Avval savolingiz bo\'lsa, shu yerga yozing.',
+      link_preview_options: { is_disabled: true },
+      reply_markup: { keyboard: [[{ text: '📱 Raqamimni yuborish', request_contact: true }], [{ text: ARIZA_BEKOR }]], resize_keyboard: true }
+    });
+    return true;
+  }
+  if (t === ARIZA_BEKOR) {
+    cache.remove(kalit);
+    kvYubor_(token, { chat_id: m.chat.id, text: 'Bekor qilindi. Keyin ariza qoldirmoqchi bo\'lsangiz: /ariza', reply_markup: { remove_keyboard: true } });
+    return true;
+  }
+  if (!m.contact) return false;
+  const kesh = cache.get(kalit);
+  if (!kesh) { kvYubor_(token, { chat_id: m.chat.id, text: 'Ariza qoldirish uchun /ariza ni bosing.' }); return true; }
+  // birovning raqami emas, faqat o'ziniki
+  if (String(m.contact.user_id || '') !== String(m.from.id)) {
+    kvYubor_(token, { chat_id: m.chat.id, text: 'Iltimos, pastdagi «📱 Raqamimni yuborish» tugmasini bosing.' });
+    return true;
+  }
+  const a = JSON.parse(kesh);
+  let ok = false;
+  try {
+    const r = UrlFetchApp.fetch(ARIZA_URL, {
+      method: 'post', contentType: 'text/plain;charset=utf-8', muteHttpExceptions: true,
+      payload: JSON.stringify({
+        id: 'tg' + m.from.id + '-' + m.message_id, xizmat: a.x,
+        ism: [m.from.first_name, m.from.last_name].filter(Boolean).join(' ') || 'Telegram foydalanuvchisi',
+        telefon: '+' + String(m.contact.phone_number || '').replace(/\D/g, ''),
+        fan: 'Telegram bot orqali' + (m.from.username ? ': t.me/' + m.from.username : ''),
+        manba: a.manba, rozi: true, veb: ''
+      })
+    });
+    ok = JSON.parse(r.getContentText()).ok === true;
+  } catch (e) {}
+  if (ok) cache.remove(kalit);
+  kvYubor_(token, ok
+    ? { chat_id: m.chat.id, text: '✅ Arizangiz qabul qilindi. Quvonchbek ustoz ko\'rsatgan raqamingizga bog\'lanadi.\n\nSavolingiz bo\'lsa, shu yerga yozing.', reply_markup: { remove_keyboard: true } }
+    : { chat_id: m.chat.id, text: '⚠️ Ariza hali yuborilmadi. Tugmani yana bir marta bosing yoki ustozga yozing: t.me/miir1999' });
+  jurnal_('', ok ? 'Ariza qabul qilindi' : 'XATO', ok ? ARIZA_XIZMAT[a.x] + ' | ' + a.manba : 'Ariza jadvalga yozilmadi');
+  return true;
 }
 
 // «🧠 Chuqur o'ylab tekshir» tugmasi
@@ -313,6 +379,7 @@ function kuviJavob_(token, s, props, cache, m, o) {
   let qosh = String(s.KUVI_QOSHIMCHA || '');
   const bilim = kvBilim_(t);
   if (bilim) qosh += (qosh ? '\n' : '') + bilim;
+  if (!biznes && cache.get('arz|' + m.chat.id)) qosh += (qosh ? '\n' : '') + ARIZA_BILIM;
   if (o.ovoz) qosh += (qosh ? '\n' : '') + 'Foydalanuvchi savolni OVOZ bilan berdi (matn avtomatik tanildi, so\'zlarda xato bo\'lishi mumkin — ma\'nosini tushunib javob ber). Javob ovoz bilan ham o\'qib beriladi: birinchi 2–3 gapda asosiy javobni sodda, og\'zaki tilda ayt.';
   if (biznes) qosh += (qosh ? '\n' : '') + 'Bu suhbat Quvonchbek ustozning shaxsiy Telegram chatida bo\'lyapti; ustoz hozir band (' + (o.holat || 'band') + '). Sen uning AI yordamchisisan: savolga yordam ber, javob ixcham bo\'lsin (ko\'pi bilan ~220 so\'z). Ustoz nomidan va\'da berma — uchrashuv, narx, baho, ruxsat kabi masalalarda «Ustoz bo\'shaganda o\'zi javob beradi» de.';
   let j;

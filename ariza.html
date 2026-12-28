@@ -100,6 +100,7 @@ pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font
 <label class="ok"><input type="checkbox" id="roz" aria-describedby="e-roz"><span>18 yoshdan kattaman, raqamim bog'lanish uchun saqlanishiga roziman. <a href="maxfiylik.html" target="_blank">Maxfiylik</a></span></label>
 <div class="er" id="e-roz" style="margin:-8px 0 14px"></div>
 <button class="btn" id="yub" type="submit">Menga qo'ng'iroq qiling</button>
+<a class="btn tg" id="botAriza" href="https://t.me/kuvonch_agent_bot" target="_blank" rel="noopener noreferrer" hidden>Telegram orqali 1 bosishda ariza</a>
 <p class="yoki">Savolingiz bormi? O'zimdan so'rang:</p>
 <a class="btn tg tgl" href="https://t.me/miir1999" target="_blank" rel="noopener noreferrer">Telegram'da yozish</a>
 </form>
@@ -117,6 +118,7 @@ pre{white-space:pre-wrap;background:#f2edff;border-radius:12px;padding:14px;font
 (function(){
 "use strict";
 var ENDPOINT="https://script.google.com/macros/s/AKfycbxgZKR4jmWvKPT7jKPQLhdo8k32fNRY-IvUuPOFodDb4JIiFovAKlmyfPDandtfL20PnQ/exec"; // apps-script/ariza.gs
+var BOT_ARIZA=false; // Kuvi botida ariza kodi (agent-bot-kuvi.gs) joylangach true qilinadi; oldindan ko'rish: ?bot=1
 var $=function(i){return document.getElementById(i)};
 var NOM={sayt:"Shaxsiy sayt",pro:"O'qituvchi Pro",markaz:"Maktab yoki markaz uchun",klass:"AI master-klass"};
 $("ls").innerHTML=["Ismingiz yozilgan yopiq sahifa, havola va QR kod","Jonli viktorina, testlar va o'yinlar, sertifikat bilan","AI slayd, test va uy vazifasi, cheksiz","Guruhlaringiz natijalari, Excel uchun"].map(function(x){return '<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L19 7"/></svg></i><b>'+x+'</b></li>'}).join("");
@@ -124,6 +126,7 @@ var P=new URLSearchParams(location.search),x=P.get("x"),manba=(P.get("m")||"sayt
 // Reklamadan kelganlarga bitta taklif: O'qituvchi Pro. To'rtta tanlov faqat aloqa sahifasidan kelganda chiqadi.
 if(manba==="aloqa")$("xz").hidden=false;
 if(NOM[x]){document.querySelector('[name=xizmat][value='+x+']').checked=true;$("xz").hidden=true}
+if(BOT_ARIZA||P.get("bot")==="1"){$("botAriza").href="https://t.me/kuvonch_agent_bot?start=ariza_"+(NOM[x]?x:"pro")+"_"+manba;$("botAriza").hidden=false;$("botAriza").addEventListener("click",function(){hodisa("bot_ariza_bosildi")})}
 function hodisa(n){try{gtag("event",n,{manba:manba})}catch(e){}try{ym(113775848,"reachGoal",n)}catch(e){}}
 document.querySelectorAll(".tgl").forEach(function(a){a.addEventListener("click",function(){hodisa("telegram_bosildi")})});
 $("f").addEventListener("focusin",function(){hodisa("ariza_boshlandi")},{once:true});
@@ -131,6 +134,21 @@ function toza(i){return $(i).value.replace(/\s+/g," ").trim()}
 function telefon(s){var d=s.replace(/\D/g,"");if(d.length===9)d="998"+d;return /^998\d{9}$/.test(d)||(/^\s*\+/.test(s)&&d.length>=10&&d.length<=15&&d.indexOf("998")!==0)?"+"+d:""}
 function xato(i,t){$("e-"+i).textContent=t;$(i).setAttribute("aria-invalid",t?"true":"false");return !!t}
 function korsat(i){["f","tayyor","qol"].forEach(function(k){$(k).hidden=k!==i});if(i!=="f"){$(i).focus();$(i).scrollIntoView({block:"center"})}}
+// Sekin internet: jami 60 soniya kutadi. Javob kechiksa yoki aloqa uzilsa, o'sha ID bilan qayta yuboradi (server takror qator qo'shmaydi).
+function yubor(d){return new Promise(function(ha,yoq){
+  var c=new AbortController(),tugadi=false,soni=0,faol=0,soat=[];
+  function tugat(f){if(tugadi)return;tugadi=true;soat.forEach(clearTimeout);c.abort();f()}
+  function urin(){
+    if(tugadi||soni>=6)return;
+    soni++;faol++;
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d),signal:c.signal}).then(function(r){return r.json()}).then(function(r){tugat(r&&r.ok?ha:yoq)},function(){
+      faol--;if(tugadi)return;
+      if(soni<6)soat.push(setTimeout(urin,2000*soni));else if(!faol)tugat(yoq);
+    });
+  }
+  soat.push(setTimeout(function(){$("yub").textContent="Internet sekin, biroz kuting..."},8000),setTimeout(urin,15000),setTimeout(urin,35000),setTimeout(function(){tugat(yoq)},60000));
+  urin();
+})}
 var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 $("f").addEventListener("submit",function(e){
   e.preventDefault();
@@ -139,14 +157,12 @@ $("f").addEventListener("submit",function(e){
   if(b.length){$(b[0][0]).focus();return}
   var d={id:id,xizmat:document.querySelector("[name=xizmat]:checked").value,ism:toza("ism"),telefon:tel,fan:"",manba:manba,rozi:true,veb:$("veb").value};
   $("yub").disabled=true;$("yub").textContent="Yuborilmoqda...";
-  var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);
-  (ENDPOINT?fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d),signal:c.signal}).then(function(r){return r.json()}):Promise.reject()).then(function(r){
-    if(!r||!r.ok)throw 0;
+  yubor(d).then(function(){
     $("tIsm").textContent=d.ism;korsat("tayyor");hodisa("ariza_yuborildi");
   }).catch(function(){
     $("qMatn").textContent="Ariza: "+NOM[d.xizmat]+"\nIsm: "+d.ism+"\nTelefon: "+d.telefon;
     korsat("qol");
-  }).then(function(){clearTimeout(t);$("yub").disabled=false;$("yub").textContent="Menga qo'ng'iroq qiling"});
+  }).then(function(){$("yub").disabled=false;$("yub").textContent="Menga qo'ng'iroq qiling"});
 });
 $("nus").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText($("qMatn").textContent):Promise.reject()).then(function(){b.textContent="Nusxalandi"},function(){getSelection().selectAllChildren($("qMatn"));b.textContent="Belgilandi, endi nusxalang"})};
 $("qayt").onclick=function(e){e.preventDefault();korsat("f")};
