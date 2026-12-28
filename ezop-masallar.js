@@ -3040,5 +3040,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["U ovchi iti deb o'ylagan soyadan qo'rqdi", "U yomg'ir yog'ayotganini ko'rdi", "U o'z uyiga shoshilayotgan edi"],
     javob: 0,
     izoh: "Quyon haqiqiy xavf yo'qligini bilmay, soyani xavf deb qabul qildi. Mantiqiy xulosa: vaziyatni tekshirib ko'rmasdan qo'rqish ortiqcha harakatga olib keladi."
+  },
+  {
+    id: "ez-368", mavzu: "tejamkorlik", sarlavha: "Bir kechalik o'tin",
+    matn: "Qishda bir kambag'al dehqon o'tin tayyorlab, omborxonaga yig'ib qo'ygan edi. Sovuq kechada u butun o'tinni bir o'choqqa tashlab, katta olov yoqdi va issiqqa to'yib uxlab qoldi. Ertasi kuni ertalab sovuq yana qaytib keldi, ammo uyida yoqadigan o'tin qolmagan edi.",
+    savol: "Nega dehqon ertasi kuni uyini isita olmadi?",
+    variantlar: ["Chunki u o'tinni bir kechada to'liq yoqib yuborgan edi", "Chunki o'tin namlanib qolgan edi", "Chunki qo'shnisi unga o'tin bermadi"],
+    javob: 0,
+    izoh: "Dehqon o'tinni bir necha kunga yetadigan qilib sarflash o'rniga, bir kechada hammasini yoqib yubordi. Mantiqiy xulosa: resursni tejamay bir zumda sarflasangiz, keyingi kunga hech narsa qolmaydi."
   }
 ];
