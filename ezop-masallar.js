@@ -3056,5 +3056,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki tulki uni urgan edi", "Chunki u o'zining ko'ra olmasligini inkor qilib, maqtangan edi", "Chunki onasi unga g'azablangan edi"],
     javob: 1,
     izoh: "Kalamush o'zining ko'rmasligini yashirib, o'tkir ko'zli deb maqtandi. Haqiqat ochilganda xijolat bo'lish tabiiy. Mantiqiy xulosa: o'zimizda yo'q fazilatni maqtash, oxir-oqibat bizni fosh qiladi."
+  },
+  {
+    id: "ez-370", mavzu: "tayyorgarlik", sarlavha: "Ikki qo'ra va somon",
+    matn: "Ikki cho'pon qo'shni qo'ralarda qish uchun somon yig'ardi. Birinchisi kuz davomida har kuni ozgina somonni yopiq omborga tashidi. Ikkinchisi esa barcha somonni bir kunda yig'ib, ochiq hovlining bir chetiga to'kib qo'ydi va \"Ishim tugadi\", deb dam oldi. Kuz oxirida yomg'ir uzoq yog'di, ochiq hovlidagi somon ho'l bo'lib chirib ketdi. Qish kelganda birinchi cho'ponning qo'rasi issiq somonga to'la edi, ikkinchisi esa molini och qoldirdi.",
+    savol: "Nega ikkinchi cho'ponning qishki zaxirasi yaroqsiz bo'lib qoldi?",
+    variantlar: ["Chunki u somonni bir kunda yig'ib, ochiq joyda namlikka qoldirgan edi", "Chunki qishda somon kerak bo'lmadi", "Chunki qo'shnisi uning somonini o'g'irlagan edi"],
+    javob: 0,
+    izoh: "Ikkinchi cho'pon zaxirani bir kunda yig'ib, ochiq joyda saqladi va yomg'irda chirib ketdi. Mantiqiy xulosa: muhim narsani rejali va to'g'ri joyda saqlamasangiz, uni tayyorgarlik paytida asrab qolish mumkin emas."
   }
 ];
