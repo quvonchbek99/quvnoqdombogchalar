@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kun masalasi: Eynshteyn yo'li | Kuvonch Academy</title>
-<meta name="description" content="Har kuni bitta yangi matematika masalasi: kompas, Pifagor, tishli g'ildiraklar, nisbiylik, E = mc² va mantiqiy jumboq. Topganga 100 tanga.">
+<title>Kun masalasi: olimlar yo'li | Kuvonch Academy</title>
+<meta name="description" content="Har kuni bitta olim: Eynshteyn, al-Xorazmiy, Beruniy, Ulug'bek, Nyuton, Gauss va boshqalar. Hayoti va ishlari bo'yicha masalalarni yeching, 100 tangagacha oling.">
 <link rel="canonical" href="https://kuvonch.uz/kun-masalasi.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kuvonch Academy">
 <meta property="og:title" content="Kun masalasi: topganga 100 tanga">
-<meta property="og:description" content="Eynshteyn hayoti bo'ylab har kuni bitta yangi masala.">
+<meta property="og:description" content="Har kuni bitta olimning hayoti va ishlari bo'ylab masalalar yo'li.">
 <meta property="og:url" content="https://kuvonch.uz/kun-masalasi.html">
 <meta property="og:image" content="https://kuvonch.uz/og-image.jpg">
 <link rel="icon" href="icon-192.png">
@@ -33,7 +33,7 @@ body{margin:0;background:#0c4745;color:#fff7e8;overflow-x:hidden}
 #km button.go{background:var(--hot);color:#2a0c04}
 #km button:focus-visible,#km input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 #km .head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px}
-#km .coin{background:var(--brass);color:var(--dark);font-weight:800;border-radius:999px;padding:7px 14px;white-space:nowrap}
+#km .coin{flex:none;background:var(--brass);color:var(--dark);font-weight:800;border-radius:999px;padding:7px 14px;white-space:nowrap}
 #kmTrack{display:flex;position:relative;padding-bottom:12px}
 #kmTrack::before{content:"";position:absolute;left:7%;right:7%;top:20px;height:4px;background:var(--deep)}
 #km #kmTrack button{flex:1;position:relative;background:none;padding:0;min-height:58px;font-size:13px;font-weight:500;color:var(--soft);cursor:default}
@@ -67,36 +67,42 @@ body{margin:0;background:#0c4745;color:#fff7e8;overflow-x:hidden}
 #km .hs button{padding:6px 2px;font-size:14px}
 #km .hs button:disabled{color:var(--brass)}
 @media (prefers-reduced-motion:reduce){#km *{transition:none!important}}
+#km .kim{color:var(--soft);padding-top:4px}
+#kmTrack button span{display:block;overflow-wrap:anywhere;line-height:1.2}
+#km .ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px;padding-top:12px}
+#km .ol button{text-align:left;font-size:15px;line-height:1.25}
+#km .ol button.on{outline:2px solid var(--brass)}
+#km .ol small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+#km h3{font-size:20px;margin:28px 0 0}
 </style>
+<script src="ka-kun-olimlar.js"></script>
 </head>
 <body>
 <div id="km">
 <div class="w"><a class="home" href="index.html">← Bosh sahifa</a>
-<div class="head"><h1 id="kmTitle">Kun masalasi</h1><span class="coin" id="kmCoin">100 tanga</span></div></div>
-<nav class="w" id="kmTrack" aria-label="Hafta bekatlari"></nav>
+<div class="head"><div><p id="kmLab" style="color:var(--brass);font-weight:700">Kun olimi</p><h1 id="kmTitle"></h1><p class="kim" id="kmKim"></p></div><span class="coin" id="kmCoin">100 tanga</span></div></div>
+<nav class="w" id="kmTrack" aria-label="Bekatlar"></nav>
 <div id="kmScene"></div>
 <main class="w main">
 <p id="kmWhen"></p><h2 id="kmName"></h2><p id="kmStory"></p><p id="kmAsk"></p>
-<div id="kmPlay"></div><p id="kmMsg" role="status"></p><div id="kmWhy" hidden></div><div id="kmTools"></div>
+<div id="kmPlay"></div><p id="kmMsg" role="status"></p><div id="kmWhy" hidden></div><div id="kmTools"></div><div id="kmOl"></div>
 </main>
 </div>
 <script>
 (() => {
 "use strict";
-const $=i=>document.getElementById(i), KEY='ka.kunmasala.v1', TANGA=100, URINISH=3, KUN0=20815; // KUN0: 2026-12-28, dushanba
-const HAFTA=['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+const $=i=>document.getElementById(i), KEY='ka.kunmasala.v2', TANGA=100, URINISH=3, KUN0=20815; // KUN0: 2026-12-28, birinchi olim
 const DIR=['Shimol','Shimoli-sharq','Sharq','Janubi-sharq','Janub',"Janubi-g'arb","G'arb","Shimoli-g'arb"];
 const uz=n=>String(n).replace('.',','), cap=s=>s[0].toUpperCase()+s.slice(1), mod=(a,n)=>((a%n)+n)%n;
 const bugun=()=>Math.floor((Date.now()+5*36e5)/864e5); // Toshkent kuni
-const rng=a=>{a=Math.imul(a,2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),a|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
-const pick=(a,r)=>a[Math.floor(r()*a.length)];
+const rng=a=>{a=Math.imul(a,2654435761)>>>0;const f=()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^(a>>>15),a|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};f.n=(x,y)=>x+Math.floor(f()*(y-x+1));f.p=l=>l[Math.floor(f()*l.length)];return f};
+const pick=(a,r)=>r.p(a);
 const mix=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const svg=(bg,s)=>`<svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="230" fill="${bg}"/>${s}</svg>`;
 const gear=(z,r,f)=>{let d='';const h=5;for(let k=0;k<z;k++){const t=2*Math.PI/z;[[-.3,-h],[-.16,h],[.16,h],[.3,-h]].forEach(([a,q],j)=>{const u=(k+a)*t;d+=(k+j?'L':'M')+((r+q)*Math.cos(u)).toFixed(1)+' '+((r+q)*Math.sin(u)).toFixed(1)})}
  return `<path d="${d}Z" fill="${f}"/><circle r="${r*.72}" fill="#0b2928" opacity=".22"/><circle r="7" fill="#0b2928"/><circle cx="${r*.5}" r="5" fill="#fff7e8"/>`};
 const stars=(n,s=7)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*i*37+i*83+29)%400}" cy="${(i*i*i*11+i*59+13)%225}" r="${i%s?1.2:2.2}" fill="#fff7e8"/>`).join('');
-
 /* ---------- uchta uy jumbog'i: yagona yechimli, har safar yangi ---------- */
 const PERM=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
 const ALL=PERM.flatMap(a=>PERM.flatMap(b=>PERM.map(c=>[a,b,c]))); // [toifa][qiymat] = uy
@@ -124,137 +130,113 @@ function jumboq(r){
  const at=(k,h)=>S[k].indexOf(h);
  return {V,q,C:C.map(c=>c[1]),yech:[0,1,2].map(h=>[0,1,2].map(k=>at(k,h)+1))};
 }
-/* ---------- 7 bekat ---------- */
 const OPT=['Rang?','Kasb?','Hayvon?'];
-const LV=[
-{y:1884,when:'1884-yil, 5 yosh',name:'Sirli kompas',
- story:"Otasi kichik Albertga kompas ko'rsatadi. Strelkani ko'rinmas kuch burayotgani uni hayratga soladi.",
- gen:r=>{let v;do v=[1,2,3].map(()=>45*(1+Math.floor(r()*6)));while(mod(v[0]-v[1]+v[2],360)===0);return v},
- ask:([a,b,c])=>`Sayohatchi shimolga qarab turibdi. U o'ngga ${a}°, keyin chapga ${b}°, so'ng yana o'ngga ${c}° burildi. Strelkani u endi qarab turgan tomonga buring.`,
- ans:([a,b,c])=>mod(a-b+c,360),
- hint:()=>"O'ngga burilish qo'shiladi, chapga burilish ayriladi. To'liq aylanish 360°.",
- why:([a,b,c])=>{const s=a-b+c,m=mod(s,360);return `${a}° − ${b}° + ${c}° = ${uz(s).replace('-','−')}°${s!==m?`, bu ${m}° bilan bir xil`:''}. Yo'nalish: ${DIR[m/45].toLowerCase()}.`},
- pic:()=>svg('#b8432b',`<ellipse cx="206" cy="208" rx="108" ry="14" fill="#8f2f1d"/><circle cx="200" cy="112" r="102" fill="#c98f2c"/><path d="M200 10a102 102 0 0 1 0 204" fill="#a87420"/><circle cx="200" cy="112" r="88" fill="#fff7e8"/>${DIR.map((_,i)=>`<path d="M200 27v${i%2?10:7}" stroke="#0b2928" stroke-width="3" transform="rotate(${i*45} 200 112)"/>`).join('')}<g fill="#0b2928" font-size="17" text-anchor="middle"><text x="200" y="54">Sh</text><text x="259" y="118">Sq</text><text x="200" y="186">J</text><text x="141" y="118">G'</text></g><g id="needle" style="transform-origin:200px 112px;transition:transform .35s"><path d="M200 60l11 52h-22z" fill="#e0452a"/><path d="M200 164l11-52h-22z" fill="#0c4745"/></g><circle cx="200" cy="112" r="8" fill="#efb84a"/>`)},
-{y:1891,when:'1891-yil, 12 yosh',name:'Geometriya kitobi',
- story:"12 yoshida qo'liga geometriya kitobi tushadi. U kitobni keyinchalik \"muqaddas\" deb eslaydi.",
- gen:r=>{const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[12,35,37],[9,40,41]],r),k=2+Math.floor(r()*4);return t.map(x=>x*k)},
- ask:([a,b])=>`To'g'ri burchakli uchburchakning katetlari ${a} va ${b}. Gipotenuzani toping.`,
- ans:v=>v[2],hint:()=>'Pifagor teoremasi: c² = a² + b².',
- why:([a,b,c])=>`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}, demak c = ${c}.`,
- pic:([a,b,c],ok)=>{const k=Math.min(190/b,135/a),x=200-b*k/2,y=192,w=b*k,h=a*k;return svg('#efb84a',`<path d="M20 214L36 14q82-10 164 8 82-18 164-8l16 200q-90-12-180 4-90-16-180-4z" fill="#0b2928" opacity=".25"/><path d="M28 208L42 12q80-10 158 8v196q-86-16-172-8zM372 208L358 12q-80-10-158 8v196q86-16 172-8z" fill="#fff7e8"/><path d="M200 20v196" stroke="#d8c9a5" stroke-width="3"/><path d="M${x} ${y}V${y-h}L${x+w} ${y}z" fill="#ff6a45" stroke="#0b2928" stroke-width="3" stroke-linejoin="round"/><path d="M${x} ${y-14}h14v14" fill="none" stroke="#0b2928" stroke-width="2.5"/><g fill="#0b2928" font-size="19" text-anchor="middle"><text x="${x-18}" y="${y-h/2+6}">${a}</text><text x="${x+w/2}" y="${y+19}">${b}</text><text x="${x+w/2+20}" y="${y-h/2-12}">${ok?c:'?'}</text></g>`)}},
-{y:1902,when:'1902-yil, 23 yosh',name:'Patent idorasi',
- story:"O'qituvchilik ishi topilmaydi. Eynshteyn Bern shahridagi patent idorasida ixtirolarni tekshira boshlaydi.",
- gen:r=>{const [a,b]=pick([[24,36],[20,50],[18,30],[16,40],[28,42],[24,40],[18,48],[20,32]],r),g=gcd(a,b),k=2+Math.floor(r()*7);return[a,b,b/g*k,a/g*k]},
- ask:([a,b,n])=>`Stolingizga mexanizm chizmasi keldi. ${a} tishli g'ildirak ${n} marta aylansa, unga ulangan ${b} tishli g'ildirak necha marta aylanadi?`,
- ans:v=>v[3],hint:()=>"Ikkala g'ildirakdan o'tgan tishlar soni teng.",
- why:([a,b,n,q])=>`O'tgan tishlar: ${a} · ${n} = ${a*n}. Ikkinchi g'ildirak: ${a*n} : ${b} = ${q} marta.`,
- pic:([a,b])=>{const m=1.75,r=a*m,q=b*m,x=200-q;return svg('#d9e3d6',`<path d="M0 206h400v24H0z" fill="#7b4a2b"/><path d="M34 8h332v200H34z" fill="#fff7e8"/><path d="${Array.from({length:12},(_,i)=>`M${34+i*30} 8v198`).join('')}${Array.from({length:7},(_,i)=>`M34 ${8+i*30}h332`).join('')}" stroke="#cfdcd2"/><g transform="translate(${x} 104)"><g id="g1">${gear(a,r,'#ff6a45')}</g></g><g transform="translate(${x+r+q} 104)"><g id="g2" transform="rotate(${180/b})">${gear(b,q,'#c98f2c')}</g></g><g fill="#0b2928" font-size="16" text-anchor="middle"><text x="${x}" y="${104+r+24}">${a} tish</text><text x="${Math.min(330,x+r+q+q*.9)}" y="28">${b} tish</text></g>`)}},
-{y:1905,when:'1905-yil, 26 yosh',name:'Sekinlashgan vaqt',
- story:"\"Mo'jizalar yili\". Maxsus nisbiylik nazariyasiga ko'ra, juda tez uchayotgan kemada vaqt Yerdagidan sekinroq o'tadi.",
- gen:r=>{const k=1+Math.floor(r()*9);return r()<.5?[.6,.8,4*k,5*k]:[.8,.6,3*k,5*k]},
- ask:([v,,t])=>`Kema yorug'lik tezligining ${uz(v)} qismi bilan uchmoqda. Kemada ${t} yil o'tdi. Yerda necha yil o'tadi? Yerdagi vaqt = kemadagi vaqt : √(1 − v²).`,
- ans:v=>v[3],hint:([v])=>`Avval v² ni toping: ${uz(v)} · ${uz(v)}. Keyin uni 1 dan ayirib, ildiz chiqaring.`,
- why:([v,q,t,T])=>`√(1 − ${uz(v)}²) = √${uz(+(1-v*v).toFixed(2))} = ${uz(q)}. ${t} : ${uz(q)} = ${T} yil.`,
- pic:([,,t,T],ok)=>svg('#0b2928',`${stars(46)}<circle cx="54" cy="246" r="112" fill="#2c8f8a"/><path d="M-8 160q46-24 74 4t60 14l-14 70H-10z" fill="#7fb77e"/><g transform="rotate(-10 250 100)"><path d="M150 100L40 84v32z" fill="#ff6a45"/><path d="M155 100L84 92v16z" fill="#efb84a"/><path d="M150 66l-28-26h48l40 26zM150 134l-28 26h48l40-26z" fill="#c23f22"/><path d="M146 66h110q62 4 92 34-30 30-92 34H146z" fill="#fff7e8"/><path d="M146 100h202q-30 30-92 34H146z" fill="#c5dcd3"/><circle cx="268" cy="98" r="19" fill="#0c4745" stroke="#efb84a" stroke-width="5"/></g><g fill="#fff7e8" font-size="18" text-anchor="middle"><text x="292" y="190">Kemada: ${t} yil</text><text x="76" y="212">Yerda: ${ok?T:'?'} yil</text></g>`)},
-{y:1905,when:'1905-yil, 26 yosh',name:'E = mc²',
- story:"O'sha yilning o'zida u massa va energiya bir narsaning ikki ko'rinishi ekanini ko'rsatadi.",
- gen:r=>{const [m,p,k]=pick([['1 milligramm','10⁻⁶',-6],['10 milligramm','10⁻⁵',-5],['100 milligramm','10⁻⁴',-4],['1 gramm','10⁻³',-3],['10 gramm','10⁻²',-2],['100 gramm','10⁻¹',-1],['10 kilogramm','10¹',1]],r);return[m,p,16+k]},
- ask:([m])=>`${m} modda butunlay energiyaga aylansa, E = 9 · 10ⁿ joul bo'ladi. n nechaga teng? (c = 3 · 10⁸ m/s)`,
- ans:v=>v[2],hint:()=>`Massani kilogrammda, 10 ning darajasi qilib yozing. Keyin c² ni hisoblang.`,
- why:([,p,n])=>`c² = (3 · 10⁸)² = 9 · 10¹⁶. E = ${p} · 9 · 10¹⁶ = 9 · 10ⁿ, bunda n = ${n}.`,
- pic:([m])=>svg('#ff6a45',`${Array.from({length:18},(_,i)=>`<path d="M200 112L-60 90v44z" fill="#efb84a" transform="rotate(${i*20} 200 112)"/>`).join('')}<circle cx="200" cy="112" r="80" fill="#fff7e8"/><path d="M168 146l6-56h52l6 56z" fill="#c98f2c"/><path d="M200 90h26l6 56h-32z" fill="#a87420"/><path d="M186 90v-9a14 14 0 0 1 28 0v9" fill="none" stroke="#a87420" stroke-width="7"/><text x="200" y="174" fill="#0b2928" font-size="16" text-anchor="middle">${m}</text>`)},
-{y:1919,when:'1919-yil, 40 yosh',name:'Quyosh tutilishi',
- story:"29-may kuni olimlar tutilish paytida yulduz nuri Quyosh yonida egilishini o'lchaydi. Umumiy nisbiylik nazariyasi tasdiqlanadi.",
- gen:r=>{const n=pick([2,4,5,7,10,14,20,25,35,50],r);return[uz(+(1.75/n).toFixed(4)),n]},
- ask:([d])=>`Quyosh chetidan o'tgan nur 1,75″ (yoy sekundi) ga egiladi. Quyosh markazigacha masofa necha marta ortsa, egilish shuncha marta kamayadi. Nur ${d}″ ga egilgan bo'lsa, u markazdan necha Quyosh radiusi uzoqda o'tgan?`,
- ans:v=>v[1],hint:([d])=>`Masofa = 1,75 : ${d}.`,
- why:([d,n])=>`1,75 : ${d} = ${n}. Nur markazdan ${n} Quyosh radiusi masofasida o'tgan.`,
- pic:()=>svg('#123f4a',`${stars(34)}${Array.from({length:14},(_,i)=>`<path d="M200 128q${i%2?14:20}-60 0-${i%2?88:112}q-${i%2?14:20} ${i%2?28:52} 0 ${i%2?88:112}" fill="#fff7e8" opacity=".5" transform="rotate(${i*25.7} 200 128)"/>`).join('')}<circle cx="200" cy="128" r="58" fill="#efb84a"/><circle cx="200" cy="128" r="54" fill="#07302f"/><path d="M14 46Q200 8 390 46" fill="none" stroke="#ff6a45" stroke-width="4"/><circle cx="14" cy="46" r="8" fill="#fff7e8"/><text x="10" y="74" fill="#fff7e8" font-size="15">Yulduz</text><text x="388" y="70" fill="#fff7e8" font-size="15" text-anchor="end">Yerga</text>`)},
-{y:1933,when:'1933-yildan, Prinston',name:"Uchta uy jumbog'i",riddle:1,
- story:"Eynshteyn AQShga ko'chadi va umrining oxirigacha Prinstonda ishlaydi. Mashhur \"Eynshteyn jumbog'i\" unga nisbat beriladi, lekin uni aynan u tuzganiga dalil yo'q. Bu uning kichik nusxasi.",
- gen:jumboq,ask:v=>`${cap(v.V[2][v.q])}ni kim boqadi? Uylar chapdan o'ngga 1, 2, 3. Kataklarni bosib, uchala uyni to'ldiring.`,
- hint:v=>{const h=0;return `1-uyning rangi: ${v.V[0][v.yech[h][0]-1]}.`},
- why:v=>{const h=v.yech.findIndex(x=>x[2]-1===v.q);return `${cap(v.V[2][v.q])}ni ${v.V[1][v.yech[h][1]-1]} boqadi. `+v.yech.map((x,i)=>`${i+1}-uy: ${x.map((o,k)=>v.V[k][o-1]).join(', ')}.`).join(' ')},
- pic:v=>svg('#f3b69a',`<circle cx="330" cy="50" r="28" fill="#fff7e8"/><path d="M0 168q100-60 210-22t190-16v100H0z" fill="#c9765a"/><path d="M0 200h400v30H0z" fill="#0c4745"/>${[0,1,2].map(i=>{const o=st.grid[i][0];return `<g transform="translate(${26+i*122} 0)"><path d="M0 106h104v98H0z" fill="${o?RANG[v.V[0][o-1]]:'#8fa5a0'}"/><path d="M72 106h32v98H72z" fill="#0b2928" opacity=".2"/><path d="M-10 110L52 52l62 58z" fill="#0b2928"/><path d="M14 126h26v26H14zM64 126h26v26H64z" fill="#fff0b8"/><path d="M40 204v-40h24v40z" fill="#0b2928"/><text x="52" y="98" fill="#fff7e8" font-size="20" text-anchor="middle">${i+1}</text></g>`}).join('')}`)}
-];
+const riddlePic=v=>svg('#f3b69a',`<circle cx="330" cy="50" r="28" fill="#fff7e8"/><path d="M0 168q100-60 210-22t190-16v100H0z" fill="#c9765a"/><path d="M0 200h400v30H0z" fill="#0c4745"/>${[0,1,2].map(i=>{const o=C().grid[i][0];return `<g transform="translate(${26+i*122} 0)"><path d="M0 106h104v98H0z" fill="${o?RANG[v.V[0][o-1]]:'#8fa5a0'}"/><path d="M72 106h32v98H72z" fill="#0b2928" opacity=".2"/><path d="M-10 110L52 52l62 58z" fill="#0b2928"/><path d="M14 126h26v26H14zM64 126h26v26H64z" fill="#fff0b8"/><path d="M40 204v-40h24v40z" fill="#0b2928"/><text x="52" y="98" fill="#fff7e8" font-size="20" text-anchor="middle">${i+1}</text></g>`}).join('')}`);
+const OL=window.KUN_OLIMLAR({uz,svg,gear,stars,mod,gcd,DIR,cap,jumboq,riddlePic});
 /* ---------- holat ---------- */
-const g0=()=>[[0,0,0],[0,0,0],[0,0,0]];
-const yangi=(lv,seed)=>({lv,seed,miss:0,ok:false,fail:false,paid:false,ang:0,grid:g0(),txt:''});
-const lvOf=d=>mod(d-KUN0,7);
-let db={},day=bugun(),mashq=false,st,V,raf=0;
+const bek=()=>({miss:0,ok:false,fail:false,ang:0,grid:[[0,0,0],[0,0,0],[0,0,0]],txt:''});
+const yangi=(sc,seed)=>({sc,seed,i:0,s:OL[sc].b.map(bek),paid:0,bor:false});
+const olimOf=d=>mod(d-KUN0,OL.length);
+let db={},day=bugun(),mashq=false,st,V,raf=0,band=false;
 try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 if(!db.kun||typeof db.kun!=='object')db.kun={};
-const save=()=>{if(mashq)return;db.kun[day]=st;for(const k of Object.keys(db.kun))if(+k<day-14)delete db.kun[k];try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
-const L=()=>LV[st.lv], end=()=>st.ok||st.fail;
+const save=()=>{if(mashq)return;db.kun[day]=st;for(const k of Object.keys(db.kun))if(+k<day-3)delete db.kun[k];try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const O=()=>OL[st.sc], L=()=>O().b[st.i], C=()=>st.s[st.i], end=x=>x.ok||x.fail, hammasi=()=>st.s.every(end), topdi=()=>st.s.filter(x=>x.ok).length;
+const ball=()=>Math.round(TANGA*topdi()/st.s.length);
+const jav=()=>V[V.length-1];
 const acc=()=>{try{return window.kaAccount&&window.kaAccount.me()}catch(e){return null}};
 function say(t,bad){$('kmMsg').textContent=t;$('kmMsg').className=bad?'bad':''}
-function kunlik(){day=bugun();mashq=false;st=db.kun[day]||yangi(lvOf(day),day);V=L().gen(rng(st.seed));say('');draw()}
-function bekat(i){mashq=true;st=yangi(i,1e6+Math.floor(Math.random()*1e8));V=L().gen(rng(st.seed));say('');draw()}
-/* 100 tanga: har akkauntga kuniga bir marta, faqat o'zi topganga */
-function tanga(){
- if(mashq||!st.ok||st.paid)return;
+function bekat(i){st.i=i;V=L().gen(rng(st.seed*16+i));say('');save();draw()}
+function kunlik(){day=bugun();mashq=false;const k=db.kun[day],sc=olimOf(day);st=k&&k.sc===sc&&Array.isArray(k.s)&&k.s.length===OL[sc].b.length?k:yangi(sc,day);bekat(st.i)}
+function mashqqa(sc){mashq=true;st=yangi(sc,1e6+Math.floor(Math.random()*1e7));bekat(0)}
+/* Tanga: kun yo'li tugaganda bir marta, topilgan bekatlar ulushiga ko'ra. Bulutdagi akkauntda kunni server ham tekshiradi (kunmasala/{uid}). */
+async function tanga(){
+ if(mashq||band||!hammasi()||st.paid||st.bor||!ball())return;
  const u=acc();if(!u)return;
- const k='kunmasala:'+day;u.done=u.done||{};
- if(u.done[k]){st.paid=true;save();return}
- u.done[k]=1;
- if(window.kaAccount.addCoins(TANGA,'Kun masalasi: '+L().name)){st.paid=true;save()}else delete u.done[k];
+ const d=day,s=st,n=ball(),k='kunmasala:'+d;u.done=u.done||{};
+ if(u.done[k]){s.bor=true;save();return draw()}
+ band=true;
+ let j='yoq';
+ if(u.cloud)try{const K=await Promise.race([window.kaAccount.cloud(),new Promise(r=>setTimeout(r,9000))]);j=!K?'xato':K.kunMasala?await Promise.race([K.kunMasala(),new Promise(r=>setTimeout(()=>r('xato'),9000))]):'yoq'}catch(e){j='xato'}
+ band=false;
+ const me=acc();
+ if(j==='xato'||!me||me.cloud!==u.cloud)s.xato=true;
+ else{s.xato=false;me.done=me.done||{};
+  if(j==='bor'){me.done[k]=1;s.bor=true}
+  else{me.done[k]=1;if(window.kaAccount.addCoins(n,'Kun masalasi: '+OL[s.sc].nom))s.paid=n;else delete me.done[k]}}
+ if(s===st){save();draw()}
 }
 function pic(){
- cancelAnimationFrame(raf);$('kmScene').innerHTML=L().pic(V,end());
- if($('needle'))$('needle').style.transform=`rotate(${st.ang}deg)`;
- if(st.lv===2&&end()&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const [a,b]=V,t0=performance.now();const f=t=>{if(!$('g1'))return;const r=(t-t0)*.04;$('g1').setAttribute('transform',`rotate(${r})`);$('g2').setAttribute('transform',`rotate(${180/b-r*a/b})`);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+ cancelAnimationFrame(raf);$('kmScene').innerHTML=L().pic(V,end(C()));
+ if($('needle'))$('needle').style.transform=`rotate(${C().ang}deg)`;
+ if(L().tur==='tish'&&end(C())&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const [a,b]=V,t0=performance.now();const f=t=>{if(!$('g1'))return;const r=(t-t0)*.04;$('g1').setAttribute('transform',`rotate(${r})`);$('g2').setAttribute('transform',`rotate(${180/b-r*a/b})`);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+}
+function yakun(){
+ const n=st.s.length,t=topdi(),u=acc(),er=OL[olimOf(day+1)];
+ let h=`<p class="pay">Yo'l tugadi: ${n} tadan ${t} tasi topildi.</p>`;
+ if(mashq)return h;
+ if(!t)h+='<p>Bugun tanga berilmadi.</p>';
+ else if(st.paid)h+=`<p>${st.paid} tanga hisobingizga qo'shildi.</p>`;
+ else if(st.bor)h+='<p>Bugungi tanga bu akkauntga avval berilgan.</p>';
+ else if(!u)h+=`<p>${ball()} tangani olish uchun akkauntga kiring.</p>`;
+ else if(st.xato)h+=`<p>Internetga ulanib bo'lmadi, tanga hali qo'shilmadi.</p>`;
+ return h+`<p>Ertaga: ${er.nom}, ${er.kim}.</p>`;
 }
 function draw(){
- const l=L(),e=end(),mon=day-lvOf(day);
- $('kmTitle').textContent=mashq?"Eynshteyn yo'li":'Kun masalasi';
- $('kmCoin').textContent=mashq?'Mashq':st.paid?'Olindi: 100 tanga':'100 tanga';
- $('kmTrack').className='w'+(mashq?' free':'');
- $('kmTrack').innerHTML=LV.map((x,i)=>{const d=db.kun[mon+i];return `<button type="button" ${mashq?`data-go="${i}"`:'disabled'} class="${!mashq&&d&&d.ok?'done ':''}${i===st.lv?'on':''}" aria-label="${mashq?x.name:HAFTA[i]}"><i></i>${mashq?x.y:HAFTA[i]}</button>`}).join('');
- $('kmWhen').textContent=l.when;$('kmName').textContent=l.name;$('kmStory').textContent=l.story;$('kmAsk').textContent=l.ask(V);
+ const l=L(),c=C(),e=end(c),fin=hammasi();
+ $('kmLab').textContent=mashq?'Mashq':'Kun olimi';$('kmTitle').textContent=O().nom;$('kmKim').textContent=`${O().yil}, ${O().kim}`;
+ $('kmCoin').textContent=mashq?'Tangasiz':st.paid?`+${st.paid} tanga`:`${TANGA} tanga`;
+ $('kmTrack').className='w free';
+ $('kmTrack').innerHTML=O().b.map((x,i)=>`<button type="button" data-go="${i}" class="${st.s[i].ok?'done ':''}${i===st.i?'on':''}" aria-label="${i+1}-bekat: ${x.name}${st.s[i].ok?', topildi':''}" ${i===st.i?'aria-current="step"':''}><i></i><span>${/\d/.test(x.y)?x.y.replace('taxm. ','~').replace('mil. avv. ','−'):i+1}</span></button>`).join('');
+ $('kmWhen').textContent=/\d$/.test(l.y)?l.y+'-yil':l.y;$('kmName').textContent=l.name;$('kmStory').textContent=l.story;$('kmAsk').textContent=l.ask(V);
  pic();
  const go='<button type="button" class="go" data-do="check">Tekshirish</button>';
- $('kmPlay').innerHTML=l.riddle?`<ol>${V.C.map(c=>`<li>${c}</li>`).join('')}</ol><div class="hs">${st.grid.map((h,i)=>`<div>${i+1}-uy${h.map((o,k)=>`<button type="button" id="kc${i}${k}" data-cell="${i}${k}" ${e?'disabled':''}>${o?cap(V.V[k][o-1]):OPT[k]}</button>`).join('')}</div>`).join('')}</div>${e?'':go}`
- :e?'':st.lv===0?`<div class="row"><button type="button" data-turn="-45" aria-label="Chapga 45 gradus">↺ 45°</button><button type="button" data-turn="45" aria-label="O'ngga 45 gradus">↻ 45°</button>${go}</div>`
+ $('kmPlay').innerHTML=l.tur==='uylar'?`<ol>${V.C.map(q=>`<li>${q}</li>`).join('')}</ol><div class="hs">${c.grid.map((h,i)=>`<div>${i+1}-uy${h.map((o,k)=>`<button type="button" id="kc${i}${k}" data-cell="${i}${k}" ${e?'disabled':''}>${o?cap(V.V[k][o-1]):OPT[k]}</button>`).join('')}</div>`).join('')}</div>${e?'':go}`
+ :e?'':l.tur==='kompas'?`<div class="row"><button type="button" data-turn="-45" aria-label="Chapga 45 gradus">↺ 45°</button><button type="button" data-turn="45" aria-label="O'ngga 45 gradus">↻ 45°</button>${go}</div>`
  :`<form class="row" id="kmF"><input id="kmAns" inputmode="decimal" autocomplete="off" aria-label="Javob" placeholder="Javob"><button class="go">Tekshirish</button></form>`;
- if($('kmAns'))$('kmAns').value=st.txt;
+ if($('kmAns'))$('kmAns').value=c.txt;
  $('kmWhy').hidden=!e;
  if(e){
-  const u=acc();
-  const pay=mashq?'':st.ok?(st.paid?'<p class="pay">100 tanga hisobingizga qo\'shildi.</p>':u?'':'<p class="pay">100 tangani olish uchun akkauntga kiring.</p>'):'<p class="pay">Bugun tanga berilmadi. Ertaga yangi masala chiqadi.</p>';
-  $('kmWhy').innerHTML=`<b>${st.ok?"To'g'ri!":"Yechim"}</b>${l.why(V)}${pay}<div class="row">${!mashq&&st.ok&&!st.paid&&!u?'<button type="button" class="go" data-do="kir">Kirish va tangani olish</button>':''}${mashq?'<button type="button" class="go" data-do="next">Keyingi bekat</button><button type="button" class="alt" data-do="yana">Yangi sonlar</button>':`<button type="button" class="alt" data-do="mashq">Mashq qilish: 7 ta bekat</button>`}</div>`;
+  let b='';
+  if(!fin)b='<button type="button" class="go" data-do="next">Keyingi bekat</button>';
+  else if(mashq)b='<button type="button" class="go" data-do="yana">Yangi sonlar bilan</button>';
+  else if(ball()&&!st.paid&&!st.bor){if(!acc())b='<button type="button" class="go" data-do="kir">Kirish va tangani olish</button>';else if(st.xato)b='<button type="button" class="go" data-do="qayta">Qayta urinish</button>'}
+  $('kmWhy').innerHTML=`<b>${c.ok?"To'g'ri!":"Yechim"}</b>${l.why(V)}${fin?yakun():''}${b?`<div class="row">${b}</div>`:''}`;
  }
- $('kmTools').innerHTML=(e?'':`<button type="button" class="lnk" data-do="hint">Maslahat</button>`)+
-  (mashq?`${e?'':' &nbsp; '}<button type="button" class="lnk" data-do="kun">Kun masalasiga qaytish</button>`:e?'<p class="note">Keyingi masala Toshkent vaqti bilan 00:00 da chiqadi.</p>':`<p class="note">Qolgan urinish: ${URINISH-st.miss}. Topganga 100 tanga, kuniga bir marta.${acc()||!window.kaAccount?'':' Tanga hisobingizga tushishi uchun akkauntga kiring.'}</p>`);
+ $('kmTools').innerHTML=e?'':`<button type="button" class="lnk" data-do="hint">Maslahat</button>`+(mashq?'':`<p class="note">Bu bekatda qolgan urinish: ${URINISH-c.miss}. Hamma bekatni topganga ${TANGA} tanga, qisman topganga ulushiga qarab beriladi.</p>`);
+ $('kmOl').innerHTML=mashq||fin?`<h3>Olimlar bilan mashq</h3>${mashq?'<button type="button" class="lnk" data-do="kun">Kun olimiga qaytish</button>':'<p class="note">Istalgan olimni tanlang. Sonlar har safar yangi, tanga berilmaydi.</p>'}<div class="ol">${OL.map((o,i)=>`<button type="button" data-ol="${i}" class="${mashq&&i===st.sc?'on':''}">${o.nom}<small>${o.yil}</small></button>`).join('')}</div>`:'';
 }
 function check(){
- if(!mashq&&day!==bugun()){kunlik();return say('Yangi kun boshlandi, masala yangilandi.')}
- if(end())return;
+ if(!mashq&&day!==bugun()){kunlik();return say('Yangi kun boshlandi, olim almashdi.')}
+ const c=C(),l=L();if(end(c))return;
  let good;
- if(L().riddle){if(st.grid.flat().includes(0))return say("Avval hamma kataklarni to'ldiring.",1);good=JSON.stringify(st.grid)===JSON.stringify(V.yech)}
- else if(st.lv===0)good=mod(st.ang,360)===L().ans(V);
- else{const t=st.txt.trim().replace(',','.');if(!/^-?\d+(\.\d+)?$/.test(t))return say('Javobni son bilan yozing.',1);good=Math.abs(+t-L().ans(V))<1e-6}
- if(good){st.ok=true;save();tanga();say('')}
- else{st.miss++;
-  if(!mashq&&st.miss>=URINISH){st.fail=true;if(L().riddle)st.grid=V.yech.map(x=>x.slice());if(st.lv===0)st.ang=L().ans(V);say("Uchala urinish tugadi.",1)}
-  else say(L().riddle?"Bir yoki bir nechta shart buzilgan. Shartlarni qayta o'qing.":"Hali emas. Yana o'ylab ko'ring yoki maslahat oling.",1);
-  save()}
- draw();if(end())$('kmWhy').scrollIntoView({block:'nearest'});
+ if(l.tur==='uylar'){if(c.grid.flat().includes(0))return say("Avval hamma kataklarni to'ldiring.",1);good=JSON.stringify(c.grid)===JSON.stringify(V.yech)}
+ else if(l.tur==='kompas')good=mod(c.ang,360)===jav();
+ else{const t=c.txt.replace(/\s/g,'').replace(',','.');if(!/^-?\d+(\.\d+)?$/.test(t))return say('Javobni son bilan yozing.',1);good=Math.abs(+t-jav())<1e-6}
+ say('');
+ if(good)c.ok=true;
+ else{c.miss++;
+  if(!mashq&&c.miss>=URINISH){c.fail=true;if(l.tur==='uylar')c.grid=V.yech.map(x=>x.slice());if(l.tur==='kompas')c.ang=jav();say('Uchala urinish tugadi.',1)}
+  else say(l.tur==='uylar'?"Bir yoki bir nechta shart buzilgan. Shartlarni qayta o'qing.":"Hali emas. Yana o'ylab ko'ring yoki maslahat oling.",1)}
+ save();draw();tanga();if(end(c))$('kmWhy').scrollIntoView({block:'nearest'});
 }
 const top0=()=>window.scrollTo(0,0);
-const ACT={check,hint:()=>say(L().hint(V)),kir:()=>window.kaAccount&&window.kaAccount.open(),mashq:()=>{bekat(0);top0()},kun:()=>{kunlik();top0()},next:()=>{bekat((st.lv+1)%7);top0()},yana:()=>{bekat(st.lv);top0()}};
+const ACT={check,hint:()=>say(L().hint(V)),kir:()=>window.kaAccount&&window.kaAccount.open(),qayta:tanga,kun:()=>{kunlik();top0()},
+ next:()=>{const n=st.s.length;for(let k=1;k<=n;k++)if(!end(st.s[(st.i+k)%n])){bekat((st.i+k)%n);break}top0()},yana:()=>{mashqqa(st.sc);top0()}};
 const km=$('km');
 km.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go)bekat(+d.go);
- else if(d.turn){st.ang+=+d.turn;$('needle').style.transform=`rotate(${st.ang}deg)`;const a=mod(st.ang,360);say(`${a}°, ${DIR[a/45].toLowerCase()}`);save()}
- else if(d.cell){const i=+d.cell[0],k=+d.cell[1];st.grid[i][k]=(st.grid[i][k]+1)%4;say('');save();draw();$('kc'+d.cell).focus({preventScroll:true})}
+ else if(d.ol){mashqqa(+d.ol);top0()}
+ else if(d.turn){C().ang+=+d.turn;$('needle').style.transform=`rotate(${C().ang}deg)`;const a=mod(C().ang,360);say(`${a}°, ${DIR[a/45].toLowerCase()}`);save()}
+ else if(d.cell){const i=+d.cell[0],k=+d.cell[1];C().grid[i][k]=(C().grid[i][k]+1)%4;say('');save();draw();$('kc'+d.cell).focus({preventScroll:true})}
  else if(d.do)ACT[d.do]()});
 km.addEventListener('submit',e=>{e.preventDefault();check()});
-km.addEventListener('input',e=>{if(e.target.id==='kmAns'){st.txt=e.target.value;save()}});
-window.addEventListener('ka-acc',()=>{if(!mashq&&st.ok&&!st.paid&&acc()){tanga();draw()}else if(!mashq&&!$('kmAns')?.matches(':focus'))draw()});
+km.addEventListener('input',e=>{if(e.target.id==='kmAns'){C().txt=e.target.value;save()}});
+const akk=()=>{if(!mashq&&hammasi()){draw();tanga()}};
+window.addEventListener('ka-acc',akk);window.addEventListener('load',akk);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!mashq&&day!==bugun())kunlik()});
-window.__km={LV,rng,ALL,jumboq,st:()=>st,V:()=>V};
+window.__km={OL,rng,st:()=>st,V:()=>V};
 kunlik();
-window.addEventListener('load',()=>{if(!mashq&&st.ok&&!st.paid&&acc()){tanga();draw()}});
 })();
 </script>
 <script src="akkount.js"></script>

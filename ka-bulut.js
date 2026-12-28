@@ -304,6 +304,15 @@
         await c.F.setDoc(c.F.doc(c.db, "sozlama", u.uid), { mavzu: String(o.mavzu || "q").slice(0, 8), bezak: String(o.bezak || "oy").slice(0, 8), at: c.F.serverTimestamp() });
         return true; } catch (e) { return false; }
     },
+    // Kun masalasi tangasi: kunmasala/{uid} — Toshkent kuniga bir marta. "ok" — olindi, "bor" — bugun olingan,
+    // "yoq" — qoida hali qo'yilmagan yoki bulutga kirilmagan (sayt qurilmadagi belgi bilan ishlaydi), "xato" — internet yo'q.
+    kunMasala: async function () {
+      try { var c = await load(); await c.auth.authStateReady(); var u = c.auth.currentUser; if (!u) return "yoq";
+        var ref = c.F.doc(c.db, "kunmasala", u.uid);
+        try { await c.F.getDoc(ref); } catch (e) { return denied(e) ? "yoq" : "xato"; }
+        try { await c.F.setDoc(ref, { at: c.F.serverTimestamp() }); return "ok"; } catch (e) { return denied(e) ? "bor" : "xato"; }
+      } catch (e) { return "xato"; }
+    },
     // Daraja daraxti natijalari: daraja/{uid} — faqat egasi. qosh(eskiMatn) birlashtirilgan matnni qaytaradi; bitta tranzaksiyada,
     // shuning uchun ikki qurilma bir vaqtda yozsa ham natija yo'qolmaydi. Internet bo'lmasa yoki yozilmasa — null.
     darajaSinx: async function (qosh) {

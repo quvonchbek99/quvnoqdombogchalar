@@ -161,6 +161,15 @@ service cloud.firestore {
         && request.resource.data.at == request.time;
     }
 
+    // Kun masalasi tangasi: Toshkent kuniga bir marta olinadi, vaqt serverniki (2026-12-28)
+    match /kunmasala/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time
+        && (resource == null || tday(resource.data.at) < tday(request.time));
+    }
+
     // Reyting uchun ochiq nusxa: faqat ism, guruh, avatar va tanga. Qiymatlar users/{uid} dagi bilan aynan teng bo'lishi shart.
     match /reyting/{uid} {
       allow read: if signedIn();
