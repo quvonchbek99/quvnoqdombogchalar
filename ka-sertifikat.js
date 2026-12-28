@@ -115,6 +115,16 @@
     ctx.restore();
   }
 
+  // Logo belgisi: qo'llarini ko'targan π-odam (logo/belgi.svg bilan bir xil shakl, 100×100 to'r)
+  function belgi(ctx, x, y, m, color, dot) {
+    ctx.save(); ctx.translate(x - 50 * m, y - 49 * m); ctx.scale(m, m);
+    ctx.strokeStyle = color; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(12, 32); ctx.quadraticCurveTo(50, 60, 88, 32);
+    ctx.moveTo(37, 48); ctx.lineTo(37, 86);
+    ctx.moveTo(63, 48); ctx.lineTo(63, 72); ctx.quadraticCurveTo(63, 86, 77, 85); ctx.stroke();
+    ctx.fillStyle = dot; ctx.beginPath(); ctx.arc(50, 20, 11, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
   function canvas(d, W) {
     W = W || 1754; var Hh = Math.round(W / 1.4142), k = W / 1754, P = palette(d);
     var c = document.createElement("canvas"); c.width = W; c.height = Hh;
@@ -148,7 +158,7 @@
     ctx.strokeStyle = P.bw ? INK : "#fff3c4"; ctx.lineWidth = 1.2 * k; ctx.beginPath(); ctx.arc(cx, ey, 47 * k, 0, Math.PI * 2); ctx.stroke();
     ctx.strokeStyle = P.bw ? INK : P.gold;
     for (var i = 0; i < 24; i++) { var an = i * Math.PI / 12; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * 60 * k, ey + Math.sin(an) * 60 * k); ctx.lineTo(cx + Math.cos(an) * 68 * k, ey + Math.sin(an) * 68 * k); ctx.stroke(); }
-    ctx.fillStyle = P.bw ? INK : "#fff"; ctx.font = "bold " + Math.round(66 * k) + "px " + SERIF; ctx.fillText("π", cx, ey + 22 * k);
+    belgi(ctx, cx, ey, 0.68 * k, P.bw ? INK : "#fff", P.bw ? INK : "#ffd45e");
     ctx.fillStyle = P.accent; ctx.font = "bold " + Math.round(25 * k) + "px " + SANS; spaced(ctx, "KUVONCH ACADEMY", cx, 272 * k, 9 * k);
     // sarlavha
     ctx.font = "bold " + Math.round(104 * k) + "px " + SERIF;
