@@ -1,0 +1,21 @@
+# kuvonch.uz avto-post serveri. Bu yerda KALIT YO'Q: kalitlar Cloudflare'da Worker Secret'larida turadi.
+name = "avto-post"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+keep_vars = true
+workers_dev = true
+
+[vars]
+# Serverning ochiq manzili: tarmoqlar videoni shu yerdan oladi. Domen ulansa, shuni almashtiring.
+MANZIL = "https://avto-post.quvonchmash12.workers.dev"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Holat, sozlama va yangilanadigan tokenlar. id birinchi joylashda o'zi yaratiladi.
+[[kv_namespaces]]
+binding = "KV"
+
+[triggers]
+crons = ["*/10 * * * *"]
