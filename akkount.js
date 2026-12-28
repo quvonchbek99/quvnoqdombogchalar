@@ -387,7 +387,7 @@
   .acc-brand{position:absolute;left:22px;bottom:18px;display:flex;align-items:center;gap:12px;color:#fff;z-index:1}
   .acc-brand b{display:block;font-size:19px;letter-spacing:.01em;text-shadow:0 2px 10px rgba(0,0,0,.25)}
   .acc-brand small{font-size:12.5px;opacity:.9}
-  .acc-logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:900 30px/1 Georgia,serif;color:#5b21b6;background:linear-gradient(145deg,#fff,#ede9fe);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+  .acc-logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:900 30px/1 Georgia,serif;background:#0b1220;box-shadow:0 8px 22px rgba(0,0,0,.3)}
   .acc-login{padding:20px 22px 22px;gap:16px}
   .acc-head h3{margin:0;font-size:24px;background:linear-gradient(90deg,#fff,#c4b5fd 60%,#fdba74);-webkit-background-clip:text;background-clip:text;color:transparent}
   .acc-head p{margin:4px 0 0;color:#a5b0d6;font-size:13.5px}
@@ -637,7 +637,7 @@
     }
     card.innerHTML = '<div class="acc-cover acc-hero"><span class="acc-blob b1"></span><span class="acc-blob b2"></span><span class="acc-blob b3"></span>' +
       '<button class="acc-x" type="button" aria-label="Yopish">✕</button>' +
-      '<div class="acc-brand"><div class="acc-logo">π</div><div><b>Kuvonch Academy</b><small>Bilim — eng katta boylik ✨</small></div></div></div>' +
+      '<div class="acc-brand"><div class="acc-logo"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:40px;height:40px;display:block"><path d="M12,32Q50,60 88,32" fill="none" stroke="#5ee6c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M37,48V86" fill="none" stroke="#5ee6c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M63,48V72Q63,86 77,85" fill="none" stroke="#5ee6c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="20" r="11" fill="#f2b01e"/></svg></div><div><b>Kuvonch Academy</b><small>Bilim — eng katta boylik ✨</small></div></div></div>' +
       '<div class="acc-body acc-login"><div class="acc-head"><h3>Xush kelibsiz! 👋</h3><p>Akkountingizga kiring — coinlar, natijalar va yutuqlar saqlanib qoladi.</p></div>' +
       (gate ? '<div class="acc-banner">Test boshlashdan oldin akkountingizni tanlang yoki yangisini oching — to\'g\'ri javoblar uchun coinlar shu akkountga yoziladi (har bir to\'g\'ri javob +' + COIN_PER_CORRECT + ' 🪙).</div>' : "") +
       (msg ? '<div class="acc-msg">' + esc(msg) + "</div>" : "") +

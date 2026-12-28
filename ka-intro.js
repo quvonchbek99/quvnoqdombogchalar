@@ -126,7 +126,7 @@
     var name = "Kuvonch Academy".split("").map(function (ch, i) { return '<span style="animation-delay:' + (0.25 + i * 0.045).toFixed(3) + 's">' + (ch === " " ? "&nbsp;" : ch) + "</span>"; }).join("");
     o.innerHTML =
       '<div class="ki-aur" aria-hidden="true"></div><div class="ki-rays a" aria-hidden="true"></div><div class="ki-rays b" aria-hidden="true"></div>' +
-      '<div class="ki-core"><div class="ki-pi" aria-hidden="true">π</div><div class="ki-name">' + name + '</div>' +
+      '<div class="ki-core"><div class="ki-pi" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:1.1em;height:1.1em;display:block;margin:0 auto"><path d="M12,32Q50,60 88,32" fill="none" stroke="#5ee6c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M37,48V86" fill="none" stroke="#5ee6c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M63,48V72Q63,86 77,85" fill="none" stroke="#5ee6c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="20" r="11" fill="#f2b01e"/></svg></div><div class="ki-name">' + name + '</div>' +
       '<div class="ki-tag"></div><p class="ki-say" aria-live="polite"></p>' +
       '<button class="ki-go" type="button"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span></button>' +
       '<button class="ki-mute" type="button"></button></div>';
