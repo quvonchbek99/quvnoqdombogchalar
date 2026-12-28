@@ -3032,5 +3032,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki uning yeri boshqa yerdan unumsizroq edi", "Chunki u o'z dalasiga vaqt ajratmay, qo'shnisiga qarab yurdi", "Chunki qo'shnisi unga urug' bermadi"],
     javob: 1,
     izoh: "Urug' va yer bir xil edi, farq shundaki, ikkinchi qo'shni o'z ishini qilish o'rniga hasad bilan boshqaning yutug'iga qaradi. Mantiqiy xulosa: boshqalarning muvaffaqiyatiga qarab vaqtni yo'qotish o'z ishingni ham to'xtatadi."
+  },
+  {
+    id: "ez-367", mavzu: "idrok", sarlavha: "Quyon va soya",
+    matn: "Quyon o'tloq bo'ylab erkin yugurib yurardi. Quyosh past tushgach, uning oldidan katta, qora bir soya sirg'alib o'tdi. Quyon soyani ovchi iti deb o'ylab, bor kuchi bilan qochib ketdi. Ancha yugurgach, ortiga qaraganida, bu shunchaki bulutning soyasi ekanini ko'rdi.",
+    savol: "Quyon nima uchun qochib ketdi?",
+    variantlar: ["U ovchi iti deb o'ylagan soyadan qo'rqdi", "U yomg'ir yog'ayotganini ko'rdi", "U o'z uyiga shoshilayotgan edi"],
+    javob: 0,
+    izoh: "Quyon haqiqiy xavf yo'qligini bilmay, soyani xavf deb qabul qildi. Mantiqiy xulosa: vaziyatni tekshirib ko'rmasdan qo'rqish ortiqcha harakatga olib keladi."
   }
 ];
