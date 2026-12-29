@@ -3096,5 +3096,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["U o'zining foydali ish qilishini va mushukning ham kechasi tinchlikni buzishini aytdi", "U mushukdan qochib, shoxning eng yuqori qismiga chiqib ketdi", "U mushukni tong otguncha kutishga va uxlashga chaqirdi"],
     javob: 0,
     izoh: "Xo'roz bahonani mantiq bilan rad etdi: uning qichqirig'i odamlarga foydali, mushukning o'zi esa kechasi ov qilib tinchlikni buzadi. Mantiqiy xulosa: haqiqiy niyatni adolatli ko'rinadigan bahona bilan yashirish ko'pincha o'z-o'zidan fosh bo'ladi."
+  },
+  {
+    id: "ez-375", mavzu: "mantiq", sarlavha: "Ikki shogird va qulf",
+    matn: "Ustaxonada ikki shogirdga bir xil vazifa berildi: buzilgan qulfni tuzatish kerak edi. Birinchisi darhol barcha asboblarni olib, qulfni ketma-ket urib, burab, bolg'alay boshladi. Ikkinchisi esa avval qulfni sinchiklab ko'zdan kechirdi va kalit tishini ushlab turgan bitta egilgan prujinani topdi. U faqat shu prujinani to'g'rilab, qulfni bir daqiqada ishga tushirdi.",
+    savol: "Ikkinchi shogird qulfni tez va samarali tuzatishga qanday erishdi?",
+    variantlar: ["U barcha asboblarni bir vaqtda ishlatib, qulfni kuch bilan sindirdi", "U avval muammoning sababini topib, faqat shu joyni tuzatdi", "U qulfni ustaga topshirib, o'zi boshqa ish bilan shug'ullandi"],
+    javob: 1,
+    izoh: "Ikkinchi shogird avval sababni aniqladi, shuning uchun ortiqcha harakatsiz faqat zarur joyni tuzatdi. Mantiqiy xulosa: muammoni hal qilishdan oldin uning haqiqiy sababini topish ko'pincha eng tez yo'l bo'ladi."
   }
 ];
+
