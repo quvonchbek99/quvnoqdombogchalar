@@ -3064,5 +3064,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u somonni bir kunda yig'ib, ochiq joyda namlikka qoldirgan edi", "Chunki qishda somon kerak bo'lmadi", "Chunki qo'shnisi uning somonini o'g'irlagan edi"],
     javob: 0,
     izoh: "Ikkinchi cho'pon zaxirani bir kunda yig'ib, ochiq joyda saqladi va yomg'irda chirib ketdi. Mantiqiy xulosa: muhim narsani rejali va to'g'ri joyda saqlamasangiz, uni tayyorgarlik paytida asrab qolish mumkin emas."
+  },
+  {
+    id: "ez-371", mavzu: "hamkorlik", sarlavha: "Ilon va asalari uyasi",
+    matn: "Yozning issiq kunida ilon asalari uyasi yonidan o'tib, ichidagi asalni olmoqchi bo'ldi. Asalarilar ilonni sezib, uyaning kirish joyini birgalikda o'rab olishdi. Ilon bir necha marta ichkariga kirmoqchi bo'lgan edi, har safar asalarilar uni qaytarib yubordi. Oxiri ilon hech narsaga erisholmay, o'z yo'liga qaytib ketdi.",
+    savol: "Ilon nima uchun asalni ololmadi?",
+    variantlar: ["Chunki asalari uyasi juda uzoqda joylashgan edi", "Chunki asalarilar birgalikda uyasini himoya qildi", "Chunki ilon asalni yoqtirmas edi"],
+    javob: 1,
+    izoh: "Asalarilar yakka emas, birgalikda harakat qilib uyasini himoya qildi, shu sabab ilon maqsadiga yeta olmadi. Mantiqiy xulosa: birlashgan jamoa o'z boyligini yakka odamga qaraganda ancha yaxshi saqlay oladi."
   }
 ];
