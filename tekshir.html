@@ -40,19 +40,39 @@ img.cert{width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(91,61,240,.25
 <div id="out"><div class="st info"><div class="ic">⏳</div><div>Tekshirilmoqda…</div></div></div>
 </div>
 <script src="ka-sertifikat.js?v=20261228a"></script>
+<script src="ka-daraja-api.js"></script>
+<script src="ka-daraja-sert.js"></script>
 <script>
 addEventListener("hashchange", function () { location.reload(); });
 (function () {
   var out = document.getElementById("out");
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // Daraja sertifikati: imzosini va bekor qilinmaganini server tekshiradi
+  function daraja(t) {
+    var D = window.kaDaraja;
+    D.so("/tekshir", { t: t }).then(function (s) {
+      if (s.holat === "soxta") { out.innerHTML = '<div class="st bad"><div class="ic">⚠️</div><div>Bu sertifikat haqiqiy emas.<small>Kuvonch Academy bunday sertifikat bermagan yoki undagi ma\'lumot o\'zgartirilgan.</small></div></div>'; return; }
+      var ok = s.holat === "amalda", c = function (n, q) { return '<div class="cell"><b>' + n + "</b><span>" + esc(q) + "</span></div>"; };
+      out.innerHTML = (ok ? '<div class="st ok"><div class="ic">✅</div><div>Daraja sertifikati haqiqiy va amalda.<small>Raqam: ' + esc(s.no) + '. Qog\'ozdagi ism va daraja pastdagi bilan bir xilligini solishtiring.</small></div></div>'
+        : '<div class="st bad"><div class="ic">🚫</div><div>Bu sertifikat bekor qilingan (' + esc(s.sana) + ").<small>Sababi: " + esc(s.sabab) + "</small></div></div>") +
+        '<div class="grid">' + c("Sertifikat egasi", s.ism) + c("Daraja", s.daraja + " daraja") + c("Fan", "Matematika, " + s.sinf + "-sinf") + c("Natija", s.ball + " / " + s.max + " ball (" + s.foiz + "%)") + (ok ? c("Imtihon sanasi", s.sana) : "") + c("O'qituvchi", s.ustoz) + '</div><div id="dr"></div><p class="note">Kuvonch Academy ichki daraja sertifikati. Davlat namunasidagi hujjat emas.</p>';
+      if (!ok) return;
+      window.kaDarajaSert.chiz(s, D.havola(t)).then(function (k) {
+        k.className = "cert"; k.style.cssText = "width:100%;height:auto;border-radius:6px"; k.setAttribute("role", "img"); k.setAttribute("aria-label", "Sertifikat rasmi"); var b = document.createElement("button"); b.type = "button"; b.className = "btn go"; b.textContent = "PDF yuklab olish"; b.style.marginTop = "14px";
+        b.onclick = function () { S.save(S.pdfCanvas(k), "Daraja-" + s.daraja + "-" + s.ism); }; document.getElementById("dr").append(k, b);
+      }, function () {});
+    }, function (e) { out.innerHTML = '<div class="st info"><div class="ic">📡</div><div>Hozir tekshirib bo\'lmadi.<small>' + esc(e.message) + " Bu sertifikat soxta degani emas.</small></div></div>"; });
+  }
   var S = window.kaSertifikat, h = location.hash.replace(/^#/, "");
   if (!h) { out.innerHTML = '<div class="st info"><div class="ic">📱</div><div>Sertifikatdagi QR kodni telefon kamerasi bilan skaner qiling — shu sahifa ochilib, sertifikat haqiqiyligini ko\'rsatadi.<small>Kuvonch Academy sertifikatlarining pastki o\'ng burchagida QR kod bor.</small></div></div>'; return; }
+  if (/^D\./.test(h)) return daraja(h.slice(2));
   var r = S && S.decode ? S.decode(h) : null;
   if (!r) { out.innerHTML = '<div class="st bad"><div class="ic">❌</div><div>QR koddagi ma\'lumot o\'qilmadi.<small>Havola buzilgan yoki to\'liq emas.</small></div></div>'; return; }
   var d = r.d, acc = d.total ? Math.round(d.correct / d.total * 100) : 0, u = d.unvon && d.unvon.name ? d.unvon : S.unvon(d.correct, d.total);
   var kind = S.kind(d);
   var html = r.ok
-    ? '<div class="st ok"><div class="ic">✅</div><div>Sertifikat haqiqiy — Kuvonch Academy tomonidan berilgan.<small>Raqam: ' + esc(r.no) + ' · ma\'lumotlar o\'zgartirilmagan.</small></div></div>'
+    ? '<div class="st ok"><div class="ic">🏅</div><div>Ishtirok sertifikati<small>O\'yin yoki viktorinada qatnashgani uchun berilgan. Bilim darajasini tasdiqlamaydi. Raqam: ' + esc(r.no) + '</small></div></div>'
     : '<div class="st bad"><div class="ic">⚠️</div><div>Diqqat: ma\'lumotlar sertifikat raqamiga mos kelmaydi.<small>Sertifikat o\'zgartirilgan bo\'lishi mumkin. Raqam: ' + esc(r.no) + '</small></div></div>';
   html += '<div class="grid">' +
     '<div class="cell" style="--c:#6c4cf5"><b>Taqdirlanuvchi</b><span>' + esc(d.full) + '</span></div>' +
@@ -64,7 +84,7 @@ addEventListener("hashchange", function () { location.reload(); });
     (d.group ? '<div class="cell" style="--c:#6c4cf5"><b>Guruh</b><span>' + esc(d.group) + '</span></div>' : '') +
     '</div>';
   if (r.ok) html += '<img class="cert" alt="Sertifikat"><div class="row"><button class="btn go" id="pdf" type="button">📄 PDF yuklab olish</button><button class="btn" id="bw" type="button">🖨 Oq-qora PDF</button></div>';
-  html += '<p class="note">Kuvonch Academy sertifikatlari serverda saqlanmaydi: barcha ma\'lumot QR kod ichida, sertifikat raqami esa shu ma\'lumotdan hisoblanadi. Ism, natija yoki sana o\'zgartirilsa, raqam mos kelmay qoladi.</p>';
+  html += '<p class="note">Ishtirok sertifikati ma\'lumotlari faqat QR kod ichida turadi, server ularni tasdiqlamaydi. Nazorat ostida beriladigan daraja sertifikatini esa server tekshiradi va u «Daraja sertifikati haqiqiy» deb chiqadi.</p>';
   out.innerHTML = html;
   if (!r.ok) return;
   S.ready().then(function () {

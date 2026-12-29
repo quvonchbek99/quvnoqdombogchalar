@@ -1,0 +1,18 @@
+# Daraja imtihoni serveri (Cloudflare Worker «kuvonch-daraja»). .github/workflows/daraja-server.yml joylaydi. Kalit bu yerda yo'q.
+name = "kuvonch-daraja"
+main = "tools/daraja/server.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "IMTIHON"
+class_name = "Imtihon"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Imtihon"]
+
+# Bitta IP daqiqasiga 240 so'rov (butun sinf bitta Wi-Fi'da bo'lishi mumkin)
+[[ratelimits]]
+name = "RL"
+namespace_id = "2027"
+simple = { limit = 240, period = 60 }
