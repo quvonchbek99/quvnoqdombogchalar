@@ -3080,5 +3080,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u uyasini baland tepalikda, suv yetmaydigan joyda qurgan edi", "Chunki yomg'ir faqat qo'ng'izning uyasiga yog'di", "Chunki chumoli uyasini suv ichida qurgan edi"],
     javob: 0,
     izoh: "Chumoli xavfni oldindan hisobga olib, uyasini suv yetmaydigan joyga qurdi. Mantiqiy xulosa: kelajakdagi xatarni oldindan o'ylab, joy va rejani shunga ko'ra tanlash kerak."
+  },
+  {
+    id: "ez-373", mavzu: "kamtarlik", sarlavha: "Oqqush va qurbaqa",
+    matn: "Ko'lda yashagan qurbaqa ko'pdan beri oqqushlarning osmonda erkin uchib yurishiga havas qilardi. Bir kuni ikki oqqush unga yordam taklif qildi: u tayoqning o'rtasini tishlab olsin, oqqushlar esa uchlaridan ushlab uchib ketishadi. Shu tariqa uchib ketayotganda qurbaqa pastdagi odamlarga qarab, o'zini maqtay boshladi. Gapirish uchun u og'zini ochishi bilan tayoqni qo'yib yubordi va pastga quladi.",
+    savol: "Qurbaqa nima uchun yerga yiqilib tushdi?",
+    variantlar: ["Chunki oqqushlar uni yerga tashlab yubordi", "Chunki u tayoqni tishlab turgan holda og'zini ochib, maqtanmoqchi bo'ldi", "Chunki u osmonda uchishni umuman bilmasdi"],
+    javob: 1,
+    izoh: "Qurbaqa tayoqni tishlab uchayotganda gapirish uchun og'zini ochdi va tayoqni qo'yib yubordi. Mantiqiy xulosa: maqtanish va o'zini ko'rsatish uchun noto'g'ri payt tanlash, o'z xavfsizligimizni yo'qotishga olib kelishi mumkin."
   }
 ];
