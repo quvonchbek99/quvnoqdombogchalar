@@ -142,3 +142,14 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   } catch (e) {}
 })();
+
+/* «Classroom'ga yuborish» tugmasi (dars va o'yin sahifalari oxirida) — ka-classroom.js */
+(function () {
+  try {
+    if (window.__kaClsL) return; window.__kaClsL = 1;
+    var me = document.currentScript && document.currentScript.src;
+    if (!me) { var ss = document.querySelectorAll('script[src*="statistika.js"]'); me = ss.length ? ss[ss.length - 1].src : ""; }
+    var s = document.createElement("script"); s.src = (me ? me.replace(/[^\/]*(\?.*)?$/, "") : "/") + "ka-classroom.js?v=20261230a"; s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
