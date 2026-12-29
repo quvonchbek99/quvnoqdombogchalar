@@ -3088,5 +3088,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki oqqushlar uni yerga tashlab yubordi", "Chunki u tayoqni tishlab turgan holda og'zini ochib, maqtanmoqchi bo'ldi", "Chunki u osmonda uchishni umuman bilmasdi"],
     javob: 1,
     izoh: "Qurbaqa tayoqni tishlab uchayotganda gapirish uchun og'zini ochdi va tayoqni qo'yib yubordi. Mantiqiy xulosa: maqtanish va o'zini ko'rsatish uchun noto'g'ri payt tanlash, o'z xavfsizligimizni yo'qotishga olib kelishi mumkin."
+  },
+  {
+    id: "ez-374", mavzu: "mantiq", sarlavha: "Mushuk va xo'roz",
+    matn: "Qorong'i kechada mushuk baland shoxda o'tirgan xo'roz oldiga kelib, uni yeyishga qaror qildi. Lekin ochiqdan-ochiq aytmay, bahona izladi: \"Sen kechasi qichqirib, odamlarning uyqusini buzasan, shuning uchun jazolanishing kerak\", dedi. Xo'roz xotirjam javob berdi: \"Men tong otganini bildirish uchun qichqiraman, odamlar shunga qarab ishga turadi. Sen-chi, kechasi ov qilib, uyquda yotganlarning tinchligini buzmaysanmi?\" Mushuk bu savolga javob topa olmadi.",
+    savol: "Xo'roz mushukning bahonasini qanday rad etdi?",
+    variantlar: ["U o'zining foydali ish qilishini va mushukning ham kechasi tinchlikni buzishini aytdi", "U mushukdan qochib, shoxning eng yuqori qismiga chiqib ketdi", "U mushukni tong otguncha kutishga va uxlashga chaqirdi"],
+    javob: 0,
+    izoh: "Xo'roz bahonani mantiq bilan rad etdi: uning qichqirig'i odamlarga foydali, mushukning o'zi esa kechasi ov qilib tinchlikni buzadi. Mantiqiy xulosa: haqiqiy niyatni adolatli ko'rinadigan bahona bilan yashirish ko'pincha o'z-o'zidan fosh bo'ladi."
   }
 ];
