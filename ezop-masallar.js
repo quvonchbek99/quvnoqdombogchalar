@@ -3072,5 +3072,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki asalari uyasi juda uzoqda joylashgan edi", "Chunki asalarilar birgalikda uyasini himoya qildi", "Chunki ilon asalni yoqtirmas edi"],
     javob: 1,
     izoh: "Asalarilar yakka emas, birgalikda harakat qilib uyasini himoya qildi, shu sabab ilon maqsadiga yeta olmadi. Mantiqiy xulosa: birlashgan jamoa o'z boyligini yakka odamga qaraganda ancha yaxshi saqlay oladi."
+  },
+  {
+    id: "ez-372", mavzu: "mantiq", sarlavha: "Chumoli va qo'ng'iz uyasi",
+    matn: "Kuz boshlanishida chumoli tepalik ustiga uya qurib, qishga don va ozuqa yig'a boshladi. Qo'ng'iz esa daryo yoqasidagi past pastlikda, soya joyda uyasini qurdi va kunlarini o'ynab o'tkazdi. Bir kuni kuchli yomg'ir yog'ib, pastlik suvga to'ldi va qo'ng'izning uyasi suv ostida qoldi. Chumolining uyasi esa tepalikda quruq va xavfsiz turardi.",
+    savol: "Chumolining uyasi nima uchun suv bosmadi?",
+    variantlar: ["Chunki u uyasini baland tepalikda, suv yetmaydigan joyda qurgan edi", "Chunki yomg'ir faqat qo'ng'izning uyasiga yog'di", "Chunki chumoli uyasini suv ichida qurgan edi"],
+    javob: 0,
+    izoh: "Chumoli xavfni oldindan hisobga olib, uyasini suv yetmaydigan joyga qurdi. Mantiqiy xulosa: kelajakdagi xatarni oldindan o'ylab, joy va rejani shunga ko'ra tanlash kerak."
   }
 ];
