@@ -229,12 +229,17 @@
   function tarif() {
     if (!tarif.p || Date.now() - tarif.t > 300000) {
       tarif.t = Date.now();
-      tarif.p = bulut().then(function (K) { if (!K || !K.premiumStatus) { tarif.p = null; return ""; } return K.premiumStatus().then(function (s) { return s && s.active && s.until && s.plan === "oqituvchi" ? (s.max && !s.admin ? "max" : "oqituvchi") : ""; }); })["catch"](function () { tarif.p = null; return ""; });
+      tarif.p = bulut().then(function (K) { if (!K || !K.premiumStatus) { tarif.p = null; return ""; } return K.premiumStatus().then(function (s) { tarif.s = s; return s && s.active && s.until && s.plan === "oqituvchi" ? (s.max && !s.admin ? "max" : "oqituvchi") : ""; }); })["catch"](function () { tarif.p = null; return ""; });
     }
     return tarif.p;
   }
   function obunaTok() {
     return Promise.race([tarif().then(function (y) { return y ? bulut().then(function (K) { return K ? K.idToken() : ""; }) : ""; }), new Promise(function (ok) { setTimeout(function () { ok(""); }, 2500); })]).then(function (t) { return t || ""; }, function () { return ""; });
+  }
+  // Sayt egasi uchun: serverdagi sarf hisobi (admin bo'lmasa — null)
+  function sarf() {
+    return tarif().then(function () { return tarif.s && tarif.s.admin ? bulut() : null; }).then(function (K) { return K ? K.idToken() : ""; })
+      .then(function (t) { return t ? fetch(server() + "/sarf", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tok: t }) }).then(function (r) { return r.ok ? r.json() : null; }) : null; })["catch"](function () { return null; });
   }
   function xato(st, m) {
     m = String(m || "");
@@ -966,7 +971,7 @@
   }
 
   window.KuviAI = {
-    v: VER, base: BASE, server: server, tarif: tarif, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg, sheva: sheva, tozala: toz,
+    v: VER, base: BASE, server: server, tarif: tarif, sarf: sarf, miya: miya, miyalar: MIYALAR, bilim: bilim, tizim: tizim, sora: sora, ping: ping, teg: teg, sheva: sheva, tozala: toz,
     chiz: chiz, html: html, katex: katex, latex: latex, overleaf: overleaf, yukla: yukla, word: word, nusxa: nusxa, toast: toast,
     fikrPanel: fikrPanel, amallar: amallar, stil: stil, oqib: oqib, ovozchi: ovozchi, tani: tani, tingla: tingla, rasmOl: rasmOl,
     baza: { izla: bazaIzla, matn: bazaMatn, manba: bazaManba }, savolTuri: savolTuri, atamaTuz: atamaTuz,

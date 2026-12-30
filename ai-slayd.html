@@ -387,6 +387,7 @@ textarea{resize:vertical;min-height:64px}
 <div id="printArea"></div>
 <script src="ka-bulut.js"></script>
 <script src="akkount.js"></script>
+<script src="kuvi-ai/limit.js?v=20261230a"></script>
 <script src="ka-qidiruv.js?v=20261217e"></script>
 <script>
 (function(){
@@ -680,6 +681,8 @@ function drawQuota(){
  q.hidden=false;var left=Math.max(0,FREE-usedN());
  q.innerHTML=pro?"💎 O'qituvchi Pro — cheksiz.":"Sayt kaliti bilan: <b>"+left+" ta</b> bepul urinish qoldi. Keyin <a href=\"premium.html#oqituvchi\">💎 O'qituvchi Pro</a> yoki o'z kalitingiz. Kuvi AI va Oflayn rejimlari doim bepul.";
 }
+var tarifP=null;
+function tarifOl(){return tarifP||(tarifP=Promise.race([(async function(){try{var A=window.kaAccount,u=A&&A.me&&A.me();if(!u||!u.cloud)return;var K=window.kaCloud||await A.cloud();if(K&&K.premiumStatus)KuviLimit.holat(await K.premiumStatus())}catch(e){}})(),new Promise(function(ok){setTimeout(ok,4000)})]))}
 async function geminiChat(prompt){
  var c=gcfg(),mode=gMode();
  if(!mode)throw new Error("Gemini sozlanmagan: kalit yoki Worker manzilini kiriting");
@@ -695,7 +698,14 @@ async function geminiChat(prompt){
  if(mode==="owner"&&!pro)try{localStorage.setItem(LS_USED,String(usedN()+1))}catch(x){}
  return t;
 }
+// Kunlik slayd limiti (kuvi-ai/limit.js). O'z kaliti yoki Worker'i bilan ishlaganda limit yo'q
 async function aiDeck(engine,o){
+ var L=window.KuviLimit,oz=engine!=="kuvi"&&gMode()!=="owner";
+ if(!L||oz)return aiDeck0(engine,o);
+ await tarifOl();if(!L.qoldi("slayd"))throw new Error(L.matn("slayd"));
+ var d=await aiDeck0(engine,o);L.ishlat("slayd");return d;
+}
+async function aiDeck0(engine,o){
  var prompt=buildPrompt(o), chat=engine==="kuvi"?kuviChat:geminiChat, live=function(t){showLive(t)};
  setStatus(engine==="kuvi"?"🤖 Kuvi slaydlarni yozmoqda…":"Gemini yozmoqda…",1);
  var raw=await chat(prompt,live);

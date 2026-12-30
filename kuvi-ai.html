@@ -125,6 +125,21 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 .kx :focus-visible{outline:2px solid var(--accent);outline-offset:2px}.kx textarea:focus-visible{outline:0}
 @media (max-width:480px){.kx .think button{padding:6px 9px;font-size:15px}.kx .think button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kx .ib{min-width:38px}.kx .bar{gap:4px}}
 @media (min-width:900px){.kx-parda{display:none}.kx.ochiq>.wrap{margin-left:300px}.kx.ochiq #yonOch{visibility:hidden}}
+/* Limitlar va shaxsiy ko'rsatma */
+.kx-lim{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:4px 8px;font-size:13px}.kx-lim:empty{display:none}.kx-lim div{display:flex;flex-wrap:wrap;justify-content:space-between}.kx-lim span{color:var(--text-dim)}.kx-lim b{font-variant-numeric:tabular-nums}
+.kx-lim i{flex:0 0 100%;height:4px;margin-top:3px;border-radius:4px;background:var(--bg);overflow:hidden}.kx-lim u{display:block;height:100%;background:var(--accent)}
+.kx-kl{display:block;font-size:13.5px;font-weight:600;margin:4px 2px}.kx-kl small{font-weight:400;color:var(--text-dim)}.kx-kt{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px;resize:vertical;margin-bottom:8px}
+.kx-sr,.kx-og{grid-column:1/-1;margin:2px 0;color:var(--text-dim)}.kx-og{color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:7px 9px}
+/* Oyna (sahifa, chizma, kod, hujjat) */
+.ko-kartalar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.ko-karta{font:inherit;display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;text-align:left;min-width:230px;max-width:100%;padding:11px 16px 11px 13px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);cursor:pointer}.ko-karta:hover{border-color:var(--accent)}
+.ko-karta span{grid-row:span 2;font-size:24px}.ko-karta b{font-size:15px;overflow:hidden;text-overflow:ellipsis}.ko-karta small{color:var(--text-dim);font-size:13px}
+.ko{display:none;position:fixed;inset:0;z-index:1300;flex-direction:column;background:var(--card)}.kx.oynali .ko{display:flex}
+.ko-h{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}.ko-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ko-t{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.ko-t[hidden]{display:none}.ko-t button{font:inherit;font-size:14px;border:0;background:none;color:var(--text);min-height:38px;padding:0 11px;cursor:pointer}.ko-t button[aria-pressed=true]{background:var(--accent-2);color:var(--bg)}
+.ko-b{flex:1;min-height:0;overflow:auto;background:var(--bg)}.ko-b iframe{display:block;width:100%;height:100%;border:0;background:#fff}.ko-b pre{margin:0;padding:16px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.ko-md{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+@media (min-width:1100px){.ko{inset:0 0 0 auto;width:min(46vw,760px);border-left:1px solid var(--line)}.kx.oynali>.wrap{margin-right:min(46vw,760px)}}
+body:has(.kx.oynali) .acc-chip{display:none}
 /* bu sahifada diqqat suhbatda: qishki bezak va suzuvchi tugmalar ko'rsatilmaydi */
 .kyy-tug,.ka-qtugma,.kyy-gul,.kd-pill,.kt-tab,.kvfab,.ka-mv{display:none!important}
 body{padding-top:0!important}
@@ -142,6 +157,8 @@ body{padding-top:0!important}
   <nav class="kx-ro" id="royxat" aria-label="Saqlangan suhbatlar"></nav>
   <div class="kx-past">
     <details class="kx-soz"><summary>⚙️ Sozlamalar</summary><div class="kx-sozi">
+      <label class="kx-kl" for="korsatma">Kuvi men haqimda bilsin <small>(har suhbatda hisobga oladi)</small></label>
+      <textarea class="kx-kt" id="korsatma" rows="3" maxlength="600" placeholder="Masalan: 9-sinfda o‘qiyman, qisqa va misol bilan tushuntir"></textarea>
       <div class="kx-ov"><button type="button" class="kx-ik" id="ovozKuch">📢</button><button type="button" class="kx-ik" id="hazilT">😂</button></div>
   <details class="sets" id="miyaSet">
     <summary>🧠 Miya (qaysi AI javob beradi)</summary>
@@ -168,6 +185,7 @@ body{padding-top:0!important}
 
     </div></details>
     <div class="kx-hav"><a href="ai-ustoz.html">🗣 Ovozli Kuvi</a><a href="ai-slayd.html">📊 Slayd yasash</a></div>
+    <div class="kx-lim" id="lim" aria-label="Bugungi limitlar"></div>
     <a class="kx-tarif" id="tarif" href="premium.html">✨ Pro tariflar</a>
   </div>
 </aside>
@@ -181,7 +199,7 @@ body{padding-top:0!important}
   <form class="in" id="f" autocomplete="off">
     <div class="box">
       <label class="sr" for="ta" style="position:absolute;left:-9999px">Savol</label>
-      <div class="ilova" id="ilova" hidden><img id="ilovaImg" alt="Tanlangan rasm"><span>Rasm qo‘shildi</span><button type="button" id="ilovaX">olib tashlash</button></div>
+      <div class="ilova" id="ilova" hidden><img id="ilovaImg" alt="Tanlangan rasm"><span id="ilovaNom">Rasm qo‘shildi</span><button type="button" id="ilovaX">olib tashlash</button></div>
       <textarea id="ta" rows="1" maxlength="6000" placeholder="Kuvi’dan so‘rang…"></textarea>
       <div class="bar">
         <div class="think" role="group" aria-label="Fikrlash darajasi" id="think">
@@ -190,8 +208,8 @@ body{padding-top:0!important}
           <button type="button" data-l="2" title="Eng chuqur: qiyin va olimpiada masalalari uchun">🧠🧠<span> Chuqur</span></button>
         </div>
         <span class="sp"></span>
-        <input type="file" id="rasmF" accept="image/*" hidden>
-        <button class="ib" id="rasmB" type="button" title="Rasmdagi masala (📷)" aria-label="Rasm qo‘shish">📷</button>
+        <input type="file" id="rasmF" accept="image/*,.txt,.md,.csv,.json,.tex,.html,.css,.js,.py,.c,.cpp,.java" hidden>
+        <button class="ib" id="rasmB" type="button" title="Rasm yoki matn fayli" aria-label="Rasm yoki fayl qo‘shish">📎</button>
         <button class="ib" id="jonliB" type="button" title="Jonli suhbat: gapiring, Kuvi ovozda javob beradi" aria-label="Jonli suhbat">🗣</button>
         <button class="ib" id="mikB" type="button" title="Gapirib so‘rang (🎤)" aria-label="Ovoz bilan so‘rash">🎤</button>
         <button class="send" id="send" type="submit" aria-label="Yuborish" title="Yuborish">➤</button>
@@ -211,7 +229,9 @@ body{padding-top:0!important}
 <script src="kuvi-ai/agentlar.js?v=20261217d"></script>
 <script src="kuvi-ai/sozlar.js?v=20261217d"></script>
 <script src="kuvi-ai/shevalar.js?v=20261208"></script>
-<script src="kuvi-ai/kuvi-ai.js?v=20261230b"></script>
+<script src="kuvi-ai/kuvi-ai.js?v=20261230c"></script>
+<script src="kuvi-ai/limit.js?v=20261230a"></script>
+<script src="kuvi-ai/oyna.js?v=20261230a"></script>
 <script src="kuvi-ai/suhbat.js?v=20261223b"></script>
 <script>
 (function () {
@@ -285,7 +305,7 @@ body{padding-top:0!important}
     joriy = b.getAttribute("data-id"); var c = chats().filter(function (y) { return y.id === joriy; })[0]; if (c && B.agent[c.a]) agent = c.a; chiz(); yopKichik();
   });
   /* ---- Tarif belgisi ---- */
-  function tarifChiz() { K.tarif().then(function (t) { var x = $("#tarif"); if (t) { x.textContent = t === "max" ? "🚀 Pro Max faol" : "🎓 O‘qituvchi Pro faol"; x.classList.add("faol"); } }); }
+  function tarifChiz() { K.tarif().then(function (t) { L.holat(K.tarif.s); limChiz(); sarfChiz(); var x = $("#tarif"); if (t) { x.textContent = t === "max" ? "🚀 Pro Max faol" : "🎓 O‘qituvchi Pro faol"; x.classList.add("faol"); } }); }
   tarifChiz(); window.addEventListener("ka-pro", tarifChiz);
   /* ---- Fikrlash darajasi ---- */
   var th = $("#think");
@@ -305,7 +325,7 @@ body{padding-top:0!important}
   function chiz() {
     ag.value = agent; royxat();
     var a = B.agent[agent], H = hist();
-    log.innerHTML = ""; log.classList.toggle("bosh", !H.length);
+    O.yop(); log.innerHTML = ""; log.classList.toggle("bosh", !H.length);
     var intro = document.createElement("div"); intro.className = "intro";
     intro.innerHTML = '<h2>Bugun nimani o‘rganamiz?</h2><p class="hi"></p><div class="chips"></div><p class="tip">🧠 «Fikrlash» yoqilsa Kuvi qiyin masalani puxta o‘ylaydi va qanday fikrlaganini ko‘rsatadi. Javobni Word, .tex yoki Overleaf’ga o‘tkazish mumkin.</p>';
     K.chiz(intro.querySelector(".hi"), a.salom);
@@ -317,18 +337,25 @@ body{padding-top:0!important}
       if (x.r === "u") { userBubble(x.t); return; }
       var d = kuviBubble();
       if (x.fikr) { var p = K.fikrPanel(d.querySelector(".fk")); p.tugadi(x.fikr); p.el.querySelector("summary").textContent = "Kuvi qanday fikrladi"; }
-      K.chiz(d.querySelector(".ans"), x.t); K.amallar(d, x.t, { sarlavha: "" }); manbaTeg(d, x.manba); modelTeg(d, x.model, x.ms);
+      K.chiz(d.querySelector(".ans"), x.t); O.tek(d, x.t); K.amallar(d, x.t, { sarlavha: "" }); manbaTeg(d, x.manba); modelTeg(d, x.model, x.ms);
     });
+    if (H.length && H[H.length - 1].r === "k") qaytaTugma(log.lastElementChild);
     setFace(H.length ? (H[H.length - 1].m || "neutral") : "happy");
     scrollEnd();
   }
   function userBubble(t, img) { var u = document.createElement("div"); u.className = "msg u"; log.appendChild(u); K.chiz(u, t); if (img) { var im = document.createElement("img"); im.src = img; im.alt = "Rasm"; u.insertBefore(im, u.firstChild); } return u; }
   // 📷 rasm va 🎤 ovoz
   var rasm = null;
-  function rasmQoy(r) { rasm = r; $("#ilova").hidden = !r; if (r) $("#ilovaImg").src = r.url; }
+  var fayl = null, L = window.KuviLimit, O = window.KuviOyna;
+  function ilovaChiz() { $("#ilova").hidden = !rasm && !fayl; $("#ilovaImg").hidden = !rasm; $("#ilovaNom").textContent = fayl ? "📄 " + fayl.nom : "Rasm qo‘shildi"; }
+  function rasmQoy(r) { rasm = r; if (r) { fayl = null; $("#ilovaImg").src = r.url; } ilovaChiz(); }
+  function faylQoy(f) {
+    if (f.size > 400000) { K.toast("Fayl katta: matn fayli 400 KB gacha bo‘lsin"); return; }
+    f.text().then(function (t) { if (t.indexOf("\u0000") >= 0) { K.toast("Bu matn fayli emas"); return; } rasm = null; fayl = { nom: f.name, matn: t.slice(0, 5500), kes: t.length > 5500 }; ilovaChiz(); if (fayl.kes) K.toast("Fayl uzun: birinchi 5500 belgisi olinadi"); });
+  }
   $("#rasmB").addEventListener("click", function () { $("#rasmF").click(); });
-  $("#rasmF").addEventListener("change", function () { var f = this.files && this.files[0]; this.value = ""; if (f) K.rasmOl(f).then(rasmQoy, function (e) { K.toast(e.message || e); }); });
-  $("#ilovaX").addEventListener("click", function () { rasmQoy(null); });
+  $("#rasmF").addEventListener("change", function () { var f = this.files && this.files[0]; this.value = ""; if (!f) return; if (!/^image\//.test(f.type)) { faylQoy(f); return; } K.rasmOl(f).then(rasmQoy, function (e) { K.toast(e.message || e); }); });
+  $("#ilovaX").addEventListener("click", function () { fayl = null; rasmQoy(null); });
   ta.addEventListener("paste", function (e) { var it = e.clipboardData && e.clipboardData.files && e.clipboardData.files[0]; if (it && /^image\//.test(it.type)) { e.preventDefault(); K.rasmOl(it).then(rasmQoy); } });
   var mik = null;
   $("#mikB").addEventListener("click", function () {
@@ -354,20 +381,26 @@ body{padding-top:0!important}
   function yubor(t, o) {
     o = o || {};
     t = String(t || "").trim();
-    if ((!t && !rasm) || busy) return Promise.reject(new Error("Kuvi hali band"));
-    if (!t) t = "Rasmdagi topshiriqni qadam-baqadam yechib ber.";
+    if ((!t && !rasm && !fayl) || busy) return Promise.reject(new Error("Kuvi hali band"));
+    // kunlik limit
+    var tugadi = !L.qoldi("savol") ? "savol" : rasm && !L.qoldi("rasm") ? "rasm" : agent === "video" && !L.qoldi("video") ? "video" : "";
+    if (tugadi) { K.toast(L.matn(tugadi)); limChiz(); return Promise.reject(new Error(L.matn(tugadi))); }
+    if (!t) t = fayl ? "Shu fayldagi matnni tahlil qilib ber." : "Rasmdagi topshiriqni qadam-baqadam yechib ber.";
+    if (fayl) { t += "\n\nFayl: " + fayl.nom + (fayl.kes ? " (boshi)" : "") + "\n```\n" + fayl.matn.replace(/```/g, "~~~") + "\n```"; fayl = null; ilovaChiz(); }
     if (!joriy) { yarat(t); log.innerHTML = ""; log.classList.remove("bosh"); } else if (!hist().length) log.innerHTML = "";
     tegdi(); var H = hist(); H.push({ r: "u", t: t }); ls(key(), H.slice(-30));
     var rs = rasm; rasmQoy(null);
     userBubble(t, rs && rs.url);
     ta.value = ""; ta.style.height = "auto";
-    var d = kuviBubble(), ans = d.querySelector(".ans"), lv = o.tizim ? 0 : level, xatolik = null, natija = null;
+    var d = kuviBubble(), ans = d.querySelector(".ans"), lv = o.tizim ? 0 : level > 0 && !L.qoldi("chuqur") ? 0 : level, xatolik = null, natija = null;
     ans.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    if (!o.tizim && level > 0 && !lv) K.toast("Chuqur fikrlash limiti tugadi — «Tez» rejimda javob beraman");
+    var hisob = ["savol"].concat(lv > 0 ? ["chuqur"] : [], rs ? ["rasm"] : [], agent === "video" ? ["video"] : []); hisob.forEach(L.ishlat); limChiz(); if (L.lim("savol") !== Infinity && L.qoldi("savol") === Math.floor(L.lim("savol") * 0.2)) K.toast("Bugun yana " + L.qoldi("savol") + " ta savol qoldi");
     var panel = lv > 0 ? K.fikrPanel(d.querySelector(".fk")) : null;
     setFace("think"); busy = true; send.textContent = "■"; send.setAttribute("aria-label", "To‘xtatish"); send.classList.add("stop"); scrollEnd();
     ctrl = window.AbortController ? new AbortController() : null;
     if (o.signal && ctrl) { var men = ctrl; o.signal.addEventListener("abort", function () { men.abort(); }); }
-    var tizim = o.tizim || K.tizim(B, { agent: agent, fikrlash: lv > 0, teg: true });
+    var tizim = o.tizim || K.tizim(B, { agent: agent, fikrlash: lv > 0, teg: true, qosh: O.tizim + (ls("kuvi-ai.korsatma") ? "\n\n## Foydalanuvchi o'zi haqida yozgan (uslub uchun hisobga ol)\n" + ls("kuvi-ai.korsatma") : "") });
     var xabarlar = H.slice(-13, -1).map(function (x) { return { role: x.r === "u" ? "user" : "assistant", content: x.t }; });
     xabarlar.push({ role: "user", content: t });
     var oxirgi = "", mood = "";
@@ -391,15 +424,49 @@ body{padding-top:0!important}
       throw e;
     }).then(function (r) {
       natija = r; if (panel) panel.tugadi(r.fikr || "");
-      K.chiz(ans, r.t); K.amallar(d, r.t, { sarlavha: "" }); manbaTeg(d, r.manba); modelTeg(d, r.model, r.ms);
+      K.chiz(ans, r.t); O.tek(d, r.t, !o.tizim); K.amallar(d, r.t, { sarlavha: "" }); manbaTeg(d, r.manba); modelTeg(d, r.model, r.ms); qaytaTugma(d);
       var H2 = hist(); H2.push({ r: "k", t: r.t, m: r.m, fikr: r.fikr || "", model: r.model || "", ms: r.ms || 0, manba: r.manba || [] }); ls(key(), H2.slice(-30));
       setFace(r.m || "happy");
     }, function (e) {
-      xatolik = e; if (panel) panel.tugadi(""); d.classList.add("err");
+      xatolik = e; hisob.forEach(L.qaytar); limChiz(); if (panel) panel.tugadi(""); d.classList.add("err");
       ans.textContent = "Kuvi hozir javob bera olmadi: " + ((e && e.message) || e) + ". Birozdan keyin qayta urinib ko‘ring.";
       setFace("sad"); try { console.warn("[Kuvi AI]", e); } catch (x) {}
     }).then(function () { busy = false; ctrl = null; send.textContent = "➤"; send.setAttribute("aria-label", "Yuborish"); send.classList.remove("stop"); scrollEnd(); if (xatolik) throw xatolik; return natija; });
   }
+  // 🔄 oxirgi javobni qayta yozdirish
+  function qaytaTugma(d) {
+    Array.prototype.forEach.call(log.querySelectorAll(".kx-qayta"), function (x) { x.remove(); });
+    var w = d && d.querySelector(".kv-amal"); if (!w) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "kx-qayta"; b.textContent = "🔄 Qayta";
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); if (busy || !L.qoldi("savol")) { K.toast(busy ? "Kuvi javobini tugatsin" : L.matn("savol")); return; }
+      var H = hist(), u = H[H.length - 2]; if (!u || u.r !== "u") return; ls(key(), H.slice(0, -2)); chiz(); yoz(u.t);
+    });
+    w.appendChild(b);
+  }
+  /* ---- Bugungi limitlar ---- */
+  function limChiz() {
+    if (L.lim("savol") === Infinity && $("#lim .kx-sr")) return; // admin: sarf hisoboti turadi
+    $("#lim").innerHTML = ["savol", "chuqur", "rasm", "video"].map(function (t) {
+      var m = L.lim(t), q = L.qoldi(t);
+      return m === Infinity ? "" : "<div><span>" + { savol: "💬 Savol", chuqur: "🧠 Chuqur", rasm: "🖼 Rasm", video: "🎬 Video" }[t] + "</span><b>" + q + "/" + m + '</b><i><u style="width:' + Math.round(q / m * 100) + '%"></u></i></div>';
+    }).join("");
+  }
+  // sayt egasiga: serverdagi umumiy sarf va ogohlantirish
+  function sarfChiz() {
+    K.sarf().then(function (x) {
+      if (!x) return;
+      var b = x.bugun || {}, o = x.oy || {}, k = x.kuchli, w = [];
+      if (k.tez >= k.limTez * 0.8) w.push("Kuchli miya (tez) limiti: " + k.tez + "/" + k.limTez);
+      if (k.chuqur >= k.limChuqur * 0.8) w.push("Kuchli miya (chuqur) limiti: " + k.chuqur + "/" + k.limChuqur);
+      if ((b.xato || 0) >= 5 && b.xato >= (b.jami || 0) * 0.1) w.push("Bugun " + b.xato + " ta savol javobsiz qoldi");
+      function q(n, a, c) { return "<div><span>" + n + "</span><b>" + (a || 0) + (c ? "/" + c : "") + "</b></div>"; }
+      $("#lim").innerHTML = '<p class="kx-sr">📈 Bugungi sarf (faqat sizga)</p>' + q("Jami savol", b.jami) + q("Chuqur", b.chuqur) + q("Rasm", b.rasm) + q("Javobsiz", b.xato) + q("Kuchli tez", k.tez, k.limTez) + q("Kuchli chuqur", k.chuqur, k.limChuqur) + '<p class="kx-sr">Shu oy: ' + (o.jami || 0) + " savol</p>" + (w.length ? '<p class="kx-og">⚠️ ' + w.join("<br>") + "</p>" : "");
+      if (w.length && ls("kuvi-ai.ogoh") !== x.kun + w.length) { ls("kuvi-ai.ogoh", x.kun + w.length); K.toast("⚠️ " + w[0]); }
+    });
+  }
+  limChiz(); document.addEventListener("visibilitychange", function () { if (!document.hidden) { limChiz(); sarfChiz(); } });
+  var kt = $("#korsatma"); kt.value = ls("kuvi-ai.korsatma") || ""; kt.addEventListener("change", function () { ls("kuvi-ai.korsatma", kt.value.trim()); K.toast("Saqlandi"); });
   function yoz(t) { yubor(t)["catch"](function () {}); } // xato suhbat oynasida ko'rsatilgan
   $("#jonliB").addEventListener("click", function () { if (busy) { K.toast("Kuvi javobini tugatsin"); return; } if (window.KuviSuhbat) KuviSuhbat.och({ yubor: yubor }); });
   $("#f").addEventListener("submit", function (e) { e.preventDefault(); if (busy) { if (ctrl) ctrl.abort(); return; } yoz(ta.value); });

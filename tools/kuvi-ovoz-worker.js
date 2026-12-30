@@ -20,6 +20,7 @@
  *   POST /gstt — o'quvchi ovozini Groq Whisper bilan matnga aylantiradi (bepul: kuniga ~8 soat ovoz);
  *                &auto=1 — tilni o'zi aniqlaydi (ingliz/rus rejimida o'quvchi o'zbekcha ham gapiradi)
  *   GET  /ping — server ishlayaptimi
+ *   POST /sarf  {tok} — bugungi va oylik sarf hisobi (faqat admin: admins/{uid})
  * Azure va Groq kalitlari shu serverda yashirin turadi, saytning ochiq kodida ko'rinmaydi.
  *
  * O'rnatish (Cloudflare → Workers & Pages → Create → Worker):
@@ -60,7 +61,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-12-30"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-30b"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -115,10 +116,10 @@ const ROUTES = {
 };
 /* ---------- Tariflar: oylik «kuchli miya» me'yori ----------
    tez — oddiy savol, chuqur — fikrlash (to'liq chuqur o'ylash 3 ta hisoblanadi). Taxminiy xarajat narxning yarmidan oshmaydi. */
-const TARIF = { oqituvchi: { tez: 300, chuqur: 20 }, max: { tez: 900, chuqur: 60 } };
+const TARIF = { oqituvchi: { tez: 300, chuqur: 20 }, max: { tez: 1500, chuqur: 100 } }; // max = 5 × oqituvchi
 // Kunlik chegara (Toshkent kuni): bitta obunachiga KUN, hamma obunachiga birga UMUM — sayt egasining o'z ishiga ajratilgan
 // limit va kredit tugab qolmasin. UMUM ≈ kuniga 0,65 $ (oyiga 20 $). Obunachi ko'paysa: PRO_KUN_TEZ, PRO_KUN_CHUQUR o'zgaruvchilari.
-const KUN = { oqituvchi: { tez: 20, chuqur: 3 }, max: { tez: 60, chuqur: 6 } }, UMUM = { tez: 110, chuqur: 6 };
+const KUN = { oqituvchi: { tez: 20, chuqur: 3 }, max: { tez: 100, chuqur: 15 } }, UMUM = { tez: 110, chuqur: 6 };
 const FB = "https://firestore.googleapis.com/v1/projects/kuvonch-academy/databases/(default)/documents/premium/";
 const TOKEN = new Map(); // token → {uid, plan, t}: Firestore har savolda so'ralmasin
 // Obunani Firestore'ning o'zi tasdiqlaydi: token soxta yoki eskirgan bo'lsa u hujjatni bermaydi
@@ -148,10 +149,38 @@ async function meyor(env, ob, tur, n) {
     await yoz(ob.uid, -n, 0, 0); return false; // umumiy kunlik shift to'ldi — obunachining me'yori kamaymaydi
   } catch (e) { return false; }
 }
+// Umumiy sarf hisobi (sayt egasi uchun): jami, chuqur, rasm, xato (javob berilmagan), pro
+function sana(env, ctx, nomlar) {
+  if (!env.HISOB) return;
+  const kun = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10);
+  const p = env.HISOB.get(env.HISOB.idFromName("_sayt")).fetch("https://hisob/", { method: "POST", body: JSON.stringify({ sana: nomlar, kun, oy: kun.slice(0, 7) }) }).catch(() => null);
+  if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+}
+async function sarf(req, env, cors) {
+  const { tok } = await req.json().catch(() => ({}));
+  let uid = ""; try { uid = JSON.parse(atob(tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).user_id || ""; } catch (e) {}
+  if (!/^[\w-]{6,128}$/.test(uid)) return json({ error: "ruxsat yo'q" }, 403, cors);
+  // Firestore qoidasi: admins/{uid} ni faqat shu odamning haqiqiy tokeni o'qiy oladi
+  const a = await fetch(FB.replace(/premium\/$/, "admins/") + uid, { headers: { Authorization: "Bearer " + tok }, signal: AbortSignal.timeout(4000) }).catch(() => null);
+  if (!a || !a.ok) return json({ error: "ruxsat yo'q" }, 403, cors);
+  if (!env.HISOB) return json({ error: "hisobchi ulanmagan" }, 503, cors);
+  const kun = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10), oy = kun.slice(0, 7);
+  const ol = async kim => (await env.HISOB.get(env.HISOB.idFromName(kim)).fetch("https://hisob/", { method: "POST", body: JSON.stringify({ oqi: 1 }) })).json();
+  const [s, u] = await Promise.all([ol("_sayt"), ol("_umumiy")]);
+  return json({ kun, bugun: s.kun === kun ? s.k : {}, oy: s.oy === oy ? s.o : {},
+    kuchli: { tez: u.kun === kun ? u.k.tez : 0, chuqur: u.kun === kun ? u.k.chuqur : 0, limTez: +env.PRO_KUN_TEZ || UMUM.tez, limChuqur: +env.PRO_KUN_CHUQUR || UMUM.chuqur, oyTez: u.oy === oy ? u.tez : 0, oyChuqur: u.oy === oy ? u.chuqur : 0 } }, 200, cors);
+}
 export class Hisob {
   constructor(ctx) { this.s = ctx.storage; }
   async fetch(req) {
-    const { oy, kun, tur, n, lim, limKun } = await req.json();
+    const { oy, kun, tur, n, lim, limKun, oqi, sana } = await req.json();
+    if (oqi) return Response.json((await this.s.get("h")) || {});
+    if (sana) {
+      let h = await this.s.get("h"); if (!h || h.oy !== oy) h = { oy, o: {} };
+      if (h.kun !== kun) { h.kun = kun; h.k = {}; }
+      for (const t of sana) { h.k[t] = (h.k[t] || 0) + 1; h.o[t] = (h.o[t] || 0) + 1; }
+      await this.s.put("h", h); return Response.json({ ok: true });
+    }
     let v = await this.s.get("h"); if (!v || v.oy !== oy) v = { oy, tez: 0, chuqur: 0 };
     if (v.kun !== kun) { v.kun = kun; v.k = { tez: 0, chuqur: 0 }; }
     const y = v[tur] + n, z = v.k[tur] + n; if (n > 0 && (y > lim || z > limKun)) return Response.json({ ok: false });
@@ -216,7 +245,12 @@ export default {
       hits.set(ip, h); if (hits.size > 5000) hits.clear();
     }
     try {
-      if (url.pathname === "/chat" && req.method === "POST") return await chat(req, env, cors);
+      if (url.pathname === "/chat" && req.method === "POST") {
+        const tur = await req.clone().json().then(b => b.rasm && b.rasm.b64 ? "rasm" : b.deep || b.chuqur ? "chuqur" : "tez", () => "tez"), r = await chat(req, env, cors);
+        sana(env, ctx, ["jami", tur].concat(r.ok ? [] : r.status >= 429 ? ["xato"] : [], /^gpro\//.test(r.headers.get("X-Kuvi-Model") || "") ? ["kuchli"] : []));
+        return r;
+      }
+      if (url.pathname === "/sarf" && req.method === "POST") return await sarf(req, env, cors);
       if (url.pathname === "/models" && req.method === "GET") return await models(env, cors);
       if (url.pathname === "/kitob" && req.method === "GET") return await kitob(env, url, cors);
       if (url.pathname === "/gstt" && req.method === "POST") return await gstt(req, env, url, cors);
