@@ -47,12 +47,28 @@ jobs:
             echo "::notice::CLOUDFLARE_API_TOKEN yoki CLOUDFLARE_ACCOUNT_ID qo'yilmagan — Worker'ni qo'lda yangilang (kuvi-ai/README.md, 3-bo'lim)."
           fi
 
+      # Darslik bazasi (kuvi-kitob, D1) bor bo'lsa Worker'ga KITOB nomi bilan ulanadi. Baza yoki token ruxsati (D1: Read) yo'q bo'lsa — bazasiz joylanadi.
+      - name: Darslik bazasini ulash
+        if: steps.k.outputs.bor == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 d1 list --json > /tmp/l.json 2>/tmp/e.txt || true
+          ID=$(python3 -c "import json;print(next((d['uuid'] for d in json.load(open('/tmp/l.json')) if d['name']=='kuvi-kitob'),''))" 2>/dev/null || true)
+          if [ -n "$ID" ]; then
+            printf '\n[[d1_databases]]\nbinding = "KITOB"\ndatabase_name = "kuvi-kitob"\ndatabase_id = "%s"\n' "$ID" >> wrangler.kuvi.toml
+          else
+            echo "::warning::kuvi-kitob bazasi topilmadi (baza hali yo'q yoki tokenda D1 ruxsati yo'q) — darslik qidiruvi o'chiq qoladi"
+          fi
+
       - name: Cloudflare'ga joylash
         if: steps.k.outputs.bor == '1'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4" # eski 3.x [[ratelimits]] ni tushunmaydi: himoya (RL) ulanmay qolgan edi
           command: deploy --config wrangler.kuvi.toml --keep-vars
 
       - name: Server javob beryaptimi (/ping)
