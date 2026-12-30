@@ -51,14 +51,16 @@ Saytga, GitHub'ga yoki chatga qo'ymang — Worker ularni yashiradi.
 | `GROQ_KEY` | oddiy suhbat, bepul fikrlash (openai/gpt-oss-120b), ovozni tanish | bepul, kartasiz | console.groq.com → API Keys |
 | `DEEPSEEK_KEY` | kuchli «Fikrlash» (DeepSeek V4 Pro) — fikrlash jarayoni ko'rinadi | pullik, juda arzon (balans to'ldiriladi) | platform.deepseek.com → Top up → API keys |
 | — (kalit kerak emas) | **Cloudflare Workers AI** (`@cf/openai/gpt-oss-120b`) — kalitsiz bepul zaxira, `AI` binding orqali | bepul, kuniga 10 000 neuron | `wrangler.kuvi.toml` o'zi ulaydi; qo'lda: Worker → Settings → Bindings → Add → Workers AI → nomi `AI` |
-| `OPENROUTER_KEY` | bepul zaxira (DeepSeek `:free` modellar) | bepul, kuniga ~50 so'rov | openrouter.ai → Keys |
+| `OPENROUTER_KEY` | bepul zaxira (GLM, Nemotron, Gemma `:free` modellar) | bepul, kuniga ~50 so'rov | openrouter.ai → Keys |
 | `GEMINI_KEY` | zaxira (Gemini Flash), rasmdagi masalani o'qiydi | bepul limit bilan (⚠️ bepul tarifda Google so'rovlarni o'qitishga ishlatishi mumkin) | aistudio.google.com → Get API key |
-| `NVIDIA_KEY` | DeepSeek V4.1 Flash va GLM (bepul endpoint), rasm o'qiydigan Llama modellari | bepul sinov (⚠️ «prototip uchun»; NVIDIA so'rovlarni saqlashi mumkin, ba'zan band) | build.nvidia.com → Get API Key |
+| `NVIDIA_KEY` | GLM 5.3 Flash va Nemotron (bepul endpoint), rasm o'qiydigan Nemotron VL | bepul sinov (⚠️ «prototip uchun»; NVIDIA so'rovlarni saqlashi mumkin, ba'zan band) | build.nvidia.com → Get API Key |
 | `SAMBANOVA_KEY` | oxirgi bepul zaxira (gpt-oss-120b) | bepul, kuniga ~20 so'rov | cloud.sambanova.ai → API Keys |
 | `IP_DAILY` | bitta IP kuniga nechta chuqur so'rov (standart 60), oddiy o'zgaruvchi | — | — |
 | `ANTHROPIC_KEY` | Claude Sonnet 5.5 — kuchli, lekin fikrlash matnini qaytarmaydi | pullik | console.anthropic.com |
 | `OPENAI_KEY` | GPT-5 mini — fikrlash matnini qaytarmaydi | pullik | platform.openai.com |
 | `PAID_DAILY` | pullik miyaga kunlik so'rov chegarasi (standart 400), oddiy o'zgaruvchi | — | — |
+
+⚠️ Groq'ning rasmiy jadvalida (2026-12-30) har modelga kuniga 100 so'rov ko'rsatilgan, shuning uchun zaxira kalitlar (avval `GEMINI_KEY`) muhim. Yangi Gemini kalitlariga 2.5 modellari ochilmaydi, serverda 3.x modellar yozilgan.
 
 Chuqur fikrlash tartibi — kaliti bor birinchisi ishlaydi: **Claude → OpenAI → DeepSeek → Groq → Cloudflare AI → Gemini → NVIDIA (DeepSeek) → OpenRouter (DeepSeek) → SambaNova**.
 Oddiy suhbat: **Groq → Cloudflare AI → Gemini → NVIDIA → OpenRouter → SambaNova**. Bepul miyalarda avval ma'lumotni o'qitishga ishlatmaydiganlari turadi.
@@ -91,3 +93,9 @@ Pullik kalitda provayder kabinetida oylik chegara qo'ying — narxlar o'zgarib t
 - **🎬 Video yaratuvchi** — yangi rejim: hook, sahnalar jadvali, ovoz matni, har sahna uchun AI video prompti (Kling/Veo/Runway/Higgsfield), CapCut'da yig'ish. Videoning o'zini bepul API yaratib bera olmaydi — Kuvi tayyor reja va promptlarni beradi, ovozni «🔊» bilan oladi; avtomatik video uchun `tools/ezop-video.py` namunasi bor (ffmpeg + bepul ovoz).
 - Bot fayli: `apps-script/agent-bot-kuvi.gs` → Apps Script loyihasidagi Kuvi.gs ga nusxalab, **Deploy → Manage deployments → New version**.
 
+## 8. Internetsiz rejim, baholash va o'zi yangilanadigan parametrlar (2026-12-31)
+
+- **📴 Internetsiz** (`kuvi-ai/offlayn.js`) — sahifa bir marta internetda ochilgach qurilmaga saqlanadi (kesh `kuvi-offlayn`). Internet yo'qda: arifmetika, kasr, foiz, chiziqli va kvadrat tenglama (aniq hisob, tekshiruvi bilan), avval 👍 olgan javoblar, bilim bazasidagi ta'rif va qoidalar. Bu AI emas: matnli masalaga internet kerak, savol internet qaytganda o'zi qayta yuboriladi. Server band bo'lsa ham shu rejim ishlaydi.
+- **⭐ Baholash** (`kuvi-ai/baho.js`) — har javob ostida 👍 / 👎 va sababi. Bir xil sabab 2 marta bo'lsa Kuvi shu qurilmada uslubini o'zi o'zgartiradi (qisqaroq, soddaroq, ko'proq tekshirish). Sozlamalarda «Asliga qaytarish» bor.
+- **Server** (`POST /baho`, `Hisob` obyektidagi `_baho`) — baholar avtomatik yig'iladi. Bitta provayder ichida eng ko'p 👍 olgan model birinchi bo'ladi (kamida 10 ta baho), «xato» shikoyati 20% dan oshsa «Tez» rejim ko'proq o'ylaydi (kamida 20 ta baho). Provayderlar tartibi o'zgarmaydi. O'chirish: `BAHO_AVTO` = `0`. `CF_MODELS` kabi o'zgaruvchi qo'yilgan bo'lsa, tartibni o'sha belgilaydi.
+- **Maxfiylik** — ism, IP va suhbat saqlanmaydi; savol va javob matni faqat foydalanuvchi belgilab yuborsa (oxirgi 60 tasi). Natija sayt egasiga yon paneldagi «📈 Bugungi sarf»da ko'rinadi.

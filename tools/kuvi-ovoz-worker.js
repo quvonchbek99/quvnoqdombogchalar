@@ -61,7 +61,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-12-30b"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-31a"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -103,16 +103,16 @@ const ROUTES = {
     // bepul miyalar: avval o'qitishga ma'lumot olmaydiganlari (Groq, Cloudflare), keyin Gemini va OpenRouter
     ["groq", "", G_DEEP],
     ["cfai", "CF_MODELS", ["@cf/openai/gpt-oss-120b"]],
-    ["gemini", "GEMINI_MODEL", ["gemini-2.5-flash"]],
-    ["nvidia", "NV_MODELS", ["deepseek-ai/deepseek-v4.1-flash", "z-ai/glm-5.3"]],
-    ["orouter", "OR_MODELS", ["deepseek/deepseek-v4-flash:free", "deepseek/deepseek-r1-0528:free", "deepseek/deepseek-chat-v3.1:free"]],
+    ["gemini", "GEMINI_MODEL", ["gemini-3.8-flash", "gemini-3.6-flash"]],
+    ["nvidia", "NV_MODELS", ["z-ai/glm-5.3-flash", "nvidia/nemotron-3-ultra-550b-a55b", "deepseek-ai/deepseek-v4.1-flash"]],
+    ["orouter", "OR_MODELS", ["z-ai/glm-5.3:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free"]],
     ["sambanova", "SN_MODELS", ["gpt-oss-120b", "DeepSeek-V3.1"]]
   ],
-  fast: [["groq", "", G_CHAT], ["cfai", "CF_FAST", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]], ["gemini", "GEMINI_FAST", ["gemini-2.5-flash-lite"]],
-    ["nvidia", "NV_FAST", ["deepseek-ai/deepseek-v4.1-flash"]], ["orouter", "OR_FAST", ["deepseek/deepseek-v4-flash:free"]], ["sambanova", "SN_FAST", ["gpt-oss-120b"]]],
+  fast: [["groq", "", G_CHAT], ["cfai", "CF_FAST", ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"]], ["gemini", "GEMINI_FAST", ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]],
+    ["nvidia", "NV_FAST", ["z-ai/glm-5.3-flash", "deepseek-ai/deepseek-v4.1-flash"]], ["orouter", "OR_FAST", ["google/gemma-4-31b-it:free", "z-ai/glm-5.3:free"]], ["sambanova", "SN_FAST", ["gpt-oss-120b"]]],
   // rasm o'qiy oladigan miyalar (Groq'da hozir bunday model yo'q)
-  vision: [["gemini", "GEMINI_VISION", ["gemini-2.5-flash", "gemini-2.5-flash-lite"]], ["openai", "OPENAI_VISION", ["gpt-5-mini"]],
-    ["nvidia", "NV_VISION", ["meta/llama-4-maverick-17b-128e-instruct", "meta/llama-3.2-90b-vision-instruct"]], ["orouter", "OR_VISION", ["google/gemma-3-27b-it:free", "mistralai/mistral-small-3.2-24b-instruct:free"]]]
+  vision: [["gemini", "GEMINI_VISION", ["gemini-3.8-flash", "gemini-3.5-flash-lite"]], ["openai", "OPENAI_VISION", ["gpt-5-mini"]],
+    ["nvidia", "NV_VISION", ["nvidia/nemotron-3.5-super-vl-120b-a12b", "meta/llama-4-maverick-17b-128e-instruct"]], ["orouter", "OR_VISION", ["google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-super-vl:free"]]]
 };
 /* ---------- Tariflar: oylik «kuchli miya» me'yori ----------
    tez — oddiy savol, chuqur — fikrlash (to'liq chuqur o'ylash 3 ta hisoblanadi). Taxminiy xarajat narxning yarmidan oshmaydi. */
@@ -166,14 +166,62 @@ async function sarf(req, env, cors) {
   if (!env.HISOB) return json({ error: "hisobchi ulanmagan" }, 503, cors);
   const kun = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10), oy = kun.slice(0, 7);
   const ol = async kim => (await env.HISOB.get(env.HISOB.idFromName(kim)).fetch("https://hisob/", { method: "POST", body: JSON.stringify({ oqi: 1 }) })).json();
-  const [s, u] = await Promise.all([ol("_sayt"), ol("_umumiy")]);
-  return json({ kun, bugun: s.kun === kun ? s.k : {}, oy: s.oy === oy ? s.o : {},
+  const [s, u, bh] = await Promise.all([ol("_sayt"), ol("_umumiy"), bahoDO(env, { bahoOqi: 1, matnlar: 1 }).catch(() => ({}))]);
+  return json({ kun, baho: { jami: bh.jami || [0, 0], sabab: bh.d || {}, model: bh.m || {}, matn: (bh.matn || []).slice(-20).reverse() }, bugun: s.kun === kun ? s.k : {}, oy: s.oy === oy ? s.o : {},
     kuchli: { tez: u.kun === kun ? u.k.tez : 0, chuqur: u.kun === kun ? u.k.chuqur : 0, limTez: +env.PRO_KUN_TEZ || UMUM.tez, limChuqur: +env.PRO_KUN_CHUQUR || UMUM.chuqur, oyTez: u.oy === oy ? u.tez : 0, oyChuqur: u.oy === oy ? u.chuqur : 0 } }, 200, cors);
 }
+/* ---------- ⭐ Baholash: foydalanuvchi baholari yig'iladi va parametrlar o'zi yangilanadi ----------
+   POST /baho {v: 1 | -1 | 0, model, tur: "tez" | "chuqur", s: sabab, savol?, javob?}. v = 0 — oldingi 👎 ning sababi.
+   Ism, IP va suhbat saqlanmaydi; savol va javob matni faqat foydalanuvchi o'zi belgilab yuborsa (oxirgi 60 tasi).
+   O'zi yangilanadigan narsalar: 1) bitta provayder ICHIDA modellar tartibi (provayderlar tartibi, ya'ni narx va maxfiylik, o'zgarmaydi);
+   2) «Tez» rejimda fikrlash kuchi: «xato» shikoyati ko'paysa low → medium. O'chirish: BAHO_AVTO = 0. */
+const SABAB = ["xato", "tushunarsiz", "uzun", "qisqa"], BAHO_MIN = 10;
+const BAHO_IP = new Map(); let BAHO_KUN = "";
+let BAHO = { t: 0, m: {}, d: {} };
+function bahoDO(env, b) { return env.HISOB.get(env.HISOB.idFromName("_baho")).fetch("https://hisob/", { method: "POST", body: JSON.stringify(b) }).then(r => r.json()); }
+function bormi(tag) { const k = tag.indexOf("/"), p = tag.slice(0, k), m = tag.slice(k + 1); return Object.values(ROUTES).some(R => R.some(x => x[0] === p && x[2].includes(m))); }
+async function baho(req, env, cors) {
+  if (!env.HISOB) return json({ error: "hisobchi ulanmagan" }, 503, cors);
+  const ip = req.headers.get("CF-Connecting-IP") || "?", d = new Date().toISOString().slice(0, 10);
+  if (BAHO_KUN !== d) { BAHO_KUN = d; BAHO_IP.clear(); }
+  const n = (BAHO_IP.get(ip) || 0) + 1; BAHO_IP.set(ip, n); if (BAHO_IP.size > 20000) BAHO_IP.clear();
+  if (n > 200) return json({ error: "bugungi baholash limiti tugadi" }, 400, cors); // sinfda bitta IP bo'lishi mumkin
+  const b = await req.json().catch(() => null);
+  if (!b || ![1, -1, 0].includes(b.v)) return json({ error: "baho noto'g'ri" }, 400, cors);
+  const s = SABAB.includes(b.s) ? b.s : ""; if (!b.v && !s) return json({ error: "sabab yo'q" }, 400, cors);
+  const model = typeof b.model === "string" && bormi(b.model) ? b.model : "", x = { v: b.v, tur: b.tur === "chuqur" ? "chuqur" : "tez", model, s };
+  if (!b.v && typeof b.savol === "string" && b.savol.trim()) x.matn = { q: b.savol.slice(0, 500), j: String(b.javob || "").slice(0, 1200), s, m: model, k: d };
+  return json(await bahoDO(env, { baho: x }), 200, cors);
+}
+// har 5 daqiqada orqada yangilanadi — savolga javobni kechiktirmaydi
+function bahoYangila(env, ctx) {
+  if (!env.HISOB || env.BAHO_AVTO === "0" || Date.now() - BAHO.t < 300000) return;
+  BAHO.t = Date.now();
+  const p = bahoDO(env, { bahoOqi: 1 }).then(x => { BAHO.m = x.m || {}; BAHO.d = x.d || {}; }).catch(() => null);
+  if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+}
+// ishonch: kam ovozda o'rtachaga (0,8) yaqin turadi, bir-ikki baho tartibni o'zgartirmaydi
+function ball(tur, tag) { const v = BAHO.m[tur + "|" + tag]; return !v || v[0] + v[1] < BAHO_MIN ? 0.8 : (v[0] + 8) / (v[0] + v[1] + 10); }
+function tartibla(p, list, tur) { return list.map((m, i) => ({ m, b: ball(tur, p + "/" + m) - i * 0.05 })).sort((a, b) => b.b - a.b).map(x => x.m); }
+function kuch(effort, tur) { const d = BAHO.d[tur]; return effort === "low" && d && d.n >= 20 && d.xato / d.n >= 0.2 ? "medium" : effort; }
 export class Hisob {
   constructor(ctx) { this.s = ctx.storage; }
   async fetch(req) {
-    const { oy, kun, tur, n, lim, limKun, oqi, sana } = await req.json();
+    const { oy, kun, tur, n, lim, limKun, oqi, sana, baho, bahoOqi, matnlar } = await req.json();
+    if (bahoOqi) { const h = (await this.s.get("baho")) || {}; if (matnlar) h.matn = (await this.s.get("matn")) || []; return Response.json(h); }
+    if (baho) {
+      const h = (await this.s.get("baho")) || { m: {}, d: {}, jami: [0, 0] }, { v, tur: t, model, s, matn } = baho;
+      const d = h.d[t] || (h.d[t] = { n: 0 });
+      if (v) {
+        h.jami[v > 0 ? 0 : 1]++; d.n++;
+        if (model) { const k = t + "|" + model, x = h.m[k] || (h.m[k] = [0, 0]); x[v > 0 ? 0 : 1]++; if (x[0] + x[1] > 200) { x[0] /= 2; x[1] /= 2; } }
+        if (d.n > 200) for (const k in d) d[k] /= 2; // eski baholarning ta'siri asta kamayadi
+      }
+      if (s) d[s] = (d[s] || 0) + 1;
+      await this.s.put("baho", h);
+      if (matn) await this.s.put("matn", ((await this.s.get("matn")) || []).concat([matn]).slice(-60));
+      return Response.json({ ok: true });
+    }
     if (oqi) return Response.json((await this.s.get("h")) || {});
     if (sana) {
       let h = await this.s.get("h"); if (!h || h.oy !== oy) h = { oy, o: {} };
@@ -239,13 +287,15 @@ export default {
     else {
       const ip = req.headers.get("CF-Connecting-IP") || "?", now = Date.now(), h = hits.get(ip) || { t: now, n: 0 };
       // Cloudflare Rate Limiting binding — barcha serverlarda umumiy (wrangler.kuvi.toml: daqiqasiga 20)
-      if (env.RL && /^\/(chat|tts|stt|gstt)$/.test(url.pathname)) { try { const r = await env.RL.limit({ key: url.pathname === "/chat" ? ip : ip + url.pathname }); if (!r.success) return json({ error: "juda tez so'rayapsiz — bir daqiqa kuting" }, 429, cors); } catch (e) {} }
+      if (env.RL && /^\/(chat|tts|stt|gstt|baho)$/.test(url.pathname)) { try { const r = await env.RL.limit({ key: url.pathname === "/chat" ? ip : ip + url.pathname }); if (!r.success) return json({ error: "juda tez so'rayapsiz — bir daqiqa kuting" }, 429, cors); } catch (e) {} }
       if (now - h.t > WINDOW) { h.t = now; h.n = 0; }
       if (++h.n > LIMIT) return json({ error: "juda ko'p so'rov, biroz kuting" }, 429, cors);
       hits.set(ip, h); if (hits.size > 5000) hits.clear();
     }
     try {
+      if (url.pathname === "/baho" && req.method === "POST") return await baho(req, env, cors);
       if (url.pathname === "/chat" && req.method === "POST") {
+        bahoYangila(env, ctx);
         const tur = await req.clone().json().then(b => b.rasm && b.rasm.b64 ? "rasm" : b.deep || b.chuqur ? "chuqur" : "tez", () => "tez"), r = await chat(req, env, cors);
         sana(env, ctx, ["jami", tur].concat(r.ok ? [] : r.status >= 429 ? ["xato"] : [], /^gpro\//.test(r.headers.get("X-Kuvi-Model") || "") ? ["kuchli"] : []));
         return r;
@@ -386,6 +436,7 @@ async function chat(req, env, cors) {
     const ok = ROUTES.deep.concat(ROUTES.fast).some(x => x[0] === pv && x[2].includes(md));
     if (ok) route = [[pv, "", [md]]];
   }
+  else o.effort = kuch(o.effort, tur);
   const res = await callChat(env, route, msgs, o);
   await qaytar(res.tag);
   if (!res.r) return json({ error: res.err || "miya ulanmagan (kalit yo'q)" }, /429/.test(res.err) ? 429 : /40[13]/.test(res.err) ? 401 : 502, cors);
@@ -529,7 +580,7 @@ async function callChat(env, route, msgs, o) {
   if (o.pro) route = [o.deep ? ["gpro", "GPRO_DEEP", ["gemini-3.8-flash"]] : ["gpro", "GPRO_FAST", ["gemini-3.1-flash-lite"]]].concat(route);
   for (const [p, ev, defs] of route) {
     const P = PROV[p], key = P && env[P.bind || P.key]; if (!key) continue;
-    const list = ev && env[ev] ? String(env[ev]).split(",").map(x => x.trim()).filter(Boolean) : defs;
+    const list = ev && env[ev] ? String(env[ev]).split(",").map(x => x.trim()).filter(Boolean) : tartibla(p, defs, o.deep ? "chuqur" : "tez");
     for (const model of list) {
       const ck = p + ":" + model; if ((cool.get(ck) || 0) > Date.now()) continue;
       if (P.paid && !paidOk(env)) break;

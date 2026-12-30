@@ -16,7 +16,7 @@ const SKIP = /\.(mp3|mp4|m4a|wav|ogg|webm|apk|zip|pdf)$/i;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'kuvi-offlayn').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function put(req, res) {
@@ -40,7 +40,7 @@ async function page(req) {
   try {
     return await Promise.race([net, timeout(8000)]);
   } catch (err) {
-    const hit = await caches.match(req);
+    const hit = await caches.match(req) || (/\/kuvi-ai(\.html)?$/.test(new URL(req.url).pathname) && await caches.match(req, { ignoreSearch: true }));  // Kuvi AI: ?q=… bilan ham internetsiz ochilsin
     if (hit) { net.catch(() => {}); return hit; }      // sekin/uzilgan internet: shu sahifaning eski nusxasi
     try { return await net; } catch (e) {}              // nusxa yo'q — tarmoqni oxirigacha kutamiz
     try {                                                // ulanish uzilgan bo'lsa — yana bir urinish (HTTP keshsiz)
