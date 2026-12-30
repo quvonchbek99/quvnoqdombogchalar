@@ -44,6 +44,7 @@
  *        GEMINI_PRO_KEY — Pro va Pro Max obunachilari uchun «kuchli miya»: aistudio.google.com'da hisob-kitob (billing) yoqilgan
  *                         loyiha kaliti (Google AI Pro obunasidagi oylik kredit ham shu yerda ishlaydi). Faqat obunachi, oylik
  *                         me'yor ichida ishlatadi (pastda «TARIF»); me'yor tugasa — hamma qatori bepul miyalar javob beradi.
+ *                         Kunlik chegara ham bor (KUN, UMUM; PRO_KUN_TEZ, PRO_KUN_CHUQUR bilan o'zgaradi).
  *                         Hisob «HISOB» binding'ida (Durable Object, wrangler.kuvi.toml). Modellar: GPRO_FAST, GPRO_DEEP.
  *        PAID_DAILY     — pullik miyaga kuniga nechta chuqur so'rov (standart 400; asosiy chegarani provayder kabinetida qo'ying)
  *        BOT_DAILY      — Telegram botdan kuniga nechta so'rov (standart 3000)
@@ -115,6 +116,9 @@ const ROUTES = {
 /* ---------- Tariflar: oylik «kuchli miya» me'yori ----------
    tez — oddiy savol, chuqur — fikrlash (to'liq chuqur o'ylash 3 ta hisoblanadi). Taxminiy xarajat narxning yarmidan oshmaydi. */
 const TARIF = { oqituvchi: { tez: 300, chuqur: 20 }, max: { tez: 900, chuqur: 60 } };
+// Kunlik chegara (Toshkent kuni): bitta obunachiga KUN, hamma obunachiga birga UMUM — sayt egasining o'z ishiga ajratilgan
+// limit va kredit tugab qolmasin. UMUM ≈ kuniga 0,65 $ (oyiga 20 $). Obunachi ko'paysa: PRO_KUN_TEZ, PRO_KUN_CHUQUR o'zgaruvchilari.
+const KUN = { oqituvchi: { tez: 20, chuqur: 3 }, max: { tez: 60, chuqur: 6 } }, UMUM = { tez: 110, chuqur: 6 };
 const FB = "https://firestore.googleapis.com/v1/projects/kuvonch-academy/databases/(default)/documents/premium/";
 const TOKEN = new Map(); // token → {uid, plan, t}: Firestore har savolda so'ralmasin
 // Obunani Firestore'ning o'zi tasdiqlaydi: token soxta yoki eskirgan bo'lsa u hujjatni bermaydi
@@ -136,18 +140,22 @@ async function obuna(tok) {
 async function meyor(env, ob, tur, n) {
   if (!env.HISOB) return false;
   try {
-    const oy = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 7);
-    const r = await env.HISOB.get(env.HISOB.idFromName(ob.uid)).fetch("https://hisob/", { method: "POST", body: JSON.stringify({ oy, tur, n, lim: TARIF[ob.plan][tur] }) });
-    return !!(await r.json()).ok;
+    const kun = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10), oy = kun.slice(0, 7);
+    const yoz = async (kim, m, lim, limKun) => !!(await (await env.HISOB.get(env.HISOB.idFromName(kim)).fetch("https://hisob/", { method: "POST", body: JSON.stringify({ oy, kun, tur, n: m, lim, limKun }) })).json()).ok;
+    const umum = +env[tur === "tez" ? "PRO_KUN_TEZ" : "PRO_KUN_CHUQUR"] || UMUM[tur];
+    if (!(await yoz(ob.uid, n, TARIF[ob.plan][tur], KUN[ob.plan][tur]))) return false;
+    if (await yoz("_umumiy", n, 1e9, umum)) return true;
+    await yoz(ob.uid, -n, 0, 0); return false; // umumiy kunlik shift to'ldi — obunachining me'yori kamaymaydi
   } catch (e) { return false; }
 }
 export class Hisob {
   constructor(ctx) { this.s = ctx.storage; }
   async fetch(req) {
-    const { oy, tur, n, lim } = await req.json();
+    const { oy, kun, tur, n, lim, limKun } = await req.json();
     let v = await this.s.get("h"); if (!v || v.oy !== oy) v = { oy, tez: 0, chuqur: 0 };
-    const y = v[tur] + n; if (n > 0 && y > lim) return Response.json({ ok: false });
-    v[tur] = Math.max(0, y); await this.s.put("h", v); return Response.json({ ok: true });
+    if (v.kun !== kun) { v.kun = kun; v.k = { tez: 0, chuqur: 0 }; }
+    const y = v[tur] + n, z = v.k[tur] + n; if (n > 0 && (y > lim || z > limKun)) return Response.json({ ok: false });
+    v[tur] = Math.max(0, y); v.k[tur] = Math.max(0, z); await this.s.put("h", v); return Response.json({ ok: true });
   }
 }
 const cool = new Map(); // band/limit tugagan model — bir muddat chetlab o'tiladi

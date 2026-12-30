@@ -90,20 +90,59 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 .shv h4{margin:12px 0 4px;font-size:14px}.shv ul{margin:4px 0 6px 18px;padding:0;font-size:13.5px}.shv li{margin:2px 0}
 .shv .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px;font-size:13.5px;margin:6px 0 10px}
 .shv .lg span b{color:var(--accent)}.shv .nm{font-size:13.5px;margin:2px 0}.shv .nm i{color:var(--text-dim);font-style:normal}
+
+/* ===== Suhbat oynasi: chapda suhbatlar, o'rtada yozishma ===== */
+.kx{display:flex;min-height:100vh;min-height:100dvh}
+.kx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.kx-ik{font:inherit;font-size:18px;min-width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--text);cursor:pointer}.kx-ik:hover{background:color-mix(in srgb,var(--text) 10%,transparent)}
+.kx-yon{position:fixed;inset:0 auto 0 0;z-index:1200;width:min(300px,86vw);display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-right:1px solid var(--line);transform:translateX(-102%);visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+.kx.ochiq .kx-yon{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.kx-parda{position:fixed;inset:0;z-index:1190;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}.kx.ochiq .kx-parda{opacity:1;pointer-events:auto}
+.kx-bosh{display:flex;align-items:center;gap:10px;padding-left:4px}.kx-bosh b{flex:1;font:800 17px/1 Unbounded,"Golos Text",sans-serif}.kx-bosh a{display:flex}.kx-bosh img{border-radius:8px}
+.kx-yangi{font:inherit;font-weight:700;min-height:46px;border:0;border-radius:12px;background:var(--accent);color:var(--bg);cursor:pointer}
+.kx-izla{font:inherit;font-size:16px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%}
+.kx-ro{flex:1;min-height:90px;overflow-y:auto;overscroll-behavior:contain}
+.kx-gr{font-size:12px;font-weight:700;color:var(--text-dim);padding:12px 8px 4px}.kx-yoq{color:var(--text-dim);font-size:14px;padding:8px}
+.kx-s{display:flex;align-items:center;border-radius:10px}.kx-s:hover,.kx-s.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.kx-o{flex:1;min-width:0;font:inherit;font-size:14.5px;text-align:left;min-height:42px;padding:0 10px;border:0;background:none;color:var(--text);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kx-x{font:inherit;font-size:13px;border:0;background:none;color:var(--text-dim);min-width:40px;height:42px;cursor:pointer;opacity:.55}.kx-x:hover,.kx-x:focus-visible{opacity:1}.kx-x.ha{opacity:1;color:var(--bad);font-weight:700;padding:0 10px}
+.kx-past{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:6px;max-height:55%;overflow-y:auto}
+.kx-soz>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;padding:0 8px;font-size:14.5px;font-weight:600;list-style:none}.kx-soz>summary::-webkit-details-marker{display:none}
+.kx-sozi .sets{background:var(--bg)}.kx-ov{display:flex;gap:8px}.kx-ov .kx-ik{border:1px solid var(--line);padding:0 12px}
+.kx-hav{display:flex;flex-wrap:wrap;gap:2px 14px;padding:0 8px;font-size:14px}.kx-hav a{color:var(--text-dim);text-decoration:none;padding:6px 0}
+.kx-tarif{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;border:1px solid var(--accent-2);color:var(--text);text-decoration:none;font-weight:700;font-size:14px}.kx-tarif.faol{background:color-mix(in srgb,var(--accent-2) 22%,transparent)}
+.kx>.wrap{flex:1;min-width:0;max-width:none;margin:0;padding:0 14px}
+.kx-tep{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;margin:0 -14px;padding:6px 116px 6px 6px;background:var(--bg)}
+.kx-rej{display:flex;align-items:center;gap:6px;min-width:0}.kx-rej .face{width:32px;height:32px;flex:none}.kx-rej .face svg{width:100%;height:100%}
+.kx-rej select{font:inherit;font-weight:700;font-size:15.5px;min-height:44px;min-width:0;max-width:100%;border:0;border-radius:12px;background:var(--bg);color:var(--text);cursor:pointer;text-overflow:ellipsis}
+.kx .log,.kx form.in{width:100%;max-width:780px;margin-left:auto;margin-right:auto}
+.kx .log{gap:20px;padding-top:18px}.kx .log.bosh{justify-content:center}
+.kx .msg.k{background:none;border:0;padding:0}.kx .msg.k.err{border:1px solid var(--bad);padding:11px 14px}.kx .msg.u{border-radius:20px 20px 6px 20px}
+.kx .intro{background:none;border:0;text-align:center;padding:10px 0}.kx .intro h2{font:800 clamp(24px,5vw,34px)/1.15 Unbounded,"Golos Text",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.kx .intro .hi{color:var(--text-dim);max-width:34em;margin:0 auto 14px}.kx .intro .chips{justify-content:center}.kx .intro .tip{margin-top:16px}.kx .chips button{min-height:42px}
+.kx .box{border-radius:24px;padding:10px;box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}.kx .box:focus-within{border-color:var(--accent)}
+.kx .bar{flex-wrap:nowrap}.kx .think button{min-height:40px}.kx .send{border-radius:50%;min-width:42px;width:42px;height:42px;padding:0}
+.kx :focus-visible{outline:2px solid var(--accent);outline-offset:2px}.kx textarea:focus-visible{outline:0}
+@media (max-width:480px){.kx .think button{padding:6px 9px;font-size:15px}.kx .think button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kx .ib{min-width:38px}.kx .bar{gap:4px}}
+@media (min-width:900px){.kx-parda{display:none}.kx.ochiq>.wrap{margin-left:300px}.kx.ochiq #yonOch{visibility:hidden}}
+/* bu sahifada diqqat suhbatda: qishki bezak va suzuvchi tugmalar ko'rsatilmaydi */
+.kyy-tug,.ka-qtugma,.kyy-gul,.kd-pill,.kt-tab,.kvfab,.ka-mv{display:none!important}
+body{padding-top:0!important}
+.acc-chip{left:auto!important;right:10px!important;top:8px!important}
+@media (prefers-reduced-motion:reduce){.kx-yon,.kx-parda{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top" style="flex-wrap:wrap">
-    <a class="back" href="./">← kuvonch.uz</a>
-    <div class="face" id="face" aria-hidden="true"></div>
-    <h1>Kuvi AI <small>To‘liq matematik · formulalar · chuqur fikrlash</small></h1>
-    <button type="button" id="ovozKuch" style="margin-left:auto;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer;white-space:nowrap">📢</button>
-    <button type="button" id="hazilT" style="min-height:44px;padding:0 12px;border-radius:12px;border:1px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer">😂</button>
-  </header>
-
-  <div class="agents" role="tablist" aria-label="Kuvi rejimi" id="agents"></div>
-
+<div class="kx" id="kx">
+<div class="kx-parda" id="parda"></div>
+<aside class="kx-yon" id="yon" aria-label="Suhbatlar">
+  <div class="kx-bosh"><a href="./" aria-label="Kuvonch Academy bosh sahifasi"><img src="logo/belgi.svg" alt="" width="30" height="30"></a><b>Kuvi AI</b><button type="button" class="kx-ik" id="yonYop" aria-label="Suhbatlar panelini yopish">✕</button></div>
+  <button type="button" class="kx-yangi" id="yangi">＋ Yangi suhbat</button>
+  <input type="search" class="kx-izla" id="izla" placeholder="Suhbatlardan izlash" aria-label="Suhbatlardan izlash" autocomplete="off">
+  <nav class="kx-ro" id="royxat" aria-label="Saqlangan suhbatlar"></nav>
+  <div class="kx-past">
+    <details class="kx-soz"><summary>⚙️ Sozlamalar</summary><div class="kx-sozi">
+      <div class="kx-ov"><button type="button" class="kx-ik" id="ovozKuch">📢</button><button type="button" class="kx-ik" id="hazilT">😂</button></div>
   <details class="sets" id="miyaSet">
     <summary>🧠 Miya (qaysi AI javob beradi)</summary>
     <label for="miya">AI tanlang — band yoki ulanmagan bo'lsa, Kuvi o'zi keyingisiga o'tadi</label>
@@ -127,31 +166,41 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
     <div class="shv" id="shevaLug"></div>
   </details>
 
+    </div></details>
+    <div class="kx-hav"><a href="ai-ustoz.html">🗣 Ovozli Kuvi</a><a href="ai-slayd.html">📊 Slayd yasash</a></div>
+    <a class="kx-tarif" id="tarif" href="premium.html">✨ Pro tariflar</a>
+  </div>
+</aside>
+<div class="wrap">
+  <div class="kx-tep"><button type="button" class="kx-ik" id="yonOch" aria-label="Suhbatlar panelini ochish" aria-controls="yon" aria-expanded="false">☰</button>
+    <label class="kx-rej"><span class="face" id="face" aria-hidden="true"></span><select id="agents" aria-label="Kuvi rejimi"></select></label>
+    <button type="button" class="kx-ik" id="yangi2" aria-label="Yangi suhbat" title="Yangi suhbat">＋</button></div>
+  <h1 class="kx-sr">Kuvi AI — suhbat</h1>
   <main class="log" id="log" role="log" aria-live="polite"></main>
 
   <form class="in" id="f" autocomplete="off">
-    <button class="jonli" id="jonliB" type="button">🗣 Jonli suhbat <small>gapiring, Kuvi ovozda javob beradi</small></button>
     <div class="box">
       <label class="sr" for="ta" style="position:absolute;left:-9999px">Savol</label>
       <div class="ilova" id="ilova" hidden><img id="ilovaImg" alt="Tanlangan rasm"><span>Rasm qo‘shildi</span><button type="button" id="ilovaX">olib tashlash</button></div>
-      <textarea id="ta" rows="1" maxlength="6000" placeholder="Misol, masala yoki formula yozing…"></textarea>
+      <textarea id="ta" rows="1" maxlength="6000" placeholder="Kuvi’dan so‘rang…"></textarea>
       <div class="bar">
         <div class="think" role="group" aria-label="Fikrlash darajasi" id="think">
-          <button type="button" data-l="0" title="Tez javob">⚡ Tez</button>
-          <button type="button" data-l="1" title="Chuqur o'ylaydi va qanday o'ylaganini ko'rsatadi">🧠 Fikrlash</button>
-          <button type="button" data-l="2" title="Eng chuqur: qiyin va olimpiada masalalari uchun">🧠🧠 Chuqur</button>
+          <button type="button" data-l="0" title="Tez javob">⚡<span> Tez</span></button>
+          <button type="button" data-l="1" title="Chuqur o'ylaydi va qanday o'ylaganini ko'rsatadi">🧠<span> Fikrlash</span></button>
+          <button type="button" data-l="2" title="Eng chuqur: qiyin va olimpiada masalalari uchun">🧠🧠<span> Chuqur</span></button>
         </div>
         <span class="sp"></span>
         <input type="file" id="rasmF" accept="image/*" hidden>
         <button class="ib" id="rasmB" type="button" title="Rasmdagi masala (📷)" aria-label="Rasm qo‘shish">📷</button>
+        <button class="ib" id="jonliB" type="button" title="Jonli suhbat: gapiring, Kuvi ovozda javob beradi" aria-label="Jonli suhbat">🗣</button>
         <button class="ib" id="mikB" type="button" title="Gapirib so‘rang (🎤)" aria-label="Ovoz bilan so‘rash">🎤</button>
         <button class="send" id="send" type="submit" aria-label="Yuborish" title="Yuborish">➤</button>
       </div>
     </div>
     <p class="hint" id="hint" hidden></p>
-    <div class="tools"><button type="button" id="clear">Suhbatni tozalash</button><a href="ai-ustoz.html">🗣 Ovozli Kuvi</a> <a href="ai-slayd.html">📊 Slayd yasash</a></div>
-    <p class="note">Formulani bosing — LaTeX nusxalanadi. Kuvi ham xato qilishi mumkin: muhim hisob-kitobni tekshiring.</p>
+    <p class="note">Kuvi ham xato qilishi mumkin: muhim hisob-kitobni tekshiring.</p>
   </form>
+</div>
 </div>
 
 <script src="ka-kuvi.js?v=20261217d"></script>
@@ -162,7 +211,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 <script src="kuvi-ai/agentlar.js?v=20261217d"></script>
 <script src="kuvi-ai/sozlar.js?v=20261217d"></script>
 <script src="kuvi-ai/shevalar.js?v=20261208"></script>
-<script src="kuvi-ai/kuvi-ai.js?v=20261230a"></script>
+<script src="kuvi-ai/kuvi-ai.js?v=20261230b"></script>
 <script src="kuvi-ai/suhbat.js?v=20261223b"></script>
 <script>
 (function () {
@@ -177,14 +226,67 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
   var level = qs.get("fikr") != null ? +qs.get("fikr") : (ls("kuvi-ai.fikr") == null ? 1 : +ls("kuvi-ai.fikr"));
   if (!(level >= 0 && level <= 2)) level = 1;
   var busy = false, ctrl = null, serverFikr = true;
-  function key() { return "kuvi-ai.h." + agent; }
-  function hist() { return ls(key()) || []; }
+  /* ---- Suhbatlar: ro'yxat «kuvi-ai.chats», xabarlar «kuvi-ai.c.<id>» (faqat shu brauzerda saqlanadi) ---- */
+  var MAXS = 40, joriy = null; // joriy — ochiq suhbat id'si; birinchi xabargacha null
+  function chats() { var c = ls("kuvi-ai.chats"); return Array.isArray(c) ? c : []; }
+  function sarlavha(t) { t = String(t || "").replace(/[$*_`#\\]/g, "").replace(/\s+/g, " ").trim(); return t.length > 46 ? t.slice(0, 45) + "…" : t || "Suhbat"; }
+  function ochir(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function yarat(t) {
+    joriy = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var c = chats(); c.unshift({ id: joriy, a: agent, n: sarlavha(t), t: Date.now() });
+    c.splice(MAXS).forEach(function (x) { ochir("kuvi-ai.c." + x.id); }); ls("kuvi-ai.chats", c);
+  }
+  function tegdi() { var c = chats(), i = c.findIndex(function (x) { return x.id === joriy; }); if (i < 0) return; var x = c.splice(i, 1)[0]; x.t = Date.now(); c.unshift(x); ls("kuvi-ai.chats", c); royxat(); }
+  // eski (bitta suhbatli) tarixni bir marta ko'chiramiz
+  Object.keys(B.agent).forEach(function (a) {
+    var h = ls("kuvi-ai.h." + a); if (!Array.isArray(h) || !h.length) return;
+    var id = "e" + a, c = chats(), u = h.filter(function (x) { return x.r === "u"; })[0];
+    ls("kuvi-ai.c." + id, h); if (!ls("kuvi-ai.c." + id)) return; // xotira to'la — eskisiga tegmaymiz
+    c.push({ id: id, a: a, n: sarlavha(u && u.t), t: Date.now() - 864e5 }); ls("kuvi-ai.chats", c); ochir("kuvi-ai.h." + a);
+  });
+  function key() { return joriy ? "kuvi-ai.c." + joriy : "kuvi-ai.c.-"; }
+  function hist() { return (joriy && ls(key())) || []; }
   function setFace(m) { if (window.kaYuz) { try { face.innerHTML = kaYuz.svg(m || "neutral", "kuvi"); return; } catch (e) {} } face.innerHTML = '<svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="19" fill="#22c55e"/><circle cx="24" cy="31" r="4.5" fill="#fff"/><circle cx="40" cy="31" r="4.5" fill="#fff"/><circle cx="25" cy="32" r="2.2" fill="#1d2230"/><circle cx="41" cy="32" r="2.2" fill="#1d2230"/><path d="M25 41q7 5 14 0" stroke="#1d2230" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'; }
 
   /* ---- Rejimlar (agentlar) ---- */
   var ag = $("#agents");
-  ag.innerHTML = Object.keys(B.agent).map(function (k) { var a = B.agent[k]; return '<button type="button" role="tab" data-a="' + k + '"><b>' + a.belgi + " " + esc(a.nom) + "</b><small>" + esc(a.kim) + "</small></button>"; }).join("");
-  ag.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || busy) return; agent = b.getAttribute("data-a"); ls("kuvi-ai.agent", agent); chiz(); ta.focus(); });
+  ag.innerHTML = Object.keys(B.agent).map(function (k) { var a = B.agent[k]; return '<option value="' + k + '">' + a.belgi + " " + esc(a.nom) + "</option>"; }).join("");
+  ag.addEventListener("change", function () { if (busy) { ag.value = agent; return; } agent = ag.value; ls("kuvi-ai.agent", agent); if (hist().length) joriy = null; chiz(); });
+
+  /* ---- Yon panel ---- */
+  var kx = $("#kx"), ro = $("#royxat"), keng = window.matchMedia("(min-width:900px)");
+  function panel(on) { kx.classList.toggle("ochiq", on); $("#yonOch").setAttribute("aria-expanded", on ? "true" : "false"); $("#yon").inert = !on; if (keng.matches) ls("kuvi-ai.panel", on ? 1 : 0); }
+  function yopKichik() { if (!keng.matches) panel(false); }
+  $("#yonOch").addEventListener("click", function () { panel(!kx.classList.contains("ochiq")); });
+  $("#yonYop").addEventListener("click", function () { panel(false); $("#yonOch").focus(); });
+  $("#parda").addEventListener("click", function () { panel(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") yopKichik(); });
+  panel(keng.matches && ls("kuvi-ai.panel") !== 0);
+  keng.addEventListener("change", function () { panel(keng.matches && ls("kuvi-ai.panel") !== 0); });
+  function yangi() { if (busy) { K.toast("Kuvi javobini tugatsin"); return; } joriy = null; chiz(); yopKichik(); if (window.matchMedia("(pointer:fine)").matches) ta.focus(); }
+  $("#yangi").addEventListener("click", yangi); $("#yangi2").addEventListener("click", yangi);
+  function kunNom(t) { var d = new Date(); d.setHours(0, 0, 0, 0); return t >= +d ? "Bugun" : t >= +d - 864e5 ? "Kecha" : t >= +d - 7 * 864e5 ? "Shu hafta" : "Avvalroq"; }
+  function royxat() {
+    var q = $("#izla").value.trim().toLowerCase(), oldin = "", h = "";
+    chats().filter(function (x) { return !q || x.n.toLowerCase().indexOf(q) >= 0; }).forEach(function (x) {
+      var g = kunNom(x.t); if (g !== oldin) { h += '<div class="kx-gr">' + g + "</div>"; oldin = g; }
+      h += '<div class="kx-s' + (x.id === joriy ? " on" : "") + '"><button type="button" class="kx-o" data-id="' + esc(x.id) + '"' + (x.id === joriy ? ' aria-current="true"' : "") + ">" + esc(x.n) + '</button><button type="button" class="kx-x" data-x="' + esc(x.id) + '" aria-label="O‘chirish: ' + esc(x.n) + '">🗑</button></div>';
+    });
+    ro.innerHTML = h || '<p class="kx-yoq">' + (q ? "Topilmadi" : "Suhbatlaringiz shu yerda saqlanadi") + "</p>";
+  }
+  $("#izla").addEventListener("input", royxat);
+  ro.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; if (busy) { K.toast("Kuvi javobini tugatsin"); return; }
+    var x = b.getAttribute("data-x");
+    if (x) { // birinchi bosish so'raydi, ikkinchisi o'chiradi
+      if (!b.classList.contains("ha")) { b.classList.add("ha"); b.textContent = "O‘chirilsinmi?"; setTimeout(function () { b.classList.remove("ha"); b.textContent = "🗑"; }, 3000); return; }
+      ls("kuvi-ai.chats", chats().filter(function (c) { return c.id !== x; })); ochir("kuvi-ai.c." + x); if (x === joriy) { joriy = null; chiz(); } else royxat(); return;
+    }
+    joriy = b.getAttribute("data-id"); var c = chats().filter(function (y) { return y.id === joriy; })[0]; if (c && B.agent[c.a]) agent = c.a; chiz(); yopKichik();
+  });
+  /* ---- Tarif belgisi ---- */
+  function tarifChiz() { K.tarif().then(function (t) { var x = $("#tarif"); if (t) { x.textContent = t === "max" ? "🚀 Pro Max faol" : "🎓 O‘qituvchi Pro faol"; x.classList.add("faol"); } }); }
+  tarifChiz(); window.addEventListener("ka-pro", tarifChiz);
   /* ---- Fikrlash darajasi ---- */
   var th = $("#think");
   function thSet() { Array.prototype.forEach.call(th.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-l") === level ? "true" : "false"); }); }
@@ -201,16 +303,16 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
     log.appendChild(d); return d;
   }
   function chiz() {
-    Array.prototype.forEach.call(ag.querySelectorAll("button"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-a") === agent ? "true" : "false"); });
+    ag.value = agent; royxat();
     var a = B.agent[agent], H = hist();
-    log.innerHTML = "";
+    log.innerHTML = ""; log.classList.toggle("bosh", !H.length);
     var intro = document.createElement("div"); intro.className = "intro";
-    intro.innerHTML = '<p class="hi"></p><div class="chips"></div><p class="tip">🧠 «Fikrlash» yoqilsa Kuvi qiyin masalani puxta o‘ylaydi va qanday fikrlaganini ko‘rsatadi. Javobni Word, .tex yoki Overleaf’ga o‘tkazish mumkin.</p>';
+    intro.innerHTML = '<h2>Bugun nimani o‘rganamiz?</h2><p class="hi"></p><div class="chips"></div><p class="tip">🧠 «Fikrlash» yoqilsa Kuvi qiyin masalani puxta o‘ylaydi va qanday fikrlaganini ko‘rsatadi. Javobni Word, .tex yoki Overleaf’ga o‘tkazish mumkin.</p>';
     K.chiz(intro.querySelector(".hi"), a.salom);
     var ch = intro.querySelector(".chips");
     a.tez.forEach(function (t) { var b = document.createElement("button"); b.type = "button"; var sp = document.createElement("span"); b.appendChild(sp); K.chiz(sp, t); b.addEventListener("click", function () { yoz(t); }); ch.appendChild(b); });
     var ms = document.createElement("button"); ms.type = "button"; ms.textContent = "📄 Milliy sertifikat: to‘liq test"; ms.addEventListener("click", function () { location.href = "ms-variant.html"; }); ch.appendChild(ms);
-    log.appendChild(intro);
+    if (!H.length) log.appendChild(intro);
     H.forEach(function (x) {
       if (x.r === "u") { userBubble(x.t); return; }
       var d = kuviBubble();
@@ -254,7 +356,8 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
     t = String(t || "").trim();
     if ((!t && !rasm) || busy) return Promise.reject(new Error("Kuvi hali band"));
     if (!t) t = "Rasmdagi topshiriqni qadam-baqadam yechib ber.";
-    var H = hist(); H.push({ r: "u", t: t }); ls(key(), H.slice(-30));
+    if (!joriy) { yarat(t); log.innerHTML = ""; log.classList.remove("bosh"); } else if (!hist().length) log.innerHTML = "";
+    tegdi(); var H = hist(); H.push({ r: "u", t: t }); ls(key(), H.slice(-30));
     var rs = rasm; rasmQoy(null);
     userBubble(t, rs && rs.url);
     ta.value = ""; ta.style.height = "auto";
@@ -301,8 +404,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
   $("#jonliB").addEventListener("click", function () { if (busy) { K.toast("Kuvi javobini tugatsin"); return; } if (window.KuviSuhbat) KuviSuhbat.och({ yubor: yubor }); });
   $("#f").addEventListener("submit", function (e) { e.preventDefault(); if (busy) { if (ctrl) ctrl.abort(); return; } yoz(ta.value); });
   ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); $("#f").requestSubmit ? $("#f").requestSubmit() : yoz(ta.value); } });
-  ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 180) + "px"; });
-  $("#clear").addEventListener("click", function () { if (busy) return; ls(key(), []); chiz(); });
+  ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 200) + "px"; });
 
 
   /* ---- 🧠 Miya tanlash: Kuvi serveri tanlangan AI'ni birinchi sinaydi ---- */
