@@ -3136,5 +3136,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki unga ortiqcha suv berilib, ildizlari havosiz qolgan edi", "Chunki bog'bon unga juda kam suv bergan edi", "Chunki ko'chat quyosh nuridan qochgan edi"],
     javob: 0,
     izoh: "Ortiqcha suv ham zarar yetkazadi: tuproq doim ho'l bo'lsa, ildiz nafas ololmay chiriydi. Mantiqiy xulosa: ko'proq har doim yaxshi emas, me'yor kerak."
+  },
+  {
+    id: "ez-380", mavzu: "tayyorgarlik", sarlavha: "Ikki qo'shni va yong'in",
+    matn: "Ikki qo'shni hovli bir-biriga yaqin turardi. Olim aka har kecha ariqdan suv tortib, hovlisidagi katta idishlarni to'ldirib qo'yardi. Sobir esa bunga e'tibor bermay, suvni faqat yozda hovli sug'orish kerak bo'lganda tashirdi. Bir kuni tunda shamol uchirgan uchqun somon tomga tushib, olov tez tarqaldi. Olov Olim akaning tomiga yetganda, u idishdagi suvni darhol tomiga sepib, uyini saqlab qoldi. Sobirning esa suvi yo'q edi va uyi kuyib ketdi.",
+    savol: "Olim aka uyini nega saqlab qoldi?",
+    variantlar: ["Chunki u yong'in chiqishini oldindan bilgan edi", "Chunki uning hovlisida oldindan tayyorlangan suv bor edi", "Chunki shamol olovni boshqa tomonga burdi"],
+    javob: 1,
+    izoh: "Olim aka suvni oldindan tayyorlagani uchun xavf paydo bo'lganda tez harakat qila oldi. Mantiqiy xulosa: xavf kelishidan oldin tayyorgarlik ko'rish eng ishonchli himoyadir."
   }
 ];
