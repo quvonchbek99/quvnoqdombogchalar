@@ -286,7 +286,7 @@ body.tmode #xn,body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,bo
 </div>
 </div>
 
-<script src="ka-bulut.js?v=20261227y"></script>
+<script src="ka-bulut.js?v=20261230d"></script>
 <script src="ka-fanlar-royxat.js?v=20261227a"></script>
 <script src="ka-xona.js?v=20261227"></script>
 <script>
@@ -598,12 +598,29 @@ body.tmode #xn,body.tmode #stat,body.tmode #pay,body.tmode #pm,body.tmode #hm,bo
     var a = document.createElement("a"); a.href = x.img; a.target = "_blank"; a.rel = "noopener";
     var im = document.createElement("img"); im.src = x.img; im.alt = "chek"; im.style.cssText = "width:120px;max-height:160px;object-fit:cover;border-radius:8px;border:1px solid var(--bd)"; a.appendChild(im); d.appendChild(a);
     var t = document.createElement("div"); t.style.flex = "1"; t.style.minWidth = "180px";
-    var b = document.createElement("b"); b.textContent = (x.name || x.uid) + (x.group ? " (" + x.group + ")" : "") + " · " + PLAN_N[x.plan || "oquvchi"]; t.appendChild(b);
+    var b = document.createElement("b"); b.textContent = (x.name || x.uid) + (x.group ? " (" + x.group + ")" : "") + " · " + (/^\[DEVOR:/.test(x.note || "") ? "🧱 Homiylar devori" : PLAN_N[x.plan || "oquvchi"]); t.appendChild(b);
     var m = document.createElement("div"); m.className = "hint"; m.textContent = (x.at ? x.at.toLocaleString("uz-UZ") : "") + (x.note ? " · " + x.note : "") + (actions ? "" : " · " + (x.status === "approved" ? "✅ tasdiqlangan" : "❌ rad etilgan" + (x.reason ? ": " + x.reason : ""))); t.appendChild(m);
     if (actions) {
       var row = document.createElement("div"); row.style.marginTop = "8px";
       var sov = /\[SOVGA:(\d+)\]/.exec(x.note || "");
-      if (sov) { var sd = +sov[1]; row.appendChild(btn("🎄 Sovg'a: " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga tasdiqlash", async function () {
+      var dv = /^\[DEVOR:(\d{1,5}):(\d{1,9})\] (.+)$/.exec(x.note || "");
+      if (dv) row.appendChild(btn("🧱 " + dv[1] + "-katakni band qilish", async function () {
+        var sm = prompt("Kartaga haqiqatan tushgan summa (so'm). Ism: " + dv[3], dv[2]); if (sm === null) return;
+        sm = +sm.replace(/\s/g, ""); if (!Number.isInteger(sm) || sm < 1 || sm > 100000000) { say("#paymsg", "Summa noto'g'ri."); return; }
+        var n = +dv[1];
+        try {
+          try { await K.approveDevor(x.id, n, dv[3], sm); }
+          catch (e) {
+            if (!e || e.code !== "katak-band") throw e;
+            var band = {}, d = 1; (await K.devor()).forEach(function (h) { band[h.n] = 1; });
+            for (; d < 10000; d++) { if (n + d <= 10000 && !band[n + d]) { n += d; break; } if (n - d >= 1 && !band[n - d]) { n -= d; break; } }
+            if (!confirm(dv[1] + "-katak band. O'rniga " + n + "-katak berilsinmi?")) return;
+            await K.approveDevor(x.id, n, dv[3], sm);
+          }
+          say("#paymsg", "🧱 " + dv[3] + ": " + n + "-katak band qilindi", true); await loadPayments();
+        } catch (e) { say("#paymsg", "Bo'lmadi: " + (e && e.code || "xato")); }
+      }));
+      else if (sov) { var sd = +sov[1]; row.appendChild(btn("🎄 Sovg'a: " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga tasdiqlash", async function () {
         try { await K.approvePayment(x.id, x.uid, sd, x.plan); say("#paymsg", "🎄 " + (x.name || x.uid) + ": sovg'a " + (sd >= 36500 ? "umrbod" : sd + " kun") + "ga ochildi", true); await loadPayments(); loadPremium(); }
         catch (e) { say("#paymsg", "Xato: " + (e && e.code || e)); }
       })); }

@@ -793,9 +793,39 @@
         var c = await load(), u = c.auth.currentUser; if (!u) return null;
         var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "payments"), c.F.where("uid", "==", u.uid), c.F.limit(20)));
         var best = null;
-        s.forEach(function (d) { var x = d.data(), t = x.at && x.at.toMillis ? x.at.toMillis() : 0; if (!best || t > best.t) best = { id: d.id, status: x.status, reason: x.reason || "", t: t }; });
+        s.forEach(function (d) { var x = d.data(), t = x.at && x.at.toMillis ? x.at.toMillis() : 0; if (/^\[DEVOR:/.test(x.note || "")) return; if (!best || t > best.t) best = { id: d.id, status: x.status, reason: x.reason || "", t: t }; });
         return best;
       } catch (e) { return null; }
+    },
+    // ---- Yangi yil burchagi: homiylar devori (yangi-yil-burchagi.html). Band katak: homiylar/devor-00123 ----
+    devor: async function () {
+      var c = await load(), out = [], D = c.F.documentId();
+      var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "homiylar"), c.F.where(D, ">=", "devor-"), c.F.where(D, "<", "devor."), c.F.limit(10000)));
+      s.forEach(function (d) { out.push({ n: +d.id.slice(6), ism: String(d.data().ism || "") }); });
+      return out;
+    },
+    myDevor: async function () {
+      try {
+        var c = await load(), u = c.auth.currentUser; if (!u) return null;
+        var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "payments"), c.F.where("uid", "==", u.uid), c.F.limit(100))), best = null;
+        s.forEach(function (d) {
+          var x = d.data(), m = /^\[DEVOR:(\d+):/.exec(x.note || ""), t = x.at && x.at.toMillis ? x.at.toMillis() : 0;
+          if (m && (!best || t > best.t)) best = { katak: +m[1], status: x.status, reason: x.reason || "", t: t };
+        });
+        return best;
+      } catch (e) { return null; }
+    },
+    // Chek va katak bitta tranzaksiyada: band katak ustiga yozilmaydi, chek bir marta tasdiqlanadi. Pro berilmaydi.
+    approveDevor: async function (id, n, ism, summa) {
+      if (!(Number.isInteger(n) && n >= 1 && n <= 10000)) throw { code: "katak raqami noto'g'ri" };
+      var c = await load(), pay = c.F.doc(c.db, "payments", id), ref = c.F.doc(c.db, "homiylar", "devor-" + String(n).padStart(5, "0"));
+      await c.F.runTransaction(c.db, async function (t) {
+        var p = await t.get(pay), h = await t.get(ref);
+        if (!p.exists() || p.data().status !== "pending") throw { code: "bu chek allaqachon ko'rib chiqilgan" };
+        if (h.exists()) throw { code: "katak-band" };
+        t.set(ref, { ism: String(ism).slice(0, 30), summa: summa, havola: "", xabar: "Devor: " + n + "-katak", sana: new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10), at: c.F.serverTimestamp() });
+        t.update(pay, { status: "approved", reviewed: c.F.serverTimestamp() });
+      });
     },
     // Shu vaqtda (grantAt) tasdiqlangan pulli O'qituvchi Pro cheki bormi. Sovg'a ([SOVGA:…]) sanalmaydi. Topilsa — chek kodi, yo'q bo'lsa "", xatoda null
     paidGrant: async function (grantAt) {
