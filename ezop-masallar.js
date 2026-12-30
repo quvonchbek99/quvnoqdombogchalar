@@ -3128,5 +3128,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki o'tin yomg'irda ho'l bo'lib, yopilmagani uchun namligi saqlanib qoldi", "Chunki o'tin juda eski va chirigan edi", "Chunki chol o'tinni olovga noto'g'ri tomondan tashlagan edi"],
     javob: 0,
     izoh: "Chol o'tinni yopmagani uchun u ho'l bo'ldi va namligi quriganicha yetarli bo'lmadi. Mantiqiy xulosa: bir marta ta'sir ko'rsatgan sabab natijaga keyinroq ham ta'sir qilishi mumkin, shuning uchun oldindan himoya qilish kerak."
+  },
+  {
+    id: "ez-379", mavzu: "mantiq", sarlavha: "Ko'p suvli ko'chat",
+    matn: "Bog'bon yangi ko'chat ekdi va uni har kuni ortiqcha sug'ora boshladi, chunki ko'proq suv ko'proq hosil beradi deb o'yladi. Bir hafta o'tgach, barglari sarg'ayib, ildizlari chirigan edi. Qo'shni bog'bon kelib, tuproq doim ho'l bo'lsa, ildiz nafas ololmasligini aytdi. Bog'bon sug'orishni kamaytirdi va faqat tuproq qurigandagina suv quydi.",
+    savol: "Nima uchun ko'chat nobud bo'la boshladi?",
+    variantlar: ["Chunki unga ortiqcha suv berilib, ildizlari havosiz qolgan edi", "Chunki bog'bon unga juda kam suv bergan edi", "Chunki ko'chat quyosh nuridan qochgan edi"],
+    javob: 0,
+    izoh: "Ortiqcha suv ham zarar yetkazadi: tuproq doim ho'l bo'lsa, ildiz nafas ololmay chiriydi. Mantiqiy xulosa: ko'proq har doim yaxshi emas, me'yor kerak."
   }
 ];
