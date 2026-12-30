@@ -3104,6 +3104,15 @@ window.EZOP_MASALLAR = [
     variantlar: ["U barcha asboblarni bir vaqtda ishlatib, qulfni kuch bilan sindirdi", "U avval muammoning sababini topib, faqat shu joyni tuzatdi", "U qulfni ustaga topshirib, o'zi boshqa ish bilan shug'ullandi"],
     javob: 1,
     izoh: "Ikkinchi shogird avval sababni aniqladi, shuning uchun ortiqcha harakatsiz faqat zarur joyni tuzatdi. Mantiqiy xulosa: muammoni hal qilishdan oldin uning haqiqiy sababini topish ko'pincha eng tez yo'l bo'ladi."
+  },
+  {
+    id: "ez-376", mavzu: "mantiq", sarlavha: "Eman va qovoq",
+    matn: "Katta eman daraxtining shoxida mayda danak, yerda esa ancha kattaroq qovoq o'sardi. Eman qovoqqa kulib dedi: \"Mening mevam kichik bo'lsa ham, baland shoxda turadi. Sening esa ingichka poyangda shunchalik og'ir yuk osilgan.\" Shu payt tushlikdan keyin bir chol eman soyasida uxlab qolgan edi. Bir payt shoxdan danak tushib, cholning peshonasiga urildi, qovoq esa hech kimga zarar yetkazmadi.",
+    savol: "Eman qanday xatoga yo'l qo'ydi?",
+    variantlar: ["U narsaning xavfini faqat hajmiga qarab baholadi", "U qovoq juda og'ir bo'lgani uchun uni tushirib bo'lmaydi deb o'yladi", "U chol bilan do'stlashishni xohlardi, shuning uchun unga zarar yetkazmadi"],
+    javob: 0,
+    izoh: "Eman faqat meva hajmiga qarab xulosa chiqardi, lekin xavf meva qayerda o'sishiga va qanday tushishiga ham bog'liq. Mantiqiy xulosa: narsaning ko'rinishi yoki hajmiga qarab emas, sharoitini hisobga olib baholash kerak."
   }
 ];
+
 
