@@ -271,15 +271,16 @@ details.apk-help div{padding:8px 2px 0}
 .iqt-go{flex:none;min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:14px;background:var(--teal);color:#06231b;font-weight:800}
 @media (max-width:640px){.iqt{flex-wrap:wrap}.iqt-go{width:100%;justify-content:center}}
 </style>
+<link rel="stylesheet" href="ka-sahna.css?v=20261230d">
 <script async src="statistika.js"></script>
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body>
 <a class="skip" href="#asosiy">Asosiy qismga o'tish</a>
 
-<div class="wrap">
+<div class="wrap oq-bosh">
 <header class="knav-head top">
-<a class="brand" href="index.html" aria-current="page"><img src="logo/logo.svg" alt="kuvonch.uz — Kuvonch Academy" width="237" height="40" style="display:block;width:auto;height:clamp(31px,3.6vw,40px)"></a>
+<a class="brand" href="index.html" aria-current="page"><img src="logo/logo-och-fon.svg" alt="kuvonch.uz — Kuvonch Academy" width="237" height="40" style="display:block;width:auto;height:clamp(31px,3.6vw,40px)"></a>
 <nav class="knav" aria-label="Bo'limlar">
 <a href="live/"><i class="ni rd">🔴</i>Live</a>
 <a href="matematika.html"><i class="ni bl">📐</i>Matematika</a>
@@ -297,7 +298,7 @@ details.apk-help div{padding:8px 2px 0}
 </div>
 
 <main id="asosiy">
-<section class="stage" id="sahna" aria-labelledby="sarlavha">
+<section class="stage oq-bosh" id="sahna" aria-labelledby="sarlavha">
 <canvas id="nur" aria-hidden="true"></canvas>
 <div class="wrap">
 <div class="hero">
@@ -319,7 +320,6 @@ details.apk-help div{padding:8px 2px 0}
 <span class="hint">Nurni barmoq yoki sichqoncha bilan boshqaring</span>
 </div>
 </div>
-<div class="prism-spot" id="prizmaJoy" aria-hidden="true"></div>
 </div>
 
 <div class="doors" id="eshiklar">
@@ -411,7 +411,8 @@ details.apk-help div{padding:8px 2px 0}
 </div>
 </section>
 
-<section class="band" aria-labelledby="qandaySarlavha">
+<section class="band sahna4" id="sahna4" aria-labelledby="qandaySarlavha">
+<div class="s4-pin"><div class="s4-in"><div class="s4-chap">
 <h2 id="qandaySarlavha">Mavzu to'liq tushunilmaguncha</h2>
 <p class="sub">Har bir dars sahifasida o'ng chetdagi 💡 tugma shu to'rt qadamni bajaradi.</p>
 <ol class="qadam" style="margin:0;padding:0">
@@ -420,6 +421,22 @@ details.apk-help div{padding:8px 2px 0}
 <li><b>❓ O'zingizni sinang</b><span>4 savollik mini-test, xatolar qadam-baqadam tahlil qilinadi.</span></li>
 <li><b>🧠 Xotira eslatadi</b><span>Qiynalgan mavzularingiz saqlanadi va takrorlash vaqti kelganda eslatiladi.</span></li>
 </ol>
+</div>
+<svg class="s4-rasm" viewBox="0 0 600 560" aria-hidden="true" focusable="false" data-no-tr>
+<path class="tor" fill="none"/><path class="oq" d="M60 330H540M150 60V420" fill="none"/>
+<g class="s-formula"><text x="300" y="34" font-size="30" font-weight="700" text-anchor="middle">y = x² − 4x + 3</text></g>
+<path class="egri"/><circle class="qalam" r="9" fill="#fff"/>
+<g transform="translate(225 330)"><g class="s-ild1"><circle r="11" fill="#ffc23d"/><text y="40" x="-6" font-size="20" font-weight="700" text-anchor="middle">1</text></g></g>
+<g transform="translate(375 330)"><g class="s-ild2"><circle r="11" fill="#ffc23d"/><text y="40" x="6" font-size="20" font-weight="700" text-anchor="middle">3</text></g></g>
+<g class="s-tahlil"><text x="300" y="490" font-size="28" font-weight="700" text-anchor="middle" style="fill:#ffc23d">(x − 1)(x − 3) = 0</text></g>
+<g class="s-savol"><text x="300" y="468" font-size="24" font-weight="700" text-anchor="middle">x₁ + x₂ = ?</text>
+<g class="var"><rect x="70" y="490" width="104" height="52" rx="14"/><text x="122" y="523">3</text></g>
+<g class="var"><rect x="188" y="490" width="104" height="52" rx="14"/><text x="240" y="523">−4</text></g>
+<g class="var togri-j"><rect x="306" y="490" width="104" height="52" rx="14"/><text x="358" y="523">4</text></g>
+<g class="var"><rect x="424" y="490" width="104" height="52" rx="14"/><text x="476" y="523">1</text></g></g>
+<g class="s-xotira"><circle cx="300" cy="492" r="42" fill="#0f1834" stroke="#2b3868" stroke-width="6"/><circle class="halqa" cx="300" cy="492" r="42" fill="none" stroke="#a27bff" stroke-width="6" stroke-linecap="round" transform="rotate(-90 300 492)"/><path d="M282 493l13 13 24-27" fill="none" stroke="#f3f5ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+</div></div>
 </section>
 
 <section class="band nums" aria-label="Kuvonch Academy raqamlarda">
@@ -542,8 +559,9 @@ document.getElementById('soraForm').addEventListener('submit',function(e){var q=
 if(window.kaTushun){e.preventDefault();q.value='';kaTushun.och({savol:t,mavzu:t.slice(0,80)});}});
 })();
 </script>
-<script src="ka-nur.js?v=20261218a"></script>
-<script src="ka-bugun.js?v=20261202b"></script>
+<script src="ka-nur.js?v=20261230a"></script>
+<script src="ka-sahna.js?v=20261230a"></script>
+<script src="ka-bugun.js?v=20261230a"></script>
 <script src="kunlik.js" defer></script>
 <script src="ka-dunyo.js" defer></script>
 <script src="ka-effektlar.js"></script>

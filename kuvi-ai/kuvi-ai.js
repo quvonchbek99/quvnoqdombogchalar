@@ -223,6 +223,12 @@
   }
 
   /* ---------- Miya bilan suhbat (oqim) ---------- */
+  // Pro va Pro Max obunachisi: kirish tokeni serverga boradi, server oylik me'yor ichida kuchli miyani beradi (boshqalar uchun yuborilmaydi)
+  function obunaTok() {
+    var K = window.kaCloud; if (!K || !K.premiumStatus || !K.idToken) return Promise.resolve("");
+    if (!obunaTok.p || Date.now() - obunaTok.t > 300000) { obunaTok.t = Date.now(); obunaTok.p = K.premiumStatus().then(function (s) { return !!(s && s.active && s.until && s.plan === "oqituvchi"); }, function () { return false; }); }
+    return Promise.race([obunaTok.p.then(function (y) { return y ? K.idToken() : ""; }), new Promise(function (ok) { setTimeout(function () { ok(""); }, 2500); })]).then(function (t) { return t || ""; }, function () { return ""; });
+  }
   function xato(st, m) {
     m = String(m || "");
     if (st === 429 || /429|limit|band/i.test(m)) return "Kuvi hozir band (bepul limit tugadi) — birozdan keyin qayta urinib ko‘ring";
@@ -342,7 +348,7 @@
     // server yoki miya jim qolsa Kuvi «o'ylayapman»da qotib qolmasin: shuncha vaqt hech narsa kelmasa — xato (chaqirgan joy zaxiraga o'tadi)
     var q = qorovul(o.kut || (body.stream ? (lv ? 45000 : 30000) : 90000), o.signal);
     o.onTirik = q.tirik;
-    return q.poyla(fetch(server() + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: q.signal })
+    return q.poyla(obunaTok().then(function (tok) { if (tok) body.tok = tok; return fetch(server() + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: q.signal }); })
       .then(function (r) {
         q.tirik();
         if (!r.ok) return r.json()["catch"](function () { return {}; }).then(function (j) { var e = new Error(xato(r.status, j.error)); e.status = r.status; throw e; });

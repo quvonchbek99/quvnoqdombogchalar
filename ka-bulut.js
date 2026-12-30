@@ -127,7 +127,7 @@
 
   // Rol: o'quvchi yoki o'qituvchi (o'qituvchilikni admin tasdiqlaydi — teachers/{uid})
   function rolOf(r) { return r === "oqituvchi" ? "oqituvchi" : "oquvchi"; }
-  function planOf(p) { return p === "oqituvchi" ? "oqituvchi" : "oquvchi"; }
+  function planOf(p) { return p === "oqituvchi" || p === "max" ? p : "oquvchi"; } // "max" — O'qituvchi Pro + katta onlayn dars
   // Yangi maydonlar (rol, plan) eski Firestore qoidalarida rad etilsa — o'sha maydonsiz qayta yozamiz (qoidalar yangilanguncha sayt buzilmasin)
   function denied(e) { return !!e && (e.code === "permission-denied" || /permission/i.test(String(e.message || ""))); }
   async function setCompat(F, ref, data, keys) {
@@ -621,7 +621,7 @@
       var uref = c.F.doc(c.db, "users", u.uid), pref = c.F.doc(c.db, "premium", u.uid);
       var us = await c.F.getDoc(uref); if (!us.exists()) throw { code: "no-profile" };
       var bc = us.data().bc | 0; if (bc < cost) throw { code: "kam-tanga", need: cost - bc };
-      var old = 0; try { var ps = await c.F.getDoc(pref); if (ps.exists() && ps.data().until && ps.data().until.toMillis) old = ps.data().until.toMillis(); if (old > Date.now() && planOf(ps.data().plan) === "oqituvchi") throw { code: "oqituvchi-pro" }; } catch (e) { if (e && e.code === "oqituvchi-pro") throw e; }
+      var old = 0; try { var ps = await c.F.getDoc(pref); if (ps.exists() && ps.data().until && ps.data().until.toMillis) old = ps.data().until.toMillis(); if (old > Date.now() && planOf(ps.data().plan) !== "oquvchi") throw { code: "oqituvchi-pro" }; } catch (e) { if (e && e.code === "oqituvchi-pro") throw e; }
       var base = old > Date.now() ? old : Date.now() - 600000; // soat farqi uchun 10 daqiqa zaxira
       var until = c.F.Timestamp.fromMillis(base + days * 86400000);
       var pro = { until: until, by: u.uid, at: c.F.serverTimestamp(), days: days, plan: "oquvchi" };
@@ -720,7 +720,7 @@
         }
         var grantAt = paid && s.data().at && s.data().at.toDate ? +s.data().at.toDate() : 0, grantDays = paid ? (s.data().days | 0) : 0;
         return { signed: true, uid: u.uid, admin: admin, active: admin || paid, until: until, grantAt: grantAt, grantDays: grantDays,
-          plan: admin ? "oqituvchi" : paid ? planOf(s.data().plan) : "", legacy: paid && !s.data().plan, // eski (tarifsiz) Pro — avvalgi imkoniyatlar saqlanadi
+          plan: admin ? "oqituvchi" : paid ? (planOf(s.data().plan) === "max" ? "oqituvchi" : planOf(s.data().plan)) : "", max: admin || (paid && s.data().plan === "max"), legacy: paid && !s.data().plan, // eski (tarifsiz) Pro — avvalgi imkoniyatlar saqlanadi
           rol: admin || tch ? "oqituvchi" : rolOf(prof.rol), teacher: admin || !!tch, groups: tch && tch.groups ? tch.groups : [] };
       } catch (e) { return { signed: true, active: false, error: e && e.code }; }
     },
@@ -785,7 +785,7 @@
       var pl = planOf(plan), nt = String(note || "").slice(0, 200);
       var doc = { uid: u.uid, name: String(pr.name || "").slice(0, 40), group: String(pr.group || "").slice(0, 20), note: nt, img: String(img), status: "pending", plan: pl, at: c.F.serverTimestamp() };
       try { await c.F.setDoc(c.F.doc(c.db, "payments", id), doc); }
-      catch (e) { if (!denied(e)) throw e; delete doc.plan; if (pl === "oqituvchi") doc.note = ("[O'qituvchi Pro] " + nt).slice(0, 200); await c.F.setDoc(c.F.doc(c.db, "payments", id), doc); }
+      catch (e) { if (!denied(e)) throw e; delete doc.plan; if (pl !== "oquvchi") doc.note = ((pl === "max" ? "[Pro Max] " : "[O'qituvchi Pro] ") + nt).slice(0, 200); await c.F.setDoc(c.F.doc(c.db, "payments", id), doc); }
       return id;
     },
     myPayment: async function () {
@@ -834,7 +834,7 @@
         var s = await c.F.getDocs(c.F.query(c.F.collection(c.db, "payments"), c.F.where("uid", "==", u.uid), c.F.limit(20))), kod = "";
         s.forEach(function (d) {
           var x = d.data(), r = x.reviewed && x.reviewed.toMillis ? x.reviewed.toMillis() : 0;
-          if (x.status === "approved" && planOf(x.plan) === "oqituvchi" && Math.abs(r - grantAt) < 5000 && !/\[SOVGA:/.test(x.note || "")) kod = d.id.split("_").pop();
+          if (x.status === "approved" && planOf(x.plan) !== "oquvchi" && Math.abs(r - grantAt) < 5000 && !/\[SOVGA:/.test(x.note || "")) kod = d.id.split("_").pop();
         });
         return kod;
       } catch (e) { return null; }

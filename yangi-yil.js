@@ -1,19 +1,21 @@
-/* 🎄 Kuvonch Academy — Yangi 2027-yil tabrigi (yangi-yil.js)
+/* 🎄 Kuvonch Academy — Yangi yil tabrigi (yangi-yil.js)
+   - MUDDAT: har yili 1-dekabrdan 30-dekabr oxirigacha (Toshkent vaqti) o'zi yoqiladi; 31-dekabrdan tugaydi. Yil raqami va kalitlar o'zi yangilanadi
    - Saytga BIRINCHI kirishda: Qorbobo kiyiklar bilan uchib keladi, sovg'a tashlaydi, musiqa (Jingle Bells, ommaviy mulk — WebAudio'da sintez)
    - Sovg'ani ochish → tabrik + Yangi yilgacha sanoq → 3 sovg'adan birini tanlash → baraban (kuniga 3 marta)
    - Yutuqlar: 1/2/3 oylik va umrbod Pro obuna, Bilimcoin ₿. Obuna «Faollashtirish» → admin panelga (ustoz.html) so'rov
    - Do'stni tabriklash: kuvonch.uz/yangi-yil.html?d=Kimdan&k=Kimga havolasi
    - Bosh sahifada: pastda Qorbobo chanasi «2027» sari ketayotgan sanoq tasmasi
-   Qayta ko'rsatish: localStorage "ka.yy27.seen" ni o'chiring yoki window.kaTabrik27.open()
+   Qayta ko'rsatish: localStorage "ka.yy27.seen" va "ka_yy27" cookie'ni o'chiring yoki window.kaTabrik.open()
    (window.kaYangiYil — boshqa fayl: ka-yangi-yil.js gulchambar bezagi) */
 (function () {
   "use strict";
-  if (window.kaTabrik27) return;
-  var NY = Date.parse("2027-01-01T00:00:00+05:00");
-  var END = Date.parse("2027-01-15T00:00:00+05:00"); // Eski yangi yildan keyin o'chadi
-  var START = Date.parse("2026-12-01T00:00:00+05:00");
-  var now0 = Date.now();
-  if (now0 > END) return;
+  if (window.kaTabrik) return;
+  var now0 = Date.now(), T0 = new Date(now0 + 5 * 3600000), OY = T0.getUTCMonth() + 1; // Toshkent oyi
+  var YIL = T0.getUTCFullYear() + (OY === 12 ? 1 : 0), YY = String(YIL).slice(2);      // kutilayotgan (yanvarda — kirgan) yil
+  var NY = Date.parse(YIL + "-01-01T00:00:00+05:00");
+  var START = Date.parse((YIL - 1) + "-12-01T00:00:00+05:00");
+  var END = Date.parse((YIL - 1) + "-12-31T00:00:00+05:00"); // shu paytdan Qorbobo, baraban va sovrinlar tugaydi
+  var FAOL = now0 >= START && now0 < END;
   try { if (window.top !== window.self) return; } catch (e) { return; }
   var PATH = location.pathname.replace(/\/+$/, "/").replace(/\/([\w-]+)$/, "/$1.html");
   var IS_PAGE = /yangi-yil\.html$/.test(PATH);
@@ -23,6 +25,9 @@
   /* ---------- yordamchilar ---------- */
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  // Qorbobo sahnasi har qurilmada bir marta: belgi localStorage'da ham, cookie'da ham saqlanadi (biri o'chsa, ikkinchisi eslab turadi)
+  function korgan() { return !!lsGet(SEEN_K, 0) || document.cookie.split("; ").indexOf("ka_yy" + YY + "=1") >= 0; }
+  function belgila() { lsSet(SEEN_K, Date.now()); try { document.cookie = "ka_yy" + YY + "=1; path=/; max-age=2592000; SameSite=Lax"; } catch (e) {} }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function tdate() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); } // Toshkent kuni
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -31,7 +36,7 @@
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var FROM = qs("d"), TO = qs("k");
-  var SEEN_K = "ka.yy27.seen", SPIN_K = "ka.yy27.spin", WON_K = "ka.yy27.won", STRIP_K = "ka.yy27.strip";
+  var K0 = "ka.yy" + YY + ".", SEEN_K = K0 + "seen", SPIN_K = K0 + "spin", WON_K = K0 + "won", STRIP_K = K0 + "strip", FIN_K = K0 + "tugadi";
 
   /* ---------- CSS ---------- */
   var CSS = "" +
@@ -251,9 +256,9 @@
     { id: "life", t: "UMRBOD Pro", e: "👑", c: "#d99a1f", w: 1, days: 36500 }
   ];
   var WISHES = [
-    "2027-yilda har bir masala sizga oson bo'lsin, har bir test — 100 ball! 🌟",
+    YIL + "-yilda har bir masala sizga oson bo'lsin, har bir test — 100 ball! 🌟",
     "Yangi yilda bilimingiz Bilim daraxtingiz kabi gurkirab o'ssin! 🌳",
-    "2027 — tub son! Siz ham shu son kabi yagona va bo'linmas kuchli bo'ling! 💪",
+    (tub(YIL) ? YIL + " — tub son! Siz ham shu son kabi yagona va bo'linmas kuchli bo'ling! 💪" : YIL + "-yil sizga ko'paytirilgan omad va bo'linmas do'stlik olib kelsin! 💪"),
     "Yangi yilda orzularingiz x² kabi tez o'ssin, tashvishlaringiz esa nolga intilsin! 📈",
     "Har kuni bitta masala — yil oxirida 365 ta g'alaba! Omad! 🏆",
     "Yangi yilda Kuvi bilan birga yangi cho'qqilarni zabt etamiz! 🚀"
@@ -261,7 +266,7 @@
   function spinState() { var s = lsGet(SPIN_K, {}); if (s.d !== tdate()) s = { d: tdate(), n: 0, bonus: 0 }; return s; }
   function spinsLeft() { var s = spinState(); return Math.max(0, 3 + (s.bonus || 0) - s.n); }
   function pickPrize() { var tot = PRIZES.reduce(function (a, p) { return a + p.w; }, 0), r = Math.random() * tot; for (var i = 0; i < PRIZES.length; i++) { r -= PRIZES[i].w; if (r <= 0) return i; } return 0; }
-  function code() { var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "YY27-"; for (var i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+  function code() { var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "YY" + YY + "-"; for (var i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 
   function drawWheel(cv) {
     var r = 2, S = 340 * r, ctx = cv.getContext("2d"); cv.width = S; cv.height = S;
@@ -281,7 +286,7 @@
   /* ---------- Overlay ---------- */
   var OV = null, stopSnow = null, stage = null, sleigh = null;
   function close() {
-    if (!OV) return; lsSet(SEEN_K, Date.now()); musicStop();
+    if (!OV) return; belgila(); musicStop();
     OV.classList.remove("on"); var o = OV; OV = null; if (stopSnow) stopSnow();
     document.removeEventListener("keydown", onKey);
     setTimeout(function () { o.remove(); }, 500);
@@ -292,6 +297,7 @@
 
   function open(opts) {
     opts = opts || {};
+    if (Date.now() >= END || !FAOL) return tugadiOyna(); // sahifa ochiq turganda muddat o'tsa ham
     addCss(); if (OV) return;
     var st = document.getElementById("yy-strip"); if (st) st.remove();
     OV = el("div", "yy-ov"); OV.setAttribute("role", "dialog"); OV.setAttribute("aria-modal", "true"); OV.setAttribute("aria-label", "Yangi yil tabrigi");
@@ -335,11 +341,11 @@
   function greetStage() {
     var c = el("div", "yy-card"), past = Date.now() >= NY;
     if (FROM) c.appendChild(el("div", "yy-from", "💌 " + FROM + " tabrigi" + (TO ? " — " + TO + " uchun" : "")));
-    c.appendChild(el("h2", "", past ? "🎆 Yangi 2027-yil muborak!" : "🎄 Yangi 2027-yil bilan!"));
+    c.appendChild(el("h2", "", past ? "🎆 Yangi " + YIL + "-yil muborak!" : "🎄 Yangi " + YIL + "-yil bilan!"));
     var msg = TO ? "Hurmatli " + TO + "! " : "";
     c.appendChild(el("p", "", msg + "Kuvonch Academy jamoasi sizni kirib kelayotgan Yangi yil bilan chin dildan tabriklaydi! Yangi yil sizga sog'lik, omad, bilim va ko'plab g'alabalar olib kelsin. 🌟"));
     if (!past) { c.appendChild(el("p", "yy-small", "⏳ Yangi yilgacha qoldi:")); c.appendChild(cdBox()); }
-    var fact = el("p", "yy-fact", "🧮 Bilasizmi? 2027 — tub son! U faqat 1 ga va o'ziga bo'linadi. Keyingi tub yil — 2029, ular «egizak tub sonlar»."); c.appendChild(fact);
+    var fact = el("p", "yy-fact", fakt()); c.appendChild(fact);
     c.appendChild(el("p", "", "🎁 Sovg'alardan birini tanlang — u barabanni ochadi:"));
     var bx = el("div", "yy-boxes");
     [["#e8336b", "#ffd76b"], ["#3d8bff", "#fff"], ["#1f9d6b", "#ff6b3d"]].forEach(function (cc, i) {
@@ -365,12 +371,13 @@
     var res = el("div"); c.appendChild(res);
     var back = el("button", "yy-btn b3", "← Tabrikka qaytish"); back.onclick = greetStage; c.appendChild(back);
     var sh = el("button", "yy-btn b2", "💌 Do'stni tabriklash"); sh.onclick = shareStage; c.appendChild(sh);
-    c.appendChild(el("p", "yy-small", "Kuniga 3 marta aylantirish mumkin. Pro obuna yutug'i admin tasdiqlagach akkauntingizda ochiladi."));
+    c.appendChild(el("p", "yy-small", "Kuniga 3 marta aylantirish mumkin. Aksiya 30-dekabr oxirigacha. Pro obuna yutug'i admin tasdiqlagach akkauntingizda ochiladi."));
     setStage(c);
     var rot = 0, busy = false;
     function upd() { var n = spinsLeft(); info.textContent = n ? "Bugun qolgan urinishlar: " + n + " / 3" : "Bugungi urinishlar tugadi — ertaga yana keling! 🌙"; btn.disabled = !n || busy; }
     upd();
     btn.onclick = function () {
+      if (Date.now() >= END) { close(); return tugadiOyna(); }
       if (busy || !spinsLeft()) return; busy = true; btn.disabled = true; musicStart(); res.innerHTML = "";
       var s = spinState(); s.n++; lsSet(SPIN_K, s);
       var i = pickPrize(), n = PRIZES.length, seg = 360 / n;
@@ -414,7 +421,7 @@
     var c = document.createElement("canvas"); c.width = 480; c.height = 300; var x = c.getContext("2d");
     var g = x.createLinearGradient(0, 0, 480, 300); g.addColorStop(0, "#0b1640"); g.addColorStop(1, "#b8323f"); x.fillStyle = g; x.fillRect(0, 0, 480, 300);
     x.fillStyle = "#ffd76b"; x.font = "700 30px sans-serif"; x.fillText("Kuvonch Academy", 30, 60);
-    x.fillStyle = "#fff"; x.font = "700 26px sans-serif"; x.fillText("Yangi yil sovg'asi 2027", 30, 110);
+    x.fillStyle = "#fff"; x.font = "700 26px sans-serif"; x.fillText("Yangi yil sovg'asi " + YIL, 30, 110);
     x.font = "700 34px sans-serif"; x.fillText(w.t, 30, 170);
     x.font = "22px monospace"; x.fillText(w.code, 30, 220);
     x.font = "16px sans-serif"; x.fillText(new Date(w.at).toLocaleString("uz-UZ"), 30, 260);
@@ -449,14 +456,14 @@
     c.appendChild(el("h2", "", "💌 Do'stni tabriklash"));
     c.appendChild(el("p", "", "Do'stingiz havolani ochganda Qorbobo unga ham sovg'a olib keladi, siz nomingizdan tabrik chiqadi va u ham barabanni aylantira oladi! 🎅"));
     var me = ""; try { var u = window.kaAccount && kaAccount.me && kaAccount.me(); me = u && u.name ? String(u.name).split(" ")[0] : ""; } catch (e) {}
-    var a = el("input", "yy-in"); a.placeholder = "Sizning ismingiz"; a.value = lsGet("ka.yy27.from", me) || me; a.maxLength = 30;
+    var a = el("input", "yy-in"); a.placeholder = "Sizning ismingiz"; a.value = lsGet(K0 + "from", me) || me; a.maxLength = 30;
     var b = el("input", "yy-in"); b.placeholder = "Do'stingizning ismi (ixtiyoriy)"; b.maxLength = 30;
     c.appendChild(a); c.appendChild(b);
     var link = el("div", "yy-link"); c.appendChild(link);
-    function L() { var f = a.value.trim().replace(/[<>]/g, "") || "Do'stingiz"; lsSet("ka.yy27.from", a.value.trim()); return shareLink(f, b.value.trim().replace(/[<>]/g, "")); }
+    function L() { var f = a.value.trim().replace(/[<>]/g, "") || "Do'stingiz"; lsSet(K0 + "from", a.value.trim()); return shareLink(f, b.value.trim().replace(/[<>]/g, "")); }
     function upd() { link.textContent = L(); }
     a.oninput = b.oninput = upd; upd();
-    function txt() { return "🎄 " + (b.value.trim() ? b.value.trim() + ", s" : "S") + "izni Yangi 2027-yil bilan tabriklayman! 🎅 Qorbobo sizga sovg'a olib keldi — ochib ko'ring:"; }
+    function txt() { return "🎄 " + (b.value.trim() ? b.value.trim() + ", s" : "S") + "izni Yangi " + YIL + "-yil bilan tabriklayman! 🎅 Qorbobo sizga sovg'a olib keldi — ochib ko'ring:"; }
     var row = el("div"), shm = el("div", "yy-shmsg");
     function lnk(cls, t, hrefFn) { var x = el("a", "yy-btn " + cls, t); x.target = "_blank"; x.rel = "noopener"; x.style.textDecoration = "none"; x.href = hrefFn(); x.addEventListener("pointerdown", function () { x.href = hrefFn(); }); x.addEventListener("focus", function () { x.href = hrefFn(); }); return x; }
     // Telegram/WhatsApp — oddiy havola (<a>): ilova ichidagi brauzerlarda window.open ishlamay qolardi
@@ -510,7 +517,7 @@
     try { if (sessionStorage.getItem(STRIP_K)) return; } catch (e) {}
     addCss();
     var s = el("div", "yy-strip"); s.id = "yy-strip"; s.setAttribute("role", "button"); s.setAttribute("tabindex", "0"); s.setAttribute("aria-label", "Yangi yil tabrigini ochish");
-    var trk = el("div", "trk"), sl = el("div", "sl"), fin = el("div", "fin", "🎄2027");
+    var trk = el("div", "trk"), sl = el("div", "sl"), fin = el("div", "fin", "🎄" + YIL);
     sl.innerHTML = '<svg viewBox="0 0 430 130" style="height:100%;width:auto">' + SLEIGH_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, "") + "</svg>";
     trk.appendChild(sl); trk.appendChild(fin);
     var tx = el("div", "tx"); var cl = el("button", "cl", "✕"); cl.setAttribute("aria-label", "Tasmani yopish");
@@ -520,11 +527,12 @@
     else { s.style.position = "fixed"; s.style.left = s.style.right = "10px"; s.style.bottom = "70px"; s.style.zIndex = "900"; document.body.appendChild(s); }
     function upd() {
       if (!document.body.contains(s)) return clearInterval(iv);
+      if (Date.now() >= END) { clearInterval(iv); s.remove(); return tugadiTasma(); }
       var L = left(), w = trk.clientWidth, sw = sl.clientWidth || 110;
       var p = Math.max(0, Math.min(1, (Date.now() - START) / (NY - START)));
       sl.style.left = Math.round(8 + p * Math.max(0, w - sw - (fin.offsetWidth + 16))) + "px";
       tx.innerHTML = "";
-      if (L.ms <= 0) { tx.appendChild(document.createTextNode("🎆 2027-yil muborak!")); var sm0 = el("small", "", "🎁 sovg'angizni oling"); tx.appendChild(sm0); return; }
+      if (L.ms <= 0) { tx.appendChild(document.createTextNode("🎆 " + YIL + "-yil muborak!")); var sm0 = el("small", "", "🎁 sovg'angizni oling"); tx.appendChild(sm0); return; }
       tx.appendChild(document.createTextNode(L.d + " kun " + pad(L.h) + ":" + pad(L.m) + ":" + pad(L.s)));
       tx.appendChild(el("small", "", "🎁 Yangi yilgacha · sovg'a"));
     }
@@ -535,11 +543,54 @@
   }
 
   /* ---------- Ishga tushirish ---------- */
-  window.kaTabrik27 = { open: open, strip: strip, wheel: function () { open({ to: "wheel" }); }, share: function () { open(); shareStage(); } };
+  function tub(n) { for (var i = 2; i * i <= n; i++) if (n % i === 0) return false; return n > 1; }
+  function fakt() {
+    var n = YIL + 1; while (!tub(n)) n++;
+    if (tub(YIL)) return "🧮 Bilasizmi? " + YIL + " — tub son! U faqat 1 ga va o'ziga bo'linadi. Keyingi tub yil — " + n + (n === YIL + 2 ? ", ular «egizak tub sonlar»." : ".");
+    var m = YIL, d = [], i = 2; while (m > 1) { if (m % i) i++; else { d.push(i); m /= i; } }
+    return "🧮 Bilasizmi? " + YIL + " = " + d.join(" · ") + ". Keyingi tub yil — " + n + ".";
+  }
+
+  /* ---------- Aksiya tugagach ---------- */
+  function tugadiMatn() { return "Yangi yil aksiyasi tugadi: Qorbobo, baraban va sovrinlar yakunlandi. Keyingi safar 1-dekabrda o'zi ochiladi."; }
+  // Bosh sahifada bir martalik xabar (31-dekabr – 14-yanvar); ✕ bosilsa shu qurilmada qaytib chiqmaydi
+  function tugadiTasma() {
+    var main = document.getElementById("asosiy");
+    if (!main || lsGet(FIN_K, 0) || Date.now() > NY + 14 * 864e5 || document.getElementById("yy-tugadi")) return;
+    var s = el("div"); s.id = "yy-tugadi"; s.setAttribute("role", "status");
+    s.style.cssText = "position:relative;z-index:3;display:flex;align-items:center;gap:12px;max-width:760px;margin:6px auto;width:calc(100% - 28px);box-sizing:border-box;padding:10px 8px 10px 16px;border-radius:18px;background:linear-gradient(90deg,#0b1640,#1c3f8f);color:#fff;font:600 14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+    var t = el("span", "", "🎅 " + tugadiMatn()); t.style.flex = "1"; s.appendChild(t);
+    if (yutuqlar().length) { var g = el("button", "", "🎁 Yutug'im"); g.style.cssText = "min-height:40px;border:0;border-radius:12px;padding:0 14px;background:#ffd76b;color:#1b1200;font:inherit;cursor:pointer"; g.onclick = tugadiOyna; s.appendChild(g); }
+    var x = el("button", "", "✕"); x.setAttribute("aria-label", "Xabarni yopish"); x.style.cssText = "width:44px;height:44px;flex:none;border:0;background:none;color:#fff;font-size:18px;cursor:pointer";
+    x.onclick = function () { lsSet(FIN_K, 1); s.remove(); }; s.appendChild(x);
+    main.insertBefore(s, main.firstChild);
+  }
+  // Muddatida yutilgan, lekin hali yuborilmagan Pro sovg'alari
+  function yutuqlar() { return lsGet(WON_K, []).filter(function (w) { return !w.sent; }); }
+  function tugadiOyna() {
+    addCss(); if (document.getElementById("yy-fin")) return;
+    var o = el("div", "yy-ov on"); o.id = "yy-fin"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Yangi yil aksiyasi tugadi");
+    var st = el("div", "yy-stage"), c = el("div", "yy-card"); o.appendChild(st); st.appendChild(c);
+    function yop() { document.removeEventListener("keydown", esc); if (IS_PAGE) location.href = "/"; else o.remove(); }
+    function esc(e) { if (e.key === "Escape") yop(); }
+    if (FROM) c.appendChild(el("div", "yy-from", "💌 " + FROM + " tabrigi" + (TO ? " — " + TO + " uchun" : "")));
+    c.appendChild(el("h2", "", "Yangi yil aksiyasi tugadi"));
+    c.appendChild(el("p", "", tugadiMatn()));
+    yutuqlar().forEach(function (w) {
+      c.appendChild(el("p", "", "🎁 Siz yutgan: " + w.t + " · kod " + w.code));
+      var b = el("button", "yy-btn", "✅ Faollashtirish"), m = el("p", "yy-small"); b.onclick = function () { activate(w, b, m); }; c.appendChild(b); c.appendChild(m);
+    });
+    var k = el("button", "yy-btn b3", "Saytga o'tish"); k.onclick = yop; c.appendChild(k);
+    document.addEventListener("keydown", esc); document.body.appendChild(o);
+  }
+
+  window.kaTabrik = window.kaTabrik27 = { open: open, strip: strip, wheel: function () { open({ to: "wheel" }); }, share: function () { open(); shareStage(); } };
   function boot() {
     if (/\/premium\.html$/.test(PATH)) return; // narx sahifasini to'smasin; tugma orqali baribir ochiladi
-    var first = !lsGet(SEEN_K, 0);
-    if (IS_PAGE || FROM || first) setTimeout(function () { open(); }, IS_PAGE ? 200 : 900);
+    if (!FAOL) { if (IS_PAGE) tugadiOyna(); else if (IS_HOME && now0 >= END) tugadiTasma(); return; }
+    var first = !korgan();
+    // belgi yopilganda emas, ochilganda qo'yiladi — ✕ bosmasdan chiqib ketganlarga ham qayta chiqmaydi
+    if (IS_PAGE || FROM || first) setTimeout(function () { if (first && !IS_PAGE && !FROM && korgan()) { if (IS_HOME) strip(); return; } belgila(); open(); }, IS_PAGE ? 200 : 900);
     else if (IS_HOME) strip();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

@@ -69,7 +69,7 @@ table.cmp th.tp{color:#c9b8ff}
 <p class="sub">Imtihonga tayyorlov uchun maxsus savollar to'plami. <b style="color:var(--ac,#5ee6c7)">🎉 O'quvchi Pro endi hammaga bepul</b> — akkauntga kiring, barcha premium testlar ochiladi.</p>
 
 <section class="card" id="plan">
-  <span class="badge">💎 O'quvchi Pro — bepul · O'qituvchi Pro — obuna</span>
+  <span class="badge">💎 O'quvchi Pro — bepul · O'qituvchi Pro va Pro Max — obuna</span>
   <div class="plans">
     <div class="plan" id="oquvchi">
       <h3>🎒 O'quvchi Pro</h3>
@@ -80,8 +80,13 @@ table.cmp th.tp{color:#c9b8ff}
       <h3>🎓 O'qituvchi Pro</h3>
       <div class="price" style="margin:0"><b>Birinchi oy bepul</b></div>
       <p class="sub" style="margin:2px 0 10px"><a href="ariza.html?x=pro&amp;m=premium" style="color:var(--ac,#5ee6c7);font-weight:700">Ariza qoldiring</a>, ochib beramiz. Keyingi oylar:</p>
-      <div class="price"><b id="tprice">10 000 so'm</b><span id="tper">/ 1 oy</span></div>
-      <ul><li>O'quvchi Pro'dagi hammasi</li><li>🤖 AI dars slaydlari, test va uy vazifasi — cheksiz</li><li>📊 O'qituvchi paneli: o'z guruhlaringiz natijalari, CSV (Excel)</li><li>🏫 O'zingiz va maktabingiz uchun alohida yopiq sahifa: havola va QR kod</li><li>Faqat tasdiqlangan o'qituvchi profili uchun</li></ul>
+      <div class="price"><b id="tprice">50 000 so'm</b><span id="tper">/ 1 oy</span></div>
+      <ul><li>O'quvchi Pro'dagi hammasi</li><li>🤖 AI dars slaydlari, test va uy vazifasi — cheksiz</li><li>📊 O'qituvchi paneli: o'z guruhlaringiz natijalari, CSV (Excel)</li><li>🏫 O'zingiz va maktabingiz uchun alohida yopiq sahifa: havola va QR kod</li><li class="aiq">🧠 Kuvi AI kuchli miyasi: oyiga 300 tez va 20 chuqur savol</li><li>Faqat tasdiqlangan o'qituvchi profili uchun</li></ul>
+    </div>
+    <div class="plan t" id="max">
+      <h3>🚀 Pro Max <span class="badge" id="maxb">Tez orada</span></h3>
+      <div class="price"><b>150 000 so'm</b><span>/ 1 oy</span></div>
+      <ul><li>O'qituvchi Pro'dagi hammasi</li><li class="aiq">🧠 Kuvi AI kuchli miyasi: oyiga 900 tez va 60 chuqur savol</li><li>🎥 20–30 kishilik onlayn dars xonasi — o'quvchilar uchun bepul</li><li>Faqat tasdiqlangan o'qituvchi profili uchun</li></ul>
     </div>
   </div>
   <table class="cmp"><thead><tr><th>Imkoniyat</th><th>Bepul</th><th class="pro">🎒 O'quvchi Pro</th><th class="tp">🎓 O'qituvchi Pro</th></tr></thead><tbody>
@@ -111,8 +116,10 @@ table.cmp th.tp{color:#c9b8ff}
 
 <script>
 /* To'lov ma'lumotlari — o'qituvchi shu yerni to'ldiradi. Bo'sh qoldirilsa "tez orada" deb ko'rsatiladi. */
-/* O'qituvchi Pro: 1 oy 10 000 so'm (2026-12-30 dan). */
-var PAY = { price: "bepul", teacherPrice: "10 000 so'm / 1 oy", card: "Humo 9860 1301 3808 2859 yoki Visa 4916 9909 0854 3579 (Quvonchbek Mashrapov)", telegram: "@miir1999" };
+/* O'qituvchi Pro: 1 oy 50 000 so'm; Pro Max: 1 oy 150 000 so'm (2026-12-30 dan).
+   maxOchiq: katta onlayn dars serveri (tools/onlinekurs/SOZLASH.md) ulanib sinalgach true qiling — shunda Pro Max sotuvga chiqadi.
+   aiOchiq: Kuvi serveriga GEMINI_PRO_KEY qo'yilib sinalgach true qiling. Me'yorlar: tools/kuvi-ovoz-worker.js, TARIF. */
+var PAY = { price: "bepul", teacherPrice: "50 000 so'm / 1 oy", maxPrice: "150 000 so'm / 1 oy", maxOchiq: false, aiOchiq: false, card: "Humo 9860 1301 3808 2859 yoki Visa 4916 9909 0854 3579 (Quvonchbek Mashrapov)", telegram: "@miir1999" };
 </script>
 <script src="ka-bulut.js"></script>
 <script src="ka-effektlar.js"></script>
@@ -122,6 +129,8 @@ var PAY = { price: "bepul", teacherPrice: "10 000 so'm / 1 oy", card: "Humo 9860
   "use strict";
   var K = window.kaCloud, $ = function (s) { return document.querySelector(s); };
   var st = null, lastKey = "";
+  if (PAY.maxOchiq) $("#maxb").remove();
+  if (!PAY.aiOchiq) document.querySelectorAll(".aiq").forEach(function (x) { x.appendChild(document.createTextNode(" (tez orada)")); });
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function fmtD(d) { if (d && !(d instanceof Date)) d = new Date(d); return d && !isNaN(d) ? d.toLocaleDateString("uz-UZ") : ""; }
@@ -137,7 +146,7 @@ var PAY = { price: "bepul", teacherPrice: "10 000 so'm / 1 oy", card: "Humo 9860
     var tch = !!(st.teacher || st.rol === "oqituvchi");
     if (st.active) {
       if (st.teacher && !st.admin) box.appendChild(el("span", "badge ok", "🎓 Tasdiqlangan o'qituvchi"));
-      var bd = el("span", "badge ok", st.admin ? "👑 Admin" : st.plan === "oqituvchi" ? "🎓 O'qituvchi Pro faol" : st.teacher ? "🎒 O'quvchi Pro (bepul) faol" : "🎒 O'quvchi Pro faol"); box.appendChild(bd);
+      var bd = el("span", "badge ok", st.admin ? "👑 Admin" : st.max ? "🚀 Pro Max faol" : st.plan === "oqituvchi" ? "🎓 O'qituvchi Pro faol" : st.teacher ? "🎒 O'quvchi Pro (bepul) faol" : "🎒 O'quvchi Pro faol"); box.appendChild(bd);
       box.appendChild(el("p", "sub", st.admin && !(st.until && st.until > new Date()) ? "Admin sifatida hamma imkoniyat cheklovsiz ochiq." : (st.free ? "🎉 O'quvchi Pro hammaga bepul — b" : fmtD(st.until) ? fmtD(st.until) + " gacha b" : "B") + "archa premium testlar va Kuvi cheklovsiz ochiq." + (st.plan === "oqituvchi" ? " AI slaydlar va o'qituvchi paneli ham ochiq." : "")));
       // o'qituvchi profili, lekin o'quvchi tarifi — O'qituvchi Pro'ga o'tish
       if (!st.admin && tch && st.plan !== "oqituvchi") { box.appendChild(el("p", "sub", "Siz o'qituvchi profilidasiz — AI slaydlar va o'qituvchi paneli uchun 🎓 O'qituvchi Pro'ga o'ting: " + PAY.teacherPrice + ". Karta: " + PAY.card + ". To'lagach chekni yuboring:")); box.appendChild(chekBox("oqituvchi")); }
@@ -147,7 +156,7 @@ var PAY = { price: "bepul", teacherPrice: "10 000 so'm / 1 oy", card: "Humo 9860
     box.appendChild(el("p", "sub", "Bepul namunalar ochiq. Hammasini ochish uchun tarifni tanlang va obuna oling." + (tch && !st.teacher ? " (O'qituvchi profilingiz hali tasdiqlanmagan — O'qituvchi Pro tasdiqlangach ishlaydi.)" : "")));
     var info = el("div"); 
     if (PAY.card || PAY.telegram) {
-      var t = "To'lov — 🎒 O'quvchi Pro: " + (PAY.price || "kelishiladi") + "; 🎓 O'qituvchi Pro: " + (PAY.teacherPrice || "narxi Telegram orqali kelishiladi") + (PAY.card ? ". Karta: " + PAY.card : "") + ". ";
+      var t = "To'lov — 🎒 O'quvchi Pro: " + (PAY.price || "kelishiladi") + "; 🎓 O'qituvchi Pro: " + (PAY.teacherPrice || "narxi Telegram orqali kelishiladi") + (PAY.maxOchiq ? "; 🚀 Pro Max: " + PAY.maxPrice : "") + (PAY.card ? ". Karta: " + PAY.card : "") + ". ";
       info.appendChild(el("p", "", t + "So'ng chekni" + (PAY.telegram ? " Telegram " + PAY.telegram + " ga" : " o'qituvchiga") + " va quyidagi kodingizni yuboring:"));
       var c = el("code", "", st.uid); info.appendChild(c);
       var cb = el("button", "", "Kodni nusxalash"); cb.style.marginLeft = "8px";
@@ -192,7 +201,7 @@ var PAY = { price: "bepul", teacherPrice: "10 000 so'm / 1 oy", card: "Humo 9860
       if (pay && pay.status === "rejected") wrap.appendChild(el("p", "msg", "❌ Oldingi chek rad etildi" + (pay.reason ? ": " + pay.reason : "") + ". Qaytadan yuboring."));
       wrap.appendChild(el("b", "", "🧾 To'lov chekini yuborish"));
       var pk = el("div", "pick"); pk.setAttribute("role", "radiogroup"); pk.setAttribute("aria-label", "Tarif");
-      [["oquvchi", "🎒 O'quvchi Pro"], ["oqituvchi", "🎓 O'qituvchi Pro"]].forEach(function (x) {
+      [["oquvchi", "🎒 O'quvchi Pro"], ["oqituvchi", "🎓 O'qituvchi Pro"]].concat(PAY.maxOchiq ? [["max", "🚀 Pro Max"]] : []).forEach(function (x) {
         var lb = el("label"), r = el("input"); r.type = "radio"; r.name = "plan"; r.value = x[0]; r.checked = x[0] === (plan0 || "oquvchi");
         lb.appendChild(r); lb.appendChild(document.createTextNode(" " + x[1])); pk.appendChild(lb);
       });
@@ -244,7 +253,7 @@ var PAY = { price: "bepul", teacherPrice: "10 000 so'm / 1 oy", card: "Humo 9860
   async function refresh() {
     await K.session();
     st = await K.premiumStatus();
-    var key = (st.signed ? st.uid : "-") + "|" + st.active + "|" + (st.plan || "") + "|" + (st.rol || "");
+    var key = (st.signed ? st.uid : "-") + "|" + st.active + "|" + (st.plan || "") + (st.max ? "+" : "") + "|" + (st.rol || "");
     if (key === lastKey && $("#list").children.length) return;
     lastKey = key;
     renderState();

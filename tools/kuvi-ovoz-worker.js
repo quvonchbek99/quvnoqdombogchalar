@@ -41,6 +41,10 @@
  *        GEMINI_KEY     — aistudio.google.com → Get API key (Gemini Flash, bepul limit bilan; rasmni ham o'qiydi)
  *        DEEPSEEK_KEY   — platform.deepseek.com (pullik, juda arzon)
  *        ANTHROPIC_KEY  — console.anthropic.com (Claude, pullik)   OPENAI_KEY — platform.openai.com (ChatGPT, pullik)
+ *        GEMINI_PRO_KEY — Pro va Pro Max obunachilari uchun «kuchli miya»: aistudio.google.com'da hisob-kitob (billing) yoqilgan
+ *                         loyiha kaliti (Google AI Pro obunasidagi oylik kredit ham shu yerda ishlaydi). Faqat obunachi, oylik
+ *                         me'yor ichida ishlatadi (pastda «TARIF»); me'yor tugasa — hamma qatori bepul miyalar javob beradi.
+ *                         Hisob «HISOB» binding'ida (Durable Object, wrangler.kuvi.toml). Modellar: GPRO_FAST, GPRO_DEEP.
  *        PAID_DAILY     — pullik miyaga kuniga nechta chuqur so'rov (standart 400; asosiy chegarani provayder kabinetida qo'ying)
  *        BOT_DAILY      — Telegram botdan kuniga nechta so'rov (standart 3000)
  *        BOT_SECRET     — Telegram agent bot (Apps Script) uchun maxfiy kalit, kamida 24 belgi. Apps Script'da ham
@@ -55,7 +59,7 @@
  * Avtomatik joylash: .github/workflows/kuvi-server.yml — repo Secrets'da CLOUDFLARE_API_TOKEN va CLOUDFLARE_ACCOUNT_ID
  * bo'lsa, shu fayl o'zgarganda Worker o'zi yangilanadi (kalitlar va AZ_REGION o'chmaydi: --keep-vars).
  */
-const VER = "2026-12-23"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
+const VER = "2026-12-30"; // /ping da ko'rinadi — sayt server yangilanganini shundan biladi
 const ORIGINS = ["https://kuvonch.uz", "https://www.kuvonch.uz", "https://quvonchbek99.github.io", "http://localhost:8765",
   "https://texnikum1son.uz", "https://www.texnikum1son.uz"];
 // Telegram agent bot (@kuvonch_agent_bot) — Apps Script «Avto-javob agent (bot kodi)» web app manzili
@@ -78,6 +82,7 @@ const PROV = {
   groq: { url: GROQ + "/chat/completions", key: "GROQ_KEY" },
   orouter: { url: "https://openrouter.ai/api/v1/chat/completions", key: "OPENROUTER_KEY", h: { "HTTP-Referer": "https://kuvonch.uz", "X-Title": "Kuvonch Academy" } },
   gemini: { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_KEY" },
+  gpro: { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: "GEMINI_PRO_KEY" }, // faqat obunachiga (o.pro)
   deepseek: { url: "https://api.deepseek.com/chat/completions", key: "DEEPSEEK_KEY", paid: 1 },
   claude: { url: "https://api.anthropic.com/v1/chat/completions", key: "ANTHROPIC_KEY", paid: 1 },
   openai: { url: "https://api.openai.com/v1/chat/completions", key: "OPENAI_KEY", paid: 1 },
@@ -107,6 +112,44 @@ const ROUTES = {
   vision: [["gemini", "GEMINI_VISION", ["gemini-2.5-flash", "gemini-2.5-flash-lite"]], ["openai", "OPENAI_VISION", ["gpt-5-mini"]],
     ["nvidia", "NV_VISION", ["meta/llama-4-maverick-17b-128e-instruct", "meta/llama-3.2-90b-vision-instruct"]], ["orouter", "OR_VISION", ["google/gemma-3-27b-it:free", "mistralai/mistral-small-3.2-24b-instruct:free"]]]
 };
+/* ---------- Tariflar: oylik «kuchli miya» me'yori ----------
+   tez — oddiy savol, chuqur — fikrlash (to'liq chuqur o'ylash 3 ta hisoblanadi). Taxminiy xarajat narxning yarmidan oshmaydi. */
+const TARIF = { oqituvchi: { tez: 300, chuqur: 20 }, max: { tez: 900, chuqur: 60 } };
+const FB = "https://firestore.googleapis.com/v1/projects/kuvonch-academy/databases/(default)/documents/premium/";
+const TOKEN = new Map(); // token → {uid, plan, t}: Firestore har savolda so'ralmasin
+// Obunani Firestore'ning o'zi tasdiqlaydi: token soxta yoki eskirgan bo'lsa u hujjatni bermaydi
+async function obuna(tok) {
+  if (typeof tok !== "string" || tok.length < 100 || tok.length > 4000) return null;
+  const c = TOKEN.get(tok); if (c && Date.now() - c.t < 300000) return c.plan ? c : null;
+  let uid = ""; try { uid = JSON.parse(atob(tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).user_id || ""; } catch (e) {}
+  if (!/^[\w-]{6,128}$/.test(uid)) return null;
+  let plan = "";
+  try {
+    const r = await fetch(FB + uid, { headers: { Authorization: "Bearer " + tok }, signal: AbortSignal.timeout(4000) });
+    if (r.ok) { const f = (await r.json()).fields || {}, p = f.plan && f.plan.stringValue; if (TARIF[p] && f.until && Date.parse(f.until.timestampValue) > Date.now()) plan = p; }
+    else if (r.status >= 500) return null;
+  } catch (e) { return null; }
+  if (TOKEN.size > 2000) TOKEN.clear();
+  const x = { uid, plan, t: Date.now() }; TOKEN.set(tok, x); return plan ? x : null;
+}
+// Me'yordan n ta oladi (n < 0 — qaytaradi); joy bo'lmasa yoki hisobchi ulanmagan bo'lsa — false
+async function meyor(env, ob, tur, n) {
+  if (!env.HISOB) return false;
+  try {
+    const oy = new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 7);
+    const r = await env.HISOB.get(env.HISOB.idFromName(ob.uid)).fetch("https://hisob/", { method: "POST", body: JSON.stringify({ oy, tur, n, lim: TARIF[ob.plan][tur] }) });
+    return !!(await r.json()).ok;
+  } catch (e) { return false; }
+}
+export class Hisob {
+  constructor(ctx) { this.s = ctx.storage; }
+  async fetch(req) {
+    const { oy, tur, n, lim } = await req.json();
+    let v = await this.s.get("h"); if (!v || v.oy !== oy) v = { oy, tez: 0, chuqur: 0 };
+    const y = v[tur] + n; if (n > 0 && y > lim) return Response.json({ ok: false });
+    v[tur] = Math.max(0, y); await this.s.put("h", v); return Response.json({ ok: true });
+  }
+}
 const cool = new Map(); // band/limit tugagan model — bir muddat chetlab o'tiladi
 const PAID = { day: "", n: 0 };
 const BOT = { day: "", n: 0 };
@@ -275,7 +318,12 @@ async function chat(req, env, cors) {
   // effort: low | medium | high — sayt so'ragan fikrlash kuchi; max — javob (o'ylash bilan birga) uchun token chegarasi
   // fikr: true — model qanday o'ylagani ham qaytadi («Fikrlash» qismi); bo'lmasa o'ylash matni yashirin qoladi
   const o = { deep, stream, fikr: !!b.fikr || chuqur, effort: ["low", "medium", "high"].includes(b.effort) ? b.effort : deep ? "medium" : "low", maxT: Math.max(300, Math.min(8000, +b.max || (deep ? 4000 : 1000))),
-    vaqt: +b.vaqt > 0 ? Math.max(15000, Math.min(120000, +b.vaqt)) : 0, miya: PROV[b.miya] ? b.miya : PROV[env.BIRINCHI] ? env.BIRINCHI : "" }; // BIRINCHI — sayt egasi tanlagan «birinchi miya» (hamma uchun)
+    vaqt: +b.vaqt > 0 ? Math.max(15000, Math.min(120000, +b.vaqt)) : 0, miya: PROV[b.miya] && b.miya !== "gpro" ? b.miya : PROV[env.BIRINCHI] && env.BIRINCHI !== "gpro" ? env.BIRINCHI : "" }; // BIRINCHI — sayt egasi tanlagan «birinchi miya» (hamma uchun)
+  // Obunachi: me'yori bo'lsa avval kuchli miya sinaladi (callChat), bo'lmasa odatiy tartib
+  const tur = deep || (b.rasm && b.rasm.b64) ? "chuqur" : "tez", son = chuqur ? 3 : 1;
+  const ob = env.GEMINI_PRO_KEY && b.tok ? await obuna(b.tok) : null;
+  if (ob) o.pro = await meyor(env, ob, tur, son);
+  const qaytar = tag => { if (o.pro && !/^gpro\//.test(tag || "")) return meyor(env, ob, tur, -son); }; // kuchli miya ishlatilmadi — hisobdan qaytariladi
   // rasmdagi masala: oxirgi foydalanuvchi xabariga rasm qo'shiladi (rasm o'qiy oladigan miya kerak)
   if (b.rasm && b.rasm.b64) {
     const mime = /^image\/(png|jpe?g|webp|gif)$/.test(b.rasm.mime) ? b.rasm.mime : "image/jpeg", b64 = String(b.rasm.b64);
@@ -283,6 +331,7 @@ async function chat(req, env, cors) {
     const ui = msgs.map(m => m.role).lastIndexOf("user");
     msgs[ui] = { role: "user", content: [{ type: "text", text: msgs[ui].content }, { type: "image_url", image_url: { url: "data:" + mime + ";base64," + b64 } }] };
     const res = await callChat(env, ROUTES.vision, msgs, Object.assign({}, o, { stream: false, deep: true }));
+    await qaytar(res.tag);
     if (!res.r) return json({ error: res.err ? "rasm: " + res.err : "rasm o'qiydigan miya ulanmagan (GEMINI_KEY kerak)", rasm: false }, res.err && /429/.test(res.err) ? 429 : 503, cors);
     const x = await javobi(res);
     return json(chiqish(x, o, tg, b), 200, Object.assign({ "X-Kuvi-Model": res.tag, "Access-Control-Expose-Headers": "X-Kuvi-Model" }, cors));
@@ -296,6 +345,7 @@ async function chat(req, env, cors) {
     if (ok) route = [[pv, "", [md]]];
   }
   const res = await callChat(env, route, msgs, o);
+  await qaytar(res.tag);
   if (!res.r) return json({ error: res.err || "miya ulanmagan (kalit yo'q)" }, /429/.test(res.err) ? 429 : /40[13]/.test(res.err) ? 401 : 502, cors);
   const h = Object.assign({ "X-Kuvi-Model": res.tag, "Access-Control-Expose-Headers": "X-Kuvi-Model" }, cors);
   if (stream) return new Response(res.r.body, { headers: Object.assign({ "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store" }, h) });
@@ -412,7 +462,7 @@ function bodyFor(p, model, msgs, o) {
     else b.max_completion_tokens = Math.min(mx, 2500); // Llama/Kimi o'ylash tokenini sarflamaydi
   } else if (p === "orouter") {
     b.max_tokens = mx; b.temperature = 0.6; b.reasoning = { effort: o.effort === "high" ? "high" : "medium", exclude: !o.fikr };
-  } else if (p === "gemini") {
+  } else if ((p === "gemini" || p === "gpro")) {
     b.max_tokens = mx; b.temperature = o.deep ? 0.6 : 0.85; b.reasoning_effort = o.deep ? (o.effort === "high" ? "high" : "medium") : "low";
   } else if (p === "nvidia") {
     b.max_tokens = Math.min(mx, 8000); b.temperature = o.deep ? 0.6 : 0.8;
@@ -434,6 +484,7 @@ function bodyFor(p, model, msgs, o) {
 }
 async function callChat(env, route, msgs, o) {
   let last = "";
+  if (o.pro) route = [o.deep ? ["gpro", "GPRO_DEEP", ["gemini-3.8-flash"]] : ["gpro", "GPRO_FAST", ["gemini-3.1-flash-lite"]]].concat(route);
   for (const [p, ev, defs] of route) {
     const P = PROV[p], key = P && env[P.bind || P.key]; if (!key) continue;
     const list = ev && env[ev] ? String(env[ev]).split(",").map(x => x.trim()).filter(Boolean) : defs;

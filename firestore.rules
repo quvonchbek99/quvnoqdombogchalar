@@ -13,7 +13,7 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/premium/$(request.auth.uid))
         && get(/databases/$(database)/documents/premium/$(request.auth.uid)).data.until > request.time;
     }
-    // Pro tarifi: "oquvchi" (sukut) yoki "oqituvchi"
+    // Pro tarifi: "oquvchi" (sukut), "oqituvchi" yoki "max" (O'qituvchi Pro + katta onlayn dars)
     function planOfDoc(uid) { return get(/databases/$(database)/documents/premium/$(uid)).data.get('plan', 'oquvchi'); }
     // Tasdiqlangan o'qituvchi: teachers/{uid} (faqat admin yozadi)
     function isTeacher() {
@@ -22,7 +22,7 @@ service cloud.firestore {
     function teacherGroups() {
       return get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.get('groups', []);
     }
-    function isTeacherPro() { return isTeacher() && isPremium() && planOfDoc(request.auth.uid) == 'oqituvchi'; }
+    function isTeacherPro() { return isTeacher() && isPremium() && planOfDoc(request.auth.uid) in ['oqituvchi', 'max']; }
     function str(v, n) { return v is string && v.size() >= 1 && v.size() <= n; }
     // Bilimcoin ₿: har kuni 1 ta (Toshkent vaqti bo'yicha kun), faqat Pro sotib olishda kamayadi
     function cost(days) { return days == 7 ? 15 : (days == 30 ? 50 : 1000000); }
@@ -370,7 +370,7 @@ service cloud.firestore {
     match /payments/{id} {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid','name','group','note','img','status','plan','at'])
-        && request.resource.data.get('plan', 'oquvchi') in ['oquvchi', 'oqituvchi']
+        && request.resource.data.get('plan', 'oquvchi') in ['oquvchi', 'oqituvchi', 'max']
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
         && request.resource.data.img is string && request.resource.data.img.size() <= 700000

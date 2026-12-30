@@ -204,11 +204,11 @@
       t: { uz: "Yilning so'nggi kuni: archa yonida yig'ilib, yangi yilni kutib olamiz!", ru: "Последний день года: встречаем Новый год у ёлки!", en: "The last day of the year: we welcome the New Year by the tree!" } }
   ];
   var BT = {
-    uz: { hol: "Bayramlar va unutilmas sanalar", today: "Bugun bayram!", greet: "Bayramingiz muborak!", soon: "Yaqinlashmoqda", inN: "{n} kun qoldi", tmr: "Ertaga", off: "dam olish kuni", approx: "taxminan", approxNote: "Hayit sanasini O'zbekiston musulmonlari idorasi e'lon qiladi; «taxminan» belgisi — astronomik hisob.", ny: "🎄 Yangi yilgacha", anniv: "{n} yilligi", read: "Konstitutsiya matni (lex.uz)", chipSoon: "{x}gacha {n} kun", dayHol: "Bu kun: {x}" },
-    ru: { hol: "Праздники и памятные даты", today: "Сегодня праздник!", greet: "С праздником!", soon: "Скоро", inN: "через {n} дн.", tmr: "Завтра", off: "выходной", approx: "примерно", approxNote: "Дату хайита объявляет Управление мусульман Узбекистана; «примерно» — по астрономическому расчёту.", ny: "🎄 До Нового года", anniv: "{n}-летие", read: "Текст Конституции (lex.uz)", chipSoon: "{x} — через {n} дн.", dayHol: "В этот день: {x}" },
-    en: { hol: "Holidays and memorable dates", today: "Today is a holiday!", greet: "Happy holiday!", soon: "Coming up", inN: "in {n} days", tmr: "Tomorrow", off: "day off", approx: "approx.", approxNote: "Eid dates are announced by the Muslim Board of Uzbekistan; \"approx.\" is an astronomical estimate.", ny: "🎄 Until New Year", anniv: "{n} years", read: "Text of the Constitution (lex.uz)", chipSoon: "{x} in {n} days", dayHol: "On this day: {x}" },
-    kk: { hol: "Мерекелер мен атаулы күндер", today: "Бүгін мереке!", greet: "Мерекеңіз құтты болсын!", soon: "Жақында", inN: "{n} күн қалды", tmr: "Ертең", off: "демалыс күні", approx: "шамамен", approxNote: "Айт күнін Өзбекстан мұсылмандары басқармасы жариялайды.", ny: "🎄 Жаңа жылға дейін", anniv: "{n} жылдығы", read: "Конституция мәтіні (lex.uz)", chipSoon: "{x} — {n} күн", dayHol: "Бұл күні: {x}" },
-    ky: { hol: "Майрамдар жана эсте калуучу даталар", today: "Бүгүн майрам!", greet: "Майрамыңыз куттуу болсун!", soon: "Жакында", inN: "{n} күн калды", tmr: "Эртең", off: "дем алыш күнү", approx: "болжол менен", approxNote: "Айт күнүн Өзбекстан мусулмандар башкармасы жарыялайт.", ny: "🎄 Жаңы жылга чейин", anniv: "{n} жылдыгы", read: "Конституциянын тексти (lex.uz)", chipSoon: "{x} — {n} күн", dayHol: "Бул күнү: {x}" }
+    uz: { yoy: "Kengaytirish", yig: "Qisqartirish", hol: "Bayramlar va unutilmas sanalar", today: "Bugun bayram!", greet: "Bayramingiz muborak!", soon: "Yaqinlashmoqda", inN: "{n} kun qoldi", tmr: "Ertaga", off: "dam olish kuni", approx: "taxminan", approxNote: "Hayit sanasini O'zbekiston musulmonlari idorasi e'lon qiladi; «taxminan» belgisi — astronomik hisob.", ny: "🎄 Yangi yilgacha", anniv: "{n} yilligi", read: "Konstitutsiya matni (lex.uz)", chipSoon: "{x}gacha {n} kun", dayHol: "Bu kun: {x}" },
+    ru: { yoy: "Развернуть", yig: "Свернуть", hol: "Праздники и памятные даты", today: "Сегодня праздник!", greet: "С праздником!", soon: "Скоро", inN: "через {n} дн.", tmr: "Завтра", off: "выходной", approx: "примерно", approxNote: "Дату хайита объявляет Управление мусульман Узбекистана; «примерно» — по астрономическому расчёту.", ny: "🎄 До Нового года", anniv: "{n}-летие", read: "Текст Конституции (lex.uz)", chipSoon: "{x} — через {n} дн.", dayHol: "В этот день: {x}" },
+    en: { yoy: "Expand", yig: "Collapse", hol: "Holidays and memorable dates", today: "Today is a holiday!", greet: "Happy holiday!", soon: "Coming up", inN: "in {n} days", tmr: "Tomorrow", off: "day off", approx: "approx.", approxNote: "Eid dates are announced by the Muslim Board of Uzbekistan; \"approx.\" is an astronomical estimate.", ny: "🎄 Until New Year", anniv: "{n} years", read: "Text of the Constitution (lex.uz)", chipSoon: "{x} in {n} days", dayHol: "On this day: {x}" },
+    kk: { yoy: "Жаю", yig: "Жинау", hol: "Мерекелер мен атаулы күндер", today: "Бүгін мереке!", greet: "Мерекеңіз құтты болсын!", soon: "Жақында", inN: "{n} күн қалды", tmr: "Ертең", off: "демалыс күні", approx: "шамамен", approxNote: "Айт күнін Өзбекстан мұсылмандары басқармасы жариялайды.", ny: "🎄 Жаңа жылға дейін", anniv: "{n} жылдығы", read: "Конституция мәтіні (lex.uz)", chipSoon: "{x} — {n} күн", dayHol: "Бұл күні: {x}" },
+    ky: { yoy: "Жаюу", yig: "Жыюу", hol: "Майрамдар жана эсте калуучу даталар", today: "Бүгүн майрам!", greet: "Майрамыңыз куттуу болсун!", soon: "Жакында", inN: "{n} күн калды", tmr: "Эртең", off: "дем алыш күнү", approx: "болжол менен", approxNote: "Айт күнүн Өзбекстан мусулмандар башкармасы жарыялайт.", ny: "🎄 Жаңы жылга чейин", anniv: "{n} жылдыгы", read: "Конституциянын тексти (lex.uz)", chipSoon: "{x} — {n} күн", dayHol: "Бул күнү: {x}" }
   };
   var BAYROQ = '<svg class="bg-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#1eb53a"/><rect width="30" height="13.7" fill="#ce1126"/><rect width="30" height="13.1" fill="#fff"/><rect width="30" height="6.9" fill="#ce1126"/><rect width="30" height="6.3" fill="#0099b5"/><circle cx="5.2" cy="3.15" r="2.2" fill="#fff"/><circle cx="6.1" cy="3.15" r="1.9" fill="#0099b5"/></svg>';
   function bE(b) { return b.e === "UZ" ? BAYROQ : b.e; }   // emoji yoki bayroq (HTML)
@@ -266,12 +266,28 @@
       (o.n === 0 ? '<p class="bg-bay-g">' + esc(T.greet) + " 🎉</p>" : "") +
       "</div></div>";
   }
+  // Bo'lim ochiq/yig'iq holati qurilmada saqlanadi; bosh sahifada boshida yig'iq, bugun.html'da ochiq
+  var HOL_K = "ka.bayram.ochiq", holMem = null;
+  function holOchiq() {
+    var v = holMem; if (v == null) try { v = localStorage.getItem(HOL_K); } catch (e) {}
+    return v == null ? /\/bugun(\.html)?$/.test(location.pathname) : v === "1";
+  }
+  function holBos(btn) {
+    var card = btn.closest(".bg-hol"), on = !card.classList.contains("ochiq"), T = BT[lang()] || BT.uz;
+    holMem = on ? "1" : "0"; try { localStorage.setItem(HOL_K, holMem); } catch (e) {}
+    card.classList.toggle("ochiq", on); btn.setAttribute("aria-expanded", on);
+    btn.querySelector(".bg-hol-s").textContent = on ? T.yig : T.yoy;
+  }
   function bayramlarHTML(now, l) {
     var T = BT[l] || BT.uz, list = bKeyingi(now), bugun = list.filter(function (o) { return o.n === 0; });
     // bugun bayram bo'lmasa — 30 kun ichidagi eng yaqin bayram to'liq ko'rinadi
     var yaqin = bugun.length ? null : list.filter(function (o) { return o.n <= 30; })[0];
     var tx = list.some(function (o) { return o.tx; });
-    return '<div class="bg-card bg-hol"><div class="bg-head"><h3>' + BAYROQ + ' ' + esc(T.hol) + "</h3></div>" +
+    var ochiq = holOchiq(), ol = list[0];
+    return '<div class="bg-card bg-hol' + (ochiq ? " ochiq" : "") + '"><h3 class="bg-hol-h"><button type="button" class="bg-hol-b" aria-expanded="' + ochiq + '" aria-controls="bgHolIch"><span class="bg-hol-n">' + BAYROQ + ' ' + esc(T.hol) + "</span>" +
+      (ol ? '<span class="bg-hol-y">' + bE(ol.b) + " " + esc(bTxt(ol.b.n, l)) + " · <b>" + esc(ol.n === 0 ? T.today : ol.n === 1 ? T.tmr : fmt(T.inN, { n: ol.n })) + "</b></span>" : "") +
+      '<span class="bg-hol-t"><span class="bg-hol-s">' + esc(ochiq ? T.yig : T.yoy) + '</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>' +
+      '<div class="bg-hol-w" id="bgHolIch"><div class="bg-hol-i">' +
       (yaqin ? bayramHTML(yaqin, l, false) : "") +
       '<ol class="bg-hl">' + list.map(function (o) {
         var b = o.b;
@@ -279,7 +295,7 @@
           '<span class="bnm"><i aria-hidden="true">' + bE(b) + "</i>" + esc(bTxt(b.n, l)) + (o.tx ? ' <small>(' + esc(T.approx) + ")</small>" : "") + (b.dam ? ' <small class="off">' + esc(T.off) + "</small>" : "") + "</span>" +
           "<em>" + esc(o.n === 0 ? T.today : o.n === 1 ? T.tmr : fmt(T.inN, { n: o.n })) + "</em></li>";
       }).join("") + "</ol>" +
-      (tx ? '<p class="bg-note">' + esc(T.approxNote) + "</p>" : "") + "</div>";
+      (tx ? '<p class="bg-note">' + esc(T.approxNote) + "</p>" : "") + "</div></div></div>";
   }
 
   /* ---------------- Ko'rinish ---------------- */
@@ -381,7 +397,19 @@
     ".bg-bay p.bg-bay-g{margin-top:12px;font:700 19px/1.3 var(--display,system-ui);color:var(--amber,#ffc23d)}",
     ".bg-dhol{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(255,194,61,.08);border:1px solid rgba(255,194,61,.35);color:var(--amber,#ffc23d);font-weight:700;font-size:14.5px}",
     ".bg-dhol[hidden]{display:none}",
-    ".bg-hol{margin-top:18px}",
+    ".bg-card.bg-hol{margin-top:18px;padding:0}",
+    ".bg-hol-h{margin:0;font:inherit}",
+    ".bg-hol-b{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;width:100%;min-height:64px;padding:18px 22px;border:0;background:none;color:var(--chalk,#f3f5ff);text-align:left;cursor:pointer}",
+    ".bg-hol-b:hover .bg-hol-t{border-color:var(--teal,#35f0c4)}.bg-hol-b:focus-visible{outline:2px solid var(--teal,#35f0c4);outline-offset:-4px;border-radius:20px}",
+    ".bg-hol-n{font:700 19px/1.25 var(--display,system-ui);letter-spacing:-.01em}",
+    ".bg-hol-y{grid-column:1;color:#c5cef0;font:500 14.5px/1.4 var(--body,system-ui)}.bg-hol-y b{color:var(--amber,#ffc23d)}",
+    ".bg-hol-t{grid-column:2;grid-row:1/span 2;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#1d2850);background:#0f1834;font:600 14px/1 var(--body,system-ui);transition:border-color .2s}",
+    ".bg-hol-t svg{transition:transform .45s cubic-bezier(.16,1,.3,1)}.bg-hol.ochiq .bg-hol-t svg{transform:rotate(180deg)}",
+    ".bg-hol-w{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1),opacity .35s,visibility 0s .55s}",
+    ".bg-hol.ochiq .bg-hol-w{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1),opacity .45s .08s,visibility 0s}",
+    ".bg-hol-i{min-height:0;overflow:hidden;padding:0 22px}.bg-hol-i>:last-child{margin-bottom:22px}",
+    "@media (max-width:560px){.bg-hol-b{padding:16px}.bg-hol-s{display:none}.bg-hol-t{padding:0;width:40px;justify-content:center}.bg-hol-i{padding:0 16px}}",
+    "@media (prefers-reduced-motion:reduce){.bg-hol-w,.bg-hol.ochiq .bg-hol-w,.bg-hol-t svg{transition:none}}",
     ".bg-flag{display:inline-block;width:1.35em;height:.9em;vertical-align:-.08em;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}",
     ".bg-bay-e .bg-flag{width:1.2em;height:.8em}",
     ".bg-hol .bg-bay{margin-bottom:14px}",
@@ -402,6 +430,8 @@
 
   // Tengkunlik belgisi: yarmi yorug', yarmi qorong'i doira
   var EQ_SVG = '<svg class="ico" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="bgq" x1="0" x2="1"><stop offset=".5" stop-color="#ffc23d"/><stop offset=".5" stop-color="#1d2850"/></linearGradient></defs><circle cx="26" cy="26" r="17" fill="url(#bgq)" stroke="#ffc23d" stroke-width="2"/><g stroke="#ffc23d" stroke-width="2.4" stroke-linecap="round"><path d="M26 2v5M26 45v5M2 26h5M45 26h5M9 9l3.5 3.5M39.5 39.5L43 43M9 43l3.5-3.5M39.5 12.5L43 9"/></g></svg>';
+
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".bg-hol-b"); if (b) holBos(b); });
 
   var root, chip, state = { off: 0, tab: "all", all: false, data: {}, tick: null };
 
