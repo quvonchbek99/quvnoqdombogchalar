@@ -3120,6 +3120,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Suv oqimi kuchaydi va g'ildirak tezroq aylana boshladi", "Tegirmon umuman ishlamay qoldi, chunki suv yo'li to'silib qoldi", "Daryo kengayib, tegirmonga ko'proq suv keldi"],
     javob: 1,
     izoh: "Tosh suv oqimini kuchaytirmadi, aksincha uning yo'lini to'sib, suvni butunlay to'xtatdi. Mantiqiy xulosa: muammoning sababini tushunmasdan qilingan 'kuchli' harakat vaziyatni yanada yomonlashtirishi mumkin."
+  },
+  {
+    id: "ez-378", mavzu: "mantiq", sarlavha: "Sovuq kechada o'tin",
+    matn: "Chol kuzda o'tin yig'ib, uyining ochiq ayvoniga qo'ydi. Kechasi kuchli yomg'ir yog'di, lekin chol o'tinni yopmadi va \"Daraxt yog'ochi suvdan qo'rqmaydi\", deb o'yladi. Ertalab borsa, o'tin shalabbo bo'lib ketgan edi. Chol uni quruq joyga yoyib qo'ydi, ammo o'tin kun bo'yi quyoshda ham to'liq qurimadi, kechqurun esa olovga tashlanganda yonmay, faqat tutun chiqardi.",
+    savol: "Nima uchun o'tin kechqurun yonmadi?",
+    variantlar: ["Chunki o'tin yomg'irda ho'l bo'lib, yopilmagani uchun namligi saqlanib qoldi", "Chunki o'tin juda eski va chirigan edi", "Chunki chol o'tinni olovga noto'g'ri tomondan tashlagan edi"],
+    javob: 0,
+    izoh: "Chol o'tinni yopmagani uchun u ho'l bo'ldi va namligi quriganicha yetarli bo'lmadi. Mantiqiy xulosa: bir marta ta'sir ko'rsatgan sabab natijaga keyinroq ham ta'sir qilishi mumkin, shuning uchun oldindan himoya qilish kerak."
   }
 ];
-
