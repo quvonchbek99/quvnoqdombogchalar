@@ -3112,7 +3112,14 @@ window.EZOP_MASALLAR = [
     variantlar: ["U narsaning xavfini faqat hajmiga qarab baholadi", "U qovoq juda og'ir bo'lgani uchun uni tushirib bo'lmaydi deb o'yladi", "U chol bilan do'stlashishni xohlardi, shuning uchun unga zarar yetkazmadi"],
     javob: 0,
     izoh: "Eman faqat meva hajmiga qarab xulosa chiqardi, lekin xavf meva qayerda o'sishiga va qanday tushishiga ham bog'liq. Mantiqiy xulosa: narsaning ko'rinishi yoki hajmiga qarab emas, sharoitini hisobga olib baholash kerak."
+  },
+  {
+    id: "ez-377", mavzu: "mantiq", sarlavha: "Tegirmonchi va ariq",
+    matn: "Tegirmonchi har kuni ariqdan suv olib, tegirmon g'ildiragini aylantirardi. Yoz kelib daryo sayozlashdi va bir kuni ariqda suv juda oz qoldi. Tegirmonchi g'ildirakning sekin aylanayotganini ko'rib, suv oqimini kuchaytirish uchun ariq yo'liga katta tosh tashladi. Tosh ariqning asosiy yo'lini to'sib qo'ydi, shundan so'ng tegirmonga suv umuman kelmay qoldi.",
+    savol: "Tegirmonchining tosh tashlashi qanday natijaga olib keldi?",
+    variantlar: ["Suv oqimi kuchaydi va g'ildirak tezroq aylana boshladi", "Tegirmon umuman ishlamay qoldi, chunki suv yo'li to'silib qoldi", "Daryo kengayib, tegirmonga ko'proq suv keldi"],
+    javob: 1,
+    izoh: "Tosh suv oqimini kuchaytirmadi, aksincha uning yo'lini to'sib, suvni butunlay to'xtatdi. Mantiqiy xulosa: muammoning sababini tushunmasdan qilingan 'kuchli' harakat vaziyatni yanada yomonlashtirishi mumkin."
   }
 ];
-
 
