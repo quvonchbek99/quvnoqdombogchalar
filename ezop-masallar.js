@@ -3152,5 +3152,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki daryoda baliq umuman yo'q edi", "Chunki u kelgan baliqlarni qo'lidan chiqarib yubordi", "Chunki u juda tez charchab qoldi"],
     javob: 1,
     izoh: "Birinchi baliqchi katta baliq kutib, kelgan baliqlarni qaytarib yubordi va hech narsa olmadi. Mantiqiy xulosa: imkoniyatni faqat kattaroq narsa kelar degan umidda o'tkazib yuborish, oxir-oqibat hech narsasiz qolishga olib keladi."
+  },
+  {
+    id: "ez-382", mavzu: "mantiq", sarlavha: "Tulki va yo'l ayrilishi",
+    matn: "Och tulki tovuq qo'rasini qidirib yo'lga chiqdi. Yo'l ayrilishiga yetganda ikki yo'l ko'rindi: o'ngdagisi yumshoq tuproqli, chapdagisi esa o'tlar orasidan o'tardi. Tulki o'ng tomonga burilmoqchi bo'lganida, yo'l chetida yangi ko'milgan tuproq va odam izlari ko'zga tashlandi. U orqaga qaytib, chap yo'ldan ketdi va tovuqlarga yetib bordi.",
+    savol: "Tulki nima uchun o'ng yo'ldan qaytdi?",
+    variantlar: ["Chunki u tovuqlarni boshqa yerda ko'rgan edi", "Chunki o'ng yo'lda yangi tuzoq borligini sezib qoldi", "Chunki o'ng yo'l juda uzun edi"],
+    javob: 1,
+    izoh: "Tulki yo'l chetidagi yangi izlarga e'tibor berib, xavfni oldindan sezdi. Mantiqiy xulosa: kichik belgilarga diqqat bilan qarash katta xavfdan saqlaydi."
   }
 ];
