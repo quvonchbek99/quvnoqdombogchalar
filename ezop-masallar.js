@@ -3168,5 +3168,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u sherning kuchli ekanini unutib, o'zini unga teng qo'ydi", "Chunki u bug'uni tutishda qatnashmadi", "Chunki u ovga kech yetib keldi"],
     javob: 0,
     izoh: "Eshak o'z o'rnini va kuchlar nisbatini to'g'ri baholamadi. Vaziyatda kim qanday o'rin tutishini va o'zining haqiqiy imkoniyatini bilish muhim."
+  },
+  {
+    id: "ez-384", mavzu: "ogohlantirish", sarlavha: "Sodiq it va tulki",
+    matn: "Och tulki cho'pon kulbasiga yetib kelganda, ichkaridan xotirjam hurish eshitildi. Tulki eshik oldiga yaqinlashib: \"Ey it, sen menga juda yoqasan, keling, ikkalamiz birga ovqatlanamiz\", dedi. It sekin javob berdi: \"Ichkarida xo'jayinim hali uyg'oq, shuning uchun bu yerdan tezroq keting, men sizni ogohlantirish uchun gapiryapman.\" Tulki bu so'zlarni eshitib, hech narsa demay orqaga qaytdi.",
+    savol: "Tulki nima uchun kulbaga kirmay orqaga qaytdi?",
+    variantlar: ["Chunki it unga ovqat olib kelishni va'da qildi", "Chunki kulba ichida hech kim yo'q edi", "Chunki it xo'jayinining uyg'oq ekanini aytib, xavfni ko'rsatdi"],
+    javob: 2,
+    izoh: "It tulkini aldamadi, balki xavfni ochiq aytdi va tulki bu gapning to'g'riligini tushundi. Mantiqiy xulosa: haqiqiy ogohlantirish ko'pincha dushmanlik emas, balki yordamdir."
   }
 ];
