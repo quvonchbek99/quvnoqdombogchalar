@@ -70,6 +70,7 @@ form.in{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg
 .ilova{display:flex;align-items:center;gap:8px;margin:2px 6px 6px;font-size:13px;color:var(--text-dim)}.ilova[hidden]{display:none}
 .kv-manba{font-size:13px;margin-top:8px;color:var(--text-dim)}.kv-manba a{color:var(--accent,#ffb020);text-decoration:underline;text-underline-offset:2px}.ilova img{max-height:64px;border-radius:8px}
 .ilova button{font:inherit;border:0;background:none;color:var(--text-dim);cursor:pointer;text-decoration:underline}
+.kv-rasm img{display:block;width:100%;max-width:520px;height:auto;border-radius:14px;margin-top:8px}.kv-rasm.yoq{opacity:.65;font-size:.9em}
 .msg.u img{display:block;max-width:220px;border-radius:10px;margin-bottom:6px}
 .send{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;background:var(--accent);color:var(--bg);min-width:46px;height:40px;padding:0 12px;cursor:pointer}
 .send[disabled]{opacity:.5;cursor:default}.stop{background:var(--bad);color:var(--bg)}
@@ -241,7 +242,8 @@ body{padding-top:0!important}
 <script src="kuvi-ai/sozlar.js?v=20261217d"></script>
 <script src="kuvi-ai/shevalar.js?v=20261208"></script>
 <script src="kuvi-ai/kuvi-ai.js?v=20261230c"></script>
-<script src="kuvi-ai/limit.js?v=20261230a"></script>
+<script src="kuvi-ai/limit.js?v=20261231a"></script>
+<script src="kuvi-ai/rasm.js?v=20261231a"></script>
 <script src="kuvi-ai/oyna.js?v=20261230a"></script>
 <script src="kuvi-ai/suhbat.js?v=20261223b"></script>
 <script src="kuvi-ai/baho.js?v=20261230a"></script>
@@ -347,11 +349,13 @@ body{padding-top:0!important}
     var ch = intro.querySelector(".chips");
     a.tez.forEach(function (t) { var b = document.createElement("button"); b.type = "button"; var sp = document.createElement("span"); b.appendChild(sp); K.chiz(sp, t); b.addEventListener("click", function () { yoz(t); }); ch.appendChild(b); });
     var ms = document.createElement("button"); ms.type = "button"; ms.textContent = "📄 Milliy sertifikat: to‘liq test"; ms.addEventListener("click", function () { location.href = "ms-variant.html"; }); ch.appendChild(ms);
+    if (RS) { var rb = document.createElement("button"); rb.type = "button"; rb.textContent = "🎨 Rasm chizdirish"; rb.addEventListener("click", function () { ta.value = "Rasm chiz: "; ta.focus(); }); ch.appendChild(rb); }
     if (!H.length) log.appendChild(intro);
     H.forEach(function (x, i) {
       if (x.r === "u") { userBubble(x.t); return; }
       var d = kuviBubble();
       if (x.fikr) { var p = K.fikrPanel(d.querySelector(".fk")); p.tugadi(x.fikr); p.el.querySelector("summary").textContent = "Kuvi qanday fikrladi"; }
+      if (x.rasmId) { rasmJavob(d, x).then(function () { if (d === log.lastElementChild) { qaytaTugma(d); scrollEnd(); } }); return; }
       K.chiz(d.querySelector(".ans"), x.t); O.tek(d, x.t); K.amallar(d, x.t, { sarlavha: "" }); manbaTeg(d, x.manba); modelTeg(d, x.model, x.ms); bahoTeg(d, x, H[i - 1]);
     });
     if (H.length && H[H.length - 1].r === "k") qaytaTugma(log.lastElementChild);
@@ -359,9 +363,11 @@ body{padding-top:0!important}
     scrollEnd();
   }
   function userBubble(t, img) { var u = document.createElement("div"); u.className = "msg u"; log.appendChild(u); K.chiz(u, t); if (img) { var im = document.createElement("img"); im.src = img; im.alt = "Rasm"; u.insertBefore(im, u.firstChild); } return u; }
+  // 🎨 Kuvi chizgan rasm (kuvi-ai/rasm.js): suhbat yozuvida faqat raqami, rasmning o'zi IndexedDB'da
+  function rasmJavob(d, x) { K.chiz(d.querySelector(".ans"), x.t); return RS ? RS.kartochka(d, x.rasmId, x.sorov).then(function () { modelTeg(d, x.model, x.ms); }) : Promise.resolve(); }
   // 📷 rasm va 🎤 ovoz
   var rasm = null;
-  var fayl = null, L = window.KuviLimit, O = window.KuviOyna;
+  var fayl = null, L = window.KuviLimit, O = window.KuviOyna, RS = window.KuviRasm;
   function ilovaChiz() { $("#ilova").hidden = !rasm && !fayl; $("#ilovaImg").hidden = !rasm; $("#ilovaNom").textContent = fayl ? "📄 " + fayl.nom : "Rasm qo‘shildi"; }
   function rasmQoy(r) { rasm = r; if (r) { fayl = null; $("#ilovaImg").src = r.url; } ilovaChiz(); }
   function faylQoy(f) {
@@ -414,6 +420,9 @@ body{padding-top:0!important}
     o = o || {};
     t = String(t || "").trim();
     if ((!t && !rasm && !fayl) || busy) return Promise.reject(new Error("Kuvi hali band"));
+    // 🎨 rasm chizish so'rovi (oldingi javob rasm bo'lsa — «fonini ko'k qil» ham)
+    var oy = hist(), ox = oy[oy.length - 1], ch = !o.tizim && !rasm && !fayl && RS && RS.sorovmi(t, ox && ox.rasmId);
+    if (ch) return rasmYubor(t, ox && ox.rasmId && !RS.sorovmi(t) ? ox.tavsif : "");
     // kunlik limit
     var ofl = (uzildi() || KT && KT.doim() && !rasm) && !o.tizim && OF, tugadi = ofl ? "" : !L.qoldi("savol") ? "savol" : rasm && !L.qoldi("rasm") ? "rasm" : agent === "video" && !L.qoldi("video") ? "video" : "";
     if (tugadi) { K.toast(L.matn(tugadi)); limChiz(); return Promise.reject(new Error(L.matn(tugadi))); }
@@ -484,6 +493,25 @@ body{padding-top:0!important}
       setFace("sad"); try { console.warn("[Kuvi AI]", e); } catch (x) {}
     }).then(function () { busy = false; ctrl = null; send.textContent = "➤"; send.setAttribute("aria-label", "Yuborish"); send.classList.remove("stop"); scrollEnd(); if (xatolik) throw xatolik; return natija; });
   }
+  function rasmYubor(t, oldin) {
+    if (uzildi() || !L.qoldi("chizish")) { var m = uzildi() ? "Rasm chizish uchun internet kerak" : L.matn("chizish"); K.toast(m); return Promise.reject(new Error(m)); }
+    if (!joriy) { yarat(t); log.innerHTML = ""; log.classList.remove("bosh"); } else if (!hist().length) log.innerHTML = "";
+    tegdi(); var H = hist(); H.push({ r: "u", t: t }); ls(key(), H.slice(-30));
+    userBubble(t); ta.value = ""; ta.style.height = "auto";
+    var d = kuviBubble(), ans = d.querySelector(".ans"), t0 = Date.now(), xato = null, yz = null;
+    ans.innerHTML = '<span class="typing"><i></i><i></i><i></i></span> Chizyapman…';
+    L.ishlat("chizish"); limChiz(); setFace("think"); busy = true; send.textContent = "■"; send.setAttribute("aria-label", "To‘xtatish"); send.classList.add("stop"); scrollEnd();
+    ctrl = window.AbortController ? new AbortController() : null;
+    return RS.chiz(t, oldin, ctrl && ctrl.signal).then(function (r) {
+      yz = { r: "k", t: "Mana, chizdim! O‘zgartirish kerak bo‘lsa, ayting: masalan, «fonini tungi osmon qil».", m: "happy", rasmId: r.id, tavsif: r.tavsif, sorov: t.slice(0, 120), model: r.model, ms: Date.now() - t0 };
+      var H2 = hist(); H2.push(yz); ls(key(), H2.slice(-30));
+      return rasmJavob(d, yz).then(function () { qaytaTugma(d); setFace("happy"); });
+    })["catch"](function (e) {
+      xato = e; L.qaytar("chizish"); limChiz();
+      if (e && e.name === "AbortError") { ans.textContent = "To‘xtatildi."; setFace("neutral"); return; }
+      d.classList.add("err"); ans.textContent = "Rasm chiqmadi: " + ((e && e.message) || e) + "."; setFace("sad");
+    }).then(function () { busy = false; ctrl = null; send.textContent = "➤"; send.setAttribute("aria-label", "Yuborish"); send.classList.remove("stop"); scrollEnd(); if (xato) throw xato; return yz; });
+  }
   // 🔄 oxirgi javobni qayta yozdirish
   function qaytaTugma(d) {
     Array.prototype.forEach.call(log.querySelectorAll(".kx-qayta"), function (x) { x.remove(); });
@@ -498,9 +526,9 @@ body{padding-top:0!important}
   /* ---- Bugungi limitlar ---- */
   function limChiz() {
     if (L.lim("savol") === Infinity && $("#lim .kx-sr")) return; // admin: sarf hisoboti turadi
-    $("#lim").innerHTML = ["savol", "chuqur", "rasm", "video"].map(function (t) {
+    $("#lim").innerHTML = ["savol", "chuqur", "rasm", "chizish", "video"].map(function (t) {
       var m = L.lim(t), q = L.qoldi(t);
-      return m === Infinity ? "" : "<div><span>" + { savol: "💬 Savol", chuqur: "🧠 Chuqur", rasm: "🖼 Rasm", video: "🎬 Video" }[t] + "</span><b>" + q + "/" + m + '</b><i><u style="width:' + Math.round(q / m * 100) + '%"></u></i></div>';
+      return m === Infinity ? "" : "<div><span>" + { savol: "💬 Savol", chuqur: "🧠 Chuqur", rasm: "🖼 Rasm o‘qish", chizish: "🎨 Rasm chizish", video: "🎬 Video" }[t] + "</span><b>" + q + "/" + m + '</b><i><u style="width:' + Math.round(q / m * 100) + '%"></u></i></div>';
     }).join("");
   }
   // sayt egasiga: serverdagi umumiy sarf va ogohlantirish
@@ -512,7 +540,7 @@ body{padding-top:0!important}
       if (k.chuqur >= k.limChuqur * 0.8) w.push("Kuchli miya (chuqur) limiti: " + k.chuqur + "/" + k.limChuqur);
       if ((b.xato || 0) >= 5 && b.xato >= (b.jami || 0) * 0.1) w.push("Bugun " + b.xato + " ta savol javobsiz qoldi");
       function q(n, a, c) { return "<div><span>" + n + "</span><b>" + (a || 0) + (c ? "/" + c : "") + "</b></div>"; }
-      $("#lim").innerHTML = '<p class="kx-sr">📈 Bugungi sarf (faqat sizga)</p>' + q("Jami savol", b.jami) + q("Chuqur", b.chuqur) + q("Rasm", b.rasm) + q("Javobsiz", b.xato) + (x.baho ? q("👍 / 👎 (jami)", x.baho.jami[0] + " / " + x.baho.jami[1]) : "") + q("Kuchli tez", k.tez, k.limTez) + q("Kuchli chuqur", k.chuqur, k.limChuqur) + '<p class="kx-sr">Shu oy: ' + (o.jami || 0) + " savol</p>" + (x.baho && x.baho.matn.length ? '<details class="kx-sr"><summary>👎 Yuborilgan savollar</summary>' + x.baho.matn.map(function (y) { return "<p><b>" + esc((BH && BH.sabab[y.s]) || y.s) + ":</b> " + esc(y.q) + "</p>"; }).join("") + "</details>" : "") + (w.length ? '<p class="kx-og">⚠️ ' + w.join("<br>") + "</p>" : "");
+      $("#lim").innerHTML = '<p class="kx-sr">📈 Bugungi sarf (faqat sizga)</p>' + q("Jami savol", b.jami) + q("Chuqur", b.chuqur) + q("Rasm o‘qish", b.rasm) + q("Rasm chizish", b.chizish) + q("Javobsiz", b.xato) + (x.baho ? q("👍 / 👎 (jami)", x.baho.jami[0] + " / " + x.baho.jami[1]) : "") + q("Kuchli tez", k.tez, k.limTez) + q("Kuchli chuqur", k.chuqur, k.limChuqur) + '<p class="kx-sr">Shu oy: ' + (o.jami || 0) + " savol</p>" + (x.baho && x.baho.matn.length ? '<details class="kx-sr"><summary>👎 Yuborilgan savollar</summary>' + x.baho.matn.map(function (y) { return "<p><b>" + esc((BH && BH.sabab[y.s]) || y.s) + ":</b> " + esc(y.q) + "</p>"; }).join("") + "</details>" : "") + (w.length ? '<p class="kx-og">⚠️ ' + w.join("<br>") + "</p>" : "");
       if (w.length && ls("kuvi-ai.ogoh") !== x.kun + w.length) { ls("kuvi-ai.ogoh", x.kun + w.length); K.toast("⚠️ " + w[0]); }
     });
   }

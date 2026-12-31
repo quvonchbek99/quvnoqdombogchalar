@@ -1,16 +1,16 @@
-/*! Kuvi AI — kunlik limitlar (kuvi-ai.html va ai-slayd.html). 2026-12-30
+/*! Kuvi AI — kunlik limitlar (kuvi-ai.html va ai-slayd.html). 2026-12-31
  *  Bitta joyda: JADVAL. Hisob shu qurilmada yuritiladi (qulaylik uchun); serverning o'z himoyasi — tools/kuvi-ovoz-worker.js (IP chegarasi, TARIF, KUN).
- *  savol — hamma savol; chuqur — «Fikrlash» va «Chuqur»; rasm — rasmdagi masala; video — video ssenariy; slayd — slayd to'plami.
+ *  savol — hamma savol; chuqur — «Fikrlash» va «Chuqur»; rasm — rasmdagi masala; chizish — Kuvi chizadigan rasm; video — video ssenariy; slayd — slayd to'plami.
  *  chuqur tugasa suhbat to'xtamaydi: javob «Tez» rejimda keladi.
  */
 (function () {
   "use strict";
   var JADVAL = {
-    "": { savol: 40, chuqur: 8, rasm: 5, video: 3, slayd: 3 },
-    oqituvchi: { savol: 200, chuqur: 30, rasm: 30, video: 20, slayd: 30 },
-    max: { savol: 1000, chuqur: 150, rasm: 150, video: 100, slayd: 150 } // Pro'dan 5 barobar
+    "": { savol: 40, chuqur: 8, rasm: 5, chizish: 5, video: 3, slayd: 3 },
+    oqituvchi: { savol: 200, chuqur: 30, rasm: 30, chizish: 15, video: 20, slayd: 30 },
+    max: { savol: 1000, chuqur: 150, rasm: 150, chizish: 25, video: 100, slayd: 150 } // Pro'dan 5 barobar (chizish: serverda bitta IP ga 25 ta, RASM_IP)
   };
-  var NOM = { savol: "savol", chuqur: "chuqur fikrlash", rasm: "rasmdagi masala", video: "video ssenariy", slayd: "slayd" };
+  var NOM = { savol: "savol", chuqur: "chuqur fikrlash", rasm: "rasmdagi masala", chizish: "rasm chizish", video: "video ssenariy", slayd: "slayd" };
   var K = "kuvi-ai.limit", tarif = "", admin = false, xotira = null;
   function kun() { return new Date(Date.now() + 5 * 3600000).toISOString().slice(0, 10); } // Toshkent kuni
   function ol() { var h = xotira; try { h = JSON.parse(localStorage.getItem(K)) || h; } catch (e) {} return h && h.k === kun() ? h : { k: kun(), n: {} }; }

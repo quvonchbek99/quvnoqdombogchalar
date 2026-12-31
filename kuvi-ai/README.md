@@ -85,7 +85,8 @@ Pullik kalitda provayder kabinetida oylik chegara qo'ying — narxlar o'zgarib t
 
 ## 7. Ko'rish, eshitish, gapirish, bilim bazasi, video (2026-12-04)
 
-- **📷 Ko'rish** — kuvi-ai.html'da 📷 tugmasi (yoki rasmni joylash Ctrl+V); Telegram botga rasm yuborish. Rasm o'qiydigan miya: `GEMINI_KEY`, `NVIDIA_KEY` yoki OpenRouter.
+- **📷 Ko'rish** — kuvi-ai.html'da 📷 tugmasi (yoki rasmni joylash Ctrl+V); Telegram botga rasm yuborish. Rasm o'qiydigan miya: `GEMINI_KEY`, `NVIDIA_KEY` yoki OpenRouter. Hech biri bo'lmasa ham ishlaydi: Cloudflare AI rasmni matnga ko'chiradi, masalani matn miyasi yechadi.
+- **🎨 Rasm chizish** (`kuvi-ai/rasm.js`, server `/rasm`) — «rasm chiz: …» desa Cloudflare AI (FLUX) chizadi, kalit kerak emas. Kunlik son: butun saytga `RASM_KUN` (60), bitta IP ga `RASM_IP` (25), foydalanuvchiga `limit.js` dagi `chizish`. Grafik va geometrik chizma bu yerga kirmaydi (aniq bo'lishi kerak — jonli oynada ochiladi).
 - **🎤 Eshitish** — kuvi-ai.html'da 🎤 tugmasi; botga ovozli xabar. Server `/gstt` (Groq Whisper, `GROQ_KEY`) brauzer (webm) va Telegram (ogg) ovozini tushunadi.
 - **🔊 Gapirish** — har javob ostida «🔊 O'qib ber»; botda ovozli savolga javob ovozli xabar bilan ham keladi (`KUVI_OVOZ` = HA). Ovoz: Azure (`AZ_KEY`, `AZ_REGION`), formulalar o'qiladigan ko'rinishga o'tadi.
 - **📚 Bilim bazasi (Telegram)** — bot jadvalidagi **«Bilim»** varag'i: A — kalit so'zlar, B — ma'lumot (kurslar, narx, manzil, jadval…). Savolga mos 3 ta qator Kuvi'ga beriladi; Kuvi shunga tayanib javob beradi, yo'q narsani to'qimaydi. Varaq birinchi ishga tushishda o'zi yaratiladi. Suhbat xotirasi — oxirgi 6 savol-javob.
