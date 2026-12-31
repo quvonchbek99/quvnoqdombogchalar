@@ -3160,5 +3160,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u tovuqlarni boshqa yerda ko'rgan edi", "Chunki o'ng yo'lda yangi tuzoq borligini sezib qoldi", "Chunki o'ng yo'l juda uzun edi"],
     javob: 1,
     izoh: "Tulki yo'l chetidagi yangi izlarga e'tibor berib, xavfni oldindan sezdi. Mantiqiy xulosa: kichik belgilarga diqqat bilan qarash katta xavfdan saqlaydi."
+  },
+  {
+    id: "ez-383", mavzu: "kamtarlik", sarlavha: "Sher va eshak",
+    matn: "Sher bilan eshak birgalikda ov qilishga kelishib olishdi. Ular bir bug'uni tutib, o'ljani bo'lish ishini eshakka topshirdi. Eshak bug'uni ikki teng bo'lakka bo'lib, sherga qaysi birini istasa tanlashni taklif qildi. Sher g'azablanib, bu bo'linishni kim unga o'rgatganini so'radi. Shu zahoti u o'ljaning hammasini o'ziga oldi va eshakni o'z yo'lidan haydab yubordi.",
+    savol: "Eshak nima uchun ulushidan ayrildi?",
+    variantlar: ["Chunki u sherning kuchli ekanini unutib, o'zini unga teng qo'ydi", "Chunki u bug'uni tutishda qatnashmadi", "Chunki u ovga kech yetib keldi"],
+    javob: 0,
+    izoh: "Eshak o'z o'rnini va kuchlar nisbatini to'g'ri baholamadi. Vaziyatda kim qanday o'rin tutishini va o'zining haqiqiy imkoniyatini bilish muhim."
   }
 ];
