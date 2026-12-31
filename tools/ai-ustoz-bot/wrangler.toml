@@ -1,0 +1,14 @@
+# AI Ustoz 1.0 Telegram boti. Bu yerda KALIT YO'Q: BOT_TOKEN va ADMIN_ID Cloudflare'da Worker Secret'larida turadi.
+name = "ai-ustoz-bot"
+main = "worker.js"
+compatibility_date = "2026-08-01"
+keep_vars = true
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "BAZA"
+class_name = "Baza"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Baza"]
