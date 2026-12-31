@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Ustoz 1.0</title>
+<meta name="claude:search" content="Claude'ni noldan o'rgatadigan o'zbekcha onlayn kurs. 10 dars, tayyor so'rovlar, xatolar, amaliy topshiriq va testlar, Claude Academy'ning 32 kursi jadvali, tugatish sanasi hisoblagichi va sertifikat bor. Tungi ko'k fonda yashil urg'uli o'quv sahifasi.">
+<meta name="description" content="AI Ustoz 1.0: Claude'ni noldan o'zbek tilida o'rganing. 10 dars, testlar, 27 nishon jadvali va sertifikat.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{--night:#060a1a;--card:#101a3a;--line:#2a3869;--ink:#f3f5ff;--mut:#a9b7dc;--teal:#35f0c4;--amber:#ffc23d;--rose:#ff7d9f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--ink);color-scheme:dark;font:17px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,50px);font-weight:800}h2{font-size:clamp(24px,3.4vw,36px);font-weight:800}h3{font-size:18px;font-weight:600;margin:30px 0 10px}
+a{color:var(--teal)}p{margin:0 0 14px}button,input,select{font:inherit;color:inherit}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:12px;border:2px solid var(--teal);background:var(--teal);color:#04211a;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+nav{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid var(--line)}
+nav div{scrollbar-width:none;display:flex;gap:4px 20px;align-items:center;overflow-x:auto;min-height:54px}
+nav a{flex:none;color:var(--ink);text-decoration:none;white-space:nowrap;padding:12px 0;font-size:15px}nav a:first-child{font:800 15px Unbounded,sans-serif;color:var(--teal)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero p{color:var(--mut);font-size:18px;margin:18px 0 22px;max-width:52ch}.hero .r{display:flex;flex-wrap:wrap;gap:10px}
+.son{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--teal);color:#04211a}
+.sonw{background:var(--teal)}.son div{padding:18px 8px 18px 0}.son b{display:block;font:800 clamp(22px,3.4vw,38px)/1.1 Unbounded,sans-serif}
+/* Claude oynasi chizmasi */
+.oy{background:#faf9f5;color:#1f1e1b;border-radius:14px;display:grid;grid-template-columns:34% 1fr;overflow:hidden;font-size:14px;line-height:1.35;min-height:330px}
+.oy aside{background:#efece3;padding:14px 8px;display:flex;flex-direction:column;gap:2px}.oy aside b{padding:2px 8px 8px;font:600 19px Georgia,serif}
+.oy .ch{padding:14px;display:flex;flex-direction:column;justify-content:center;gap:14px}.oy .ch>b{font:500 clamp(18px,2.4vw,25px)/1.2 Georgia,serif;text-align:center}
+.oy .box{background:#fff;border:1px solid #d9d5c8;border-radius:16px;padding:10px;display:grid;gap:14px}.oy .q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.oy button{display:flex;align-items:center;gap:7px;border:0;background:none;color:inherit;text-align:left;padding:8px 6px;border-radius:9px;cursor:pointer;min-height:44px}
+.oy button:hover,.oy button[aria-pressed=true]{background:#dff8ef}.oy i{flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#0b7a5f;color:#fff;font:700 13px "Golos Text",sans-serif}
+.oy button[aria-pressed=true] i{background:#b3261e}.izoh{background:var(--card);border-radius:12px;padding:14px 16px;margin-top:10px;min-height:86px}.izoh b{display:block;color:var(--amber)}
+/* kurs */
+.kurs{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;padding-block:40px}
+.rj{position:sticky;top:70px;align-self:start}.rj button{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;width:100%;min-height:48px;border:0;background:none;text-align:left;padding:7px 8px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.3}
+.rj button:hover,.rj button[aria-current]{background:var(--card)}.rj i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-weight:700;font-size:14px}
+.rj .ok i{background:var(--teal);border-color:var(--teal);color:#04211a}.bar{height:10px;border-radius:9px;background:var(--card);overflow:hidden;margin:10px 8px 14px}.bar span{display:block;height:100%;background:var(--teal)}
+#dars p,#dars li{max-width:70ch}#dars li{margin-bottom:7px}#dars ul,#dars ol{padding-left:22px}.vaqt{color:var(--mut);margin:8px 0 22px}
+#dars ol.yol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:3px}.yol li{background:var(--card);padding:12px;font-size:15px;line-height:1.4}.yol b{display:block;color:var(--amber)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0 14px}td,th{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}td:first-child{font-weight:600}
+.tarif,.uch,.juft{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:12px 0}.juft{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tarif>div,.uch>div,.juft>div{background:var(--card);border-radius:12px;padding:16px;font-size:15.5px;line-height:1.5}.tarif b,.uch b,.juft b{display:block;font-weight:700}.tarif strong{display:block;font:800 28px Unbounded,sans-serif;color:var(--teal);margin:4px 0}.juft span{color:var(--mut)}
+.man{color:var(--mut);font-size:14px}
+.pr{background:var(--ink);color:#10183a;border-radius:12px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}.pr button{border:0;border-radius:9px;background:#10183a;color:#fff;min-height:44px;padding:6px 14px;cursor:pointer;font-weight:600}
+.xt{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-block:1px solid var(--line)}.xt div{background:var(--night);padding:11px 12px 11px 0}.xt .t{padding-left:12px}.xt small{display:block;font-size:13px;font-weight:700}.xt .n small{color:var(--rose)}.xt .t small{color:var(--teal)}
+.top{background:var(--amber);color:#261900;border-radius:12px;padding:18px 20px;margin:28px 0}.top h3{margin:0 0 6px}.top p{margin:0}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;margin-bottom:6px}fieldset label{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--card);border-radius:10px;padding:9px 13px;min-height:46px;margin-bottom:6px;cursor:pointer}
+fieldset input{accent-color:var(--teal);width:18px;height:18px;flex:none}label.h{border-color:var(--teal)}label.e{border-color:var(--rose)}fieldset p{margin:4px 0;color:var(--mut);font-size:15px}
+.oxir{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
+/* nishonlar */
+.nish{background:#0d2f35}.sec{padding-block:clamp(36px,5vw,64px)}.hisob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin:22px 0}.hisob strong{display:block;font:800 clamp(24px,4vw,42px)/1.15 Unbounded,sans-serif;color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--teal);height:44px}input[type=text]{width:100%;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--night);padding:8px 14px}
+.kt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:8px 40px}.kt label{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;min-height:46px;border-bottom:1px solid #245058;line-height:1.3;font-size:16px}.kt input{width:20px;height:20px;accent-color:var(--teal)}.kt small{color:#b9d6d6;font-size:14px;text-align:right}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}.sr canvas{width:100%;height:auto;border-radius:10px;display:block}
+.baho td{padding:4px 8px 4px 0}.baho select{min-height:44px;background:var(--card);border:2px solid var(--line);border-radius:9px;padding:4px 8px;width:100%}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px;padding-block:26px}
+@media(max-width:900px){.hero,.sr,.hisob{grid-template-columns:minmax(0,1fr)}.kurs{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:24px}.rj{position:static}}
+@media(max-width:600px){.son{grid-template-columns:1fr 1fr}.son div{padding-block:10px}.xt{grid-template-columns:1fr}.xt .t{padding:0 0 12px}.pr{grid-template-columns:1fr}.oy{font-size:13px;grid-template-columns:40% 1fr}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 6em}.stack td::before{content:attr(data-l);float:left;width:5.6em;margin-left:-6em;color:var(--mut)}.stack td:first-child{padding-left:0;color:var(--amber)}.stack td:first-child::before{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Bo'limlar"><div class="w"><a href="#bosh">AI Ustoz 1.0</a><a href="#dars-1">Darslar</a><a href="#nishonlar">Nishonlar</a><a href="#sertifikat">Sertifikat</a><a href="https://kuvonch.uz/">Kuvonch Academy</a></div></nav>
+<header class="w hero" id="bosh">
+<div><h1>Claude'ni noldan, o'zbek tilida o'rganing</h1><p>Ikki haftada AI'ga to'g'ri yozishni, hujjat va test tayyorlashni, sayt qurishni va uning xatosini topishni o'rganasiz. Har dars bitta haqiqiy ish bilan tugaydi.</p><div class="r"><a class="btn" href="#dars-1" id="bosh-btn">1-darsni boshlash</a><a class="btn o" href="#nishonlar">Nishonlar rejam</a></div></div>
+<div id="oyna0"></div>
+</header>
+<div class="sonw"><div class="w son"><div><b>10 dars</b>har biri 35–60 daqiqa</div><div><b>2 hafta</b>kuniga bitta dars</div><div><b>27 nishon</b>Claude Academy'dan</div><div><b>Bepul</b>karta kerak emas</div></div></div>
+<main>
+<div class="w kurs"><div class="rj"><div class="bar"><span id="pb"></span></div><div id="rj"></div></div><article id="dars"></article></div>
+<section class="nish" id="nishonlar"><div class="w sec"><h2>Claude Academy nishonlari rejasi</h2>
+<div class="hisob"><div><label for="soat">Kuniga <b id="sv"></b> o'qiyman</label><input type="range" id="soat" min="0.5" max="6" step="0.5" value="2"></div><div><span id="qol"></span><strong id="sana"></strong></div></div>
+<p>Olgan nishonlaringizni belgilang, sana qayta hisoblanadi. Vaqtlar Academy ko'rsatgan taxminiy soatlar, tez o'qisangiz qisqaradi.</p><div class="kt" id="kt"></div></div></section>
+<section id="sertifikat"><div class="w sec sr"><div><h2>Sertifikat</h2><p style="margin-top:14px" id="sholat"></p><label for="ism">Ism va familiya</label><input type="text" id="ism" maxlength="40" autocomplete="name" placeholder="Masalan, Aziza Karimova"><div class="oxir"><button class="btn" id="yuk">PNG yuklab olish</button></div><p class="man" style="margin-top:14px">Bu Kuvonch Academy kursining sertifikati. Uni Anthropic bermaydi. Anthropic nishonlari alohida, academy.claude.com orqali olinadi.</p></div><canvas id="cv" width="1400" height="990" role="img" aria-label="Sertifikat ko'rinishi"></canvas></div></section>
+</main>
+<footer><div class="w">AI Ustoz 1.0, Kuvonch Academy. Mustaqil o'quv kursi, Anthropic, OpenAI va Google bilan bog'liq emas. Narxlar 2026-yil 31-dekabr holatiga ko'ra.</div></footer>
+<script src="ai-ustoz-1-darslar.js"></script>
+<script>
+{
+const D=window.DARSLAR,A=window.AKADEMIYA,$=i=>document.getElementById(i),K='aiustoz1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={ball:{},nish:{},soat:2,ism:'',bah:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const saqla=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const son=n=>String(Math.round(n*100)/100).replace('.',','),otdi=i=>(S.ball[i]||0)>=2,nechta=()=>D.filter((_,i)=>otdi(i)).length;
+const OY=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'],sanaT=d=>d.getFullYear()+'-yil '+d.getDate()+'-'+OY[d.getMonth()].toLowerCase();
+// Claude oynasi
+const J=[['Yangi suhbat','Har yangi mavzuni shu yerdan boshlang. Eski suhbat javobga xalal bermaydi.'],['Chats','Oldingi suhbatlaringiz. Nomi bo\'yicha qidirib topasiz.'],['Projects','Bitta doimiy ish uchun fayl va ko\'rsatmalar turadigan joy.'],['Artifacts','Claude yasagan sahifa, test, taqdimot va hujjatlar shu yerda saqlanadi.'],['Code','Claude Code: papkadagi fayllar bilan ishlaydi, sayt va dastur quradi. Pullik tarifda.'],['Akkaunt','Sozlamalar, tarif, sarf (Usage), xotira va doimiy ko\'rsatmalar.'],['Xabar maydoni','Vazifani oddiy tilda yozasiz. Rasm va faylni shu yerga tashlasa ham bo\'ladi.'],['+ menyusi','Fayl, connector, qidiruv, Research va skill shu yerda.'],['Model va effort','Qaysi model va qancha chuqur ishlashini tanlaysiz.'],['Yuborish','So\'rovni yuboradi. Javob paytida to\'xtatish tugmasiga aylanadi.']];
+function oyna(el,tan){const b=i=>`<button type="button" data-j="${i}" aria-pressed="${i==tan}"><i>${i+1}</i>${J[i][0]}</button>`;
+el.innerHTML=`<div class="oy"><aside><b>Claude</b>${[0,1,2,3,4].map(b).join('')}<span style="flex:1"></span>${b(5)}</aside><div class="ch"><b>Bugun nima qilamiz?</b><div class="box">${b(6)}<div class="q">${[7,8,9].map(b).join('')}</div></div></div></div><div class="izoh" aria-live="polite"><b>${tan+1}. ${J[tan][0]}</b>${J[tan][1]}</div>`;
+el.onclick=e=>{const x=e.target.closest('[data-j]');if(x){oyna(el,+x.dataset.j);el.querySelector(`[data-j="${x.dataset.j}"]`).focus()}}}
+oyna($('oyna0'),6);
+// darslar
+let cur=0;
+function royxat(){const n=nechta();$('pb').style.width=n*10+'%';$('rj').innerHTML=D.map((d,i)=>`<button type="button" data-d="${i}" class="${otdi(i)?'ok':''}" ${i==cur?'aria-current="true"':''}><i>${otdi(i)?'✓':i+1}</i>${d.t}</button>`).join('');
+const k=D.findIndex((_,i)=>!otdi(i));$('bosh-btn').textContent=k<0?'Sertifikatni olish':n?(k+1)+'-darsdan davom etish':'1-darsni boshlash';$('bosh-btn').href=k<0?'#sertifikat':'#dars-'+(k+1)}
+function dars(){const d=D[cur];royxat();
+$('dars').innerHTML=`<h2>${cur+1}-dars. ${d.t}</h2><p class="vaqt">Taxminan ${d.v} daqiqa, topshiriqdan tashqari</p>${d.b}<h3>Tayyor so'rov</h3>${d.p.map((p,i)=>`<div class="pr"><span>${esc(p)}</span><button type="button" data-n="${i}">Nusxalash</button></div>`).join('')}<h3>Ko'p qilinadigan xatolar</h3><div class="xt">${d.x.map(x=>`<div class="n"><small>Xato</small>${x[0]}</div><div class="t"><small>To'g'risi</small>${x[1]}</div>`).join('')}</div><div class="top"><h3>Amaliy topshiriq</h3><p>${d.m}</p></div><h3>Dars testi</h3><form id="test">${d.q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${q[1].map((j,k)=>`<label><input type="radio" name="s${i}" value="${k}" id="s${i}-${k}" required>${j}</label>`).join('')}<p hidden></p></fieldset>`).join('')}<button class="btn">Tekshirish</button> <span id="nat" role="status">${otdi(cur)?'Bu dars topshirilgan: '+S.ball[cur]+' / 3':''}</span></form><div class="oxir">${cur?`<a class="btn o" href="#dars-${cur}">Oldingi dars</a>`:''}<a class="btn o" href="${cur<9?'#dars-'+(cur+2):'#sertifikat'}">${cur<9?'Keyingi dars':'Sertifikatga o\'tish'}</a></div>`;
+if($('oyna'))oyna($('oyna'),0);if($('sinov'))sinov();
+document.querySelectorAll('.stack tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=r.closest('table').rows[0].cells[i].textContent));
+$('test').onsubmit=e=>{e.preventDefault();let b=0;[...e.target.querySelectorAll('fieldset')].forEach((f,i)=>{const q=d.q[i],t=+f.querySelector(':checked').value;if(t==q[2])b++;f.querySelectorAll('label').forEach((l,k)=>{l.className=t==q[2]&&k==t?'h':k==t?'e':''});const p=f.querySelector('p');p.hidden=false;p.textContent=t==q[2]?'To\'g\'ri. '+q[3]:'Noto\'g\'ri. '+q[3]});
+S.ball[cur]=Math.max(S.ball[cur]||0,b);saqla();royxat();sert();$('nat').textContent=b+' / 3. '+(b>=2?'Dars topshirildi.':'Kamida 2 ta to\'g\'ri kerak, qayta urinib ko\'ring.')}}
+$('rj').onclick=e=>{const b=e.target.closest('[data-d]');if(b)location.hash='dars-'+(+b.dataset.d+1)};
+$('dars').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const t=D[cur].p[b.dataset.n];navigator.clipboard.writeText(t).then(()=>b.textContent='Nusxalandi',()=>{getSelection().selectAllChildren(b.previousElementSibling);b.textContent='Ctrl+C bosing'})});
+function sinov(){const M=['To\'g\'rilik','Tushunarlilik','Shartga rioya','O\'zbek tili'],N=['Claude','ChatGPT','Gemini'];
+$('sinov').innerHTML=`<table class="baho"><thead><tr><th>Mezon</th>${N.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${M.map((m,i)=>`<tr><td>${m}</td>${N.map((n,j)=>`<td><select id="b${i}${j}" aria-label="${n}: ${m}">${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${(S.bah[i+''+j]||0)==v?'selected':''}>${v||'–'}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}<tr><td>Jami (20)</td>${N.map((_,j)=>`<td><b id="j${j}"></b></td>`).join('')}</tr></tbody></table>`;
+const jam=()=>N.forEach((_,j)=>$('j'+j).textContent=M.reduce((s,_,i)=>s+(+S.bah[i+''+j]||0),0));jam();$('sinov').onchange=e=>{S.bah[e.target.id.slice(1)]=+e.target.value;saqla();jam()}}
+// nishonlar
+$('kt').innerHTML=A.map(([g,l])=>`<div><h3>${g}</h3>${l.map(c=>`<label><input type="checkbox" id="n-${c[1]}" data-c="${c[1]}" ${S.nish[c[1]]?'checked':''} ${c[4]?'':'disabled'}><a href="https://academy.claude.com/courses/${c[1]}">${c[0]}</a><small>${c[2]} dars, ${son(c[3])} soat${c[4]?'':'<br>nishonsiz'}</small></label>`).join('')}</div>`).join('');
+const H=A.flatMap(g=>g[1]).filter(c=>c[4]);
+function hisob(){const q=H.filter(c=>!S.nish[c[1]]),s=q.reduce((a,c)=>a+c[3],0),k=Math.ceil(s/S.soat),d=new Date();d.setDate(d.getDate()+Math.max(0,k-1));$('sv').textContent=son(S.soat)+' soat';$('qol').textContent=q.length?`${H.length-q.length} / ${H.length} nishon olingan. Qolgani ${son(s)} soat, ${k} kun. Tugatish sanasi:`:'Tabriklaymiz!';$('sana').textContent=q.length?sanaT(d):'Hamma 27 nishon olindi'}
+$('soat').value=S.soat;$('soat').oninput=e=>{S.soat=+e.target.value;saqla();hisob()};$('kt').onchange=e=>{const c=e.target.dataset.c;if(c){S.nish[c]=e.target.checked;saqla();hisob()}};hisob();
+// sertifikat
+function sert(){const n=nechta(),ok=n==10,x=$('cv').getContext('2d'),F='"Golos Text",sans-serif',U='Unbounded,"Golos Text",sans-serif';
+const jami=D.reduce((s,_,i)=>s+(S.ball[i]||0),0);
+$('sholat').textContent=ok?`Hamma darslar topshirildi, natija ${Math.round(jami/30*100)}%. Ismingizni yozing.`:`${n} / 10 dars topshirildi. Sertifikat hamma dars testidan o'tgach ochiladi.`;
+x.fillStyle='#f3f5ff';x.fillRect(0,0,1400,990);x.fillStyle='#101a3a';x.fillRect(0,0,1400,210);x.fillStyle='#35f0c4';x.fillRect(0,210,1400,16);
+x.textAlign='center';x.fillStyle='#fff';x.font='800 78px '+U;x.fillText('SERTIFIKAT',700,135);
+const m=(t,y,f,c)=>{x.font=f;x.fillStyle=c||'#101a3a';x.fillText(t,700,y,1240)};
+m('Kuvonch Academy tasdiqlaydi:',320,'400 34px '+F);m(S.ism.trim()||'Ism va familiya',430,'800 66px '+U,S.ism.trim()?'#0b7a5f':'#8b95b5');x.fillStyle='#101a3a';x.fillRect(250,465,900,3);
+m('"AI Ustoz 1.0: Claude bilan ishlash" kursini',545,'600 38px '+F);m('10 ta dars, amaliy topshiriqlar va testlar bilan yakunladi',600,'400 34px '+F);
+m(ok?'Test natijasi: '+Math.round(jami/30*100)+'%':'Namuna: hali yakunlanmagan',710,'800 44px '+U,ok?'#0b7a5f':'#b3261e');
+if(ok&&!S.sana){S.sana=sanaT(new Date());saqla()}m(ok?S.sana:'',780,'400 32px '+F);m('Mustaqil o\'quv kursi. Anthropic tomonidan berilmagan.',910,'400 26px '+F,'#56618a');
+$('yuk').disabled=!ok||!S.ism.trim()}
+$('ism').value=S.ism;$('ism').oninput=e=>{S.ism=e.target.value;saqla();sert()};
+$('yuk').onclick=()=>$('cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ai-ustoz-1-sertifikat.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+// claude.ai ichidagi ko'rinishda sahifa fayl yuklay olmaydi
+if(window.claude||/claude/.test(location.hostname)){$('yuk').hidden=true;$('yuk').insertAdjacentHTML('afterend','<span>Bu ko\'rinishda sertifikatni skrinshot qilib oling.</span>')}
+sert();if(document.fonts)document.fonts.ready.then(sert);
+function yol(){const m=location.hash.match(/^#dars-(\d+)$/);if(m&&D[m[1]-1]){cur=m[1]-1;dars();document.querySelector('.kurs').scrollIntoView();if(innerWidth<=900)$('dars').scrollIntoView()}}
+dars();addEventListener('hashchange',yol);yol();
+}
+</script>
+</body>
+</html>
