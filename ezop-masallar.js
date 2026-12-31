@@ -3176,5 +3176,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki it unga ovqat olib kelishni va'da qildi", "Chunki kulba ichida hech kim yo'q edi", "Chunki it xo'jayinining uyg'oq ekanini aytib, xavfni ko'rsatdi"],
     javob: 2,
     izoh: "It tulkini aldamadi, balki xavfni ochiq aytdi va tulki bu gapning to'g'riligini tushundi. Mantiqiy xulosa: haqiqiy ogohlantirish ko'pincha dushmanlik emas, balki yordamdir."
+  },
+  {
+    id: "ez-385", mavzu: "moslashuvchanlik", sarlavha: "Chumchuq va sichqon",
+    matn: "Chumchuq ochiq daraxt shoxida o'tirib, yerda don terayotgan sichqonni ko'rdi. U kulib dedi: \"Sen qanday yashaysan? Uchishni bilmaysan, hech kim senga yetib bormaydi deb o'ylaysanmi?\" Sichqon xotirjam javob berdi: \"Men uchmayman, lekin uyam yer ostida. Bu yerdagi har bir teshikni bilaman, xavf tug'ilsa, bir sakrashda yashirinaman.\" Kunlardan birida osmonda qirg'iy paydo bo'ldi. Chumchuq qayerga yashirinishni bilmay qanotlarini qisib qoldi, sichqon esa oldindan tanlab qo'ygan teshigiga tezda kirib, xavfdan omon qoldi.",
+    savol: "Sichqon nima uchun xavfdan omon qoldi?",
+    variantlar: ["Chunki u uchish bilan qochib ketdi", "Chunki u o'ziga mos yashirinish joyini oldindan tayyorlagan edi", "Chunki qirg'iy unga yemaslik haqida va'da bergan edi"],
+    javob: 1,
+    izoh: "Sichqon xavf paydo bo'lishidan oldin o'ziga xavfsiz teshikni tanlagan edi, shuning uchun tezda yashirina oldi. Har bir jonzot o'z sharoitiga mos himoyani oldindan tayyorlashi kerak."
   }
 ];
