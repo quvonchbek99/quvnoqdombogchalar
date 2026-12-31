@@ -3144,5 +3144,13 @@ window.EZOP_MASALLAR = [
     variantlar: ["Chunki u yong'in chiqishini oldindan bilgan edi", "Chunki uning hovlisida oldindan tayyorlangan suv bor edi", "Chunki shamol olovni boshqa tomonga burdi"],
     javob: 1,
     izoh: "Olim aka suvni oldindan tayyorlagani uchun xavf paydo bo'lganda tez harakat qila oldi. Mantiqiy xulosa: xavf kelishidan oldin tayyorgarlik ko'rish eng ishonchli himoyadir."
+  },
+  {
+    id: "ez-381", mavzu: "mantiq", sarlavha: "Katta baliqni kutgan kishi",
+    matn: "Ikki baliqchi bir daryo bo'yida o'tirardi. Birinchisi har bir ilingan baliqni kichik deb qayta suvga tashlab, faqat katta baliq tushishini kutardi. Ikkinchisi esa kelgan baliqlarni savatiga solib borardi. Kun oxirida ikkinchi baliqchining savati to'lib qaytdi, birinchisi esa bo'sh qo'l bilan uyiga ketdi.",
+    savol: "Nima uchun birinchi baliqchi kun oxirida bo'sh qo'l qaytdi?",
+    variantlar: ["Chunki daryoda baliq umuman yo'q edi", "Chunki u kelgan baliqlarni qo'lidan chiqarib yubordi", "Chunki u juda tez charchab qoldi"],
+    javob: 1,
+    izoh: "Birinchi baliqchi katta baliq kutib, kelgan baliqlarni qaytarib yubordi va hech narsa olmadi. Mantiqiy xulosa: imkoniyatni faqat kattaroq narsa kelar degan umidda o'tkazib yuborish, oxir-oqibat hech narsasiz qolishga olib keladi."
   }
 ];
