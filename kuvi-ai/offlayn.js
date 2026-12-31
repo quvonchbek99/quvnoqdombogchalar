@@ -185,7 +185,10 @@
     var u = royxat(), iz = new Date().toISOString().slice(0, 10) + "|" + u.join("|"), eski = ""; try { eski = localStorage.getItem(BELGI) || ""; } catch (e) {}
     if (eski === iz) return Promise.resolve(true);
     return caches.open(KESH).then(function (c) {
-      return Promise.all(u.map(function (x) { return fetch(x, { mode: "cors", credentials: "omit" }).then(function (r) { if (!r.ok || r.redirected) throw new Error(x); return c.put(x, r); }); }))
+      return Promise.all(u.map(function (x) { 
+        // CDN skript va uslublari no-cors: service worker keshidagi nusxasi ham shunday (cors so'rovga uni berib bo'lmaydi)
+        var nc = /^https:\/\/cdn\.jsdelivr\.net\/.*\.(js|css)$/.test(x);
+        return fetch(x, { mode: nc ? "no-cors" : "cors", credentials: "omit" }).then(function (r) { if (!(r.ok || nc && r.type === "opaque") || r.redirected) throw new Error(x); return c.put(x, r); }); }))
         .then(function () { return c.keys(); }).then(function (ks) { return Promise.all(ks.filter(function (k) { return u.indexOf(k.url) < 0; }).map(function (k) { return c.delete(k); })); });
     }).then(function () { try { localStorage.setItem(BELGI, iz); } catch (e) {} return true; }, function (e) { try { console.warn("[Kuvi offlayn]", e); } catch (x) {} return false; });
   }
