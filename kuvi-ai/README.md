@@ -99,3 +99,11 @@ Pullik kalitda provayder kabinetida oylik chegara qo'ying — narxlar o'zgarib t
 - **⭐ Baholash** (`kuvi-ai/baho.js`) — har javob ostida 👍 / 👎 va sababi. Bir xil sabab 2 marta bo'lsa Kuvi shu qurilmada uslubini o'zi o'zgartiradi (qisqaroq, soddaroq, ko'proq tekshirish). Sozlamalarda «Asliga qaytarish» bor.
 - **Server** (`POST /baho`, `Hisob` obyektidagi `_baho`) — baholar avtomatik yig'iladi. Bitta provayder ichida eng ko'p 👍 olgan model birinchi bo'ladi (kamida 10 ta baho), «xato» shikoyati 20% dan oshsa «Tez» rejim ko'proq o'ylaydi (kamida 20 ta baho). Provayderlar tartibi o'zgarmaydi. O'chirish: `BAHO_AVTO` = `0`. `CF_MODELS` kabi o'zgaruvchi qo'yilgan bo'lsa, tartibni o'sha belgilaydi.
 - **Maxfiylik** — ism, IP va suhbat saqlanmaydi; savol va javob matni faqat foydalanuvchi belgilab yuborsa (oxirgi 60 tasi). Natija sayt egasiga yon paneldagi «📈 Bugungi sarf»da ko'rinadi.
+
+## 9. Telefondagi AI: internetsiz (2026-12-31)
+
+- **📱 `kuvi-ai/telefon.js`** — foydalanuvchi Sozlamalar → «Telefondagi AI»da Gemma 4 E2B modelini (2,34 GB, Apache 2.0) o'zi yuklaydi: Hugging Face'dan to'g'ridan-to'g'ri, bizning server orqali emas. Dvigatel LiteRT-LM (`kuvi-ai/litert/`, WebGPU). Keyin savol va javob qurilmadan chiqmaydi.
+- **Talab:** Android Chrome (yangi), 6 GB+ RAM, 3 GB bo'sh joy. iPhone brauzerida yo'q (xotira yetmaydi), sahifa «AI Edge Gallery» ilovasini tavsiya qiladi.
+- **Tartib:** internet yo'q yoki server band → aniq hisob (`offlayn.js`) → telefondagi AI → darslik bazasi. «Internet bor paytda ham» belgisi qo'yilsa doim shu AI javob beradi.
+- **Saqlanishi:** model alohida Storage Bucket'da, dvigatel fayllari `kuvi-telefon` keshida (`sw.js` uni o'chirmaydi). Uzilgan yuklash davom etadi.
+- Rasm o'qish va video telefonda yo'q.

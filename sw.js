@@ -16,7 +16,7 @@ const SKIP = /\.(mp3|mp4|m4a|wav|ogg|webm|apk|zip|pdf)$/i;
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'kuvi-offlayn').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'kuvi-offlayn' && k !== 'kuvi-telefon').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function put(req, res) {

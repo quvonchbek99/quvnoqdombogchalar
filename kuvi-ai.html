@@ -168,6 +168,15 @@ body{padding-top:0!important}
     <select id="miya"></select>
     <p class="fl" id="miyaHol"></p>
   </details>
+  <details class="sets" id="telSet">
+    <summary>📱 Telefondagi AI — internetsiz javob</summary>
+    <p class="fl" id="telHol" role="status"></p>
+    <progress id="telFoiz" max="1" value="0" hidden style="width:100%"></progress>
+    <div class="row"><button type="button" id="telYuk">Yuklab olish (2,34 GB)</button><button type="button" class="gh" id="telFayl">Fayldan qo'shish</button><button type="button" class="gh" id="telOchir" hidden>O'chirish</button></div>
+    <input type="file" id="telF" accept=".litertlm" hidden>
+    <label id="telDoimL" hidden><input type="checkbox" id="telDoim"> Internet bor paytda ham shu AI javob bersin (savolingiz telefondan chiqmaydi)</label>
+    <p class="fl">Model: Google Gemma 4 E2B, <a href="https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm" target="_blank" rel="noopener">Hugging Face</a>'dan bir marta yuklanadi. Saytdagi Kuvi'dan soddaroq javob beradi, rasm va video yasamaydi.</p>
+  </details>
   <details class="sets" id="sozSet">
     <summary>🗂 Kuvi so'zlari — ishlatadigan va ishlatmaydigan so'zlar</summary>
     <p class="fl">Asosiy ro'yxat <code>kuvi-ai/sozlar.js</code> faylida. Bu yerda qo'shganlaringiz shu brauzerda saqlanadi va Kuvi AI, AI ustoz hamda viktorinadagi Kuvi'ga ulanadi. So'zlarni vergul bilan ajrating.</p>
@@ -237,6 +246,7 @@ body{padding-top:0!important}
 <script src="kuvi-ai/suhbat.js?v=20261223b"></script>
 <script src="kuvi-ai/baho.js?v=20261230a"></script>
 <script src="kuvi-ai/offlayn.js?v=20261231b"></script>
+<script src="kuvi-ai/telefon.js?v=20261231a"></script>
 <script>
 (function () {
   "use strict";
@@ -316,7 +326,7 @@ body{padding-top:0!important}
   function thSet() { Array.prototype.forEach.call(th.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-l") === level ? "true" : "false"); }); }
   th.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; level = +b.getAttribute("data-l"); ls("kuvi-ai.fikr", level); thSet(); hintSet(); });
   function hintSet() {
-    if (navigator.onLine === false) { hint.hidden = false; hint.textContent = "📴 Internet yo‘q: Kuvi misol, tenglama, foiz va ta’riflarga qurilmaning o‘zida javob beradi."; }
+    if (navigator.onLine === false) { hint.hidden = false; hint.textContent = KT && KT.bormi() ? "📴 Internet yo‘q: telefondagi AI javob beradi. Birinchi javob oldidan model ochiladi, biroz kuting." : "📴 Internet yo‘q: Kuvi misol, tenglama, foiz va ta’riflarga qurilmaning o‘zida javob beradi."; }
     else if (level > 0 && !serverFikr) { hint.hidden = false; hint.textContent = "Kuvi chuqur o‘ylaydi, lekin fikrlash jarayoni server yangilangach ko‘rinadi."; }
     else hint.hidden = true;
   }
@@ -380,7 +390,7 @@ body{padding-top:0!important}
   }
   function modelTeg(d, m, ms) { if (!m && !ms) return; var s = document.createElement("div"); s.className = "kv-model"; s.textContent = (m ? "miya: " + m : "") + (ms ? " · " + Math.round(ms / 1000) + " s" : ""); d.appendChild(s); }
   /* ⭐ Baholash (kuvi-ai/baho.js): baho suhbat yozuvida saqlanadi */
-  var BH = window.KuviBaho, OF = window.KuviOfflayn;
+  var BH = window.KuviBaho, OF = window.KuviOfflayn, KT = window.KuviTelefon;
   function bahoTeg(d, x, u) {
     if (!BH || !x || x.stop || !u || u.r !== "u") return; var k = key();
     BH.tugma(d, { savol: u.t, javob: x.t, model: x.model, tur: x.lv > 0 ? "chuqur" : "tez", agent: agent, baho: x.baho, keyin: moslashChiz, saqla: function (b) {
@@ -405,7 +415,7 @@ body{padding-top:0!important}
     t = String(t || "").trim();
     if ((!t && !rasm && !fayl) || busy) return Promise.reject(new Error("Kuvi hali band"));
     // kunlik limit
-    var ofl = uzildi() && !o.tizim && OF, tugadi = ofl ? "" : !L.qoldi("savol") ? "savol" : rasm && !L.qoldi("rasm") ? "rasm" : agent === "video" && !L.qoldi("video") ? "video" : "";
+    var ofl = (uzildi() || KT && KT.doim() && !rasm) && !o.tizim && OF, tugadi = ofl ? "" : !L.qoldi("savol") ? "savol" : rasm && !L.qoldi("rasm") ? "rasm" : agent === "video" && !L.qoldi("video") ? "video" : "";
     if (tugadi) { K.toast(L.matn(tugadi)); limChiz(); return Promise.reject(new Error(L.matn(tugadi))); }
     if (!t) t = fayl ? "Shu fayldagi matnni tahlil qilib ber." : "Rasmdagi topshiriqni qadam-baqadam yechib ber.";
     if (fayl) { t += "\n\nFayl: " + fayl.nom + (fayl.kes ? " (boshi)" : "") + "\n```\n" + fayl.matn.replace(/```/g, "~~~") + "\n```"; fayl = null; ilovaChiz(); }
@@ -429,8 +439,15 @@ body{padding-top:0!important}
     // 📴 internetsiz: hisob, eslab qolingan javob yoki bilim bazasi (kuvi-ai/offlayn.js)
     function offlayn(e) { function o2() { return offlayn2(e); } return window.KUVI_BAZA ? o2() : K.bilim().then(o2, o2); } // baza hali yuklanmagan bo'lsa kutamiz
     function offlayn2(e) {
+      if (!KT || !KT.bormi() || o.tizim || rs) return offlayn3(e);
+      var h = OF && OF.hisob(t); if (h) return { t: h, m: "happy", model: "offlayn" }; // aniq hisob modeldan ishonchliroq
+      return KT.sora({ xabarlar: xabarlar, signal: ctrl && ctrl.signal, onJavob: function (j) { oxirgi = toza(j); K.chiz(ans, oxirgi || " "); } })
+        .then(function (r) { return { t: toza(r.t), m: "happy", model: r.model, ms: r.ms, qurilma: 1 }; }, function (x) { if (x.name === "AbortError") throw x; try { console.warn("[Kuvi telefon]", x); } catch (y) {} return offlayn3(e || new Error("telefondagi AI ishlamadi")); });
+    }
+    function toza(j) { j = K.teg(j).t; return window.KuviSoz ? KuviSoz.tozala(j) : j; }
+    function offlayn3(e) {
       var y = OF && !o.tizim && !rs ? OF.javob(t) : null; if (y) return y;
-      if (!uzildi()) throw e; if (!rs) kutgan = { q: t, k: joriy };
+      if (!uzildi()) throw e || new Error("telefondagi AI ishlamadi"); if (!rs) kutgan = { q: t, k: joriy };
       throw new Error(rs ? "rasmni o‘qish uchun internet kerak" : "internet yo‘q, bu savolga esa AI kerak. Sahifani yopmang: internet qaytishi bilan o‘zim javob beraman");
     }
     return (ofl ? Promise.resolve().then(offlayn) : (o.tizim ? KuviSuhbat.sora : K.sora)({
@@ -457,7 +474,7 @@ body{padding-top:0!important}
     }).then(function (r) {
       natija = r; if (panel) panel.tugadi(r.fikr || "");
       K.chiz(ans, r.t); O.tek(d, r.t, !o.tizim); K.amallar(d, r.t, { sarlavha: "" }); manbaTeg(d, r.manba); modelTeg(d, r.model, r.ms); qaytaTugma(d);
-      if (r.model === "offlayn") { hisob.forEach(L.qaytar); limChiz(); }
+      if (r.model === "offlayn" || r.qurilma) { hisob.forEach(L.qaytar); limChiz(); }
       var yz = { r: "k", t: r.t, m: r.m, fikr: r.fikr || "", model: r.model || "", ms: r.ms || 0, manba: r.manba || [], lv: lv, stop: r.stop }; bahoTeg(d, yz, { r: "u", t: t });
       var H2 = hist(); H2.push(yz); ls(key(), H2.slice(-30));
       setFace(r.m || "happy");
@@ -518,6 +535,26 @@ body{padding-top:0!important}
   }
   if (K.miya) { miyaChiz(null); ms.addEventListener("change", function () { K.miya(ms.value); miyaChiz(lastBr); }); } else $("#miyaSet").hidden = true;
   var lastBr = null;
+  /* ---- 📱 Telefondagi AI (kuvi-ai/telefon.js) ---- */
+  (function () {
+    if (!KT) { $("#telSet").hidden = true; return; }
+    var hol = $("#telHol"), fz = $("#telFoiz"), yb = $("#telYuk"), fb = $("#telFayl"), ob = $("#telOchir"), ish = null;
+    function holat(m) {
+      var x = KT.mos(), bor = KT.bormi();
+      hol.textContent = m || (!x.ok ? x.sabab : bor ? "✅ O'rnatilgan. Internet yo'qda Kuvi shu AI bilan javob beradi." : "O'rnatilmagan. Wi-Fi'da yuklang, sahifani yopmang. Uzilsa, yuklangan qismi saqlanadi. " + x.ogoh);
+      yb.hidden = !x.ok || bor; yb.textContent = ish ? "To'xtatish" : "Yuklab olish (2,34 GB)"; fb.hidden = !x.ok || bor || !!ish; ob.hidden = !bor; $("#telDoimL").hidden = !bor; $("#telDoim").checked = KT.doim(); fz.hidden = !ish; hintSet();
+    }
+    function yur(f) {
+      ish = new AbortController(); fz.value = 0; holat("Tayyorlanmoqda…");
+      f(ish.signal).then(function () { ish = null; holat(); K.toast("📱 Telefondagi AI tayyor"); }, function (e) { var t = ish.signal.aborted; ish = null; holat(t ? "To'xtatildi. Keyin davom ettirsangiz bo'ladi." : "Bo'lmadi: " + ((e && e.message) || e)); });
+    }
+    yb.addEventListener("click", function () { if (ish) { ish.abort(); return; } yur(function (s) { return KT.yukla({ signal: s, onFoiz: function (q, b) { fz.value = q; hol.textContent = q >= 1 ? "Model ochilib, sinab ko'rilmoqda…" : "Yuklanmoqda: " + (b / 1e9).toFixed(2).replace(".", ",") + " / 2,34 GB"; } }); }); });
+    fb.addEventListener("click", function () { $("#telF").click(); });
+    $("#telF").addEventListener("change", function () { var f = this.files && this.files[0]; this.value = ""; if (f) yur(function () { hol.textContent = "Fayldan ko'chirilmoqda…"; return KT.fayldan(f); }); });
+    ob.addEventListener("click", function () { if (ob.textContent !== "Rostdan ham?") { ob.textContent = "Rostdan ham?"; setTimeout(function () { ob.textContent = "O'chirish"; }, 3000); return; } ob.textContent = "O'chirish"; KT.ochir().then(function () { holat("O'chirildi, joy bo'shadi."); }, function (e) { holat("Bo'lmadi: " + e.message); }); });
+    $("#telDoim").addEventListener("change", function () { KT.doim(this.checked); });
+    holat();
+  })();
   /* ---- 🗣 Shevalar ---- */
   (function () {
     var SH = window.KuviSheva, sel = $("#sheva"), lug = $("#shevaLug"), q = $("#shevaQ");
