@@ -1,0 +1,35 @@
+# AI Ustoz 1.0 Telegram botini Cloudflare'ga joylaydi. Dars fayli o'zgarsa, bot ham yangilanadi.
+name: AI Ustoz bot
+on:
+  push:
+    branches: [main]
+    paths: ["tools/ai-ustoz-bot/**", "ai-ustoz-1-darslar.js", ".github/workflows/ai-ustoz-bot.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-ustoz-bot
+  cancel-in-progress: false
+
+jobs:
+  joyla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: tools/ai-ustoz-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Darslarni o'girish
+        run: node yasa.mjs
+      - name: Sinovlar
+        run: node --test bot.test.mjs
+      - name: Cloudflare'ga joylash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
